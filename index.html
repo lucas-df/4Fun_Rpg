@@ -9,31 +9,16 @@
   <body>
     <h1>RPG 4 FUN</h1>
 
-    <nav class="sidebar fechada" id="sidebar" aria-label="Menu principal">
-      <button
-        type="button"
-        class="toggle"
-        id="toggle"
-        aria-expanded="true"
-        aria-label="Expandir menu"
-      >
-        ☰
+    <nav class="sidebar" id="sidebar">
+      <button type="button" class="toggle" id="toggle">☰</button>
+      <button type="button" class=" page-btn active" data-page="guide">
+        <span class="texto">Guia de Regras</span>
       </button>
-      <button
-        type="button"
-        class="item ativo"
-        data-alvo="guide"
-        aria-current="true"
-      >
-        <span class="icone">📚</span><span class="texto">Guia de Regras</span>
-      </button>
-      <button type="button" class="item" data-alvo="sobre">
-        <span class="icone">ℹ️</span><span class="texto">Ferramentas de Criação</span>
+      <button type="button" class="page-btn" data-page="tools">
+        <span class="texto">Ferramentas de Criação</span>
       </button>
     </nav>
 
-
-    
     <main class="conteudo">
       <!-- Os fragmentos de partials/ são inseridos aqui pelo view. -->
       <div id="content"></div>

@@ -11,47 +11,40 @@
 
 /**Função para inserir um html parcial no conteúdo da pagina index */
 export const ViewModule = {
+  currentPage: "guide",
+  sidebar: document.getElementById("sidebar") as HTMLElement,
+  sidebarToggle: document.getElementById("toggle") as HTMLButtonElement,
+  pageBtns: document.querySelectorAll<HTMLButtonElement>("[data-page]"),
+
   init() {
-    this.sidebar();
+    this.sidebarControl();
   },
 
-  sidebar() {
-    const sidebar = document.getElementById("sidebar") as HTMLElement | null;
-    const toggle = document.getElementById(
-      "toggle",
-    ) as HTMLButtonElement | null;
+  /**
+   * Gera eventos de controle de Visualização da Barra lateral
+   */
+  sidebarControl() {
+    this.sidebarToggle.addEventListener("click", (): void => {
+      this.sidebar.classList.toggle("closed");
+    });
 
-    if (sidebar && toggle) {
-      toggle.addEventListener("click", (): void => {
-        const fechada: boolean = sidebar.classList.toggle("fechada");
-        toggle.setAttribute("aria-expanded", String(!fechada));
-        toggle.setAttribute(
-          "aria-label",
-          fechada ? "Expandir menu" : "Recolher menu",
-        );
+    this.pageBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        this.activateBtn(this.pageBtns, btn);
       });
-
-      // Cada botão rola até a seção indicada em data-alvo
-      const itens = sidebar.querySelectorAll<HTMLButtonElement>(".item");
-
-      itens.forEach((botao) => {
-        botao.addEventListener("click", (): void => {
-          const alvo = botao.dataset.alvo;
-          if (alvo) {
-            document
-              .getElementById(alvo)
-              ?.scrollIntoView({ behavior: "smooth" });
-          }
-
-          itens.forEach((i) => {
-            i.classList.remove("ativo");
-            i.removeAttribute("aria-current");
-          });
-          botao.classList.add("ativo");
-          botao.setAttribute("aria-current", "true");
-        });
-      });
-    }
+    });
+  },
+  /**
+   * Função para controlar o botão ativo em uma lista.
+   * @param btnList Lista de botões do grupo.
+   * @param active  Botão ativo clicado. Deve estar dentro do grupo.
+   */
+  activateBtn(
+    btnList: NodeListOf<HTMLButtonElement>,
+    active: HTMLButtonElement,
+  ) {
+    btnList.forEach((btn) => btn.classList.remove("active"));
+    active.classList.add("active");
   },
 
   async renderPartialPage(partialPath: string): Promise<HTMLElement> {
@@ -64,9 +57,13 @@ export const ViewModule = {
 
     return target;
   },
-
+  /**
+   * Preenche Elementos HTML com texto a partir de objetos com string.
+   * @param target Elemento HTML a ser preenchido. Deve ter um "data-field".
+   * @param content Objeto com conteudo em strings. Chave deve corresponder a um campo "data-field"
+   */
   fillContent(target: HTMLElement, content: Record<string, unknown>) {
-    // Filtra objetos para obter seus campos com string
+    // Filtra objetos para obter apenas seus campos com strings
     // Para cada elemento com data-field="x", troca o texto por content["x"].
     // Campos sem valor correspondente em content ficam com o texto original do HTML.
     const stringfields = this.onlyStrings(content);
@@ -77,7 +74,11 @@ export const ViewModule = {
     console.log("Conteúdo injetado");
   },
 
-  // Filtra objetos para obter apenas os campos com strings para utilização na interface
+  /**
+   * Filtra objetos para obter apenas os campos com strings para utilização de texto na interface
+   * @param obj
+   * @returns
+   */
   onlyStrings(obj: Record<string, unknown>): Record<string, string> {
     const resultado: Record<string, string> = {};
 
