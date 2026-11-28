@@ -83,25 +83,17 @@ body {
   border: 1px solid #ddd;
 }
 
-.icone {
-  width: 24px;
-  text-align: center;
-  font-size: 20px;
-  flex-shrink: 0;
-}
-
-/* Conteúdo acompanha a sidebar */
-.conteudo {
+main {
   margin-left: var(--sidebar);
   padding: 32px;
   transition: margin-left 0.25s ease;
 }
 
-.sidebar.closed ~ .conteudo {
+.sidebar.closed ~ main {
   margin-left: var(--sidebar-closed);
 }
 
-.conteudo section {
+main section {
   min-height: 80vh;
 }
 
@@ -116,7 +108,7 @@ body {
     scroll-behavior: auto;
   }
   .sidebar,
-  .conteudo,
+  .content-box,
   .texto {
     transition: none;
   }
@@ -144,6 +136,7 @@ button {
 }
 
 .tab-btn {
+  border-radius: 10px;
   margin-right: 5px;
   padding: 12px 24px;
   background-color: #e0e0e0;
@@ -160,13 +153,13 @@ button {
 }
 
 /* Card do guia */
-.guide {
+#guide-box {
   background: white;
   padding: 20px;
   border-radius: 8px;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 }
-.guide h2 {
+#guide-box h2 {
   margin-top: 0;
   color: #333;
 }

@@ -14,7 +14,7 @@ export const ViewModule = {
   currentPage: "guide",
   sidebar: document.getElementById("sidebar") as HTMLElement,
   sidebarToggle: document.getElementById("toggle") as HTMLButtonElement,
-  pageBtns: document.querySelectorAll<HTMLButtonElement>("[data-page]"),
+  
 
   init() {
     this.sidebarControl();
@@ -28,9 +28,10 @@ export const ViewModule = {
       this.sidebar.classList.toggle("closed");
     });
 
-    this.pageBtns.forEach((btn) => {
+    const pageBtns = document.querySelectorAll<HTMLButtonElement>("[data-page]")
+    pageBtns.forEach((btn) => {
       btn.addEventListener("click", () => {
-        this.activateBtn(this.pageBtns, btn);
+        this.activateBtn(this.sidebar, btn);
       });
     });
   },
@@ -40,9 +41,10 @@ export const ViewModule = {
    * @param active  Botão ativo clicado. Deve estar dentro do grupo.
    */
   activateBtn(
-    btnList: NodeListOf<HTMLButtonElement>,
+    parent: HTMLElement,
     active: HTMLButtonElement,
   ) {
+    const btnList = parent?.querySelectorAll<HTMLButtonElement>('button') ?? []
     btnList.forEach((btn) => btn.classList.remove("active"));
     active.classList.add("active");
   },

@@ -16,14 +16,14 @@ const sectionSchema = z.object({
   id: z.string(),
   type: z.literal("section"),
   title: z.string(),
-  list: z.array(guideSchema).optional(),
+  list: z.array(guideSchema),
 });
 
 export type Section = z.infer<typeof sectionSchema>;
 
 export const GuideContent = {
   sections: [] as Section[],
-  src: 'guide.json',
+  src: './src/modules/guide/guide.json',
 
   async init() : Promise<Section[]> {
     try {
