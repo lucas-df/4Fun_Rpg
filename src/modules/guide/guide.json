@@ -69,7 +69,7 @@
         "id": "characterElementos",
         "type": "guideText",
         "title": "Elementos do Personagem",
-        "text": "Todo personagem é composto por: \n [[attributes:Atributos]] \n [[species:Espécie]] \n [[function:Função]] \n [[skills:Habilidades]] \n [[feats:Feitos]]"
+        "text": "Todo personagem é composto por: [[attributes:Atributos]], [[species:Espécie]], [[function:Função]], [[skills:Habilidades]] e [[feats:Feitos]]"
       },
       {
         "id": "attributes",
@@ -126,4 +126,103 @@
         "text": "Representam pontos chaves de progressão e crescimento do personagem, determinados por sua Função. Ao cumprir com a condição descrita no Feito, no seu próximo Descanso você poderá aumentar um dos seus atributos em 1 e pode adiquirir uma Habilidade de sua Função e uma Habilidade Comum. Cada Feito só pode ser cumprido uma única vez."
       }
     ]
-  }]
+  },
+  {
+    "id": "rolls",
+    "type": "section",
+    "title": "Regras: Testes e Rolagens",
+    "list": [
+      {
+        "id": "test",
+        "type": "guideText",
+        "title": "Testes",
+        "text": "Sempre que há incerteza se um [[player:Jogador]] conseguirá fazer algo, ele deve fazer uma rolagem para determinar se ele terá sucesso ou não. Todo Teste é feito usando um [[attribute:Atributo]] e contra uma [[diff:Dificuldade]], de forma simplificada: \"Rolar (Atributo) contra (Dificuldade)\" \n Por padrão, um Jogador rola um número de dados igual ao atributo do teste e conta o número de [[hit:Acertos]], que são os resultados 4 ou mais (4+). Se esse número for igual ou maior que a Dificuldade, ele tem sucesso. \n Apenas Jogadores fazem Testes. O mestre sempre decide se um teste é necessário ou não. Se não há possibilidade de falha ou (de sucesso) para uma ação, não é necessário fazer um teste."
+      },
+      {
+        "id": "diff",
+        "type": "guideText",
+        "title": "Dificuldade",
+        "icon": "DIF",
+        "text": "Todo Inimigo, obstáculo ou tarefa terá um valor de dificuldade, que representa o número mínimo de [[hit:Acertos]] para ter sucesso em um teste contra seus efeitos. \n A dificuldade de Inimigos é calculada pelo valor médio de seu Ataque e Defesa, arredondado para cima."
+      },
+      {
+        "id": "hit",
+        "type": "guideText",
+        "title": "Acerto",
+        "icon": "✔",
+        "text": "Um dado rolado que obteve resultado igual ou maior que 4."
+      },
+      {
+        "id": "criticalHit",
+        "type": "guideText",
+        "title": "Acerto Crítico",
+        "icon": "❕",
+        "text": "Um resultado 6 obtido no dado que sempre representa um [[hit:Acerto]]. Algumas habilidades causam efeitos especiais para estes resultados."
+      },
+      {
+        "id": "miss",
+        "type": "guideText",
+        "title": "Falha",
+        "text": "O oposto de um acerto. Um dado rolado que obteve resultado menor que 4."
+      },
+      {
+        "id": "criticalMiss",
+        "type": "guideText",
+        "title": "Erro Crítico",
+        "icon": "✘",
+        "text": "Um resultado 1 obtido no dado que sempre representa uma [[miss:Falha]]. Algumas habilidades causam efeitos especiais para estes resultados."
+      },
+      {
+        "id": "extraDice",
+        "type": "guideText",
+        "title": "Dado Extra",
+        "icon": "🎲",
+        "text": "Um dado adicional no teste, que pode contribuir com um [[hit:Acerto]] adicional!"
+      },
+      {
+        "id": "acc",
+        "type": "guideText",
+        "title": "Chance de Acerto",
+        "icon": "CA",
+        "text": "Um modificador aplicado ao resultado de cada rolagem em um teste, que é adicionado ou subtraido dos resultados para determinar [[hit:Acertos]]. Não transforma um resultado normal em [[criticalHit:Acerto Crítico]] ou [[criticalMiss:Erro Crítico]]."
+      },
+      {
+        "id": "challenge",
+        "type": "guideText",
+        "title": "Desafios",
+        "text": "Qualquer [[test:Teste]] que não envolva alguma das regras de combate pode ser tratado como um desafio. Um desafio é uma oportunidade para os Jogadores resolverem um problema de forma criativa, seja para evitar um obstáculo ou alcançar uma recompensa. \n Desafios são mais flexíveis em relação aos atributos usados. Existem apenas dois tipos de desafios: Físicos ou Mentais. O Jogador define como seu personagem agirá e cabe ao mestre definir a dificuldade. \n Um obstáculo pode ser superado de maneiras diferentes, contanto que a solução faça sentido. Uma porta trancada pode ser arrombada à força (Desafio Físico) ou destrancada com as ferramentas certas na mão de alguém habilidoso (Desafio Mental)."
+      },
+      {
+        "id": "physChallenge",
+        "type": "guideText",
+        "title": "Desafio Físico",
+        "text": "Em um desafio Físico, o Jogador faz um [[test:Teste]] usando o maior atributo entre Agilidade e Resistência. Exemplos: Quebrar uma parede. Atravessar um Pântano. Se esconder da guarda da cidade. Correr de um dinossauro faminto."
+      },
+      {
+        "id": "mentalChallenge",
+        "type": "guideText",
+        "title": "Desafio Mentai",
+        "text": "Em um desafio Mental, o Jogador faz um [[test:Teste]] usando o maior atributo entre Astúcia e Espírito. Exemplos: Decifrar uma história retratada em um mural antigo. Avistar rastros de criaturas em um pântano. Subornar o chefe da guarda da cidade. Convencer um dinossauro que seu aliado é mais saboroso do que você."
+      },
+      {
+        "id": "collectiveTest",
+        "type": "guideText",
+        "title": "Teste Coletivo",
+        "text": "Quando o sucesso de uma tarefa depende obrigatóriamente de dois ou mais Jogadores, o teste será considerado um Teste Coletivo. (Por exemplo, se o grupo inteiro precisa passar despercebido por um guarda). Nesse caso, cada Jogador faz a rolgem contra a dificuldade separadamente, mas cada Jogador que falhar subtrai um [[hit:Acerto]] dos Jogadores que tenham obtido o maior número de [[hit:Acertos]]. No fim, se algum Jogador do grupo ainda tiver sucesso no teste, significa que o grupo tem sucesso na tarefa. Mesmo com o sucesso do grupo, alguns desafios podem ter efeitos impostos aos Jogadores que falharam."
+      },
+      {
+        "id": "areaEffects",
+        "type": "guideText",
+        "title": "Efeito de Área",
+        "text": "Algumas habilidades, como [[magicAttack:Ataques Mágicos]], afetam criaturas em uma área. Nesse casos, quando os Jogadores fazem testes para efeitos em área, o número de [[hit:Acertos]] vai determinar quantas criaturas o Jogador conseguirá afetar. Para cada [[hit:Acerto]] obtido, o Jogador escolhe uma criatura que será afetada. Porém, é mais difícil afetar criaturas mais poderosas: Criaturas da categoria [[boss:“Chefe”]] só são afetadas com 2 [[hit:Acertos]]."
+      },
+      {
+        "id": "fiftyFifty",
+        "type": "guideText",
+        "title": "50% de Chance",
+        "text": "Quando alguma habilidade ou efeito tem 50% de chance de ocorrer, role um [[d6:d6]] sem aplicar nenhum efeito adicional. Com um [[hit:Acerto]], o efeito ocorre. Alternativamente, à preferência dos Jogadores, vocês podem escolher entre um resultado par ou ímpar, ou jogar uma moeda e escolher cara ou coroa."
+      }
+    ]
+  }
+    ]
+

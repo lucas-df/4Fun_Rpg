@@ -1,102 +1,5 @@
 ,
   {
-    "id": "rolls",
-    "type": "section",
-    "title": "Regras: Testes e Rolagens",
-    "list": [
-      {
-        "id": "test",
-        "type": "guideText",
-        "title": "Testes",
-        "description": "Sempre que há incerteza se um [[player:Jogador]] conseguirá fazer algo, ele deve fazer uma rolagem para determinar se ele terá sucesso ou não. Todo Teste é feito usando um [[attribute:Atributo]] e contra uma [[diff:Dificuldade]], de forma simplificada: \"Rolar (Atributo) contra (Dificuldade)\" \n Por padrão, um Jogador rola um número de dados igual ao atributo do teste e conta o número de [[hit:Acertos]], que são os resultados 4 ou mais (4+). Se esse número for igual ou maior que a Dificuldade, ele tem sucesso. \n Apenas Jogadores fazem Testes. O mestre sempre decide se um teste é necessário ou não. Se não há possibilidade de falha ou (de sucesso) para uma ação, não é necessário fazer um teste."
-      },
-      {
-        "id": "diff",
-        "type": "guideText",
-        "title": "Dificuldade",
-        "icon": "DIF",
-        "description": "Todo Inimigo, obstáculo ou tarefa terá um valor de dificuldade, que representa o número mínimo de [[hit:Acertos]] para ter sucesso em um teste contra seus efeitos. \n A dificuldade de Inimigos é calculada pelo valor médio de seu Ataque e Defesa, arredondado para cima."
-      },
-      {
-        "id": "hit",
-        "type": "guideText",
-        "title": "Acerto",
-        "icon": "✔",
-        "description": "Um dado rolado que obteve resultado igual ou maior que 4."
-      },
-      {
-        "id": "criticalHit",
-        "type": "guideText",
-        "title": "Acerto Crítico",
-        "icon": "❕",
-        "description": "Um resultado 6 obtido no dado que sempre representa um [[hit:Acerto]]. Algumas habilidades causam efeitos especiais para estes resultados."
-      },
-      {
-        "id": "miss",
-        "type": "guideText",
-        "title": "Falha",
-        "description": "O oposto de um acerto. Um dado rolado que obteve resultado menor que 4."
-      },
-      {
-        "id": "criticalMiss",
-        "type": "guideText",
-        "title": "Erro Crítico",
-        "icon": "✘",
-        "description": "Um resultado 1 obtido no dado que sempre representa uma [[miss:Falha]]. Algumas habilidades causam efeitos especiais para estes resultados."
-      },
-      {
-        "id": "extraDice",
-        "type": "guideText",
-        "title": "Dado Extra",
-        "icon": "🎲",
-        "description": "Um dado adicional no teste, que pode contribuir com um [[hit:Acerto]] adicional!"
-      },
-      {
-        "id": "acc",
-        "type": "guideText",
-        "title": "Chance de Acerto",
-        "icon": "CA",
-        "description": "Um modificador aplicado ao resultado de cada rolagem em um teste, que é adicionado ou subtraido dos resultados para determinar [[hit:Acertos]]. Não transforma um resultado normal em [[criticalHit:Acerto Crítico]] ou [[criticalMiss:Erro Crítico]]."
-      },
-      {
-        "id": "challenge",
-        "type": "guideText",
-        "title": "Desafios",
-        "description": "Qualquer [[test:Teste]] que não envolva alguma das regras de combate pode ser tratado como um desafio. Um desafio é uma oportunidade para os Jogadores resolverem um problema de forma criativa, seja para evitar um obstáculo ou alcançar uma recompensa. \n Desafios são mais flexíveis em relação aos atributos usados. Existem apenas dois tipos de desafios: Físicos ou Mentais. O Jogador define como seu personagem agirá e cabe ao mestre definir a dificuldade. \n Um obstáculo pode ser superado de maneiras diferentes, contanto que a solução faça sentido. Uma porta trancada pode ser arrombada à força (Desafio Físico) ou destrancada com as ferramentas certas na mão de alguém habilidoso (Desafio Mental)."
-      },
-      {
-        "id": "physChallenge",
-        "type": "guideText",
-        "title": "Desafio Físico",
-        "description": "Em um desafio Físico, o Jogador faz um [[test:Teste]] usando o maior atributo entre Agilidade e Resistência. Exemplos: Quebrar uma parede. Atravessar um Pântano. Se esconder da guarda da cidade. Correr de um dinossauro faminto."
-      },
-      {
-        "id": "mentalChallenge",
-        "type": "guideText",
-        "title": "Desafio Mentai",
-        "description": "Em um desafio Mental, o Jogador faz um [[test:Teste]] usando o maior atributo entre Astúcia e Espírito. Exemplos: Decifrar uma história retratada em um mural antigo. Avistar rastros de criaturas em um pântano. Subornar o chefe da guarda da cidade. Convencer um dinossauro que seu aliado é mais saboroso do que você."
-      },
-      {
-        "id": "collectiveTest",
-        "type": "guideText",
-        "title": "Teste Coletivo",
-        "description": "Quando o sucesso de uma tarefa depende obrigatóriamente de dois ou mais Jogadores, o teste será considerado um Teste Coletivo. (Por exemplo, se o grupo inteiro precisa passar despercebido por um guarda). Nesse caso, cada Jogador faz a rolgem contra a dificuldade separadamente, mas cada Jogador que falhar subtrai um [[hit:Acerto]] dos Jogadores que tenham obtido o maior número de [[hit:Acertos]]. No fim, se algum Jogador do grupo ainda tiver sucesso no teste, significa que o grupo tem sucesso na tarefa. Mesmo com o sucesso do grupo, alguns desafios podem ter efeitos impostos aos Jogadores que falharam."
-      },
-      {
-        "id": "areaEffects",
-        "type": "guideText",
-        "title": "Efeito de Área",
-        "description": "Algumas habilidades, como [[magicAttack:Ataques Mágicos]], afetam criaturas em uma área. Nesse casos, quando os Jogadores fazem testes para efeitos em área, o número de [[hit:Acertos]] vai determinar quantas criaturas o Jogador conseguirá afetar. Para cada [[hit:Acerto]] obtido, o Jogador escolhe uma criatura que será afetada. Porém, é mais difícil afetar criaturas mais poderosas: Criaturas da categoria [[boss:“Chefe”]] só são afetadas com 2 [[hit:Acertos]]."
-      },
-      {
-        "id": "fiftyFifty",
-        "type": "guideText",
-        "title": "50% de Chance",
-        "description": "Quando alguma habilidade ou efeito tem 50% de chance de ocorrer, role um [[d6:d6]] sem aplicar nenhum efeito adicional. Com um [[hit:Acerto]], o efeito ocorre. Alternativamente, à preferência dos Jogadores, vocês podem escolher entre um resultado par ou ímpar, ou jogar uma moeda e escolher cara ou coroa."
-      }
-    ]
-  },
-  {
     "id": "basicCombat",
     "type": "section",
     "title": "Regras: O Combate",
@@ -105,81 +8,79 @@
         "id": "combat",
         "type": "guideText",
         "title": "Combate",
-        "description": "O combate é rápido e letal. A maioria dos [[enemy:Inimigos]] (e os [[player:Jogadores]]) têm apenas uma [[life:Vida]], então cada golpe é a diferença entre vitória e derrota. Por padrão, os Inimigos usam valores fixos de Ataque e Defesa, deixando as rolagens para os Jogadores e acelerando o ritmo do combate."
+        "text": "O combate é rápido e letal. A maioria dos [[enemy:Inimigos]] (e os [[player:Jogadores]]) têm apenas uma [[life:Vida]], então cada golpe é a diferença entre vitória e derrota. Por padrão, os Inimigos usam valores fixos de Ataque e Defesa, deixando as rolagens para os Jogadores e acelerando o ritmo do combate."
       },
       {
         "id": "action",
         "type": "guideText",
         "title": "Ação",
-        "description": "Ações são gastas para efeitos de habilidades que só podem ser usados por uma criatura no seu próprio Turno."
+        "text": "Ações são gastas para efeitos de habilidades que só podem ser usados por uma criatura no seu próprio Turno."
       },
       {
         "id": "reaction",
         "type": "guideText",
         "title": "Reação",
-        "description": "Reações são gastas para efeitos de habilidades que podem ser usados a qualquer momento do combate. Uma criatura tem uma Reação no início do combate e a recupera no início de seu próprio Turno."
+        "text": "Reações são gastas para efeitos de habilidades que podem ser usados a qualquer momento do combate. Uma criatura tem uma Reação no início do combate e a recupera no início de seu próprio Turno."
       },
       {
         "id": "turnOrder",
         "type": "guideText",
         "title": "Ordem de Turnos",
-        "description": "No início de cada combate, cada [[player:Jogador]] rola um [[d6:d6]] para definir a ordem de seus turnos. O mestre rola um único d6 para os [[enemy:Inimigos]], agrupando seus turnos de acordo com cada categoria: A ordem de Lacaios é a sua DIF; a de Oponentes é o resultado do dado; e a de Chefes é o Resultado+DIF. [[enemy:Inimigos]] agem antes dos Jogadores com ordem menor ou igual à sua. \n Seguindo essa ordem, todas as criaturas se posicionam em campo e então podem agir em sequência até que todas as criaturas tenham agido, iniciando a próxima rodada na mesma ordem."
+        "text": "No início de cada combate, cada [[player:Jogador]] rola um [[d6:d6]] para definir a ordem de seus turnos. O mestre rola um único d6 para os [[enemy:Inimigos]], agrupando seus turnos de acordo com cada categoria: A ordem de Lacaios é a sua DIF; a de Oponentes é o resultado do dado; e a de Chefes é o Resultado+DIF. [[enemy:Inimigos]] agem antes dos Jogadores com ordem menor ou igual à sua. \n Seguindo essa ordem, todas as criaturas se posicionam em campo e então podem agir em sequência até que todas as criaturas tenham agido, iniciando a próxima rodada na mesma ordem."
       },
       {
         "id": "field",
         "type": "guideText",
         "title": "Campos e Linhas",
-        "description": "No combate, o espaço é dividido em campos para cada grupo. Normalmente, temos o campo aliado e o campo Inimigo, com um grupo de Jogadores enfrentando um grupo de Inimigos. O campo é dividido em duas metades chamadas de Linhas: a metade mais próxima ao campo oposto é a [[front:Frente]] e a mais distante é o [[back:Fundo]]."
+        "text": "No combate, o espaço é dividido em campos para cada grupo. Normalmente, temos o campo aliado e o campo Inimigo, com um grupo de Jogadores enfrentando um grupo de Inimigos. O campo é dividido em duas metades chamadas de Linhas: a metade mais próxima ao campo oposto é a [[front:Frente]] e a mais distante é o [[back:Fundo]]."
       },
       {
         "id": "positioning",
         "type": "guideText",
         "title": "Posiciotitlento",
-        "description": "No início do combate, cada criatura escolhe onde se posicionará no seu campo escolhendo entre as duas Linhas: a [[front:Frente]] ou o [[back:Fundo]]. \n Em situações normais, criaturas posicionadas na Frente podem Atacar e ser atacadas pelas criaturas posicionadas à Frente no grupo oposto. \n Criaturas posicionadas no Fundo não podem fazer [[attack:Ataques]] contra alvos no campo oposto, exceto quando uma habilidade aumenta seu Alcance. \n Se não houver outros aliados posicionados na Frente, todas as criaturas posicionadas no Fundo são consideradas como posicionadas na Frente."
+        "text": "No início do combate, cada criatura escolhe onde se posicionará no seu campo escolhendo entre as duas Linhas: a [[front:Frente]] ou o [[back:Fundo]]. \n Em situações normais, criaturas posicionadas na Frente podem Atacar e ser atacadas pelas criaturas posicionadas à Frente no grupo oposto. \n Criaturas posicionadas no Fundo não podem fazer [[attack:Ataques]] contra alvos no campo oposto, exceto quando uma habilidade aumenta seu Alcance. \n Se não houver outros aliados posicionados na Frente, todas as criaturas posicionadas no Fundo são consideradas como posicionadas na Frente."
       },
       {
         "id": "reach",
         "type": "guideText",
         "title": "Alcance",
         "icon": "⌾",
-        "description": "O Alcance ⌾ de uma criatura representa quais [[field:Linhas]] podem ser afetadas por seus [[attack:Ataques]]. Normalmente, criaturas têm Alcance ⌾ 1, então só podem atacar alvos que ocupam a mesma Linha ou Linhas adjacentes à sua ([[close:Próximos]]). "
+        "text": "O Alcance ⌾ de uma criatura representa quais [[field:Linhas]] podem ser afetadas por seus [[attack:Ataques]]. Normalmente, criaturas têm Alcance ⌾ 1, então só podem atacar alvos que ocupam a mesma Linha ou Linhas adjacentes à sua ([[close:Próximos]]). "
       },
       {
         "id": "attack",
         "type": "basicSkill",
         "title": "Ataque",
         "icon": "⚔",
-        "description": "A [[action:Ação]] básica de combate. Cada criatura pode usar a Ação para atacar um alvo dentro do seu [[reach:Alcance]], e acerta se ele não puder se [[defend:Defender]]. Ao atacar um Inimigo que tenta se defender, o Jogador rola [[agility:Agilidade]] contra a [[defendse:Defesa]] do Inimigo. Com sucesso, o alvo é atingido e recebe dano."
+        "text": "A [[action:Ação]] básica de combate. Cada criatura pode usar a Ação para atacar um alvo dentro do seu [[reach:Alcance]], e acerta se ele não puder se [[defend:Defender]]. Ao atacar um Inimigo que tenta se defender, o Jogador rola [[agility:Agilidade]] contra a [[defendse:Defesa]] do Inimigo. Com sucesso, o alvo é atingido e recebe dano."
       },
       {
         "id": "defend",
         "type": "basicSkill",
         "title": "Defesa",
         "icon": "⛨",
-        "description": "A [[reaction:Reação]] básica de combate. Quando um Inimigo faz um [[attack:Ataque]], o alvo pode usar sua Reação para tentar se [[defend:Defender]]. O Jogador rola [[resistance:Resistência]] contra o [[attack:Ataque]] do Inimigo. Com sucesso, o ataque erra e não causa dano."
+        "text": "A [[reaction:Reação]] básica de combate. Quando um Inimigo faz um [[attack:Ataque]], o alvo pode usar sua Reação para tentar se [[defend:Defender]]. O Jogador rola [[resistance:Resistência]] contra o [[attack:Ataque]] do Inimigo. Com sucesso, o ataque erra e não causa dano."
       },
       {
         "id": "move",
         "type": "basicSkill",
         "title": "Mover",
         "icon": "↪",
-        "description": "Usar a [[action:Ação]] para trocar sua posição no campo, se movendo para uma linha adjacente à sua posição atual."
+        "text": "Usar a [[action:Ação]] para trocar sua posição no campo, se movendo para uma linha adjacente à sua posição atual."
       },
       {
         "id": "changeWeapon",
         "type": "basicSkill",
         "title": "Trocar de Arma",
         "icon": "✔",
-        "description": "Usar a [[action:Ação]] para guardar o que estiver segurando e equipar uma nova arma ou escudo em cada mão"
+        "text": "Usar a [[action:Ação]] para guardar o que estiver segurando e equipar uma nova arma ou escudo em cada mão"
       },
       {
         "id": "flee",
         "type": "basicSkill",
         "title": "Fugir",
-        "description": "Qualquer criatura no [[back:Fundo]] pode usar sua Ação para fugir do combate. Se não houver outros aliados na linha de Fundo, um [[player:Jogador]] na [[front:Frente]] também pode usar sua Ação para tentar fugir rolando [[agility:Agilidade]] contra a maior [[diff:DIF]] dos [[enemy:Inimigos]] adjacentes a ele. Inimigos só conseguem fugir se todos os Jogadores falharem em um teste de [[agility:Agilidade]] contra sua DIF para perseguí-lo."
-      }
-    ]
-  },
+        "text": "Qualquer criatura no [[back:Fundo]] pode usar sua Ação para fugir do combate. Se não houver outros aliados na linha de Fundo, um [[player:Jogador]] na [[front:Frente]] também pode usar sua Ação para tentar fugir rolando [[agility:Agilidade]] contra a maior [[diff:DIF]] dos [[enemy:Inimigos]] adjacentes a ele. Inimigos só conseguem fugir se todos os Jogadores falharem em um teste de [[agility:Agilidade]] contra sua DIF para perseguí-lo."
+      },
   {
     "id": "exploration",
     "type": "section",
