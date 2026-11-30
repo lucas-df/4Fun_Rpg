@@ -55,62 +55,6 @@ export const GuideModule = {
     this.selectSection(0);
   },
 
-  fillGuide() {
-    const guideBox = document.getElementById("guide-box");
-    guideBox?.scrollIntoView({ block: "start" });
-    guideBox?.replaceChildren();
-
-    const toc = document.getElementById("toc");
-    toc?.replaceChildren();
-
-    this.selected.list.forEach((info) => {
-      const title = document.createElement("h2");
-      title.textContent = GuideContent.getTitle(info);
-
-      const text = this.addSimpleTooltips(
-        GuideContent.getFullDescription(info),
-        this.keywords,
-      );
-
-      const topic = document.createElement("div");
-      topic.className = "topic";
-
-      topic.appendChild(title);
-
-      if (info.type === "guideText" && info.img) {
-        const img = document.createElement("img");
-        img.src =
-          img.src = `${import.meta.env.BASE_URL}assets/images/${info.img}`;
-        img.alt = info.title;
-        img.className = "topic-img";
-        topic.appendChild(img);
-        console.log(info.img);
-      }
-
-      topic.appendChild(text);
-      guideBox?.appendChild(topic);
-
-      topic.id = info.id;
-      const link = document.createElement("a");
-      link.href = `#${info.id}`;
-      link.textContent = title.textContent;
-      toc?.appendChild(link);
-    });
-  },
-
-  selectSection(index: number) {
-    const section = this.content[index];
-    const tabs = document.getElementById("tabs");
-    const btn = tabs?.querySelectorAll<HTMLButtonElement>("button")[index];
-    if (!section || !tabs || !btn) return;
-
-    view.activateBtn(tabs, btn);
-    btn.scrollIntoView({ inline: "center", block: "nearest" });
-    this.selected = section;
-    this.fillGuide();
-    this.updateSectionNav();
-  },
-
   updateSectionNav() {
     const i = this.content.indexOf(this.selected);
     const prev = document.getElementById(
@@ -123,72 +67,41 @@ export const GuideModule = {
     if (next) next.disabled = i >= this.content.length - 1;
   },
 
-  /**
-   * Retorna texto limpo sem marcação de dicas flutuantes
-   * @param raw
-   * @returns
-   */
-  cleanupTooltip(raw: string): string {
-    const TooltipMarkup = /\[\[\s*"?([^"\]|]+?)"?\s*\:\s*"?([^\]]+?)"?\s*\]\]/g;
-    return raw.replace(
-      TooltipMarkup,
-      (_completo, _id: string, displayText: string) => displayText.trim(),
+  selectSection(index: number) {
+    const section = this.content[index];
+    const tabs = document.getElementById("tabs");
+    if (!section || !tabs) return;
+
+    this.selected = section;
+    view.selectTab(tabs, index);
+    this.fillGuide();
+    view.updateSectionNav(index, this.content.length);
+  },
+
+  fillGuide() {
+    const box = document.getElementById("guide-box");
+    const toc = document.getElementById("toc");
+    if (!box || !toc) return;
+
+    view.renderTopics(
+      box,
+      toc,
+      this.selected.list.map((info) => ({
+        id: info.id,
+        title: GuideContent.getTitle(info),
+        body: view.addTooltips(
+          GuideContent.getFullDescription(info),
+          this.keywords,
+        ),
+        ...(info.type === "guideText" && info.img
+          ? {
+              img: {
+                src: `${import.meta.env.BASE_URL}assets/images/${info.img}`,
+                alt: info.title,
+              },
+            }
+          : {}),
+      })),
     );
-  },
-  /**
-   * Cria um objeto HTML span de Dica flutuante
-   * @param displayText Texto sublinhado linkado ao tooltip.
-   * @param tipText Texto da dica
-   * @returns
-   */
-  createTooltip(
-    displayText: string,
-    text: string,
-    color?: string,
-  ): HTMLSpanElement {
-    const span = document.createElement("span");
-    span.className = "tooltip";
-    span.tabIndex = 0;
-    span.dataset.tip = this.cleanupTooltip(text); // dica tratada
-    if (color && CSS.supports("color", color)) {
-      span.style.setProperty("--tip-clr", color); // só neste span
-    }
-    span.textContent = displayText;
-    return span;
-  },
-
-  /**
-   * Recebe texto bruto e uma lista de termos e dicas. Retorna um fragmento HTML com texto e dicas flutuantes simples (apenas texto).
-   * @param text
-   * @param keywords
-   * @returns
-   */
-  addSimpleTooltips(text: string, keywords: Keywords): DocumentFragment {
-    const TooltipMarkup = /\[\[\s*"?([^"\]|]+?)"?\s*\:\s*"?([^\]]+?)"?\s*\]\]/g;
-    const frag = document.createDocumentFragment();
-    let last = 0;
-
-    for (const m of text.matchAll(TooltipMarkup)) {
-      const [full, idRaw, rawText] = m;
-      const start = m.index ?? 0;
-      if (idRaw === undefined || rawText === undefined) continue;
-
-      const id = idRaw.trim();
-      const displayText = rawText.trim();
-
-      frag.append(text.slice(last, start));
-
-      const tip = Object.hasOwn(keywords, id) ? keywords[id] : undefined;
-      frag.append(
-        tip !== undefined
-          ? this.createTooltip(displayText, tip.text, tip.color)
-          : displayText,
-      );
-
-      last = start + full.length;
-    }
-
-    frag.append(text.slice(last));
-    return frag;
   },
 };
