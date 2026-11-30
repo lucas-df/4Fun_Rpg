@@ -6,9 +6,12 @@ const tagSchema = z.enum([
   "fabrication",
   "+",
   "/rest",
+  "/round",
+  "uses",
   "consumable",
   "resource",
   "magic",
+  "select",
 ]);
 
 type TagSchema = z.infer<typeof tagSchema>;

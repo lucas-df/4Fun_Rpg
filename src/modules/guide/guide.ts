@@ -32,18 +32,27 @@ export const GuideModule = {
     }
     const tabs = document.getElementById("tabs");
     if (tabs) {
-      this.content.forEach((section) => {
+      this.content.forEach((section, index) => {
         const tab = document.createElement("button");
         tab.className = "tab-btn";
         tab.textContent = section.title;
         tabs.appendChild(tab);
-        tab.addEventListener("click", () => {
-          view.activateBtn(tabs, tab);
-          this.selected = section;
-          this.fillGuide();
-        });
+
+        tab.addEventListener("click", () => this.selectSection(index));
       });
     }
+
+    const step = (d: number) =>
+      this.selectSection(this.content.indexOf(this.selected) + d);
+    document
+      .getElementById("prev-section")
+      ?.addEventListener("click", () => step(-1));
+    document
+      .getElementById("next-section")
+      ?.addEventListener("click", () => step(1));
+    this.updateSectionNav();
+
+    this.selectSection(0);
   },
 
   fillGuide() {
@@ -87,6 +96,31 @@ export const GuideModule = {
       link.textContent = title.textContent;
       toc?.appendChild(link);
     });
+  },
+
+  selectSection(index: number) {
+    const section = this.content[index];
+    const tabs = document.getElementById("tabs");
+    const btn = tabs?.querySelectorAll<HTMLButtonElement>("button")[index];
+    if (!section || !tabs || !btn) return;
+
+    view.activateBtn(tabs, btn);
+    btn.scrollIntoView({ inline: "center", block: "nearest" });
+    this.selected = section;
+    this.fillGuide();
+    this.updateSectionNav();
+  },
+
+  updateSectionNav() {
+    const i = this.content.indexOf(this.selected);
+    const prev = document.getElementById(
+      "prev-section",
+    ) as HTMLButtonElement | null;
+    const next = document.getElementById(
+      "next-section",
+    ) as HTMLButtonElement | null;
+    if (prev) prev.disabled = i <= 0;
+    if (next) next.disabled = i >= this.content.length - 1;
   },
 
   /**

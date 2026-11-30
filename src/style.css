@@ -161,10 +161,11 @@ main section {
   gap: 4px;
   position: sticky;
   top: 20px;
+  scrollbar-gutter: stable;
 }
 
 .tab-btn {
-  width: 100%;
+  width: 200px;
   padding: 10px 14px;
   background: var(--surface-alt);
   color: var(--text);
@@ -219,6 +220,31 @@ main section {
   float: right;
   height: 52px;
   margin: -25px 0px 8px 16px;
+}
+
+#section-nav {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  display: flex;
+  gap: 8px;
+  z-index: 10;
+}
+
+#section-nav button {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: var(--text-inverse);
+  font-size: 1.5rem;
+  line-height: 1;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+}
+
+#section-nav button:disabled {
+  opacity: 0.35;
+  cursor: default;
 }
 
 #toc {
@@ -340,18 +366,60 @@ main section {
 }
 
 @media (max-width: 800px) {
+  :root {
+    --sidebar: 180px;
+    --sidebar-closed: 0px;
+  }
+  .sidebar.closed {
+    width: 0;
+    padding: 0;
+    background: none;
+    overflow: visible; /* deixa o toggle aparecer fora da largura 0 */
+  }
+  .sidebar.closed .toggle {
+    position: fixed;
+    top: 8px;
+    left: 8px;
+    width: 44px;
+    margin: 0;
+    background: var(--primary);
+    color: var(--text-inverse);
+    border-radius: var(--radius);
+  }
+  .sidebar .page-btn {
+    height: auto;
+    min-height: 44px;
+    white-space: normal;
+    padding: 6px 10px;
+    line-height: 1.25;
+  }
+  main {
+    padding: 16px;
+    padding-top: 60px; /* espaço para o toggle flutuante */
+  }
   .content {
     grid-template-columns: 1fr;
   }
   #tabs {
     position: static;
     flex-direction: row;
+    align-items: stretch;
+    height: auto;
+    max-height: none;
     overflow-x: auto;
+    overflow-y: hidden;
+    padding-bottom: 6px;
+    scrollbar-width: thin;
   }
   .tab-btn {
-    width: auto;
+    width: 130px;
     flex: none;
-    white-space: nowrap;
+    height: auto;
+    white-space: normal;
+    padding: 8px 10px;
+    font-size: var(--fs-sm);
+    line-height: 1.25;
+    margin-bottom: 10px;
   }
 }
 
