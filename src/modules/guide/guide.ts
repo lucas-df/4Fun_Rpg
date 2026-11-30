@@ -67,6 +67,16 @@ export const GuideModule = {
       topic.className = "topic";
 
       topic.appendChild(title);
+
+      if (info.type === "guideText" && info.img) {
+        const img = document.createElement("img");
+        img.src = info.img;
+        img.alt = info.title;
+        img.className = "topic-img";
+        topic.appendChild(img);
+        console.log(info.img)
+      }
+
       topic.appendChild(text);
       guideBox?.appendChild(topic);
 

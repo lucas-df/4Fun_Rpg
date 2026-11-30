@@ -3,12 +3,12 @@
 /* ========== 1. Paleta e variáveis ========== */
 :root {
   /* Cores */
-  --bg: #f5f6fa;            /* fundo da página */
-  --surface: #fff;          /* cartões */
-  --surface-alt: #e0e0e0;   /* botões inativos */
+  --bg: #f5f6fa; /* fundo da página */
+  --surface: #fff; /* cartões */
+  --surface-alt: #e0e0e0; /* botões inativos */
   --surface-alt-hover: #d0d0d0;
-  --primary: #14213d;       /* sidebar, aba ativa, destaques */
-  --accent: #fca311;        /* item ativo da sidebar */
+  --primary: #14213d; /* sidebar, aba ativa, destaques */
+  --accent: #fca311; /* item ativo da sidebar */
   --text: #222;
   --text-inverse: #e5e9f0;
   --border: #ddd;
@@ -215,8 +215,13 @@ main section {
   border-bottom: none;
 }
 
+.topic-img {
+  float: right;
+  height: 52px;
+  margin: -25px 0px 8px 16px;
+}
+
 #toc {
-  
   position: sticky;
   top: 20px;
   max-height: calc(100vh - 40px);
@@ -272,7 +277,7 @@ main section {
   --tip-clr: var(--text);
   position: relative;
   color: var(--tip-clr);
-  font-weight: 500;
+  font-weight: 600;
   text-decoration: underline dotted;
   text-underline-offset: 3px;
   cursor: help;
@@ -308,14 +313,12 @@ main section {
   visibility: visible;
 }
 
-
 /* ========== 9. Responsivo e acessibilidade ========== */
 @media (min-width: 1300px) {
   .content {
     max-width: 1200px;
     grid-template-columns: 220px 1fr 200px;
   }
-  
 }
 @media (max-width: 1300px) {
   #toc {
@@ -361,5 +364,3 @@ main section {
     transition: none;
   }
 }
-
-

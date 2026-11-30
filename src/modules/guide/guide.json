@@ -14,7 +14,7 @@
         "id": "system15",
         "type": "guideText",
         "title": "Como se joga?",
-        "text": "O mestre descreve uma história cena a cena com obstáculos e desafios e combates que os jogadores enfrentam. Os Jogadores escolhem as ações de seus personagens e rolam dados para ver se tem sucesso ou falham. O único dado usado é um dado de 6 lados (d6). Qualquer resultado 4 ou mais (4+) é um [[hit:Acerto]]. Se conseguir mais acertos que a [[diff:Dificuldade]] da ação, o personagem tem sucesso."
+        "text": "O mestre descreve uma história cena a cena com obstáculos e desafios e combates que os jogadores enfrentam. Os Jogadores escolhem as ações de seus personagens e rolam dados para ver se tem sucesso ou falham. O único dado usado é um dado de 6 lados (d6). Qualquer resultado 4 ou mais (4+) é um [[hit:Acerto ✔]]. Se conseguir mais acertos que a [[diff:Dificuldade]] da ação, o personagem tem sucesso."
       },
       {
         "id": "system2",
@@ -140,14 +140,14 @@
         "id": "test",
         "type": "guideText",
         "title": "Testes",
-        "text": "Sempre que há incerteza se um Jogador conseguirá fazer algo, ele deve fazer uma rolagem para determinar se ele terá sucesso ou não. Todo Teste é feito usando um [[attribute:Atributo]] e contra uma [[diff:Dificuldade]], descrito de formma simples como \"Rolar (Atributo) contra (Dificuldade)\" \n\n Normalmente o Jogador rola um número de dados igual ao atributo do teste e conta o número de [[hit:Acertos]], que são os resultados 4 ou mais (4+). Se esse número for igual ou maior que a Dificuldade, ele tem sucesso no teste. \n\n Apenas [[player:Jogadores]] fazem Testes. Se não houver possibilidade de falha ou (de sucesso) para uma ação, não é necessário fazer um teste."
+        "text": "Sempre que há incerteza se um Jogador conseguirá fazer algo, ele deve fazer uma rolagem para determinar se ele terá sucesso ou não. Todo Teste é feito usando um [[attribute:Atributo]] e contra uma [[diff:Dificuldade]], descrito de formma simples como \"Rolar (Atributo) contra (Dificuldade)\" \n\n Normalmente o Jogador rola um número de dados igual ao atributo do teste e conta o número de [[hit:Acertos ✔]], que são os resultados 4 ou mais (4+). Se esse número for igual ou maior que a Dificuldade, ele tem sucesso no teste. \n\n Apenas [[player:Jogadores]] fazem Testes. Se não houver possibilidade de falha ou (de sucesso) para uma ação, não é necessário fazer um teste."
       },
       {
         "id": "diff",
         "type": "guideText",
         "title": "Dificuldade",
         "icon": "DIF",
-        "text": "Todo Inimigo, obstáculo ou tarefa tem um valor de dificuldade, que representa o número mínimo de [[hit:Acertos]] para ter sucesso em um teste contra seus efeitos. \n\n A dificuldade de [[enemy:Inimigos]] é calculada pelo valor médio de seu Ataque e Defesa, arredondado para cima."
+        "text": "Todo Inimigo, obstáculo ou tarefa tem um valor de dificuldade, que representa o número mínimo de [[hit:Acertos ✔]] para ter sucesso em um teste contra seus efeitos. \n\n A dificuldade de [[enemy:Inimigos]] é calculada pelo valor médio de seu Ataque e Defesa, arredondado para cima."
       },
       {
         "id": "hit",
@@ -162,7 +162,7 @@
         "type": "guideText",
         "title": "Acerto Crítico",
         "icon": "❕",
-        "text": "Um resultado 6 obtido no dado que sempre representa um [[hit:Acerto]]. Algumas Habilidades causam efeitos especiais para estes resultados."
+        "text": "Um resultado 6 obtido no dado que sempre representa um [[hit:Acerto ✔]]. Algumas Habilidades causam efeitos especiais para estes resultados."
       },
       {
         "id": "miss",
@@ -190,7 +190,7 @@
         "type": "guideText",
         "title": "Chance de Acerto",
         "icon": "CA",
-        "text": "Um modificador aplicado ao resultado de cada rolagem em um teste, que é adicionado ou subtraido dos resultados para determinar [[hit:Acertos]]. Não transforma um resultado normal em [[criticalHit:Acerto Crítico]] ou [[criticalMiss:Erro Crítico]]."
+        "text": "Um modificador aplicado ao resultado de cada rolagem em um teste, que é adicionado ou subtraido dos resultados para determinar [[hit:Acertos ✔]]. Não transforma um resultado normal em [[criticalHit:Acerto Crítico]] ou [[criticalMiss:Erro Crítico]]."
       },
       {
         "id": "challenge",
@@ -214,31 +214,31 @@
         "id": "collectiveTest",
         "type": "guideText",
         "title": "Teste Coletivo",
-        "text": "Quando o sucesso de uma tarefa depende obrigatóriamente de dois ou mais Jogadores, o teste será considerado um Teste Coletivo. (Por exemplo, se o grupo inteiro precisa passar despercebido por um guarda). Nesse caso, cada Jogador faz a rolgem contra a dificuldade separadamente, mas cada Jogador que falhar subtrai um [[hit:Acerto]] dos Jogadores que tenham obtido o maior número de [[hit:Acertos]]. No fim, se algum Jogador do grupo ainda tiver sucesso no teste, significa que o grupo tem sucesso na tarefa. Mesmo com o sucesso do grupo, alguns desafios podem ter efeitos impostos aos Jogadores que falharam."
+        "text": "Quando o sucesso de uma tarefa depende obrigatóriamente de dois ou mais Jogadores, o teste será considerado um Teste Coletivo. (Por exemplo, se o grupo inteiro precisa passar despercebido por um guarda). Nesse caso, cada Jogador faz a rolgem contra a dificuldade separadamente, mas cada Jogador que falhar subtrai um [[hit:Acerto ✔]] dos Jogadores que tenham obtido o maior número de [[hit:Acertos ✔]]. No fim, se algum Jogador do grupo ainda tiver sucesso no teste, significa que o grupo tem sucesso na tarefa. Mesmo com o sucesso do grupo, alguns desafios podem ter efeitos impostos aos Jogadores que falharam."
       },
       {
         "id": "resistedTest",
         "type": "guideText",
         "title": "Teste Resistido",
-        "text": "Quando o um [[player:Jogador]] faz um teste contra o teste de outro Jogador, a [[diff:DIF]] será o número de [[hit:Acertos]] que o outro Jogador obteve."
+        "text": "Quando o um [[player:Jogador]] faz um teste contra o teste de outro Jogador, a [[diff:DIF]] será o número de [[hit:Acertos ✔]] que o outro Jogador obteve."
       },
       {
         "id": "contestedTest",
         "type": "guideText",
         "title": "Teste Contestado",
-        "text": "Quando o dois ou mais [[player:Jogadores]] competem entre si em uma mesma tarefa, o Jogador com maior número de [[hit:Acertos]] tem sucesso. No caso de empate, Jogadores empatados continuam rolando dados até que um obtenha um [[hit:Acerto]] a mais que o outro."
+        "text": "Quando o dois ou mais [[player:Jogadores]] competem entre si em uma mesma tarefa, o Jogador com maior número de [[hit:Acertos ✔]] tem sucesso. No caso de empate, Jogadores empatados continuam rolando dados até que um obtenha um [[hit:Acerto ✔]] a mais que o outro."
       },
       {
         "id": "areaEffects",
         "type": "guideText",
         "title": "Efeito de Área",
-        "text": "Algumas habilidades, como [[magicAttack:Ataques Mágicos]], afetam criaturas em uma área. Nesse casos, quando os Jogadores fazem testes para efeitos em área, o número de [[hit:Acertos]] vai determinar quantas criaturas o Jogador conseguirá afetar. Para cada [[hit:Acerto]] obtido, o Jogador escolhe uma criatura que será afetada. Porém, é mais difícil afetar criaturas mais poderosas: Criaturas da categoria [[boss:“Chefe”]] só são afetadas com 2 [[hit:Acertos]]."
+        "text": "Algumas habilidades, como [[magicAttack:Ataques Mágicos]], afetam criaturas em uma área. Nesse casos, quando os Jogadores fazem testes para efeitos em área, o número de [[hit:Acertos ✔]] vai determinar quantas criaturas o Jogador conseguirá afetar. Para cada [[hit:Acerto ✔]] obtido, o Jogador escolhe uma criatura que será afetada. Porém, é mais difícil afetar criaturas mais poderosas: Criaturas da categoria [[boss:“Chefe”]] só são afetadas com 2 [[hit:Acertos ✔]]."
       },
       {
         "id": "fiftyFifty",
         "type": "guideText",
         "title": "50% de Chance",
-        "text": "Quando alguma habilidade ou efeito tem 50% de chance de ocorrer, role um [[d6:d6]] sem aplicar nenhum efeito adicional. Com um [[hit:Acerto]], o efeito ocorre. Alternativamente, à preferência dos Jogadores, vocês podem escolher entre um resultado par ou ímpar, ou jogar uma moeda e escolher cara ou coroa."
+        "text": "Quando alguma habilidade ou efeito tem 50% de chance de ocorrer, role um [[d6:d6]] sem aplicar nenhum efeito adicional. Com um [[hit:Acerto ✔]], o efeito ocorre. Alternativamente, à preferência dos Jogadores, vocês podem escolher entre um resultado par ou ímpar, ou jogar uma moeda e escolher cara ou coroa."
       }
     ]
   },
@@ -257,14 +257,14 @@
         "id": "action",
         "type": "guideText",
         "title": "Ação",
-        "color": "darkgreen",
+        "color": "darkcyan",
         "text": "Ações são gastas para efeitos de habilidades que só podem ser usados por uma criatura no seu próprio Turno."
       },
       {
         "id": "reaction",
         "type": "guideText",
         "title": "Reação",
-        "color": "tomato",
+        "color": "darkorange",
         "text": "Reações são gastas para efeitos de habilidades que podem ser usados a qualquer momento do combate. Uma criatura tem uma Reação no início do combate e a recupera no início de seu próprio Turno."
       },
       {
@@ -505,21 +505,21 @@
         "id": "actionTag",
         "type": "guideText",
         "title": "[Ação]",
-        "color":"green",
+        "color": "darkcyan",
         "text": "Esse efeito da Habilidade dá uma nova opção de Ação e normalmente pode ser usado durante seu turno."
       },
       {
         "id": "reactionTag",
         "type": "guideText",
         "title": "[Reação]",
-        "color":"tomato",
+        "color": "darkorange",
         "text": "Esse efeito da Habilidade dá uma nova opção de Reação e pode ser usada em resposta ao efeito descrito."
       },
       {
         "id": "fabricateTag",
         "type": "guideText",
         "title": "[Fabricação]",
-        "color":"darkcyan",
+        "color": "navy",
         "text": "Permite fabricar itens específicos a partir de um custo em materiais."
       },
       {
@@ -604,7 +604,7 @@
         "text": "Nativos da terra perdida de Huma. Humanos são conhecidos por sua adaptabilidade, encontrando prosperidade mesmo nas situações mais precárias, e frequentemente se encontram convivendo com outras espécies.",
         "skillName": "Espírito Indomável",
         "skillEffects": [
-          "Quando você falha em uma rolagem, você pode escolher rolar novamente todos os dados que não obtiveram [[hit:Acertos]] e usar esse novo resultado."
+          "Quando você falha em uma rolagem, você pode escolher rolar novamente todos os dados que não obtiveram [[hit:Acertos ✔]] e usar esse novo resultado."
         ],
         "tags": ["/rest"]
       },
@@ -658,14 +658,16 @@
         "id": "subterranean",
         "type": "species",
         "title": "Subterrâno",
-        "flavor": "Forasteiro.",
-        "text": "Uma raça insectóide que habita o subterrâneo. Apesar do contato limitado com outras raças, alguns indivíduos ficam estranhamente fascinados pelas luzes da superfície.",
+        "flavor": "Forasteiro. Curioso.",
+        "text": "Uma raça insectóide que normalmente habita apenas o subterrâneo. Apesar do contato limitado com outras raças, alguns indivíduos decidem se aventurar, fascinados pelas estranhas luzes da superfície.",
         "skillName": "Hexapoda",
         "skillEffects": [
           "Você possui um par de braços adicional capaz de empunhar equipamentos e armas. Porém, armaduras comuns são incompatíveis com sua anatomia e devem ser adaptadas por um artesão hábil, custando o dobro do preço comum."
         ]
-      }]}
-    ,{
+      }
+    ]
+  },
+  {
     "id": "assassinGuide",
     "type": "section",
     "title": "Função: Assassino",
@@ -675,20 +677,24 @@
         "type": "guideText",
         "title": "Assassino",
         "color": "darkgreen",
-        "text": "Dano. Mobilidade. Ações.\n Atributo base: Agilidade"
+        "text": "Dano. Mobilidade. Ações.\n Atributo base: [[agility:Agilidade]]",
+        "img": "./src/assets/images/placeholders/Thief.gif"
       },
       {
         "id": "assassinBasic",
         "type": "skill",
         "title": "Habilidade Básica",
         "skillName": "Habilidade Básica: Eficiência Letal",
-        "skillEffects": ["Quando você faz um Ataque ⚔,  você rola um Dado Extra 🎲 para cada Acerto Crítico ❕. Caso o número de [[hit:Acertos]] supere a Defesa ⛨ do oponente, você pode usar o número de [[hit:Acertos]] restantes para outro Ataque ⚔ na mesma Ação."]
+        "skillEffects": [
+          "Quando você faz um [[attack:Ataque ⚔]], você rola um [[extraDice:Dado Extra 🎲]] para cada [[criticalHit:Acerto Crítico ❕]].",
+          "Quando o número de [[hit:Acertos ✔]] do seu [[attack:Ataque ⚔]] supera a [[defend:Defesa ⛨]] do oponente, você pode usar o número de [[hit:Acertos ✔]] restantes para atacar novamente com essa mesma Ação."
+        ]
       },
       {
         "id": "assassinItems",
         "type": "guideText",
         "title": "Itens Iniciais Recomendados",
-        "text": "Qualquer arma de Duas Mãos \n Armadura Leve \n Kits de Reparo para seus Equipamentos"
+        "text": "▪ Qualquer arma de Duas Mãos \n ▪ Armadura Leve \n ▪ Kits de Reparo para seus Equipamentos"
       }
     ]
   },
@@ -702,19 +708,25 @@
         "type": "guideText",
         "title": "Baluarte",
         "color": "tomato",
-        "text": "Sobrevivência. Controle. Reações.\n Atributo base: Resistência"
+        "text": "Sobrevivência. Controle. Reações.\n Atributo base: Resistência",
+        "img": "./src/assets/images/placeholders/Fighter.gif"
       },
       {
         "id": "bodyGuard",
         "type": "skill",
         "skillName": "Habilidade Básica: Guarda-Costas",
-        "skillEffects": ["Quando você faz uma Defesa ⛨, você rola um Dado Extra 🎲 para cada [[criticalHit:Acerto Crítico]]. Quando você tem sucesso em um teste de Defesa ⛨, você recupera a sua Reação. Seu número máximo de Defesas ⛨ por rodada é igual a sua Resistência. [Reação]: Quando um aliado adjacente é alvejado por um Ataque ⚔ ou faz uma reação de Defesa ⛨, você pode se interpor ao ataque, se tornando o novo alvo. Faça uma reação de Defesa ⛨ no lugar do aliado ou, se ele já fez uma rolagem, adicione o número de [[hit:Acertos]] dele à sua rolagem. Com sucesso, ambos evitam o dano. Caso contrário, você é acertado no lugar de seu aliado."]
+        "color": "tomato",
+        "skillEffects": [
+          "Quando você faz uma [[defend:Defesa ⛨]], você rola um [[extraDice:Dado Extra 🎲]] para cada [[criticalHit:Acerto Crítico]].",
+          "Quando você tem sucesso em um teste de [[defend:Defesa ⛨]], você recupera a sua [[reaction:Reação]]. Seu número máximo de [[defend:Defesas ⛨]] por rodada é igual a sua [[resistance:Resistência]].",
+          "[ [[reactionTag:Reação]] ] - Quando um aliado adjacente é alvejado por um [[attack:Ataque ⚔]] ou faz uma reação de [[defend:Defesa ⛨]], você pode se interpor ao ataque, se tornando o novo alvo. Faça uma reação de [[defend:Defesa ⛨]] no lugar do aliado ou, se ele já fez uma rolagem, adicione o número de [[hit:Acertos ✔]] dele à sua rolagem. Com sucesso, ambos evitam o dano. Caso contrário, você é acertado no lugar do aliado."
+        ]
       },
       {
         "id": "bulwarkItems",
         "type": "guideText",
         "title": "Itens Iniciais Recomendados",
-        "text": "Qualquer arma de Uma Mão \n Escudo \n Armadura Leve \n Kits de Reparo para seus Equipamentos"
+        "text": "▪ Qualquer arma de Uma Mão \n ▪ Escudo \n ▪ Armadura Leve \n ▪ Kits de Reparo para seus Equipamentos"
       }
     ]
   },
@@ -728,13 +740,19 @@
         "type": "guideText",
         "title": "Conjurador",
         "color": "blue",
-        "text": "Ataques Mágicos. Efeitos de Área. Ações. \n Atributo base: Astúcia"
+        "text": "Ataques Mágicos. Efeitos de Área. Ações. \n Atributo base: Astúcia",
+        "img": "./src/assets/images/placeholders/BlackMage.gif"
       },
       {
         "id": "conjurerBasic",
         "type": "skill",
         "skillName": "Habilidade Básica: Estudioso Arcano",
-        "skillEffects": ["Ao receber essa Habilidade, você recebe a Habilidade [[magicAttack:Ataque Mágico ⛤]] e um Arcano à sua escolha. \n Você tem a opção de adquirir Arcanos em vez de Habilidade. \n [+] - Quando você faz um Ataque Mágico ⛤, para cada [[criticalHit:Acerto Crítico]] obtido você multiplica o número total de [[hit:Acertos]] por 2. \n [Fabricação] - Você pode fabricar Cristais Mágicos convertendo Tesouro equivalente ao dobro de seu custo."]
+        "skillEffects": [
+          "Ao receber essa Habilidade, você recebe a Habilidade [[magicAttack:Ataque Mágico ⛤]] e um [[arcane:Arcano]] à sua escolha.",
+          "Você tem a opção de adquirir Arcanos em vez de Habilidade.",
+          "[+] - Quando você faz um [[magicAttack:Ataque Mágico ⛤]], para cada [[criticalHit:Acerto Crítico]] obtido você multiplica o número total de [[hit:Acertos ✔]] por 2.",
+          "[Fabricação] - Você pode fabricar Cristais Mágicos convertendo Tesouro equivalente ao dobro de seu custo."
+        ]
       },
       {
         "id": "magicAttack",
@@ -742,13 +760,17 @@
         "title": "Habilidade Básica",
         "skillName": "Ataque Mágico",
         "color": "blue",
-        "skillEffects": ["O conjurador deve ter ambas as mãos livres ou estar empunhando um Catalisador Mágico e é necessário gastar um número de Cristais Mágicos igual ao nível do Arcano usado. \n [Ação] - Role [[wit:Astúcia]] e para cada [[hit:Acerto]] a magia conjurada pode afetar um Inimigo visível à sua escolha na área. Conjurar normalmente leva tempo, você gasta os recursos imediatamente mas só causa os efeitos da magia ao final da rodada atual. Usar sua reação ou ser atingido interrompe a conjuração e os recursos gastos são perdidos. \n Você pode escolher conjurar a magia imediatamente na sua Ação, fazendo isso, cada [[criticalMiss:Erro Crítico]] na rolagem anula um [[hit:Acerto]] devido à natureza volátil da Magia."]
+        "skillEffects": [
+          "O conjurador deve ter ambas as mãos livres ou estar empunhando um Catalisador Mágico e é necessário gastar um número de Cristais Mágicos igual ao nível do [[arcane:Arcano]] usado.",
+          "[ [[actionTag:Ação]] ] - Role [[wit:Astúcia]] e para cada [[hit:Acerto]] a magia conjurada pode afetar um Inimigo à sua escolha na área. Conjurar normalmente leva tempo, você gasta os recursos imediatamente mas só causa os efeitos da magia ao final da rodada atual. Usar sua [[reaction:Reação]] ou ser atingido interrompe a conjuração e os recursos gastos são perdidos. ",
+          " Você pode escolher conjurar a magia imediatamente na sua Ação: fazendo isso, cada [[criticalMiss:Erro Crítico]] na rolagem anula um [[hit:Acerto]] devido à natureza volátil da Magia."
+        ]
       },
       {
         "id": "conjurerItems",
         "type": "guideText",
         "title": "Itens Iniciais Recomendados",
-        "text": "Catalisador Arcano \n 2x Cristais Mágicos"
+        "text": "▪ Catalisador Arcano \n ▪ 2x Cristais Mágicos"
       }
     ]
   },
@@ -762,19 +784,24 @@
         "type": "guideText",
         "title": "Devoto",
         "color": "magenta",
-        "text": "Assistência. Proteção Mágica. Reações \n Atributo base: [[spirit:Espírito]]"
+        "text": "Assistência. Proteção Mágica. Reações \n Atributo base: [[spirit:Espírito]]",
+        "img": "./src/assets/images/placeholders/WhiteMage.gif"
       },
       {
         "id": "devoutBasic",
         "type": "skill",
         "skillName": "Habilidade Básica: Intervenção Divina",
-        "skillEffects": ["Sempre que você ou um aliado que você pode ver faz uma Ação ou Reação, você pode conceder um [[extraDice:Dado Extra]] àquela criatura por uma rodada. Você pode conceder um número máximo de dados por rodada igual ao seu [[spirit:Espírito]]. \n Gastando um [[extraDice:Dado Extra]] concedido por você, você e seus aliados podem fazer uma [[defend:Defesa]] sem gastar uma Reação. \n [Reação] -  Quando você ou um aliado que você pode ver falha em um [[attack:Ataque]], [[defend:Defesa]], ou qualquer teste contra um efeito durante o combate, você pode intervir com seus poderes. Você rola [[spirit:Espírito]] e soma seu número de [[hit:Acertos]] aos já obtidos no teste. Para cada [[criticalHit:Acerto Critico]], você também concede ao alvo um [[extraDice:Dado Extra]]."]
+        "skillEffects": [
+          "Sempre que você ou um aliado que você pode ver usa uma [[action:Ação]] ou [[reaction:Reação]], você pode conceder um [[extraDice:Dado Extra]] àquela criatura até o seu próximo turno. Você pode conceder um número máximo de dados por rodada igual ao seu [[spirit:Espírito]]. ",
+          "Gastando um [[extraDice:Dado Extra]] concedido por você, você e seus aliados podem fazer uma [[defend:Defesa]] sem gastar uma Reação. ",
+          "[ [[reactionTag:Reação]] ] -  Quando você ou um aliado que você pode ver falha em um [[attack:Ataque]], [[defend:Defesa]], ou qualquer teste contra um efeito durante o combate, você pode intervir no resultado com seus poderes divinos. Você rola [[spirit:Espírito]] e soma seu número de [[hit:Acertos ✔]] aos já obtidos no teste. Para cada [[criticalHit:Acerto Critico]], você também concede ao alvo um [[extraDice:Dado Extra]]."
+        ]
       },
       {
         "id": "devoutItems",
         "type": "guideText",
         "title": "Itens Iniciais Recomendados",
-        "text": "Relíquia Sagrada \n Qualquer Arma com Munição ou Alcance \n Armadura Leve"
+        "text": "▪ Relíquia Sagrada \n ▪ Qualquer Arma com Munição ou Alcance \n ▪ Armadura Leve"
       }
     ]
   },
@@ -826,13 +853,13 @@
         "type": "guideText",
         "title": "Congelado",
         "icon": "❄",
-        "text": "Você está coberto por uma camada de gelo e não pode usar [[reactions:Reações]] ou se [[move:Mover ↪]]."
+        "text": "Você está coberto por uma camada de gelo e não pode usar [[reaction:Reações]] ou se [[move:Mover ↪]]."
       },
       {
         "id": "vulnerable",
         "type": "guideText",
         "title": "Vulnerável",
-        "icon":"⛉",
+        "icon": "⛉",
         "text": "[[attack:Ataques ⚔]] contra você tem [[acc:CA +1]] e você tem CA -1 nas rolagens de [[defend:Defesa ⛨]]."
       },
       {
@@ -856,7 +883,7 @@
         "type": "guideText",
         "title": "Ferido",
         "color": "lightred",
-        "icon":"♡",
+        "icon": "♡",
         "text": "Você tem [[acc:CA -1]] nas rolagens e se receber esta condição novamente, recebe dano. Essa condição é encerrada usando Suprimentos Médicos ou após dormir por 8 horas."
       },
       {
@@ -864,7 +891,7 @@
         "type": "guideText",
         "title": "Inconsciente",
         "icon": "zᶻ",
-        "text": "Você está desacordada, não fica ciente de outras criaturas e não pode usar [[actions:Ações]] ou [[reactions:Reações]]."
+        "text": "Você está desacordada, não fica ciente de outras criaturas e não pode usar [[action:Ações]] ou [[reaction:Reações]]."
       },
       {
         "id": "nearDeath",
@@ -905,8 +932,8 @@
         "id": "paralyzed",
         "type": "guideText",
         "title": "Paralisado",
-        "icon":"⏸",
-        "text": "Você está completamente imóvel e não tem [[actions:Ações]] ou [[reaction:Reações]]."
+        "icon": "⏸",
+        "text": "Você está completamente imóvel e não tem [[action:Ações]] ou [[reaction:Reações]]."
       },
       {
         "id": "surprised",
@@ -941,28 +968,49 @@
         "type": "guideText",
         "title": "Oculto",
         "icon": "🗡",
-        "text": "Você não pode ser alvejado e sua posição no campo é desconhecida para [[enemy:Inimigos]]. Ao fazer uma Ação ou Reação, seus [[enemy:Inimigos]] ficam Surpresos. Ser atingido ou interagir com outra criatura interrompe essa condição."
+        "text": "Você não pode ser alvejado e sua posição no campo é desconhecida para [[enemy:Inimigos]]. Ao usar uma Ação ou Reação, seus [[enemy:Inimigos]] ficam [[surprised:Surpresos]]. Ser atingido ou [[interactions:Interagir]] com outra criatura interrompe essa condição."
       },
       {
         "id": "invisible",
         "type": "guideText",
         "title": "Invisível",
-        "icon":"⬚",
+        "icon": "⬚",
         "text": "Você pode ficar [[hidden:Oculto]] ao final de seu turno."
       },
       {
         "id": "incorporeal",
         "type": "guideText",
         "title": "Incorpóreo",
-        "icon":"👻",
-        "text": "Você só pode ser afetado por efeitos Mágicos."
+        "icon": "👻",
+        "text": "Você só pode ser afetado por efeitos [[magic:Mágicos]]."
       },
       {
         "id": "transformed",
         "type": "guideText",
         "title": "Transformado",
-        "icon": "🐑",
-        "text": "Você foi transformada em um animal inofensivo e não tem acesso às suas habilidades."
+        "icon": "🐸",
+        "text": "Você foi transformado em um animal inofensivo. Todos seus atributos são 1 e você não possui Habilidades, exceto [[move:Mover ↪]] e [[flee:Fugir]]."
+      },
+      {
+        "id": "minimized",
+        "type": "guideText",
+        "title": "Minimizado",
+        "icon": "↡",
+        "text": "Seu corpo foi encolhido. Sua [[agility:Agilidade]] e [[resistance:Resistência]] reduzem em 1."
+      },
+      {
+        "id": "maximized",
+        "type": "guideText",
+        "title": "Maximizado",
+        "icon": "↟",
+        "text": "Seu corpo foi aumentado. Sua [[agility:Agilidade]] e [[resistance:Resistência]] aumentam em 1."
+      },
+      {
+        "id": "stupefied",
+        "type": "guideText",
+        "title": "Estupefato",
+        "icon": "??",
+        "text": "Sua mente foi abalada. Sua [[wit:Astúcia]] e [[spirit:Espírito]] reduzem em 1."
       },
       {
         "id": "frightened",
@@ -976,7 +1024,7 @@
         "type": "guideText",
         "title": "Confuso",
         "icon": "?",
-        "text": "Você não consegue distinguir aliados ou Inimigos. Seus Alvos são escolhidos aleatoriamente."
+        "text": "Você não consegue distinguir aliados ou Inimigos. Seus Alvos, sejam eles criaturas ou áreas, são escolhidos aleatoriamente."
       },
       {
         "id": "captivated",
@@ -984,14 +1032,14 @@
         "title": "Cativado",
         "icon": "❤",
         "color": "pink",
-        "text": "Você acredita ser aliada de quem o cativou."
+        "text": "Você acredita ser aliado de quem o cativou."
       },
       {
         "id": "controlled",
         "type": "guideText",
         "title": "Controlado",
-        "icon":"🕹️",
-        "text": "Você deve agir seguindo as ordens de quem a controla."
+        "icon": "🕹️",
+        "text": "Você deve agir seguindo as ordens de quem o controla."
       },
       {
         "id": "pacified",
@@ -1014,21 +1062,21 @@
         "title": "Karma Acumulado",
         "icon": "☸",
         "color": "magenta",
-        "text": "Você escapou da morte. Um ponto de Karma é acumulado cada vez que você volta dos mortos e dificulta seu próximo retorno."
+        "text": "Você escapou da morte. Um ponto de Karma é acumulado cada vez que você volta dos mortos e torna seu próximo retorno ao mundo dos vivos mais dificil."
       },
       {
         "id": "hungry",
         "type": "guideText",
         "title": "Faminto",
         "icon": "🍽",
-        "text": "Você não come a muito tempo. Uma vez por dia, Role [[resistance:Resistência]] contra o número de dias desde que você adquiriu essa condição. Caso falhe, todos os seus testes tem CA -1 até a próxima refeição."
+        "text": "Você não come a muito tempo. Uma vez por dia, Role [[resistance:Resistência]] contra o número de dias desde que você adquiriu essa condição. Caso falhe, todos os seus testes tem [[acc:CA -1]] até a próxima refeição."
       },
       {
         "id": "withering",
         "type": "guideText",
         "title": "Definhando",
         "icon": "💀",
-        "text": "Você está morrendo lentamente, ficando Inconsciente 💤 e morrerá em 4d6 horas."
+        "text": "Você está morrendo lentamente. Após receber essa condição, você fica inconsciente e morrerá em 4d6 horas."
       },
       {
         "id": "flying",
@@ -1243,4 +1291,4 @@
       }
     ]
   }
-    ]
+]

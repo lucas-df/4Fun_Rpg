@@ -49,6 +49,7 @@ const guideSchema = z.object({
   text: z.string(),
   icon: z.string().optional(),
   color: z.string().optional(),
+  img: z.string().optional(),
 });
 
 export type Guide = z.infer<typeof guideSchema>;
@@ -115,7 +116,7 @@ export const GuideContent = {
   },
 
   getKeyword(info: Info): Keyword {
-    const title = [info.icon ?? "", this.getTitle(info)].join(" ");
+    const title = [this.getTitle(info)].join(" ");
     const desc = this.getFullDescription(info);
     const color = this.getColor(info);
     return { text: [title, desc].join("\n\n"), color: color };
@@ -146,7 +147,7 @@ export const GuideContent = {
           info.text +
           "\n\n" +
           info.skillName +
-          "\n\n" +
+          ":\n" +
           "\u25AA " +
           info.skillEffects.join("\n\n \u25AA ")
         );
@@ -164,7 +165,7 @@ export const GuideContent = {
           info.text +
           "\n\n" +
           info.skillName +
-          "\n\n" +
+          ":\n" +
           "\u25AA " +
           info.skillEffects.join("\n\n \u25AA ")
         );
