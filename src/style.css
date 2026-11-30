@@ -370,6 +370,9 @@ main section {
     --sidebar: 180px;
     --sidebar-closed: 0px;
   }
+  .sidebar {
+    box-shadow: 2px 0 8px rgba(0, 0, 0, 0.3);
+  }
   .sidebar.closed {
     width: 0;
     padding: 0;
@@ -397,6 +400,11 @@ main section {
     padding: 16px;
     padding-top: 60px; /* espaço para o toggle flutuante */
   }
+  main,
+  .sidebar.closed ~ main {
+    margin-left: 0;
+  }
+
   .content {
     grid-template-columns: 1fr;
   }
