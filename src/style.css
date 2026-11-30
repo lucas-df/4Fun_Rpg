@@ -112,7 +112,6 @@ button {
 main {
   margin-left: var(--sidebar);
   padding: 32px;
-  max-width: 1100px;
   transition: margin-left 0.25s ease;
 }
 
@@ -124,6 +123,29 @@ main section {
   min-height: 80vh;
 }
 
+.module-header .content {
+  max-width: 1100px;
+  margin-inline: auto;
+}
+
+.module-header {
+  margin-bottom: 24px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--primary);
+}
+
+.module-header h2 {
+  margin: 0 0 4px;
+  font-size: 1.6rem;
+  color: var(--primary);
+}
+
+.module-header p {
+  margin: 0;
+  font-size: var(--fs-md);
+  color: var(--text);
+  opacity: 0.75;
+}
 /* ========== 5. Guia: layout (abas + conteúdo) ========== */
 .content {
   display: grid;
@@ -193,6 +215,58 @@ main section {
   border-bottom: none;
 }
 
+#toc {
+  
+  position: sticky;
+  top: 20px;
+  max-height: calc(100vh - 40px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-left: 12px;
+  border-left: 2px solid var(--border);
+  font-size: var(--fs-sm);
+  line-height: 1.3;
+}
+
+#toc::before {
+  content: "Tópicos";
+  margin-bottom: 6px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-size: 0.75rem;
+  color: var(--primary);
+}
+
+#toc a {
+  padding: 4px 8px;
+  border-radius: var(--radius);
+  color: var(--text);
+  opacity: 0.75;
+  text-decoration: none;
+}
+
+#toc a:hover {
+  background: var(--surface-alt);
+  opacity: 1;
+}
+
+#toc::-webkit-scrollbar {
+  width: 6px;
+}
+#toc::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 3px;
+}
+#toc::-webkit-scrollbar-thumb:hover {
+  background: var(--primary);
+}
+
 /* ========== 8. Tooltips ========== */
 .tooltip {
   --tip-clr: var(--text);
@@ -234,7 +308,34 @@ main section {
   visibility: visible;
 }
 
+
 /* ========== 9. Responsivo e acessibilidade ========== */
+@media (min-width: 1300px) {
+  .content {
+    max-width: 1200px;
+    grid-template-columns: 220px 1fr 200px;
+  }
+  
+}
+@media (max-width: 1300px) {
+  #toc {
+    display: none;
+  }
+}
+
+@media (min-width: 1200px) {
+  .sidebar.closed ~ main .content {
+    max-width: 1300px;
+    grid-template-columns: 220px 1fr 200px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .sidebar.closed ~ main #toc {
+    display: flex;
+  }
+}
+
 @media (max-width: 800px) {
   .content {
     grid-template-columns: 1fr;
@@ -260,3 +361,5 @@ main section {
     transition: none;
   }
 }
+
+

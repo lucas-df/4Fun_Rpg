@@ -688,7 +688,7 @@
         "id": "assassinItems",
         "type": "guideText",
         "title": "Itens Iniciais Recomendados",
-        "text": "Arma de Duas Mãos \n Armadura Leve \n Kits de Reparo"
+        "text": "Qualquer arma de Duas Mãos \n Armadura Leve \n Kits de Reparo para seus Equipamentos"
       }
     ]
   },
@@ -714,7 +714,7 @@
         "id": "bulwarkItems",
         "type": "guideText",
         "title": "Itens Iniciais Recomendados",
-        "text": "Arma de Uma Mão \n Escudo \n Armadura Leve \n Kits de Reparo"
+        "text": "Qualquer arma de Uma Mão \n Escudo \n Armadura Leve \n Kits de Reparo para seus Equipamentos"
       }
     ]
   },
@@ -768,13 +768,13 @@
         "id": "devoutBasic",
         "type": "skill",
         "skillName": "Habilidade Básica: Intervenção Divina",
-        "skillEffects": ["Sempre que você ou um aliado que você pode ver faz uma Ação ou Reação, você pode conceder um [[extraDice:Dado Extra]] àquela criatura por uma rodada. Você pode conceder um número máximo de dados por rodada igual ao seu [[spirit:Espírito]]. \n Gastando um [[extraDice:Dado Extra]] concedido por você, você e seus aliados podem fazer uma [[defend:Defesa]] sem precisar de uma Reação. \n [Reação] -  Quando você ou um aliado que você pode ver falha em um [[attack:Ataque]], [[defend:Defesa]], ou qualquer teste contra um efeito durante o combate, você pode intervir com seus poderes. Você rola [[spirit:Espírito]] e soma seu número de [[hit:Acertos]] aos já obtidos no teste. Para cada [[criticalHit:Acerto Critico]], você também concede ao alvo um [[extraDice:Dado Extra]]."]
+        "skillEffects": ["Sempre que você ou um aliado que você pode ver faz uma Ação ou Reação, você pode conceder um [[extraDice:Dado Extra]] àquela criatura por uma rodada. Você pode conceder um número máximo de dados por rodada igual ao seu [[spirit:Espírito]]. \n Gastando um [[extraDice:Dado Extra]] concedido por você, você e seus aliados podem fazer uma [[defend:Defesa]] sem gastar uma Reação. \n [Reação] -  Quando você ou um aliado que você pode ver falha em um [[attack:Ataque]], [[defend:Defesa]], ou qualquer teste contra um efeito durante o combate, você pode intervir com seus poderes. Você rola [[spirit:Espírito]] e soma seu número de [[hit:Acertos]] aos já obtidos no teste. Para cada [[criticalHit:Acerto Critico]], você também concede ao alvo um [[extraDice:Dado Extra]]."]
       },
       {
         "id": "devoutItems",
         "type": "guideText",
         "title": "Itens Iniciais Recomendados",
-        "text": "Relíquia Sagrada \n Uma Arma com Munição ou Alcance \n Armadura Leve"
+        "text": "Relíquia Sagrada \n Qualquer Arma com Munição ou Alcance \n Armadura Leve"
       }
     ]
   },

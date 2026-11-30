@@ -50,7 +50,10 @@ export const GuideModule = {
     const guideBox = document.getElementById("guide-box");
     guideBox?.scrollIntoView({ block: "start" });
     guideBox?.replaceChildren();
-    
+
+    const toc = document.getElementById("toc");
+    toc?.replaceChildren();
+
     this.selected.list.forEach((info) => {
       const title = document.createElement("h2");
       title.textContent = GuideContent.getTitle(info);
@@ -66,6 +69,12 @@ export const GuideModule = {
       topic.appendChild(title);
       topic.appendChild(text);
       guideBox?.appendChild(topic);
+
+      topic.id = info.id;
+      const link = document.createElement("a");
+      link.href = `#${info.id}`;
+      link.textContent = title.textContent;
+      toc?.appendChild(link);
     });
   },
 
