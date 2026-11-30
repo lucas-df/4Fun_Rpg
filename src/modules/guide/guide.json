@@ -223,7 +223,7 @@
         "text": "Quando o um [[player:Jogador]] faz um teste contra o teste de outro Jogador, a [[diff:DIF]] será o número de [[hit:Acertos]] que o outro Jogador obteve."
       },
       {
-        "id": "resistedTest",
+        "id": "contestedTest",
         "type": "guideText",
         "title": "Teste Contestado",
         "text": "Quando o dois ou mais [[player:Jogadores]] competem entre si em uma mesma tarefa, o Jogador com maior número de [[hit:Acertos]] tem sucesso. No caso de empate, Jogadores empatados continuam rolando dados até que um obtenha um [[hit:Acerto]] a mais que o outro."

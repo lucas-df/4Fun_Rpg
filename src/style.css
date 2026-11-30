@@ -1,20 +1,32 @@
 @charset "UTF-8";
+
+/* ========== 1. Paleta e variáveis ========== */
 :root {
+  /* Cores */
+  --bg: #f5f6fa;            /* fundo da página */
+  --surface: #fff;          /* cartões */
+  --surface-alt: #e0e0e0;   /* botões inativos */
+  --surface-alt-hover: #d0d0d0;
+  --primary: #14213d;       /* sidebar, aba ativa, destaques */
+  --accent: #fca311;        /* item ativo da sidebar */
+  --text: #222;
+  --text-inverse: #e5e9f0;
+  --border: #ddd;
+  --border-soft: #eee;
+
+  /* Tipografia */
+  --font: system-ui, sans-serif;
+  --fs-sm: 0.85rem;
+  --fs-md: 0.95rem;
+  --fs-lg: 1.1rem;
+
+  /* Layout */
   --sidebar: 240px;
   --sidebar-closed: 64px;
-  --bg0: #f5f6fa;
-  --bg1: #14213d;
-  --text0: #222;
-  --text1: #e5e9f0;
-  --active-page: #fca311;
+  --radius: 4px;
 }
 
-
-/* Estado ativo genérico (abas e itens da sidebar) */
-.active-page {
-  font-weight: bold;
-}
-
+/* ========== 2. Base ========== */
 * {
   box-sizing: border-box;
 }
@@ -23,52 +35,64 @@ html {
   scroll-behavior: smooth;
 }
 
-/*Corpo da pagina. atributos básicos de cor e fonte*/
 body {
   margin: 0;
-  padding: 20px;
-  max-width: 900px;
-  font-family: system-ui, sans-serif;
-  background: var(--bg0);
-  color: var(--texto1);
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
 }
 
-/* Sidebar */
+button {
+  border: none;
+  font: inherit;
+  cursor: pointer;
+}
+
+/* ========== 3. Sidebar ========== */
 .sidebar {
   position: fixed;
   inset: 0 auto 0 0;
   width: var(--sidebar);
   padding: 12px 8px;
-  background: var(--bg1);
-  color: var(--text1);
+  background: var(--primary);
+  color: var(--text-inverse);
   overflow: hidden;
   z-index: 10;
 }
+
 .sidebar.closed {
   width: var(--sidebar-closed);
 }
+
+.sidebar.closed h1,
 .sidebar.closed .page-btn {
-  opacity: 0;
+  display: none;
 }
+
+.sidebar h1 {
+  text-align: center;
+}
+
 .sidebar button {
   display: flex;
   align-items: center;
   width: 100%;
+  padding: 12px 8px;
   background: none;
-  color: var(--text1);
+  color: var(--text-inverse);
   text-align: left;
   white-space: nowrap;
-  padding: 12px 8px;
-  
 }
+
 .sidebar button:hover {
   background: rgba(255, 255, 255, 0.1);
 }
 
 .sidebar button.active {
-  background: var(--active-page);
-  color: var(--text0);
+  background: var(--accent);
+  color: var(--text);
 }
+
 .sidebar .toggle {
   justify-content: center;
   height: 44px;
@@ -76,16 +100,19 @@ body {
   padding: 0;
   font-size: 30px;
 }
+
 .sidebar .page-btn {
   gap: 16px;
   height: 44px;
   padding: 0 10px;
-  border: 1px solid #ddd;
+  border: 1px solid var(--border);
 }
 
+/* ========== 4. Área principal ========== */
 main {
   margin-left: var(--sidebar);
   padding: 32px;
+  max-width: 1100px;
   transition: margin-left 0.25s ease;
 }
 
@@ -97,125 +124,139 @@ main section {
   min-height: 80vh;
 }
 
-@media (max-width: 600px) {
-  .conteudo,
-  .sidebar.closed ~ .conteudo {
-    margin-left: var(--sidebar-closed);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  .sidebar,
-  .content-box,
-  .texto {
-    transition: none;
-  }
+/* ========== 5. Guia: layout (abas + conteúdo) ========== */
+.content {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 20px;
+  align-items: start;
 }
 
-/*título do app pagina*/
-h1 {
-  color: var(--text0);
-  text-align: center;
-}
-
-/* Base mínima para todo botão */
-button {
-  border: none;
-  font: inherit;
-  cursor: pointer;
-}
-
-/* Abas */
-.tabs {
+/* ========== 6. Guia: abas ========== */
+#tabs {
   display: flex;
-  flex-wrap: wrap;
-  border-bottom: 2px solid #ddd;
-  margin-bottom: 20px;
+  flex-direction: column;
+  gap: 4px;
+  position: sticky;
+  top: 20px;
 }
 
 .tab-btn {
-  border-radius: 10px;
-  margin-right: 5px;
-  padding: 12px 24px;
-  background-color: #e0e0e0;
-  color: #333;
-  border-radius: 4px 4px 0 0;
-  font-size: 14px;
-}
-.tab-btn:hover {
-  background-color: #d0d0d0;
-}
-.tab-btn.active {
-  background-color: rgb(112, 109, 109);
-  color: white;
+  width: 100%;
+  padding: 10px 14px;
+  background: var(--surface-alt);
+  color: var(--text);
+  border-radius: var(--radius);
+  text-align: left;
+  font-size: var(--fs-md);
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: 0.01em;
 }
 
-/* Card do guia */
+.tab-btn:hover {
+  background: var(--surface-alt-hover);
+}
+
+.tab-btn.active {
+  background: var(--primary);
+  color: var(--text-inverse);
+  font-weight: 600;
+}
+
+/* ========== 7. Guia: cartão e tópicos ========== */
 #guide-box {
-  background: white;
   padding: 20px;
-  white-space: pre-line;
+  background: var(--surface);
   border-radius: 8px;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  white-space: pre-line;
 }
 
 #guide-box h2 {
-  color: #333;
-  border-bottom: 2px solid var(--bg1);
-  text-align: center;
-  
+  margin: 0 0 6px;
+  font-size: var(--fs-lg);
+  text-align: left;
 }
 
 .topic {
-  text-align: justify;      /* left | center | right | justify */
-  line-height: 1.4;      /* altura da linha; 1.4 a 1.6 é confortável */
-  /*letter-spacing: 0.01em; /* espaço entre letras */
-  /*word-spacing: 0.05em;   /* espaço entre palavras */
-  /*padding: 8px 12px;      /* espaço interno (vertical horizontal) */
-  white-space: pre-line;      /* respeita \n e junta espaços repetidos */
-  overflow-wrap: break-word;  /* quebra palavras longas que estouram a caixa */
-  hyphens: auto;              /* hifeniza (exige lang="pt-BR" no <html>) */
-  /*text-wrap: balance;         /* equilibra o tamanho das linhas (bom para títulos curtos) */
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border-soft);
+  line-height: 1.4;
+  text-align: left;
+  white-space: pre-line;
+  overflow-wrap: break-word;
+  hyphens: auto;
 }
 
+.topic:last-child {
+  border-bottom: none;
+}
+
+/* ========== 8. Tooltips ========== */
 .tooltip {
-  --tip-clr: #222;
+  --tip-clr: var(--text);
   position: relative;
+  color: var(--tip-clr);
+  font-weight: 500;
   text-decoration: underline dotted;
   text-underline-offset: 3px;
   cursor: help;
-  font-weight: 500;
-  color: var(--tip-clr);
 }
 
 .tooltip::after {
   content: attr(data-tip);
   position: absolute;
-  white-space: pre-line;
   bottom: 125%;
   left: 50%;
   transform: translateX(-50%);
   width: max-content;
-  max-width: 240px;
+  max-width: min(240px, 80vw);
   padding: 8px 12px;
   border-radius: 6px;
-  background: #222;
-  color: #fff;
-  font-size: 0.85rem;
+  background: var(--text);
+  color: var(--surface);
+  font-size: var(--fs-sm);
   line-height: 1.4;
+  text-align: justify;
+  white-space: pre-line;
+  overflow-wrap: break-word;
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
   transition: opacity 0.15s;
   z-index: 10;
-  overflow-wrap: break-word;
-  text-align: justify;
 }
 
 .tooltip:hover::after,
 .tooltip:focus::after {
   opacity: 1;
   visibility: visible;
+}
+
+/* ========== 9. Responsivo e acessibilidade ========== */
+@media (max-width: 800px) {
+  .content {
+    grid-template-columns: 1fr;
+  }
+  #tabs {
+    position: static;
+    flex-direction: row;
+    overflow-x: auto;
+  }
+  .tab-btn {
+    width: auto;
+    flex: none;
+    white-space: nowrap;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  main,
+  .tooltip::after {
+    transition: none;
+  }
 }

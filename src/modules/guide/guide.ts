@@ -48,8 +48,9 @@ export const GuideModule = {
 
   fillGuide() {
     const guideBox = document.getElementById("guide-box");
+    guideBox?.scrollIntoView({ block: "start" });
     guideBox?.replaceChildren();
-
+    
     this.selected.list.forEach((info) => {
       const title = document.createElement("h2");
       title.textContent = GuideContent.getTitle(info);
