@@ -89,7 +89,7 @@ export const GuideModule = {
       this.selected.list.map((info) => ({
         id: info.id,
         title: GuideContent.getTitle(info),
-        body: view.addTooltips(
+        body: view.parseText(
           GuideContent.getFullDescription(info),
           this.keywords,
         ),

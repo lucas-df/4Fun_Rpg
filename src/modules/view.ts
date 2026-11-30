@@ -15,6 +15,16 @@ export const ViewModule = {
   currentPage: "guide",
   sidebar: document.getElementById("sidebar") as HTMLElement,
   sidebarToggle: document.getElementById("toggle") as HTMLButtonElement,
+  /**
+   * Regex dos sinalizadores. Cada alternativa captura grupos diferentes:
+   *  - Grupo 1 e 2: [[id:texto]]  → id da dica e texto exibido
+   *  - Grupo 3:     **texto**     → negrito
+   *  - Grupo 4:     *texto*       → itálico
+   * Flags: g = todas as ocorrências; s = "." também casa quebras de linha.
+   * Ordem importa: "**" vem antes de "*" para não ser lido como dois itálicos.
+   */
+  TOKEN:
+    /\[\[\s*"?([^"\]|]+?)"?\s*:\s*"?([^\]]+?)"?\s*\]\]|\*\*(.+?)\*\*|\*(.+?)\*/gs,
 
   init() {
     this.sidebarControl();
@@ -74,74 +84,6 @@ export const ViewModule = {
     console.log("Conteúdo injetado");
   },
 
-  /**
-   * Retorna texto limpo sem marcação de dicas flutuantes
-   * @param raw
-   * @returns
-   */
-  cleanupTooltip(raw: string): string {
-    const TooltipMarkup = /\[\[\s*"?([^"\]|]+?)"?\s*\:\s*"?([^\]]+?)"?\s*\]\]/g;
-    return raw.replace(
-      TooltipMarkup,
-      (_completo, _id: string, displayText: string) => displayText.trim(),
-    );
-  },
-  /**
-   * Cria um objeto HTML span de Dica flutuante
-   * @param displayText Texto sublinhado linkado ao tooltip.
-   * @param tipText Texto da dica
-   * @returns
-   */
-  createTooltip(
-    displayText: string,
-    text: string,
-    color?: string,
-  ): HTMLSpanElement {
-    const span = document.createElement("span");
-    span.className = "tooltip";
-    span.tabIndex = 0;
-    span.dataset.tip = this.cleanupTooltip(text); // dica tratada
-    if (color && CSS.supports("color", color)) {
-      span.style.setProperty("--tip-clr", color); // só neste span
-    }
-    span.textContent = displayText;
-    return span;
-  },
-
-  /**
-   * Recebe texto bruto e uma lista de termos e dicas. Retorna um fragmento HTML com texto e dicas flutuantes simples (apenas texto).
-   * @param text
-   * @param keywords
-   * @returns
-   */
-  addTooltips(text: string, keywords: Keywords): DocumentFragment {
-    const TooltipMarkup = /\[\[\s*"?([^"\]|]+?)"?\s*\:\s*"?([^\]]+?)"?\s*\]\]/g;
-    const frag = document.createDocumentFragment();
-    let last = 0;
-
-    for (const m of text.matchAll(TooltipMarkup)) {
-      const [full, idRaw, rawText] = m;
-      const start = m.index ?? 0;
-      if (idRaw === undefined || rawText === undefined) continue;
-
-      const id = idRaw.trim();
-      const displayText = rawText.trim();
-
-      frag.append(text.slice(last, start));
-
-      const tip = Object.hasOwn(keywords, id) ? keywords[id] : undefined;
-      frag.append(
-        tip !== undefined
-          ? this.createTooltip(displayText, tip.text, tip.color)
-          : displayText,
-      );
-
-      last = start + full.length;
-    }
-
-    frag.append(text.slice(last));
-    return frag;
-  },
   /**
    * Filtra objetos para obter apenas os campos com strings para utilização de texto na interface
    * @param obj
@@ -237,5 +179,89 @@ export const ViewModule = {
       link.textContent = t.title;
       toc.appendChild(link);
     }
+  },
+
+  /**
+   * Grupos:
+   *  1,2: [[id:texto]]  → dica
+   *  3:   **texto**     → negrito
+   *  4:   *texto*       → itálico
+   *  5:   ~~texto~~     → riscado
+   *  6,7: {cor|texto}   → texto colorido
+   */
+  toPlain(raw: string): string {
+    return raw.replace(
+      this.TOKEN,
+      (
+        _m: string,
+        _id?: string,
+        tip?: string,
+        b?: string,
+        i?: string,
+        s?: string,
+        _color?: string,
+        c?: string,
+      ) => (tip ?? b ?? i ?? s ?? c ?? "").trim(),
+    );
+  },
+
+  parseText(text: string, keywords: Keywords = {}): DocumentFragment {
+    const frag = document.createDocumentFragment();
+    let last = 0;
+
+    for (const m of text.matchAll(this.TOKEN)) {
+      const [full, idRaw, display, bold, italic, strike, color, colored] = m;
+      const start = m.index ?? 0;
+      frag.append(text.slice(last, start));
+
+      if (idRaw !== undefined && display !== undefined) {
+        // Dica (sem alterações)
+        const key = idRaw.trim();
+        const info = Object.hasOwn(keywords, key) ? keywords[key] : undefined;
+        if (info) {
+          const span = document.createElement("span");
+          span.className = "tooltip";
+          span.tabIndex = 0;
+          span.dataset.tip = this.toPlain(info.text);
+          if (info.color && CSS.supports("color", info.color)) {
+            span.style.setProperty("--tip-clr", info.color);
+          }
+          span.textContent = display.trim();
+          frag.append(span);
+        } else {
+          frag.append(display.trim());
+        }
+      } else {
+        // Estilos: escolhe a tag e o texto interno conforme o grupo casado
+        let el: HTMLElement;
+        let inner: string;
+
+        if (colored !== undefined) {
+          el = document.createElement("span");
+          // Cor inválida é ignorada e o texto fica sem cor
+          if (color && CSS.supports("color", color.trim())) {
+            el.style.color = color.trim();
+          }
+          inner = colored;
+        } else if (strike !== undefined) {
+          el = document.createElement("s");
+          inner = strike;
+        } else if (bold !== undefined) {
+          el = document.createElement("strong");
+          inner = bold;
+        } else {
+          el = document.createElement("em");
+          inner = italic ?? "";
+        }
+
+        el.append(this.parseText(inner, keywords)); // aninhamento
+        frag.append(el);
+      }
+
+      last = start + (full?.length ?? 0);
+    }
+
+    frag.append(text.slice(last));
+    return frag;
   },
 };
