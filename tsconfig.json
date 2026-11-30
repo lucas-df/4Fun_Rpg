@@ -39,7 +39,7 @@
     "newLine": "crlf",
     "noEmitOnError": false
   },
-  "include": ["./src/modules/**/*.ts"],
+  "include": ["./src/modules/**/*.ts", "src"],
   "scripts": {
     "build": "esbuild src/main.ts --bundle --minify --sourcemap --outfile=dist/main.js",
     "dev": "esbuild src/main.ts --bundle --sourcemap --outfile=dist/main.js --watch",
