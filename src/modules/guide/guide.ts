@@ -17,7 +17,7 @@ const defaultContent = {
 };
 
 export const GuideModule = {
-  partial: "src/modules/guide/guide.html",
+  partial: `${import.meta.env.BASE_URL}guide.html`,
   content: [defaultContent] as Section[],
   selected: defaultContent as Section,
   keywords: {} as Keywords,
@@ -74,7 +74,7 @@ export const GuideModule = {
         img.alt = info.title;
         img.className = "topic-img";
         topic.appendChild(img);
-        console.log(info.img)
+        console.log(info.img);
       }
 
       topic.appendChild(text);

@@ -20,8 +20,7 @@ jobs:
         with:
           node-version: 20
       - run: npm ci
-      - run: npx tsc
+      - run: npx vite build --base=/4Fun_Rpg/
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: .
-      - uses: actions/deploy-pages@v4
+          path: dist

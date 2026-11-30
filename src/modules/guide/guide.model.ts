@@ -83,7 +83,7 @@ export type Keywords = Record<string, Keyword>;
  */
 export const GuideContent = {
   sections: [] as Section[],
-  src: "./src/modules/guide/guide.json",
+  src: `${import.meta.env.BASE_URL}guide.json`,
 
   async init(): Promise<Section[]> {
     try {

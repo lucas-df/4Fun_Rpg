@@ -9,15 +9,9 @@
     "module": "nodenext",
     "moduleResolution": "nodenext",
     "target": "ES2020",
-    "types": [
-      "zod",
-      "node"
-    ],
+    "types": ["zod", "node", "vite/client"],
     // For nodejs:
-    "lib": [
-      "ES2022",
-      "DOM"
-    ],
+    "lib": ["ES2022", "DOM"],
     // "types": ["node"],
     // and npm install -D @types/node
     // Other Outputs
@@ -45,8 +39,7 @@
     "newLine": "crlf",
     "noEmitOnError": false
   },
-  "include": [
-    "./src/modules/**/*.ts" ],
+  "include": ["./src/modules/**/*.ts"],
   "scripts": {
     "build": "esbuild src/main.ts --bundle --minify --sourcemap --outfile=dist/main.js",
     "dev": "esbuild src/main.ts --bundle --sourcemap --outfile=dist/main.js --watch",
