@@ -678,7 +678,7 @@
         "title": "Assassino",
         "color": "darkgreen",
         "text": "Dano. Mobilidade. Ações.\n Atributo base: [[agility:Agilidade]]",
-        "img": "./src/assets/images/placeholders/Thief.gif"
+        "img": "placeholders/Thief.gif"
       },
       {
         "id": "assassinBasic",
@@ -709,7 +709,7 @@
         "title": "Baluarte",
         "color": "tomato",
         "text": "Sobrevivência. Controle. Reações.\n Atributo base: Resistência",
-        "img": "./src/assets/images/placeholders/Fighter.gif"
+        "img": "placeholders/Fighter.gif"
       },
       {
         "id": "bodyGuard",
@@ -741,7 +741,7 @@
         "title": "Conjurador",
         "color": "blue",
         "text": "Ataques Mágicos. Efeitos de Área. Ações. \n Atributo base: Astúcia",
-        "img": "./src/assets/images/placeholders/BlackMage.gif"
+        "img": "placeholders/BlackMage.gif"
       },
       {
         "id": "conjurerBasic",
@@ -785,7 +785,7 @@
         "title": "Devoto",
         "color": "magenta",
         "text": "Assistência. Proteção Mágica. Reações \n Atributo base: [[spirit:Espírito]]",
-        "img": "./src/assets/images/placeholders/WhiteMage.gif"
+        "img": "placeholders/WhiteMage.gif"
       },
       {
         "id": "devoutBasic",

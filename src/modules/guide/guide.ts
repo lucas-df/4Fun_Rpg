@@ -70,7 +70,8 @@ export const GuideModule = {
 
       if (info.type === "guideText" && info.img) {
         const img = document.createElement("img");
-        img.src = info.img;
+        img.src =
+          img.src = `${import.meta.env.BASE_URL}assets/images/${info.img}`;
         img.alt = info.title;
         img.className = "topic-img";
         topic.appendChild(img);
