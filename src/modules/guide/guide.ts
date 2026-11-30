@@ -1,6 +1,6 @@
 import { ViewModule as view } from "../view.js";
 import { GuideContent } from "./guide.model.js";
-import type { Guide, Section } from "./guide.model.js";
+import type { Keywords, Section } from "./guide.model.js";
 
 const defaultContent = {
   id: "default",
@@ -16,8 +16,6 @@ const defaultContent = {
   ],
 };
 
-type Keywords = Record<string, string>;
-
 export const GuideModule = {
   partial: "src/modules/guide/guide.html",
   content: [defaultContent] as Section[],
@@ -30,7 +28,7 @@ export const GuideModule = {
     const load = await GuideContent.init();
     if (load) {
       this.content = load;
-      this.setupKeywords();
+      this.keywords = GuideContent.setupKeywords();
     }
     const tabs = document.getElementById("tabs");
     if (tabs) {
@@ -46,21 +44,20 @@ export const GuideModule = {
         });
       });
     }
-
-    // view.fillContent(target, section);
   },
 
   fillGuide() {
     const guideBox = document.getElementById("guide-box");
     guideBox?.replaceChildren();
 
-    this.selected.list.forEach((guide) => {
+    this.selected.list.forEach((info) => {
       const title = document.createElement("h2");
-      title.textContent = guide.title;
+      title.textContent = GuideContent.getTitle(info);
 
-      //const text = document.createElement("p");
-      const text = this.gerarTooltips(guide.text, this.keywords)
-      //text.textContent = this.cleanupTooltip(guide.text);
+      const text = this.addSimpleTooltips(
+        GuideContent.getFullDescription(info),
+        this.keywords,
+      );
 
       const topic = document.createElement("div");
       topic.className = "topic";
@@ -70,13 +67,12 @@ export const GuideModule = {
       guideBox?.appendChild(topic);
     });
   },
-  setupKeywords() {
-    const lists = this.content.flatMap((section) => section.list);
-    this.keywords = Object.fromEntries(
-      lists.map((guide) => [guide.id, guide.text]),
-    );
-  },
 
+  /**
+   * Retorna texto limpo sem marcação de dicas flutuantes
+   * @param raw
+   * @returns
+   */
   cleanupTooltip(raw: string): string {
     const TooltipMarkup = /\[\[\s*"?([^"\]|]+?)"?\s*\:\s*"?([^\]]+?)"?\s*\]\]/g;
     return raw.replace(
@@ -84,38 +80,60 @@ export const GuideModule = {
       (_completo, _id: string, displayText: string) => displayText.trim(),
     );
   },
+  /**
+   * Cria um objeto HTML span de Dica flutuante
+   * @param displayText Texto sublinhado linkado ao tooltip.
+   * @param tipText Texto da dica
+   * @returns
+   */
+  createTooltip(
+    displayText: string,
+    text: string,
+    color?: string,
+  ): HTMLSpanElement {
+    const span = document.createElement("span");
+    span.className = "tooltip";
+    span.tabIndex = 0;
+    span.dataset.tip = this.cleanupTooltip(text); // dica tratada
+    if (color && CSS.supports("color", color)) {
+      span.style.setProperty("--tip-clr", color); // só neste span
+    }
+    span.textContent = displayText;
+    return span;
+  },
 
-  createTooltip(displayText: string, tipText: string): HTMLSpanElement {
-  const span = document.createElement("span");
-  span.className = "tooltip";
-  span.tabIndex = 0;
-  span.dataset.tip = this.cleanupTooltip(tipText); // dica tratada
-  span.textContent = displayText;
-  return span;
-},
+  /**
+   * Recebe texto bruto e uma lista de termos e dicas. Retorna um fragmento HTML com texto e dicas flutuantes simples (apenas texto).
+   * @param text
+   * @param keywords
+   * @returns
+   */
+  addSimpleTooltips(text: string, keywords: Keywords): DocumentFragment {
+    const TooltipMarkup = /\[\[\s*"?([^"\]|]+?)"?\s*\:\s*"?([^\]]+?)"?\s*\]\]/g;
+    const frag = document.createDocumentFragment();
+    let last = 0;
 
-gerarTooltips(texto: string, keywords: Keywords): DocumentFragment {
-  const TooltipMarkup = /\[\[\s*"?([^"\]|]+?)"?\s*\:\s*"?([^\]]+?)"?\s*\]\]/g;
-  const frag = document.createDocumentFragment();
-  let ultimo = 0;
+    for (const m of text.matchAll(TooltipMarkup)) {
+      const [full, idRaw, rawText] = m;
+      const start = m.index ?? 0;
+      if (idRaw === undefined || rawText === undefined) continue;
 
-  for (const m of texto.matchAll(TooltipMarkup)) {
-    const [completo, idBruto, ancoraBruta] = m;
-    const inicio = m.index ?? 0;
-    if (idBruto === undefined || ancoraBruta === undefined) continue;
+      const id = idRaw.trim();
+      const displayText = rawText.trim();
 
-    const id = idBruto.trim();
-    const ancora = ancoraBruta.trim();
+      frag.append(text.slice(last, start));
 
-    frag.append(texto.slice(ultimo, inicio));
+      const tip = Object.hasOwn(keywords, id) ? keywords[id] : undefined;
+      frag.append(
+        tip !== undefined
+          ? this.createTooltip(displayText, tip.text, tip.color)
+          : displayText,
+      );
 
-    const dica = Object.hasOwn(keywords, id) ? keywords[id] : undefined;
-    frag.append(dica !== undefined ? this.createTooltip(ancora, dica) : ancora);
+      last = start + full.length;
+    }
 
-    ultimo = inicio + completo.length;
-  }
-
-  frag.append(texto.slice(ultimo));
-  return frag;
-}
+    frag.append(text.slice(last));
+    return frag;
+  },
 };

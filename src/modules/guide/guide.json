@@ -14,31 +14,31 @@
         "id": "system15",
         "type": "guideText",
         "title": "Como se joga?",
-        "text": "O mestre descreve uma história cena a cena com obstáculos e desafios. A cada obstáculo, os Jogadores escolhem as ações de seus personagens e rolam dados para ver se tem sucesso ou falham. O único dado usado é um dado de 6 lados (d6). Qualquer resultado 4 ou mais (4+) é um [[hit:Acerto]]. Se conseguir mais acertos que a [[diff:Dificuldade]] da ação, o personagem tem sucesso."
+        "text": "O mestre descreve uma história cena a cena com obstáculos e desafios e combates que os jogadores enfrentam. Os Jogadores escolhem as ações de seus personagens e rolam dados para ver se tem sucesso ou falham. O único dado usado é um dado de 6 lados (d6). Qualquer resultado 4 ou mais (4+) é um [[hit:Acerto]]. Se conseguir mais acertos que a [[diff:Dificuldade]] da ação, o personagem tem sucesso."
       },
       {
         "id": "system2",
         "type": "guideText",
         "title": "Combate e Exploração",
-        "text": "[[player:Jogadores]] são aventureiros que exploram locais perigosos em busca de tesouros e recompensas. O combate em turnos é o ponto central do jogo, com confrontos curtos e rápidos (1 ou 2 turnos em média), sem grid e com o mínimo de gestão de recursos. Chegar ao fim do Covil (ou Dungeon) e derrotar o seu habitante mais poderoso (o [[boss:Chefe]] de Covil) é o objetivo."
+        "text": "[[player:Jogadores]] são aventureiros que exploram locais perigosos em busca de tesouros e recompensas. O combate em turnos é o ponto central do jogo, com confrontos curtos e rápidos (1 ou 2 turnos em média), sem grid e com o mínimo de gestão de recursos. Chegar ao fim do Covil (ou Dungeon) e derrotar o seu habitante mais poderoso (o [[boss:Chef ede Covil]]) é o objetivo."
       },
       {
         "id": "system3",
         "type": "guideText",
         "title": "Mortalidade",
-        "text": "Todo combate tem alta mortalidade. Tanto [[player:Jogadores]] como [[enemy:Inimigos]] tem apenas um \"ponto de vida\" ou [[life:Vida]]. Acertar um ataque e causar dano geralmente significa uma morte. Apenas os Jogadores rolam dados, Inimigos usam valores fixos de Ataque e Defesa e sempre tem sucesso a não ser que sejam impedidas pelos Jogadores. Gastar recursos e usar [[skills:habilidades]] ativamente é o único jeito de evitar mortes."
+        "text": "Todo combate tem alta mortalidade. Tanto [[player:Jogadores]] como [[enemy:Inimigos]] tem apenas um \"ponto de vida\" ou [[life:Vida ❤]]. Acertar um ataque e causar dano geralmente significa uma morte. Apenas os Jogadores rolam dados, Inimigos usam valores fixos de Ataque e Defesa e sempre tem sucesso a não ser que sejam impedidas pelos Jogadores. Gastar recursos e usar [[skills:Habilidades]] ativamente é o único jeito de evitar mortes."
       },
       {
         "id": "system4",
         "type": "guideText",
         "title": "Ações e Reações",
-        "text": "O combate é centrado em [[action:Ações]] e [[reaction:Reações]] impactantes, e a cada Rodada as criaturas podem usar uma de cada. A dinâmica do jogo é que os Jogadores devem escolher os momentos para [[attack:Atacar]] e [[defend:Defender]] usando seus recursos. "
+        "text": "O combate é centrado em [[action:Ações]] e [[reaction:Reações]] impactantes, e a cada Rodada as criaturas podem usar uma de cada. A dinâmica do jogo é que os Jogadores devem escolher os momentos para [[attack:Atacar ⚔]] e [[defend:Defender]] usando seus recursos. "
       },
       {
         "id": "system5",
         "type": "guideText",
         "title": "Personagens",
-        "text": "Os personagens são “modulares”: Basicamente montados como um conjunto de [[attributes:Atributos]] e [[skills:Habilidades]]. [[function:Funções]] (ou Classes) funcionam como pacotes de habilidades, dando acesso a conjuntos de habilidade únicos focados em um estilo de jogo específico. "
+        "text": "Os personagens são “modulares”: Basicamente montados como um conjunto de [[attributes:Atributos]] e [[skills:Habilidades]]. \n[[function:Funções]] (ou Classes) funcionam como pacotes de habilidades, dando acesso a conjuntos de habilidade únicos focados em um estilo de jogo específico. "
       },
       {
         "id": "system6",
@@ -81,25 +81,29 @@
         "id": "agility",
         "type": "guideText",
         "title": "Agilidade",
-        "text": "Representa a destreza e habilidades físicas de um personagem. Usado para principalmente para fazer [[attack:Ataques]] e ações físicas. Atributo principal dos Assassinos."
+        "color": "darkgreen",
+        "text": "Representa a destreza e habilidades físicas de um personagem. Usado para principalmente para fazer [[attack:Ataques ⚔]] e ações físicas. Atributo principal dos [[assassin:Assassinos]]."
       },
       {
         "id": "wit",
         "type": "guideText",
         "title": "Astúcia",
-        "text": "Representa a acuidade mental e intelecto de um personagem. Usada principalmente para fazer [[magicAttack:Ataques Mágicos]] e ações mentais. Atributo principal dos Conjuradores."
+        "color": "blue",
+        "text": "Representa a acuidade mental e intelecto de um personagem. Usada principalmente para fazer [[magicAttack:Ataques Mágicos]] e ações mentais. Atributo principal dos [[conjurer:Conjuradores]]."
       },
       {
         "id": "resistance",
         "type": "guideText",
         "title": "Resistência",
-        "text": "Representa o vigor e robustez de um personagem. Usada para se [[defend:Defender]] de [[attack:Ataques]] e resistir a efeitos físicos. Atributo principal dos Brutamontes."
+        "color": "tomato",
+        "text": "Representa o vigor e robustez de um personagem. Usada para se [[defend:Defender]] de [[attack:Ataques ⚔]] e resistir a efeitos físicos. Atributo principal dos [[bulwark:Brutamontes]]."
       },
       {
         "id": "spirit",
         "type": "guideText",
         "title": "Espírito",
-        "text": "Representa a força de vontade e determinação de um personagem. Usado para resistir a [[magic:Magias]] e efeitos mentais. Atributo principal dos Devotos."
+        "color": "magenta",
+        "text": "Representa a força de vontade e determinação de um personagem. Usado para resistir a [[magic:Magias]] e efeitos mentais. Atributo principal dos [[devout:Devotos]]."
       },
       {
         "id": "species",
@@ -111,7 +115,7 @@
         "id": "function",
         "type": "guideText",
         "title": "Função",
-        "text": "Cada personagem tem uma Função, com foco em um estilo de jogo: \n Assassino: [[attack:Atacar]] e causar dano aos seus alvos. \n Brutamontes: [[defend:Defender]] a si mesmo e aliados, resistindo contra ataques e efeitos de Inimigos. \n Conjurador: Conjurar efeitos [[magic:Magicos]] poderosos contra múltiplos Inimigos. \n Devoto: Controlar o campo e fortalecendo e protegendo aliados."
+        "text": "Cada personagem tem uma Função, com foco em um estilo de jogo: \n [[assassin:Assassino]]: [[attack:Atacar ⚔]] e causar dano aos seus alvos. \n [[bulwark:Brutamontes]]: [[defend:Defender]] a si mesmo e aliados, resistindo contra ataques e efeitos de Inimigos. \n [[conjurer:Conjurador]]: Conjurar efeitos [[magic:Magicos]] poderosos contra múltiplos Inimigos. \n [[devout:Devoto]]: Controlar o campo e fortalecendo e protegendo aliados contra efeitos mágicos."
       },
       {
         "id": "skills",
@@ -136,20 +140,21 @@
         "id": "test",
         "type": "guideText",
         "title": "Testes",
-        "text": "Sempre que há incerteza se um [[player:Jogador]] conseguirá fazer algo, ele deve fazer uma rolagem para determinar se ele terá sucesso ou não. Todo Teste é feito usando um [[attribute:Atributo]] e contra uma [[diff:Dificuldade]], de forma simplificada: \"Rolar (Atributo) contra (Dificuldade)\" \n Por padrão, um Jogador rola um número de dados igual ao atributo do teste e conta o número de [[hit:Acertos]], que são os resultados 4 ou mais (4+). Se esse número for igual ou maior que a Dificuldade, ele tem sucesso. \n Apenas Jogadores fazem Testes. O mestre sempre decide se um teste é necessário ou não. Se não há possibilidade de falha ou (de sucesso) para uma ação, não é necessário fazer um teste."
+        "text": "Sempre que há incerteza se um Jogador conseguirá fazer algo, ele deve fazer uma rolagem para determinar se ele terá sucesso ou não. Todo Teste é feito usando um [[attribute:Atributo]] e contra uma [[diff:Dificuldade]], descrito de formma simples como \"Rolar (Atributo) contra (Dificuldade)\" \n\n Normalmente o Jogador rola um número de dados igual ao atributo do teste e conta o número de [[hit:Acertos]], que são os resultados 4 ou mais (4+). Se esse número for igual ou maior que a Dificuldade, ele tem sucesso no teste. \n\n Apenas [[player:Jogadores]] fazem Testes. Se não houver possibilidade de falha ou (de sucesso) para uma ação, não é necessário fazer um teste."
       },
       {
         "id": "diff",
         "type": "guideText",
         "title": "Dificuldade",
         "icon": "DIF",
-        "text": "Todo Inimigo, obstáculo ou tarefa terá um valor de dificuldade, que representa o número mínimo de [[hit:Acertos]] para ter sucesso em um teste contra seus efeitos. \n A dificuldade de Inimigos é calculada pelo valor médio de seu Ataque e Defesa, arredondado para cima."
+        "text": "Todo Inimigo, obstáculo ou tarefa tem um valor de dificuldade, que representa o número mínimo de [[hit:Acertos]] para ter sucesso em um teste contra seus efeitos. \n\n A dificuldade de [[enemy:Inimigos]] é calculada pelo valor médio de seu Ataque e Defesa, arredondado para cima."
       },
       {
         "id": "hit",
         "type": "guideText",
         "title": "Acerto",
         "icon": "✔",
+        "color": "green",
         "text": "Um dado rolado que obteve resultado igual ou maior que 4."
       },
       {
@@ -157,7 +162,7 @@
         "type": "guideText",
         "title": "Acerto Crítico",
         "icon": "❕",
-        "text": "Um resultado 6 obtido no dado que sempre representa um [[hit:Acerto]]. Algumas habilidades causam efeitos especiais para estes resultados."
+        "text": "Um resultado 6 obtido no dado que sempre representa um [[hit:Acerto]]. Algumas Habilidades causam efeitos especiais para estes resultados."
       },
       {
         "id": "miss",
@@ -170,6 +175,7 @@
         "type": "guideText",
         "title": "Erro Crítico",
         "icon": "✘",
+        "color": "red",
         "text": "Um resultado 1 obtido no dado que sempre representa uma [[miss:Falha]]. Algumas habilidades causam efeitos especiais para estes resultados."
       },
       {
@@ -190,25 +196,37 @@
         "id": "challenge",
         "type": "guideText",
         "title": "Desafios",
-        "text": "Qualquer [[test:Teste]] que não envolva alguma das regras de combate pode ser tratado como um desafio. Um desafio é uma oportunidade para os Jogadores resolverem um problema de forma criativa, seja para evitar um obstáculo ou alcançar uma recompensa. \n Desafios são mais flexíveis em relação aos atributos usados. Existem apenas dois tipos de desafios: Físicos ou Mentais. O Jogador define como seu personagem agirá e cabe ao mestre definir a dificuldade. \n Um obstáculo pode ser superado de maneiras diferentes, contanto que a solução faça sentido. Uma porta trancada pode ser arrombada à força (Desafio Físico) ou destrancada com as ferramentas certas na mão de alguém habilidoso (Desafio Mental)."
+        "text": "Qualquer [[test:Teste]] que não envolva alguma das regras de combate pode ser tratado como um desafio. Um desafio é uma oportunidade para os Jogadores resolverem um problema de forma criativa, seja para evitar um obstáculo ou alcançar uma recompensa. \n\n Desafios são mais flexíveis em relação aos atributos usados. Existem apenas dois tipos de desafios: Físicos ou Mentais. O Jogador define como seu personagem agirá e cabe ao mestre definir a dificuldade. \n\n Um obstáculo pode ser superado de maneiras diferentes, contanto que a solução faça sentido. Uma porta trancada pode ser arrombada à força ([[physChallenge:Desafio Físico]]) ou destrancada com as ferramentas certas na mão de alguém habilidoso ([[mentalChallenge:Desafio Mental]])."
       },
       {
         "id": "physChallenge",
         "type": "guideText",
         "title": "Desafio Físico",
-        "text": "Em um desafio Físico, o Jogador faz um [[test:Teste]] usando o maior atributo entre Agilidade e Resistência. Exemplos: Quebrar uma parede. Atravessar um Pântano. Se esconder da guarda da cidade. Correr de um dinossauro faminto."
+        "text": "Em um desafio Físico, o Jogador faz um [[test:Teste]] usando o maior atributo entre [[agility:Agilidade]] e [[resistance:Resistência]]. Exemplos: Quebrar uma parede. Atravessar um Pântano. Se esconder da guarda da cidade. Correr de um dinossauro faminto."
       },
       {
         "id": "mentalChallenge",
         "type": "guideText",
-        "title": "Desafio Mentai",
-        "text": "Em um desafio Mental, o Jogador faz um [[test:Teste]] usando o maior atributo entre Astúcia e Espírito. Exemplos: Decifrar uma história retratada em um mural antigo. Avistar rastros de criaturas em um pântano. Subornar o chefe da guarda da cidade. Convencer um dinossauro que seu aliado é mais saboroso do que você."
+        "title": "Desafio Mental",
+        "text": "Em um desafio Mental, o Jogador faz um [[test:Teste]] usando o maior atributo entre [[wit:Astúcia]] e [[spirit:Espírito]]. Exemplos: Decifrar uma história retratada em um mural antigo. Avistar rastros de criaturas em um pântano. Subornar o chefe da guarda da cidade. Convencer um dinossauro que seu aliado é mais saboroso do que você."
       },
       {
         "id": "collectiveTest",
         "type": "guideText",
         "title": "Teste Coletivo",
         "text": "Quando o sucesso de uma tarefa depende obrigatóriamente de dois ou mais Jogadores, o teste será considerado um Teste Coletivo. (Por exemplo, se o grupo inteiro precisa passar despercebido por um guarda). Nesse caso, cada Jogador faz a rolgem contra a dificuldade separadamente, mas cada Jogador que falhar subtrai um [[hit:Acerto]] dos Jogadores que tenham obtido o maior número de [[hit:Acertos]]. No fim, se algum Jogador do grupo ainda tiver sucesso no teste, significa que o grupo tem sucesso na tarefa. Mesmo com o sucesso do grupo, alguns desafios podem ter efeitos impostos aos Jogadores que falharam."
+      },
+      {
+        "id": "resistedTest",
+        "type": "guideText",
+        "title": "Teste Resistido",
+        "text": "Quando o um [[player:Jogador]] faz um teste contra o teste de outro Jogador, a [[diff:DIF]] será o número de [[hit:Acertos]] que o outro Jogador obteve."
+      },
+      {
+        "id": "resistedTest",
+        "type": "guideText",
+        "title": "Teste Contestado",
+        "text": "Quando o dois ou mais [[player:Jogadores]] competem entre si em uma mesma tarefa, o Jogador com maior número de [[hit:Acertos]] tem sucesso. No caso de empate, Jogadores empatados continuam rolando dados até que um obtenha um [[hit:Acerto]] a mais que o outro."
       },
       {
         "id": "areaEffects",
@@ -223,6 +241,1006 @@
         "text": "Quando alguma habilidade ou efeito tem 50% de chance de ocorrer, role um [[d6:d6]] sem aplicar nenhum efeito adicional. Com um [[hit:Acerto]], o efeito ocorre. Alternativamente, à preferência dos Jogadores, vocês podem escolher entre um resultado par ou ímpar, ou jogar uma moeda e escolher cara ou coroa."
       }
     ]
+  },
+  {
+    "id": "basicCombat",
+    "type": "section",
+    "title": "Regras: Combate",
+    "list": [
+      {
+        "id": "combat",
+        "type": "guideText",
+        "title": "Combate",
+        "text": "O combate é rápido e letal. A maioria dos [[enemy:Inimigos]] (e os [[player:Jogadores]]) têm apenas uma [[life:Vida ❤]], então cada golpe é a diferença entre vitória e derrota. Por padrão, os Inimigos usam valores fixos para seu [[attack:Ataque ⚔]] e [[defend:Defesa]], deixando as rolagens para os Jogadores e acelerando o ritmo do combate."
+      },
+      {
+        "id": "action",
+        "type": "guideText",
+        "title": "Ação",
+        "color": "darkgreen",
+        "text": "Ações são gastas para efeitos de habilidades que só podem ser usados por uma criatura no seu próprio Turno."
+      },
+      {
+        "id": "reaction",
+        "type": "guideText",
+        "title": "Reação",
+        "color": "tomato",
+        "text": "Reações são gastas para efeitos de habilidades que podem ser usados a qualquer momento do combate. Uma criatura tem uma Reação no início do combate e a recupera no início de seu próprio Turno."
+      },
+      {
+        "id": "turnOrder",
+        "type": "guideText",
+        "title": "Ordem de Turnos",
+        "text": "No início de cada combate, cada [[player:Jogador]] rola um [[d6:d6]] para definir a ordem de seus turnos. O mestre rola um único d6 para os [[enemy:Inimigos]], agrupando seus turnos de acordo com cada categoria: A ordem de [[lackey:Lacaios]] é a sua [[diff:DIF]]; a de [[rivals:Rivais]] é o resultado do dado; e a de [[boss:Chefes]] e [[colossus:Colossos]] é o Resultado+DIF. [[enemy:Inimigos]] agem antes dos Jogadores com ordem menor ou igual à sua. \n Seguindo essa ordem, todas as criaturas se posicionam em campo e então podem agir em sequência até que todas as criaturas tenham agido, iniciando a próxima rodada na mesma ordem."
+      },
+      {
+        "id": "field",
+        "type": "guideText",
+        "title": "Campos e Linhas",
+        "text": "No combate, o espaço é dividido em campos para cada grupo. Normalmente, temos o campo aliado e o campo Inimigo, com um grupo de Jogadores enfrentando um grupo de Inimigos. O campo é dividido em duas metades chamadas de Linhas: a metade mais próxima ao campo oposto é a [[front:Frente]] e a mais distante é o [[back:Fundo]]."
+      },
+      {
+        "id": "positioning",
+        "type": "guideText",
+        "title": "Posicionamento",
+        "text": "No início do combate, cada criatura escolhe onde se posicionará no seu campo escolhendo entre as duas Linhas: a [[front:Frente]] ou o [[back:Fundo]]. \n\n Em situações normais, criaturas posicionadas na Frente podem Atacar e ser atacadas pelas criaturas posicionadas à Frente no grupo oposto. \n\n Criaturas posicionadas no Fundo não podem fazer [[attack:Ataques ⚔]] contra alvos no campo oposto, exceto quando uma habilidade aumenta seu Alcance. \n\n Se não houver outros aliados posicionados na Frente, todas as criaturas posicionadas no Fundo são consideradas como posicionadas na Frente."
+      },
+      {
+        "id": "reach",
+        "type": "guideText",
+        "title": "Alcance",
+        "icon": "⌾",
+        "text": "O Alcance ⌾ de uma criatura representa quais [[field:Linhas]] podem ser afetadas por seus [[attack:Ataques ⚔]]. Normalmente, criaturas têm Alcance ⌾ 1, então só podem atacar alvos [[close:Próximos]]: que ocupam a mesma Linha ou Linhas adjacentes à sua. "
+      },
+      {
+        "id": "attack",
+        "type": "skill",
+        "skillName": "Ataque",
+        "icon": "⚔",
+        "color": "green",
+        "skillEffects": [
+          "[ [[actionTag:Ação]] ] - A [[action:Ação]] básica de combate. Você pode usar a Ação para atacar uma criatura dentro do seu [[reach:Alcance ⌾]], e acerta se ele não puder se [[defend:Defender ⛨]]. Ao atacar um alvo que tenta se defender, você rola [[agility:Agilidade]] contra a [[defendse:Defesa]] do alvo. Com sucesso, ele é atingido e recebe dano."
+        ]
+      },
+      {
+        "id": "unnarmedAttack",
+        "type": "guideText",
+        "title": "Ataques Desarmados",
+        "text": "Jogadores estão [[unnarmed:Desarmados]] enquanto não estiverem empunhando armas. Ataques de Jogadores desarmados não causam dano, apenas deixam o alvo [[stunned:Atordoado ☆]]. Acertar 3 ataques desarmados antes que o alvo possa agir pode deixá-lo [[unconscious:Inconsciente 💤]]. \n\n Mesmo se estiver empunhando uma arma, você sempre pode escolher fazer um ataque desarmado como uma forma de não causar dano ao alvo, mas não pode aplicar qualquer efeito da arma neste ataque."
+      },
+      {
+        "id": "defend",
+        "type": "skill",
+        "skillName": "Defesa",
+        "icon": "⛨",
+        "color": "tomato",
+        "flavor": "A [[reaction:Reação]] básica de combate.",
+        "skillEffects": [
+          "[ [[reactionTag:Reação]] ] - Quando você é alvo de um um [[attack:Ataque ⚔]] Inimigo, você pode usar sua Reação para tentar se defender. Você rola [[resistance:Resistência]] contra o ataque. Com sucesso, ele erra e não causa dano."
+        ]
+      },
+      {
+        "id": "move",
+        "type": "skill",
+        "skillName": "Mover",
+        "icon": "↪",
+        "color": "darkcyan",
+        "skillEffects": [
+          "[ [[actionTag:Ação]] ] - Você pode usar a [[action:Ação]] para trocar sua posição no campo, se movendo para uma linha adjacente à sua posição atual."
+        ]
+      },
+      {
+        "id": "changeWeapon",
+        "type": "skill",
+        "skillName": "Trocar de Arma",
+        "icon": "⇄",
+        "skillEffects": [
+          "[ [[actionTag:Ação]] ] - Você pode usar a [[action:Ação]] para guardar o que estiver segurando e equipar uma nova arma ou escudo em cada mão"
+        ]
+      },
+      {
+        "id": "flee",
+        "type": "skill",
+        "skillName": "Fugir",
+        "skillEffects": [
+          "[ [[actionTag:Ação]] ] - Você pode usar sua [[action:Ação]] para fugir do combate se estiver no [[back:Fundo]].",
+          "[ [[actionTag:Ação]] ] - Um [[player:Jogador]] na [[front:Frente]] também pode usar sua Ação para tentar fugir rolando [[agility:Agilidade]] contra a maior [[diff:DIF]] dos [[enemy:Inimigos]] adjacentes a ele. Inimigos só conseguem fugir se todos os Jogadores falharem em um teste de Agilidade contra sua DIF para perseguí-lo."
+        ],
+        "tags": ["action", "action"]
+      }
+    ]
+  },
+  {
+    "id": "skillRules",
+    "type": "section",
+    "title": "Regras: Usando Habilidades",
+    "list": [
+      {
+        "id": "skillsBasics",
+        "type": "guideText",
+        "title": "Como funcionam Habilidades?",
+        "text": "Cada Habilidade representa algo que o personagem escolhe fazer, causando um efeito no mundo do jogo. Toda Habilidade pode ser distrinchada em Condições de uso, Alvos e Efeitos que estão especificados em sua descrição. \n Por exemplo, a Habilidade mais básica é [[attack:Atacar]]. De acordo com a descrição, a Condição de uso é \"usar a ação\"; O alvo é \"uma criatura dentro do seu [[reach:Alcance ⌾]]\" e o efeito é \"o alvo é atingido e recebe dano\". \n O mestre pode decidir se o uso de uma Habilidade é válido em um cenário fora do uso padrão."
+      },
+      {
+        "id": "interactions",
+        "type": "guideText",
+        "title": "Interações: Alvejar e Afetar",
+        "text": "Algumas Habilidades podem intervir quando uma criatura é Alvejada ou Afetada, em ambos os casos consideramos que a criatura está interagindo com algo."
+      },
+      {
+        "id": "target",
+        "type": "guideText",
+        "title": "Alvejar",
+        "text": "Ser Alvejado significa se tornar alvo de algum efeito: áreas, objetos e criaturas que não estão Ocultas podem ser alvos. Intervir com o Alvo pode impedir que o efeito ocorra. (Exemplo: [[defend:Defender]] e [[bodyGuard:Guarda-Costas]] impedem que o alvo sofra efeitos do [[attack:Ataque]])."
+      },
+      {
+        "id": "affect",
+        "type": "guideText",
+        "title": "Afetar",
+        "text": "Ser afetado significa sofrer os efeitos de alguma Habilidade. Alguns efeitos de área podem afetar criaturas sem que elas sejam alvejadas. Intervir sobre um alvo afetado não impede que o efeito ocorra, mas pode sobrepor parte do efeito com outro. (Por exemplo: Proteger ocorre após os efeitos do Ataque e então nega apenas o dano causado.)."
+      }
+    ]
+  },
+  {
+    "id": "exploration",
+    "type": "section",
+    "title": "Exploração",
+    "list": [
+      {
+        "id": "explore",
+        "title": "Explorar",
+        "type": "guideText",
+        "text": "Explorar cada área dura em média meia hora. (Tempo gasto explorando, investigando, enfrentando os desafios e se deslocando cuidadosamente.) \n Se houverem [[enemy:Inimigos]] na área, eles são alertados pelos Jogadores e podem iniciar um combate. \n Se houver algum Tesouro Escondido, característica oculta ou efeito especial nessa área, os Jogadores podem descobrir com um teste de Mente ao explorar. \n Assim que entram numa área, o grupo também pode escolher uma abordagem diferente: [[rush:Apressar]], [[lurk:Espreitar]] ou [[hide:Esconder]]."
+      },
+      {
+        "id": "rush",
+        "title": "Apressar",
+        "type": "guideText",
+        "text": "Os Jogadores podem escolher avançar mais rápido. Fazendo isso: \n Explorar a área dura metade do tempo. \n Os Jogadores não podem vasculhar a área em busca de qualquer coisa que esteja escondida, como recursos ou passagens secretas."
+      },
+      {
+        "id": "lurk",
+        "title": "Espreitar",
+        "type": "guideText",
+        "text": "Os Jogadores podem tentar se mover cautelosamente para emboscar seus Inimigos. Espreitar é um esforço conjunto e coordenado. Fazendo isso: \n Explorar a área dura o dobro do tempo. \n Sempre que entra numa área, o grupo faz um Teste Coletivo para Espreitar com o atributo determinado contra a DIF do Covil. Com sucesso, o grupo consegue Emboscar qualquer Inimigo que esteja na área. "
+      },
+      {
+        "id": "ambushed",
+        "title": "Emboscar",
+        "type": "guideText",
+        "text": "O grupo emboscado não fica ciente da presença de seu grupo. \n Ao iniciar o combate, seu grupo têm um Dado Extra 🎲 na ordem de combate e o primeiro a agir pode escolher a posição inicial de todos os Inimigos que agem depois na ordem."
+      },
+      {
+        "id": "ambushAttribute",
+        "type": "guideText",
+        "title": "Atributo para Espreitar",
+        "text": "Cada covil define um atributo que será usado nos testes para Espreitar e se Esconder. Nos casos mais comuns será Agilidade, mas existem exceções. \n Exemplos: Resistência para atravessar um pântano traiçoeiro; Astúcia para evitar armadilhas no lar de um mago louco; Espírito para percorrer um cemitério assombrado sem perturbar os espíritos."
+      },
+      {
+        "id": "hide",
+        "type": "guideText",
+        "title": "Esconder",
+        "text": "Se não encontrarem abrigo seguro dentro do Covil, os Jogadores podem tentar se esconder em uma área para evitar Inimigos. Enquanto estiverem escondidos, o grupo pode tentar Descansar e passar o tempo que desejar no local. \n Para se esconder com sucesso, o grupo deve fazer um Teste Coletivo de Mente contra a DIF do Covil.\n Caso falhem, ainda podem tentar Descansar, mas há a chance do grupo ser encontrado por Inimigos. A cada hora que passa, tem 50% de chance de um grupo de Inimigos encontrar os Jogadores. \n Uma vez encontrados, o grupo não pode tentar se esconder no mesmo lugar novamente, mas ainda pode tentar Descansar novamente."
+      },
+      {
+        "id": "food",
+        "type": "guideText",
+        "title": "Comida",
+        "text": "Jogadores precisam comer o equivalente a 4 rações por dia em intervalos regulares, ou recebem a condição [[hungry:Faminto]]. Após um número de dias consecutivos igual a sua Resistência com essa condição, o Jogador recebe a condição [[withering:Definhando]]."
+      },
+      {
+        "id": "drink",
+        "type": "guideText",
+        "title": "Hidratação",
+        "text": "Jogadores podem ficar sem água por um número de dias consecutivos igual a sua [[resistance:Resistência]], antes de receber a condição [[withering:Definhando]]."
+      },
+      {
+        "id": "rest",
+        "type": "guideText",
+        "title": "Sono e Descanso",
+        "text": "Para Descansar, um Jogador deve consumir comida equivalente a uma ração e passar pelo menos uma hora em repouso ou fazendo atividades leves. \n Alternativamente, Jogadores podem Descansar apenas dormindo por 8 horas. Jogadores devem Dormir assim pelo menos uma vez por dia ou recebem a condição [[exhausted:Exausto]]."
+      },
+      {
+        "id": "breathing",
+        "type": "guideText",
+        "title": "Respirar",
+        "text": "Jogadores podem ficar sem respirar por um número de rodadas consecutivas igual a sua [[resistance:Resistência]]. Depois disso, ficam [[unconscious:Inconscientes 💤]] pelo mesmo número de rodadas antes de morrer."
+      }
+    ]
+  },
+  {
+    "id": "skillTypes",
+    "type": "section",
+    "title": "Tipos de Habilidades",
+    "list": [
+      {
+        "id": "speciesSkill",
+        "type": "guideText",
+        "title": "Habilidade de Espécie",
+        "text": "Habilidade única concedida pela espécie do personagem."
+      },
+      {
+        "id": "commonSkill",
+        "type": "guideText",
+        "title": "Habilidade Comum",
+        "text": "Habilidades que podem ser adquiridas por personagens de qualquer função."
+      },
+      {
+        "id": "functionSkill",
+        "type": "guideText",
+        "title": "Habilidade de Função",
+        "text": "Cada função tem uma lista de habilidades exclusivas que só podem ser adquiridas por um personagens dessa função."
+      },
+      {
+        "id": "basicSkills",
+        "type": "guideText",
+        "title": "Habilidade Básicas",
+        "text": "São as principais habilidades que todas as criaturas possuem. \n Cada Personagem recebe também as Habilidades Básicas exclusivas de sua Função, que definem seu estilo de jogo. \n Caso cumpra os requisitos, um personagem pode receber também as Habilidades Básicas de uma [[expansion:Expansão]]."
+      },
+      {
+        "id": "expansion",
+        "type": "guideText",
+        "title": "Expansão",
+        "text": "São [[basicSkills:Habilidades Básicas]] especiais que permitem acesso a aspectos de outras Funções. Um personagem só pode ter no máximo uma Expansão."
+      },
+      {
+        "id": "doom",
+        "type": "guideText",
+        "title": "Sina",
+        "text": "São habilidades que representam efeitos negativos impostos a um personagem e só são adquiridas sob condições especiais."
+      },
+      {
+        "id": "itemSkills",
+        "type": "guideText",
+        "title": "Habilidades de Itens e Equipamentos",
+        "text": "Ao contrário das habilidades do Jogador, as habilidades de Itens e Equipamentos têm uso limitado. Um Jogador pode usar estas habilidades enquanto estiver empunhando ou usando o equipamento, mas isso geralmente consome ou danifica o item até que seja reparado."
+      },
+      {
+        "id": "skillTags",
+        "type": "guideText",
+        "title": "Palavras chave de Habilidades",
+        "text": "Alguns efeitos de Habilidades tem uma ou mais marcações que ajudam a esclarecer seu funcionamento."
+      },
+      {
+        "id": "actionTag",
+        "type": "guideText",
+        "title": "[Ação]",
+        "color":"green",
+        "text": "Esse efeito da Habilidade dá uma nova opção de Ação e normalmente pode ser usado durante seu turno."
+      },
+      {
+        "id": "reactionTag",
+        "type": "guideText",
+        "title": "[Reação]",
+        "color":"tomato",
+        "text": "Esse efeito da Habilidade dá uma nova opção de Reação e pode ser usada em resposta ao efeito descrito."
+      },
+      {
+        "id": "fabricateTag",
+        "type": "guideText",
+        "title": "[Fabricação]",
+        "color":"darkcyan",
+        "text": "Permite fabricar itens específicos a partir de um custo em materiais."
+      },
+      {
+        "id": "plusTag",
+        "type": "guideText",
+        "title": "[+]",
+        "text": "[+] - Melhora ou sobrepõe o efeito de outra Habilidade."
+      },
+      {
+        "id": "useTag",
+        "type": "guideText",
+        "title": "[X Usos]",
+        "text": "Pode ser usada X vezes. Se for um equipamento, ele é danificado. Todo equipamento tem [1 Uso] exceto quando especificado ou em condições especiais."
+      },
+      {
+        "id": "restTag",
+        "type": "guideText",
+        "title": "[X/Descanso]",
+        "text": "Pode ser usada X vezes e seus usos são recuperados após um Descanso."
+      }
+    ]
+  },
+  {
+    "id": "characterCreation",
+    "type": "section",
+    "title": "Passo-a-Passo: Criação de Personagem",
+    "list": [
+      {
+        "id": "creation1",
+        "type": "guideText",
+        "title": "1 - Escolha uma Espécie",
+        "text": "Você recebe uma [[speciesSkill:Habilidade da Espécie]] escolhida para seu personagem."
+      },
+      {
+        "id": "creation2",
+        "type": "guideText",
+        "title": "2 -  Escolha uma das 4 Funções",
+        "text": "Você recebe as [[basicSkills:Habilidades Básicas]] de sua [[functions:Função]]."
+      },
+      {
+        "id": "creation3",
+        "type": "guideText",
+        "title": "3 - Escolha um atributo principal e um secundário",
+        "text": "Recomenda-se escolher o atributo principal de acordo com sua [[functions:Função]]. \n O valor de seu atributo principal é 3 e o secundário é 2. O valor dos demais atributos é 1."
+      },
+      {
+        "id": "creation4",
+        "type": "guideText",
+        "title": "4 - Escolha 4 Habilidades",
+        "text": "Você pode escolher qualquer [[commonSkills:Habilidade Comum]] ou da lista de sua [[functionSkills:Função]], desde que cumpra os requisitos. Você pode escolher também a [[basicSkills:Habilidade Básica]] de uma [[expansion:Expansão]] caso cumpra com seus requisitos."
+      },
+      {
+        "id": "creation5",
+        "type": "guideText",
+        "title": "5 - Você tem 6 Rações e 200 DO para comprar equipamentos iniciais",
+        "text": "Você pode comprar o equipamento inicial recomendado da sua [[function:Função]] ou qualquer outro item a sua escolha e mantém o dinheiro restante."
+      },
+      {
+        "id": "creation6",
+        "type": "guideText",
+        "title": "6 - Anote sua lista de Feitos",
+        "text": "A principal maneira de fortalecer seu personagem é realizando Feitos, que são concedidos por sua Função. Ao cumprir um Feito, no seu próximo Descanso você poderá aumentar um dos seus atributos em 1 e pode adiquirir uma Habilidade de sua Função e uma Habilidade Comum. Cada Feito só pode ser cumprido uma única vez."
+      },
+      {
+        "id": "creation7",
+        "type": "guideText",
+        "title": "Evolução de Personagem",
+        "text": "Além de Feitos, existem outros meios mais incomuns para adquirir Habilidades durante uma aventura: Alguns itens mágicos, rituais específicos, tutores ou até criaturas mágicas podem ser capazes de conceder novas habilidades aos personagens."
+      }
+    ]
+  },
+  {
+    "id": "species",
+    "type": "section",
+    "title": "Espécies",
+    "list": [
+      {
+        "id": "human",
+        "type": "species",
+        "title": "Humano",
+        "flavor": "Adaptáveis. Perseverantes. Versáteis.",
+        "text": "Nativos da terra perdida de Huma. Humanos são conhecidos por sua adaptabilidade, encontrando prosperidade mesmo nas situações mais precárias, e frequentemente se encontram convivendo com outras espécies.",
+        "skillName": "Espírito Indomável",
+        "skillEffects": [
+          "Quando você falha em uma rolagem, você pode escolher rolar novamente todos os dados que não obtiveram [[hit:Acertos]] e usar esse novo resultado."
+        ],
+        "tags": ["/rest"]
+      },
+      {
+        "id": "elf",
+        "title": "Elfo",
+        "type": "species",
+        "flavor": "Exóticos. Independentes. Solitários.",
+        "text": "Seres misteriosos, nativos de outro mundo. Elfos vivem vidas muito longas em relação às outras espécies. Por isso, costumam viver em comunidades pequenas e reservadas, protegendo seus costumes e artes secretas de olhos alheios.",
+        "skillName": "Maestria Élfica",
+        "skillEffects": [
+          "Antes de fazer uma rolagem, você pode escolher fazer isso com foco absoluto, adicionando +1 a cada resultado. Isso transforma qualquer Erro Crítico ❌ em um erro comum e resultados 5 se tornam Acertos Críticos ❕."
+        ],
+        "tags": ["/rest"]
+      },
+      {
+        "id": "smallfolk",
+        "type": "species",
+        "title": "Povo-pequeno",
+        "flavor": "Solidários. Inventivos. Prestativos.",
+        "text": "Nome dado aos povos de tamanho diminuto que se abrigam nas profundezas das florestas e no subsolo.  Apesar da desconfiança com os gigantes forasteiros, sua sociedade acredita que cooperação é a chave para a sobrevivência, valorizando a dedicação a artes e ofícios.",
+        "skillName": "Habilidoso",
+        "skillEffects": [
+          "Ao receber essa Habilidade, você recebe uma Habilidade adicional à sua escolha."
+        ]
+      },
+      {
+        "id": "beastfolk",
+        "type": "species",
+        "title": "Bestial",
+        "flavor": "Leais. Honrados. Tenazes.",
+        "text": "Seres com características de animais, com costumes e origens tão variados quanto sua fisionomia. Apesar da aparência selvagem, sua cultura valoriza a civilidade e diplomacia. Se destacam como comerciantes confiáveis por sua disposição a sempre cumprir com a palavra a todo custo. Como consequência de serem frequentemente tratados como ingênuos ou bárbaros por outras espécies, costumam ser cautelosos com desconhecidos.",
+        "skillName": "Herança Bestial",
+        "skillEffects": [
+          "Suas características animalescas te dão vantagens em certas tarefas. Ao receber essa Habilidade, você escolhe um [[attribute:Atributo]] relacionado às suas características. Em Desafios ou uma vez por rodada em combate, quando você usa esse Atributo, você pode rolar um [[extraDice:Dado Extra 🎲]]."
+        ]
+      },
+      {
+        "id": "ogre",
+        "type": "species",
+        "title": "Ogro",
+        "flavor": "Adaptáveis. Perseverantes. Versáteis.",
+        "text": "Seres corpulentos de pele colorida e apetite voraz. A maioria dos Ogros vive como nômade, procurando locais com recursos em abundância. São famosos por tomarem o que desejam com sua força descomunal, no entanto, muitos Ogros só querem mesmo é ser deixados em paz.",
+        "skillName": "Devorador de Almas",
+        "skillEffects": [
+          "Imediatamente após receber dano e ficar à Beira da Morte ✝, você pode tentar fazer um Ataque ⚔ contra o Inimigo que o atingiu. Se este ataque matar o Inimigo, você recupera sua [[life:Vida ❤]]."
+        ],
+        "tags": ["/rest"]
+      },
+      {
+        "id": "subterranean",
+        "type": "species",
+        "title": "Subterrâno",
+        "flavor": "Forasteiro.",
+        "text": "Uma raça insectóide que habita o subterrâneo. Apesar do contato limitado com outras raças, alguns indivíduos ficam estranhamente fascinados pelas luzes da superfície.",
+        "skillName": "Hexapoda",
+        "skillEffects": [
+          "Você possui um par de braços adicional capaz de empunhar equipamentos e armas. Porém, armaduras comuns são incompatíveis com sua anatomia e devem ser adaptadas por um artesão hábil, custando o dobro do preço comum."
+        ]
+      }]}
+    ,{
+    "id": "assassinGuide",
+    "type": "section",
+    "title": "Função: Assassino",
+    "list": [
+      {
+        "id": "assassin",
+        "type": "guideText",
+        "title": "Assassino",
+        "color": "darkgreen",
+        "text": "Dano. Mobilidade. Ações.\n Atributo base: Agilidade"
+      },
+      {
+        "id": "assassinBasic",
+        "type": "skill",
+        "title": "Habilidade Básica",
+        "skillName": "Habilidade Básica: Eficiência Letal",
+        "skillEffects": ["Quando você faz um Ataque ⚔,  você rola um Dado Extra 🎲 para cada Acerto Crítico ❕. Caso o número de [[hit:Acertos]] supere a Defesa ⛨ do oponente, você pode usar o número de [[hit:Acertos]] restantes para outro Ataque ⚔ na mesma Ação."]
+      },
+      {
+        "id": "assassinItems",
+        "type": "guideText",
+        "title": "Itens Iniciais Recomendados",
+        "text": "Arma de Duas Mãos \n Armadura Leve \n Kits de Reparo"
+      }
+    ]
+  },
+  {
+    "id": "bulwarkGuide",
+    "type": "section",
+    "title": "Função: Baluarte",
+    "list": [
+      {
+        "id": "bulwark",
+        "type": "guideText",
+        "title": "Baluarte",
+        "color": "tomato",
+        "text": "Sobrevivência. Controle. Reações.\n Atributo base: Resistência"
+      },
+      {
+        "id": "bodyGuard",
+        "type": "skill",
+        "skillName": "Habilidade Básica: Guarda-Costas",
+        "skillEffects": ["Quando você faz uma Defesa ⛨, você rola um Dado Extra 🎲 para cada [[criticalHit:Acerto Crítico]]. Quando você tem sucesso em um teste de Defesa ⛨, você recupera a sua Reação. Seu número máximo de Defesas ⛨ por rodada é igual a sua Resistência. [Reação]: Quando um aliado adjacente é alvejado por um Ataque ⚔ ou faz uma reação de Defesa ⛨, você pode se interpor ao ataque, se tornando o novo alvo. Faça uma reação de Defesa ⛨ no lugar do aliado ou, se ele já fez uma rolagem, adicione o número de [[hit:Acertos]] dele à sua rolagem. Com sucesso, ambos evitam o dano. Caso contrário, você é acertado no lugar de seu aliado."]
+      },
+      {
+        "id": "bulwarkItems",
+        "type": "guideText",
+        "title": "Itens Iniciais Recomendados",
+        "text": "Arma de Uma Mão \n Escudo \n Armadura Leve \n Kits de Reparo"
+      }
+    ]
+  },
+  {
+    "id": "conjurerGuide",
+    "type": "section",
+    "title": "Função: Conjurador",
+    "list": [
+      {
+        "id": "conjurer",
+        "type": "guideText",
+        "title": "Conjurador",
+        "color": "blue",
+        "text": "Ataques Mágicos. Efeitos de Área. Ações. \n Atributo base: Astúcia"
+      },
+      {
+        "id": "conjurerBasic",
+        "type": "skill",
+        "skillName": "Habilidade Básica: Estudioso Arcano",
+        "skillEffects": ["Ao receber essa Habilidade, você recebe a Habilidade [[magicAttack:Ataque Mágico ⛤]] e um Arcano à sua escolha. \n Você tem a opção de adquirir Arcanos em vez de Habilidade. \n [+] - Quando você faz um Ataque Mágico ⛤, para cada [[criticalHit:Acerto Crítico]] obtido você multiplica o número total de [[hit:Acertos]] por 2. \n [Fabricação] - Você pode fabricar Cristais Mágicos convertendo Tesouro equivalente ao dobro de seu custo."]
+      },
+      {
+        "id": "magicAttack",
+        "type": "skill",
+        "title": "Habilidade Básica",
+        "skillName": "Ataque Mágico",
+        "color": "blue",
+        "skillEffects": ["O conjurador deve ter ambas as mãos livres ou estar empunhando um Catalisador Mágico e é necessário gastar um número de Cristais Mágicos igual ao nível do Arcano usado. \n [Ação] - Role [[wit:Astúcia]] e para cada [[hit:Acerto]] a magia conjurada pode afetar um Inimigo visível à sua escolha na área. Conjurar normalmente leva tempo, você gasta os recursos imediatamente mas só causa os efeitos da magia ao final da rodada atual. Usar sua reação ou ser atingido interrompe a conjuração e os recursos gastos são perdidos. \n Você pode escolher conjurar a magia imediatamente na sua Ação, fazendo isso, cada [[criticalMiss:Erro Crítico]] na rolagem anula um [[hit:Acerto]] devido à natureza volátil da Magia."]
+      },
+      {
+        "id": "conjurerItems",
+        "type": "guideText",
+        "title": "Itens Iniciais Recomendados",
+        "text": "Catalisador Arcano \n 2x Cristais Mágicos"
+      }
+    ]
+  },
+  {
+    "id": "devoutGuide",
+    "type": "section",
+    "title": "Função: Devoto",
+    "list": [
+      {
+        "id": "devout",
+        "type": "guideText",
+        "title": "Devoto",
+        "color": "magenta",
+        "text": "Assistência. Proteção Mágica. Reações \n Atributo base: [[spirit:Espírito]]"
+      },
+      {
+        "id": "devoutBasic",
+        "type": "skill",
+        "skillName": "Habilidade Básica: Intervenção Divina",
+        "skillEffects": ["Sempre que você ou um aliado que você pode ver faz uma Ação ou Reação, você pode conceder um [[extraDice:Dado Extra]] àquela criatura por uma rodada. Você pode conceder um número máximo de dados por rodada igual ao seu [[spirit:Espírito]]. \n Gastando um [[extraDice:Dado Extra]] concedido por você, você e seus aliados podem fazer uma [[defend:Defesa]] sem precisar de uma Reação. \n [Reação] -  Quando você ou um aliado que você pode ver falha em um [[attack:Ataque]], [[defend:Defesa]], ou qualquer teste contra um efeito durante o combate, você pode intervir com seus poderes. Você rola [[spirit:Espírito]] e soma seu número de [[hit:Acertos]] aos já obtidos no teste. Para cada [[criticalHit:Acerto Critico]], você também concede ao alvo um [[extraDice:Dado Extra]]."]
+      },
+      {
+        "id": "devoutItems",
+        "type": "guideText",
+        "title": "Itens Iniciais Recomendados",
+        "text": "Relíquia Sagrada \n Uma Arma com Munição ou Alcance \n Armadura Leve"
+      }
+    ]
+  },
+  {
+    "id": "guideTexts",
+    "type": "section",
+    "title": "Condições",
+    "list": [
+      {
+        "id": "immobilized",
+        "type": "guideText",
+        "title": "Imobilizado",
+        "icon": "⚓",
+        "text": "Você não pode se [[move:Mover ↪]]."
+      },
+      {
+        "id": "isolated",
+        "type": "guideText",
+        "title": "Isolado",
+        "icon": "⛝",
+        "text": "Você não pode se [[move:Mover ↪]] e foi separado do resto do campo, ficando [[hidden:Oculto]] e não pode [[target:Alvejar]], [[affect:Afetar]], nem ser alvejada ou afetada por outras criaturas."
+      },
+      {
+        "id": "bleeding",
+        "type": "guideText",
+        "title": "Sangrando",
+        "icon": "🩸",
+        "color": "red",
+        "text": "Você está perdendo muito sangue. Ao final de seu turno receberá dano, e este dano não pode ser negado. A condição é encerrada consumindo Suprimentos Médicos."
+      },
+      {
+        "id": "exhausted",
+        "type": "guideText",
+        "title": "Exausto",
+        "icon": "💧",
+        "color": "darkcyan",
+        "text": "Você faz todos os testes com [[acc:CA -1]] até fazer um [[rest:Descanso]]. Essa condição é cumulativa."
+      },
+      {
+        "id": "burning",
+        "type": "guideText",
+        "title": "Incendiado",
+        "icon": "🔥",
+        "color": "red",
+        "text": "Você está em chamas. Você ou uma criatura [[close:Próxima]] pode usar a ação para apagar as chamas e encerrar essa condição. Enquanto as chamas não forem apagadas, você recebe dano ao final de seu turno."
+      },
+      {
+        "id": "frozen",
+        "type": "guideText",
+        "title": "Congelado",
+        "icon": "❄",
+        "text": "Você está coberto por uma camada de gelo e não pode usar [[reactions:Reações]] ou se [[move:Mover ↪]]."
+      },
+      {
+        "id": "vulnerable",
+        "type": "guideText",
+        "title": "Vulnerável",
+        "icon":"⛉",
+        "text": "[[attack:Ataques ⚔]] contra você tem [[acc:CA +1]] e você tem CA -1 nas rolagens de [[defend:Defesa ⛨]]."
+      },
+      {
+        "id": "poisoned",
+        "type": "guideText",
+        "title": "Envenenado",
+        "icon": "☣",
+        "color": "green",
+        "text": "Um veneno letal está te afetando. No início de cada um de seus turnos, você deve rolar [[spirit:Espírito]] contra a potência do veneno. Caso falhe, recebe dano. Essa condição é encerrada quando o jogador passa nesse teste, usando Suprimentos Médicos ou após um número de horas igual à potência do veneno."
+      },
+      {
+        "id": "intoxicated",
+        "type": "guideText",
+        "title": "Intoxicado",
+        "icon": "☣",
+        "color": "magenta",
+        "text": "Uma substância tóxica está afetando os seus sentidos. No início de cada um de seus turnos, você deve rolar [[spirit:Espírito]] contra a potência da toxina. Caso falhe, todos os seus testes tem [[acc:CA -1]]. Essa condição é encerrada quando o jogador passa nesse teste, usando Suprimentos Médicos ou após um número de horas igual à potência do veneno."
+      },
+      {
+        "id": "wounded",
+        "type": "guideText",
+        "title": "Ferido",
+        "color": "lightred",
+        "icon":"♡",
+        "text": "Você tem [[acc:CA -1]] nas rolagens e se receber esta condição novamente, recebe dano. Essa condição é encerrada usando Suprimentos Médicos ou após dormir por 8 horas."
+      },
+      {
+        "id": "unconscious",
+        "type": "guideText",
+        "title": "Inconsciente",
+        "icon": "zᶻ",
+        "text": "Você está desacordada, não fica ciente de outras criaturas e não pode usar [[actions:Ações]] ou [[reactions:Reações]]."
+      },
+      {
+        "id": "nearDeath",
+        "type": "guideText",
+        "title": "Beira da Morte",
+        "icon": "✝",
+        "text": "Você está [[unconscious:Inconsciente 💤]] e prestes a morrer. Caso não tenha sua [[life:Vida ❤]] restaurada, o personagem estará [[dead:Morto ☠]] após o fim do combate."
+      },
+      {
+        "id": "dead",
+        "type": "guideText",
+        "title": "Morto",
+        "icon": "💀",
+        "text": "Você está morto."
+      },
+      {
+        "id": "undead",
+        "type": "guideText",
+        "title": "Morto-vivo",
+        "icon": "❤",
+        "text": "Você voltou à vida de forma incompleta. Ignora qualquer efeito de recuperação de [[life:Vida ❤]] e qualquer Habilidade que conceda [[extraLife:Vida Extra ❤]]."
+      },
+      {
+        "id": "unnarmed",
+        "type": "guideText",
+        "title": "Desarmado",
+        "icon": "⍉",
+        "text": "Seus [[attack:Ataques ⚔]] não causam dano, apenas podem deixar o alvo [[stunned:Atordoado ☆]]. Jogadores tem essa condição enquanto não empunharem armas."
+      },
+      {
+        "id": "stunned",
+        "type": "guideText",
+        "title": "Atordoado",
+        "icon": "☆",
+        "text": "Você tem [[acc:CA -1]] nas rolagens. [[attack:Ataques ⚔]] e [[defend:Defesas ⛨]] contra você tem CA +1. Essa condição é encerrada ao final do seu próximo turno. Essa condição é cumulativa e caso seja acumulada 3 vezes, você recebe a condição [[unconscious:Inconsciente 💤]] por d6 horas."
+      },
+      {
+        "id": "paralyzed",
+        "type": "guideText",
+        "title": "Paralisado",
+        "icon":"⏸",
+        "text": "Você está completamente imóvel e não tem [[actions:Ações]] ou [[reaction:Reações]]."
+      },
+      {
+        "id": "surprised",
+        "type": "guideText",
+        "title": "Surpreso",
+        "icon": "?!",
+        "text": "A criatura não tem [[reaction:Reações]]."
+      },
+      {
+        "id": "ofuscated",
+        "type": "guideText",
+        "title": "Ofuscado",
+        "icon": "✴",
+        "text": "Outras criaturas que não estão [[close:Próximas]] ficam [[hidden:Ocultas]] para você."
+      },
+      {
+        "id": "close",
+        "type": "guideText",
+        "title": "Pròximo",
+        "icon": "⟷",
+        "text": "Você está próximo de uma criatura quando ambos ocupam a mesma Linha ou Linhas adjascentes."
+      },
+      {
+        "id": "blind",
+        "type": "guideText",
+        "title": "Cego",
+        "icon": "🕶",
+        "text": "Outras criaturas ficam [[hidden:Ocultas]] para você."
+      },
+      {
+        "id": "hidden",
+        "type": "guideText",
+        "title": "Oculto",
+        "icon": "🗡",
+        "text": "Você não pode ser alvejado e sua posição no campo é desconhecida para [[enemy:Inimigos]]. Ao fazer uma Ação ou Reação, seus [[enemy:Inimigos]] ficam Surpresos. Ser atingido ou interagir com outra criatura interrompe essa condição."
+      },
+      {
+        "id": "invisible",
+        "type": "guideText",
+        "title": "Invisível",
+        "icon":"⬚",
+        "text": "Você pode ficar [[hidden:Oculto]] ao final de seu turno."
+      },
+      {
+        "id": "incorporeal",
+        "type": "guideText",
+        "title": "Incorpóreo",
+        "icon":"👻",
+        "text": "Você só pode ser afetado por efeitos Mágicos."
+      },
+      {
+        "id": "transformed",
+        "type": "guideText",
+        "title": "Transformado",
+        "icon": "🐑",
+        "text": "Você foi transformada em um animal inofensivo e não tem acesso às suas habilidades."
+      },
+      {
+        "id": "frightened",
+        "type": "guideText",
+        "title": "Amedrontado",
+        "icon": "🐔",
+        "text": "Você não pode se aproximar voluntariamente de quem o amedrontou e tem CA -1 enquanto estiver na presença da fonte de seu medo."
+      },
+      {
+        "id": "confused",
+        "type": "guideText",
+        "title": "Confuso",
+        "icon": "?",
+        "text": "Você não consegue distinguir aliados ou Inimigos. Seus Alvos são escolhidos aleatoriamente."
+      },
+      {
+        "id": "captivated",
+        "type": "guideText",
+        "title": "Cativado",
+        "icon": "❤",
+        "color": "pink",
+        "text": "Você acredita ser aliada de quem o cativou."
+      },
+      {
+        "id": "controlled",
+        "type": "guideText",
+        "title": "Controlado",
+        "icon":"🕹️",
+        "text": "Você deve agir seguindo as ordens de quem a controla."
+      },
+      {
+        "id": "pacified",
+        "type": "guideText",
+        "title": "Pacificado",
+        "icon": "☮",
+        "color": "blue",
+        "text": "Você é incapaz de fazer [[attack:Ataques ⚔]] e enxerga todos ao seu redor como aliados."
+      },
+      {
+        "id": "sealed",
+        "type": "guideText",
+        "title": "Selado",
+        "icon": "🔒",
+        "text": "Você não pode usar [[magic:Magia]] ou fazer [[magicAttack:Ataques Mágicos]]."
+      },
+      {
+        "id": "karma",
+        "type": "guideText",
+        "title": "Karma Acumulado",
+        "icon": "☸",
+        "color": "magenta",
+        "text": "Você escapou da morte. Um ponto de Karma é acumulado cada vez que você volta dos mortos e dificulta seu próximo retorno."
+      },
+      {
+        "id": "hungry",
+        "type": "guideText",
+        "title": "Faminto",
+        "icon": "🍽",
+        "text": "Você não come a muito tempo. Uma vez por dia, Role [[resistance:Resistência]] contra o número de dias desde que você adquiriu essa condição. Caso falhe, todos os seus testes tem CA -1 até a próxima refeição."
+      },
+      {
+        "id": "withering",
+        "type": "guideText",
+        "title": "Definhando",
+        "icon": "💀",
+        "text": "Você está morrendo lentamente, ficando Inconsciente 💤 e morrerá em 4d6 horas."
+      },
+      {
+        "id": "flying",
+        "type": "guideText",
+        "title": "Voando",
+        "icon": "🕊",
+        "text": "Enquanto voa, você só pode [[target:Alvejar]] e ser alvejado com [[magicAttack:Ataques Mágicos]] ou [[attack:Ataques ⚔]] de [[reach:Alcance ⌾]] 3. Você pode pousar e encerrar essa condição a qualquer momento no seu turno."
+      }
+    ]
+  },
+  {
+    "id": "terminology",
+    "type": "section",
+    "title": "Terminologia",
+    "list": [
+      {
+        "id": "d6",
+        "type": "guideText",
+        "title": "d6",
+        "text": "Dado de 6 lados."
+      },
+      {
+        "id": "life",
+        "type": "guideText",
+        "title": "Vida",
+        "icon": "❤",
+        "color": "red",
+        "text": "Toda criatura tem apenas uma. Ao receber dano, esta vida é perdida e a criatura fica à [[nearDeath:Beira da Morte]]."
+      },
+      {
+        "id": "extraLife",
+        "type": "guideText",
+        "title": "Vida Extra",
+        "icon": "❤",
+        "color": "darkcyan",
+        "text": "Algumas Habilidades concedem Vida Extra. Ao receber dano, as Vidas Extras são perdidas primeiro, antes da [[life:Vida ❤]]."
+      },
+      {
+        "id": "magic",
+        "type": "guideText",
+        "title": "Magia",
+        "color": "blue",
+        "text": "[[magicAttack:Ataques Mágicos]] e outras Habilidades que conjuram efeitos que desafiam as leis naturais."
+      },
+      {
+        "id": "creature",
+        "type": "guideText",
+        "title": "Criatura",
+        "text": "Seres no mundo do jogo, como Jogadores e Inimigos."
+      },
+      {
+        "id": "player",
+        "type": "guideText",
+        "title": "Jogador",
+        "text": "Personagem que representa uma pessoa que está jogando."
+      },
+      {
+        "id": "ally",
+        "type": "guideText",
+        "title": "Aliado",
+        "text": "Criaturas amigáveis que voluntariamente fazem parte do mesmo grupo são consideradas aliadas."
+      },
+      {
+        "id": "enemy",
+        "type": "guideText",
+        "title": "Inimigo",
+        "text": "Qualquer criatura hostil aos jogadores e capaz de matá-los."
+      },
+      {
+        "id": "trap",
+        "type": "guideText",
+        "title": "Armadilha",
+        "text": "Obstáculos para atrapalhar o progresso dos jogadores, impôr desvantagens e até ferí-los diretamente. \n ex: Uma matilha de lobos comuns, Um ninho de vespas, uma estátua encantada para cuspir fogo."
+      },
+      {
+        "id": "lackey",
+        "type": "guideText",
+        "title": "Lacaio",
+        "text": " É o tipo de Inimigo mais comum. Geralmente são mais fracos e encontrados em maior número que os jogadores. Por padrão, são Inimigos que possuem apenas uma habilidade. \n ex: Goblins, Aprendiz de Feiticeiro, Kobolds, Eis que leto."
+      },
+      {
+        "id": "rival",
+        "type": "guideText",
+        "title": "Rival",
+        "text": "Um Inimigo com poder para desafiar um Jogador. Podem ser encontrados em grupos ou liderando Capangas. Possuem duas Habilidades. \n ex: Orc, Necromante, Leão, Espectro."
+      },
+      {
+        "id": "boss",
+        "type": "guideText",
+        "title": "Chefe",
+        "text": "Inimigos mais poderosos e raramente encontrados em grupo. Possuem três habilidades. Chefes geralmente são o desafio final de um Covil. \n ex: Golem, Troll, Arquimago, Banshee."
+      },
+      {
+        "id": "colossus",
+        "type": "guideText",
+        "title": "Colosso",
+        "text": "Inimigos épicos, cuja influência se estende além do covil que habitam. Colossos são Inimigos únicos compostos por múltiplas partes com habilidades independentes. \n ex: Uma Congregação de Bruxas, Dragões (Cabeça, Corpo, Asas e Cauda), Observadores (Corpo + vários Olhos Extras), Kaijus (Cabeça, Braços e Pernas)."
+      },
+      {
+        "id": "front",
+        "type": "guideText",
+        "title": "Linha de Frente",
+        "text": "A área do campo em contato direto com o campo oposto. Criaturas posicionadas aqui ficam Próximas de criaturas posicionadas na Linha de Frente do Campo oposto."
+      },
+      {
+        "id": "back",
+        "type": "guideText",
+        "title": "Linha de Fundo",
+        "text": "A área do campo mais distante do campo oposto. Criaturas posicionadas aqui não podem fazer [[attack:Ataques]] contra alvos no campo oposto, exceto quando uma habilidade aumenta seu [[reach:Alcance ⌾]]."
+      }
+    ]
+  },
+  {
+    "id": "tags",
+    "type": "section",
+    "title": "Tags de Habilidades",
+    "list": [
+      {
+        "id": "d6",
+        "type": "guideText",
+        "title": "d6",
+        "text": "Dado de 6 lados."
+      },
+      {
+        "id": "life",
+        "type": "guideText",
+        "title": "Vida",
+        "icon": "❤",
+        "color": "red",
+        "text": "Toda criatura tem apenas uma. Ao receber dano, esta vida é perdida e a criatura fica à [[nearDeath:Beira da Morte]]."
+      },
+      {
+        "id": "extraLife",
+        "type": "guideText",
+        "title": "Vida Extra",
+        "icon": "❤",
+        "color": "darkcyan",
+        "text": "Algumas Habilidades concedem Vida Extra. Ao receber dano, as Vidas Extras são perdidas primeiro, antes da [[life:Vida ❤]]."
+      },
+      {
+        "id": "magic",
+        "type": "guideText",
+        "title": "Magia",
+        "color": "blue",
+        "text": "[[magicAttack:Ataques Mágicos]] e outras Habilidades que conjuram efeitos que desafiam as leis naturais."
+      },
+      {
+        "id": "creature",
+        "type": "guideText",
+        "title": "Criatura",
+        "text": "Seres no mundo do jogo, como Jogadores e Inimigos."
+      },
+      {
+        "id": "player",
+        "type": "guideText",
+        "title": "Jogador",
+        "text": "Personagem que representa uma pessoa que está jogando."
+      },
+      {
+        "id": "ally",
+        "type": "guideText",
+        "title": "Aliado",
+        "text": "Criaturas amigáveis que voluntariamente fazem parte do mesmo grupo são consideradas aliadas."
+      },
+      {
+        "id": "enemy",
+        "type": "guideText",
+        "title": "Inimigo",
+        "text": "Qualquer criatura hostil aos jogadores e capaz de matá-los."
+      },
+      {
+        "id": "trap",
+        "type": "guideText",
+        "title": "Armadilha",
+        "text": "Obstáculos para atrapalhar o progresso dos jogadores, impôr desvantagens e até ferí-los diretamente. \n ex: Uma matilha de lobos comuns, Um ninho de vespas, uma estátua encantada para cuspir fogo."
+      },
+      {
+        "id": "lackey",
+        "type": "guideText",
+        "title": "Lacaio",
+        "text": " É o tipo de Inimigo mais comum. Geralmente são mais fracos e encontrados em maior número que os jogadores. Por padrão, são Inimigos que possuem apenas uma habilidade. \n ex: Goblins, Aprendiz de Feiticeiro, Kobolds, Eis que leto."
+      },
+      {
+        "id": "rival",
+        "type": "guideText",
+        "title": "Rival",
+        "text": "Um Inimigo com poder para desafiar um Jogador. Podem ser encontrados em grupos ou liderando Capangas. Possuem duas Habilidades. \n ex: Orc, Necromante, Leão, Espectro."
+      },
+      {
+        "id": "boss",
+        "type": "guideText",
+        "title": "Chefe",
+        "text": "Inimigos mais poderosos e raramente encontrados em grupo. Possuem três habilidades. Chefes geralmente são o desafio final de um Covil. \n ex: Golem, Troll, Arquimago, Banshee."
+      },
+      {
+        "id": "colossus",
+        "type": "guideText",
+        "title": "Colosso",
+        "text": "Inimigos épicos, cuja influência se estende além do covil que habitam. Colossos são Inimigos únicos compostos por múltiplas partes com habilidades independentes. \n ex: Uma Congregação de Bruxas, Dragões (Cabeça, Corpo, Asas e Cauda), Observadores (Corpo + vários Olhos Extras), Kaijus (Cabeça, Braços e Pernas)."
+      },
+      {
+        "id": "front",
+        "type": "guideText",
+        "title": "Linha de Frente",
+        "text": "A área do campo em contato direto com o campo oposto. Criaturas posicionadas aqui ficam Próximas de criaturas posicionadas na Linha de Frente do Campo oposto."
+      },
+      {
+        "id": "back",
+        "type": "guideText",
+        "title": "Linha de Fundo",
+        "text": "A área do campo mais distante do campo oposto. Criaturas posicionadas aqui não podem fazer [[attack:Ataques]] contra alvos no campo oposto, exceto quando uma habilidade aumenta seu [[reach:Alcance ⌾]]."
+      }
+    ]
   }
     ]
-

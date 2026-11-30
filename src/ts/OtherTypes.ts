@@ -1,10 +1,4 @@
 import { z, ZodType } from "zod";
-const skillSchema = z.object({
-  skillName: z.string().optional,
-  skillEffect: z.string(),
-});
-
-type SkillSchema = z.infer<typeof skillSchema>;
 
 const referenceSchema = z.object({
   type: z.string("ref"),
@@ -151,7 +145,6 @@ export class Item {
   ) {}
 }
 
-/** Tabela para rolagens */
 export interface Skill {
   name?: string;
   effect: string[];

@@ -156,30 +156,50 @@ button {
 #guide-box {
   background: white;
   padding: 20px;
+  white-space: pre-line;
   border-radius: 8px;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 }
+
 #guide-box h2 {
-  margin-top: 0;
   color: #333;
+  border-bottom: 2px solid var(--bg1);
+  text-align: center;
+  
+}
+
+.topic {
+  text-align: justify;      /* left | center | right | justify */
+  line-height: 1.4;      /* altura da linha; 1.4 a 1.6 é confortável */
+  /*letter-spacing: 0.01em; /* espaço entre letras */
+  /*word-spacing: 0.05em;   /* espaço entre palavras */
+  /*padding: 8px 12px;      /* espaço interno (vertical horizontal) */
+  white-space: pre-line;      /* respeita \n e junta espaços repetidos */
+  overflow-wrap: break-word;  /* quebra palavras longas que estouram a caixa */
+  hyphens: auto;              /* hifeniza (exige lang="pt-BR" no <html>) */
+  /*text-wrap: balance;         /* equilibra o tamanho das linhas (bom para títulos curtos) */
 }
 
 .tooltip {
+  --tip-clr: #222;
   position: relative;
   text-decoration: underline dotted;
   text-underline-offset: 3px;
   cursor: help;
+  font-weight: 500;
+  color: var(--tip-clr);
 }
 
 .tooltip::after {
   content: attr(data-tip);
   position: absolute;
+  white-space: pre-line;
   bottom: 125%;
   left: 50%;
   transform: translateX(-50%);
   width: max-content;
-  max-width: 220px;
-  padding: 6px 10px;
+  max-width: 240px;
+  padding: 8px 12px;
   border-radius: 6px;
   background: #222;
   color: #fff;
@@ -190,6 +210,8 @@ button {
   pointer-events: none;
   transition: opacity 0.15s;
   z-index: 10;
+  overflow-wrap: break-word;
+  text-align: justify;
 }
 
 .tooltip:hover::after,

@@ -9,7 +9,7 @@
         "desc": "Escudo",
         "value": 25,
         "skillName": "Bloquear",
-        "skillEffect": "Quando empunhado em uma das mãos, permite negar uma ocorrência de dano antes de ser danificado."
+        "skillEffect": ["Quando Quando empunhado em uma das mãos, você tem um Dado Extra 🎲 nas suas rolagens de Defesa ⛨"]
       },
       {
         "item": "bigShield",
