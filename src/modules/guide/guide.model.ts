@@ -106,21 +106,9 @@ export const GuideContent = {
     return this.sections;
   },
 
-  /**
-   * Monta lista de palavras chave que sinalizam criação de dicas flutuantes
-   */
-  setupKeywords(): Keywords {
-    const infos = this.sections.flatMap((section) => section.list);
-    const keywords = Object.fromEntries(
-      infos.map((info) => [info.id, this.getKeyword(info)]),
-    );
-
-    return keywords;
-  },
-
   getKeyword(info: Info): Keyword {
     const title = [this.getTitle(info)].join(" ");
-    const desc = this.getFullDescription(info);
+    const desc = this.getTooltipText(info);
     const color = this.getColor(info);
     return { text: [title, desc].join("\n\n"), color: color };
   },
@@ -142,14 +130,18 @@ export const GuideContent = {
         return info.text;
       case "skill":
         const desc = "\u25AA " + info.skillEffects.join("\n\n \u25AA ");
-        return info.flavor ? info.flavor + desc : desc;
+        return info.flavor ? "*" + info.flavor + "*\n\n" + desc : desc;
       case "species":
         return (
+          "*" +
           info.flavor +
+          "*" +
           "\n\n" +
           info.text +
           "\n\n" +
+          "**" +
           info.skillName +
+          "**" +
           ":\n" +
           "\u25AA " +
           info.skillEffects.join("\n\n \u25AA ")

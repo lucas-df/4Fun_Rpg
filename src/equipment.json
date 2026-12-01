@@ -1,18 +1,20 @@
 [
   {
-    "listId": "shields",
-    "type": "equipment",
+    "id": "shields",
+    "type": "itemList",
     "desc": "Escudos",
     "list": [
       {
-        "item": "shield",
+        "id": "shield",
         "desc": "Escudo",
         "value": 25,
         "skillName": "Bloquear",
-        "skillEffect": ["Quando Quando empunhado em uma das mãos, você tem um Dado Extra 🎲 nas suas rolagens de Defesa ⛨"]
+        "skillEffect": [
+          "Quando Quando empunhado em uma das mãos, você tem um Dado Extra 🎲 nas suas rolagens de Defesa ⛨"
+        ]
       },
       {
-        "item": "bigShield",
+        "id": "bigShield",
         "desc": "Escudo Grande",
         "value": 100,
         "skillName": "Cobertura",
@@ -25,12 +27,12 @@
     ]
   },
   {
-    "listId": "magicEquipment",
+    "id": "magicEquipment",
     "type": "magic",
     "desc": "Equipamento Mágico",
     "list": [
       {
-        "item": "catalizer",
+        "id": "catalizer",
         "desc": "Catalizador Mágico",
         "value": 100,
         "tag": ["Recurso", "2M"],
@@ -38,7 +40,7 @@
         "effect": "Um cristal mágico vinculado ao catalisador pode ser usado uma vez adicional antes de ser consumido. Combinar um novo cristal com o catalisador requer uma Ação e destrói o cristal anterior. É frágil demais para ser usado como arma."
       },
       {
-        "item": "sanityEmblem",
+        "id": "sanityEmblem",
         "desc": "Emblema da Sanidade",
         "value": 200,
         "tag": "Recurso",
@@ -53,21 +55,24 @@
     "desc": "Armaduras",
     "list": [
       {
-        "item": "lightArmor",
+        "id": "lightArmor",
         "desc": "Armadura Leve",
         "value": 75,
         "skillName": "Proteger",
         "skillEffect": "Quando vestida, permite negar uma ocorrência de dano antes de ser danificada."
       },
       {
-        "item": "mediumArmor",
+        "id": "mediumArmor",
         "desc": "Armadura Média",
         "value": 150,
         "skillName": "Proteger 2",
-        "skillEffect": [ "Requer Treinamento Marcial(id)", "Quando vestida, permite negar duas ocorrências de dano antes de ser danificada."]
+        "skillEffect": [
+          "Requer Treinamento Marcial(id)",
+          "Quando vestida, permite negar duas ocorrências de dano antes de ser danificada."
+        ]
       },
       {
-        "item": "heavyArmor",
+        "id": "heavyArmor",
         "desc": "Armadura Pesada",
         "value": 500,
         "skillName": "Proteger 3",

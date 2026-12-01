@@ -161,7 +161,7 @@
         "id": "criticalHit",
         "type": "guideText",
         "title": "Acerto Crítico",
-        "icon": "❕",
+        "icon": "!",
         "text": "Um resultado 6 obtido no dado que sempre representa um [[hit:Acerto ✔]]. Algumas Habilidades causam efeitos especiais para estes resultados."
       },
       {
@@ -298,8 +298,9 @@
         "skillName": "Ataque",
         "icon": "⚔",
         "color": "green",
+        "flavor": "A [[action:Ação]] básica de combate.",
         "skillEffects": [
-          "[ [[actionTag:Ação]] ] - A [[action:Ação]] básica de combate. Você pode usar a Ação para atacar uma criatura dentro do seu [[reach:Alcance ⌾]], e acerta se ele não puder se [[defend:Defender ⛨]]. Ao atacar um alvo que tenta se defender, você rola [[agility:Agilidade]] contra a [[defendse:Defesa]] do alvo. Com sucesso, ele é atingido e recebe dano."
+          "[ [[actionTag:Ação]] ] -  Você pode usar a Ação para atacar uma criatura dentro do seu [[reach:Alcance ⌾]], e acerta se ele não puder se [[defend:Defender ⛨]]. Ao atacar um alvo que tenta se defender, você rola [[agility:Agilidade]] contra a [[defendse:Defesa]] do alvo. Com sucesso, ele é atingido e recebe dano."
         ]
       },
       {
@@ -316,7 +317,7 @@
         "color": "tomato",
         "flavor": "A [[reaction:Reação]] básica de combate.",
         "skillEffects": [
-          "[ [[reactionTag:Reação]] ] - Quando você é alvo de um um [[attack:Ataque ⚔]] Inimigo, você pode usar sua Reação para tentar se defender. Você rola [[resistance:Resistência]] contra o ataque. Com sucesso, ele erra e não causa dano."
+          "[ [[reactionTag:Reação]] ] - Quando você é alvo de um um [[attack:Ataque ⚔]] Inimigo, você pode usar sua Reação para tentar se defender. Você rola [[resistance:Resistência]] contra o ataque. Com sucesso, o ataque erra e não causa dano."
         ]
       },
       {
@@ -677,7 +678,7 @@
         "type": "guideText",
         "title": "Assassino",
         "color": "darkgreen",
-        "text": "Dano. Mobilidade. Ações.\n Atributo base: [[agility:Agilidade]]",
+        "text": "*Dano. Mobilidade. Ações.*\n Atributo base: [[agility:Agilidade]]",
         "img": "placeholders/Thief.gif"
       },
       {
@@ -686,7 +687,7 @@
         "title": "Habilidade Básica",
         "skillName": "Habilidade Básica: Eficiência Letal",
         "skillEffects": [
-          "[ [[plusTag:+]] ] - Quando você faz um [[attack:Ataque ⚔]], você rola um [[extraDice:Dado Extra 🎲]] para cada [[criticalHit:Acerto Crítico ❕]].",
+          "[ [[plusTag:+]] ] - Quando você faz um [[attack:Ataque ⚔]], você rola um [[extraDice:Dado Extra 🎲]] para cada [[criticalHit:Acerto Crítico !]].",
           "Quando o número de [[hit:Acertos ✔]] do seu [[attack:Ataque ⚔]] supera a [[defend:Defesa ⛨]] do oponente, você pode usar o número de [[hit:Acertos ✔]] restantes para atacar novamente com essa mesma Ação."
         ]
       },
@@ -708,7 +709,7 @@
         "type": "guideText",
         "title": "Baluarte",
         "color": "tomato",
-        "text": "Sobrevivência. Controle. Reações.\n Atributo base: Resistência",
+        "text": "*Sobrevivência. Controle. Reações.* \n Atributo base: [[resistance:Resistência]]",
         "img": "placeholders/Fighter.gif"
       },
       {
@@ -717,7 +718,7 @@
         "skillName": "Habilidade Básica: Guarda-Costas",
         "color": "tomato",
         "skillEffects": [
-          "[ [[plusTag:+]] ] - Quando você faz uma [[defend:Defesa ⛨]], você rola um [[extraDice:Dado Extra 🎲]] para cada [[criticalHit:Acerto Crítico ❕]].",
+          "[ [[plusTag:+]] ] - Quando você faz uma [[defend:Defesa ⛨]], você rola um [[extraDice:Dado Extra 🎲]] para cada [[criticalHit:Acerto Crítico !]].",
           "Quando você tem sucesso em um teste de [[defend:Defesa ⛨]], você recupera a sua [[reaction:Reação]]. Seu número máximo de [[defend:Defesas ⛨]] por rodada é igual a sua [[resistance:Resistência]].",
           "[ [[reactionTag:Reação]] ] - Quando um aliado adjacente é alvejado por um [[attack:Ataque ⚔]] ou faz uma reação de [[defend:Defesa ⛨]], você pode se interpor ao ataque, se tornando o novo alvo. Faça uma reação de [[defend:Defesa ⛨]] no lugar do aliado ou, se ele já fez uma rolagem, adicione o número de [[hit:Acertos ✔]] dele à sua rolagem. Com sucesso, ambos evitam o dano. Caso contrário, você é acertado no lugar do aliado."
         ]
@@ -740,7 +741,7 @@
         "type": "guideText",
         "title": "Conjurador",
         "color": "blue",
-        "text": "Ataques Mágicos. Efeitos de Área. Ações. \n Atributo base: Astúcia",
+        "text": "*Ataques Mágicos. Efeitos de Área. Ações.* \n Atributo base: [[wit:Astúcia]]",
         "img": "placeholders/BlackMage.gif"
       },
       {
@@ -750,7 +751,7 @@
         "skillEffects": [
           "Ao receber essa Habilidade, você recebe a Habilidade [[magicAttack:Ataque Mágico ⛤]] e um [[arcane:Arcano]] à sua escolha.",
           "Você tem a opção de adquirir Arcanos em vez de Habilidade.",
-          "[ [[plusTag:+]] ] - Quando você faz um [[magicAttack:Ataque Mágico ⛤]], para cada [[criticalHit:Acerto Crítico ❕]] obtido você multiplica o número total de [[hit:Acertos ✔]] por 2.",
+          "[ [[plusTag:+]] ] - Quando você faz um [[magicAttack:Ataque Mágico ⛤]], para cada [[criticalHit:Acerto Crítico !]] obtido você multiplica o número total de [[hit:Acertos ✔]] por 2.",
           "[ [[fabricateTag:Fabricação]] ] - Você pode fabricar Cristais Mágicos convertendo Tesouro equivalente ao dobro de seu custo."
         ]
       },
@@ -785,7 +786,7 @@
         "type": "guideText",
         "title": "Devoto",
         "color": "magenta",
-        "text": "Assistência. Proteção Mágica. Reações \n Atributo base: [[spirit:Espírito]]",
+        "text": "*Assistência. Proteção Mágica. Reações.* \n Atributo base: [[spirit:Espírito]]",
         "img": "placeholders/WhiteMage.gif"
       },
       {
@@ -795,7 +796,7 @@
         "skillEffects": [
           "Sempre que você ou um aliado que você pode ver usa uma [[action:Ação]] ou [[reaction:Reação]], você pode conceder um [[extraDice:Dado Extra]] àquela criatura até o seu próximo turno. Você pode conceder um número máximo de dados por rodada igual ao seu [[spirit:Espírito]]. ",
           "Gastando um [[extraDice:Dado Extra]] concedido por você, você e seus aliados podem fazer uma [[defend:Defesa ⛨]] sem gastar uma Reação. ",
-          "[ [[reactionTag:Reação]] ] -  Quando você ou um aliado que você pode ver falha em um [[attack:Ataque ⚔]], [[defend:Defesa ⛨]], ou qualquer teste contra um efeito durante o combate, você pode intervir no resultado com seus poderes divinos. Você rola [[spirit:Espírito]] e soma seu número de [[hit:Acertos ✔]] aos já obtidos no teste. Para cada [[criticalHit:Acerto Critico ❕]], você também concede ao alvo um [[extraDice:Dado Extra 🎲]]."
+          "[ [[reactionTag:Reação]] ] -  Quando você ou um aliado que você pode ver falha em um [[attack:Ataque ⚔]], [[defend:Defesa ⛨]], ou qualquer teste contra um efeito durante o combate, você pode intervir no resultado com seus poderes divinos. Você rola [[spirit:Espírito]] e soma seu número de [[hit:Acertos ✔]] aos já obtidos no teste. Para cada [[criticalHit:Acerto Critico !]], você também concede ao alvo um [[extraDice:Dado Extra 🎲]]."
         ]
       },
       {
@@ -823,7 +824,7 @@
         "type": "guideText",
         "title": "Isolado",
         "icon": "⛝",
-        "text": "Você não pode se [[move:Mover ↪]] e foi separado do resto do campo, ficando [[hidden:Oculto]] e não pode [[target:Alvejar]], [[affect:Afetar]], nem ser alvejada ou afetada por outras criaturas."
+        "text": "Você não pode se [[move:Mover ↪]] e foi separado do resto do campo, ficando [[hidden:Oculto]] e não pode [[target:Alvejar]], [[affect:Afetar]], nem ser alvejado ou afetado por outras criaturas."
       },
       {
         "id": "bleeding",

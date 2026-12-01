@@ -1,5 +1,6 @@
 import { ViewModule as view } from "../view.js";
 import { GuideContent } from "./guide.model.js";
+import { Compendium } from "../compendium/compendium.js";
 import type { Keywords, Section } from "./guide.model.js";
 
 const defaultContent = {
@@ -25,11 +26,10 @@ export const GuideModule = {
   async init(): Promise<void> {
     // Fluxo: 1) carrega o partial em #content  2) preenche os campos data-field
     const target = await view.renderPartialPage(this.partial);
-    const load = await GuideContent.init();
-    if (load) {
-      this.content = load;
-      this.keywords = GuideContent.setupKeywords();
-    }
+    this.content = GuideContent.sections.length
+      ? GuideContent.sections
+      : this.content;
+    this.keywords = Compendium.keywords;
     const tabs = document.getElementById("tabs");
     if (tabs) {
       this.content.forEach((section, index) => {

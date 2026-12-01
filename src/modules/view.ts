@@ -190,19 +190,22 @@ export const ViewModule = {
    *  6,7: {cor|texto}   → texto colorido
    */
   toPlain(raw: string): string {
-    return raw.replace(
-      this.TOKEN,
-      (
-        _m: string,
-        _id?: string,
-        tip?: string,
-        b?: string,
-        i?: string,
-        s?: string,
-        _color?: string,
-        c?: string,
-      ) => (tip ?? b ?? i ?? s ?? c ?? "").trim(),
-    );
+    return raw
+      .replace(
+        this.TOKEN,
+        (
+          _m: string,
+          _id?: string,
+          tip?: string,
+          b?: string,
+          i?: string,
+          s?: string,
+          _color?: string,
+          c?: string,
+        ) => (tip ?? b ?? i ?? s ?? c ?? "").trim(),
+      )
+      .replace(/\s*\([^)]*\)/g, "") // remove "( ... )" e o espaço antes
+      .replace(/[ \t]{2,}/g, " "); // evita espaços duplos sobrando
   },
 
   parseText(text: string, keywords: Keywords = {}): DocumentFragment {
