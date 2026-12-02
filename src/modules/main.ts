@@ -2,11 +2,23 @@
 // Por ora só inicializa a página inicial, o módulo Guide.
 import { ViewModule } from "./view.js";
 import { GuideModule } from "./guide/guide.js";
+import { ShopModule } from "./itemShop/itemShop.js";
 import { Compendium } from "./compendium/compendium.js";
 
+async function loadPage(page: string) {
+  switch (page) {
+    case "guide":
+      await GuideModule.init();
+      break;
+    case "shop":
+      await ShopModule.init();
+      break;
+  }
+}
+
 async function start() {
-  ViewModule.init();
-  await Compendium.init(); // dados e keywords prontos antes dos módulos
-  await GuideModule.init();
+  ViewModule.init(loadPage);
+  await Compendium.init();
+  await loadPage(ViewModule.currentPage);
 }
 start();

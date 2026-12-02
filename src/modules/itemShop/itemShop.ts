@@ -1,7 +1,6 @@
 import { ViewModule as view } from "../view.js";
-import { GuideContent } from "../guide/guide.model.js";
 import { Compendium } from "../compendium/compendium.js";
-import type { Keywords, Section } from "../guide/guide.model.js";
+import type { Keywords, Section } from "../compendium/compendium.js";
 
 const defaultContent = {
   id: "default",
@@ -17,8 +16,8 @@ const defaultContent = {
   ],
 };
 
-export const GuideModule = {
-  partial: `${import.meta.env.BASE_URL}guide.html`,
+export const ShopModule = {
+  partial: `${import.meta.env.BASE_URL}shop.html`,
   content: [defaultContent] as Section[],
   selected: defaultContent as Section,
   keywords: {} as Keywords,
@@ -26,8 +25,8 @@ export const GuideModule = {
   async init(): Promise<void> {
     // Fluxo: 1) carrega o partial em #content  2) preenche os campos data-field
     const target = await view.renderPartialPage(this.partial);
-    this.content = GuideContent.sections.length
-      ? GuideContent.sections
+    this.content = Compendium.shopSections.length
+      ? Compendium.shopSections
       : this.content;
     this.keywords = Compendium.keywords;
     const tabs = document.getElementById("tabs");
@@ -88,9 +87,9 @@ export const GuideModule = {
       toc,
       this.selected.list.map((info) => ({
         id: info.id,
-        title: GuideContent.getTitle(info),
+        title: Compendium.getTitle(info),
         body: view.parseText(
-          GuideContent.getFullDescription(info),
+          Compendium.getFullDescription(info),
           this.keywords,
         ),
         ...(info.type === "guideText" && info.img

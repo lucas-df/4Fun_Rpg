@@ -1,5 +1,5 @@
 //Contém as funções para manipulação de DOM e elementos HTML
-import type { Keywords, Section } from "./guide/guide.model.js";
+import type { Keywords, Section } from "./compendium/compendium.js";
 
 /**
  * Injeta um fragmento HTML (partial) em um elemento da página.
@@ -26,14 +26,14 @@ export const ViewModule = {
   TOKEN:
     /\[\[\s*"?([^"\]|]+?)"?\s*:\s*"?([^\]]+?)"?\s*\]\]|\*\*(.+?)\*\*|\*(.+?)\*/gs,
 
-  init() {
-    this.sidebarControl();
+  init(onChange: (page: string) => void) {
+    this.sidebarControl(onChange);
   },
 
   /**
    * Gera eventos de controle de Visualização da Barra lateral
    */
-  sidebarControl() {
+  sidebarControl(onChange: (page: string) => void) {
     this.sidebarToggle.addEventListener("click", (): void => {
       this.sidebar.classList.toggle("closed");
     });
@@ -44,6 +44,10 @@ export const ViewModule = {
       btn.addEventListener("click", () => {
         this.activateBtn(this.sidebar, btn);
       });
+    });
+
+    pageBtns.forEach((btn) => {
+      btn.addEventListener("click", () => this.setPage(btn, onChange));
     });
   },
   /**
@@ -56,7 +60,17 @@ export const ViewModule = {
     btnList.forEach((btn) => btn.classList.remove("active"));
     active.classList.add("active");
   },
-
+  /**
+   * Muda a página ativa a partir do botão .page-btn clicado.
+   * Atualiza currentPage, marca o botão como ativo e chama onChange com o data-page.
+   */
+  setPage(btn: HTMLButtonElement, onChange: (page: string) => void) {
+    const page = btn.dataset.page;
+    if (!page || page === this.currentPage) return;
+    this.currentPage = page;
+    this.activateBtn(this.sidebar, btn);
+    onChange(page);
+  },
   async renderPartialPage(partialPath: string): Promise<HTMLElement> {
     const target = document.getElementById("content");
     if (!target) throw new Error(`Elemento não encontrado`);
