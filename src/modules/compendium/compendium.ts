@@ -160,7 +160,7 @@ export const Compendium = {
       case "item": {
         const desc = bullets(info.skillEffects);
         return info.skillName
-          ? `${this.getValue(info)} \n\n ${info.flavor ? "*" + info.flavor + "* \n" : ""} ${info.skillName ? info.skillName + ":\n" : ""} ${desc}`
+          ? `${this.getValue(info)} \n\n ${info.flavor ? "*" + info.flavor + "* \n" : ""} ${info.skillName ? "**" + info.skillName + ":**\n" : ""} ${desc}`
           : `${this.getValue(info)} \n\n ${info.flavor ? "*" + info.flavor + "* \n" : ""} ${desc}`;
       }
     }

@@ -13,6 +13,8 @@
   --text-inverse: #e5e9f0;
   --border: #ddd;
   --border-soft: #eee;
+  --primary-soft: #e3e7f0; /* botões secundários (ex.: adicionar ao carrinho) */
+  --primary-soft-hover: #cfd6e6;
 
   /* Tipografia */
   --font: system-ui, sans-serif;
@@ -353,6 +355,104 @@ main section {
   visibility: visible;
 }
 
+.topic h2.has-add {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.add-btn {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border-radius: var(--radius);
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-size: 1.1rem;
+  line-height: 1;
+}
+
+.add-btn:hover {
+  background: var(--primary-soft-hover);
+}
+
+/* Coluna lateral direita: carrinho + TOC */
+.side {
+  grid-column: 1 / -1; /* fallback: abaixo do conteúdo em telas estreitas */
+  position: sticky;
+  top: 20px;
+  max-height: calc(100vh - 40px);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.side #toc {
+  position: static;
+  max-height: none;
+  overflow: visible;
+}
+
+#cart {
+  padding: 12px;
+  background: var(--surface);
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  font-size: var(--fs-sm);
+}
+
+#cart[hidden] {
+  display: none;
+}
+
+#cart h3 {
+  margin: 0 0 8px;
+  font-size: var(--fs-md);
+  color: var(--primary);
+}
+#cart table {
+  width: 100%;
+  border-collapse: collapse;
+}
+#cart td {
+  padding: 4px 0;
+}
+#cart td:first-child {
+  width: 2.5em;
+}
+#cart td:nth-child(3) {
+  text-align: right;
+  white-space: nowrap;
+}
+#cart td:last-child {
+  width: 1.5em;
+  text-align: right;
+}
+#cart td button {
+  background: none;
+  color: var(--text);
+  opacity: 0.5;
+}
+#cart td button:hover {
+  opacity: 1;
+}
+.cart-total {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+}
+
+#cart .tooltip::after {
+  bottom: auto;
+  top: 125%;
+}
+
 /* ========== 9. Responsivo e acessibilidade ========== */
 @media (min-width: 1300px) {
   .content {
@@ -452,5 +552,16 @@ main section {
   main,
   .tooltip::after {
     transition: none;
+  }
+}
+
+@media (min-width: 1300px) {
+  .side {
+    grid-column: auto;
+  }
+}
+@media (min-width: 1200px) {
+  .sidebar.closed ~ main .side {
+    grid-column: auto;
   }
 }
