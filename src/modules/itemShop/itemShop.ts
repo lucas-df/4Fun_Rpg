@@ -73,11 +73,11 @@ export const ShopModule = {
 
     this.selected = section;
     view.selectTab(tabs, index);
-    this.fillGuide();
+    this.fillShop();
     view.updateSectionNav(index, this.content.length);
   },
 
-  fillGuide() {
+  fillShop() {
     const box = document.getElementById("guide-box");
     const toc = document.getElementById("toc");
     if (!box || !toc) return;

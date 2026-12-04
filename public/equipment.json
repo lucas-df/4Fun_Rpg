@@ -11,7 +11,7 @@
         "value": 25,
         "skillName": "Bloquear",
         "skillEffects": [
-          "Quando Quando empunhado em uma das mãos, você tem um Dado Extra 🎲 nas suas rolagens de Defesa ⛨"
+          "[ [[useTag:1 Uso]] ] - Enquanto empunhado em uma das mãos, você tem um Dado Extra 🎲 nas suas rolagens de Defesa ⛨"
         ]
       },
       {
@@ -21,9 +21,9 @@
         "value": 100,
         "skillName": "Cobertura",
         "skillEffects": [
-          "Requer Treinamento Marcial(id)",
-          "Quando Quando empunhado em uma das mãos, você tem um Dado Extra 🎲 nas suas rolagens de Defesa ⛨",
-          "Quando empunhado em uma das mãos, permite negar uma ocorrência de dano, mesmo que seja mágico, antes de ser danificado."
+          "Enquanto empunhado em uma das mãos, você tem um Dado Extra 🎲 nas suas rolagens de Defesa ⛨",
+          "[ [[useTag:1 Uso]] ] - Permite negar uma ocorrência de dano, mesmo que seja mágico.",
+          "Requer Treinamento Marcial(id)"
         ]
       }
     ]
@@ -39,9 +39,9 @@
         "name": "Catalizador Mágico",
         "value": 100,
         "tag": ["Recurso", "2M"],
-        "flavor": "Um cajado, varinha, grimório ou outro objeto esotérico que permite ao usuário um maior controle da natureza caótica da magia.",
+        "flavor": "Um cajado, varinha, grimório ou outro objeto esotérico que concede ao usuário maior controle sobre a natureza caótica da magia. É frágil demais para ser usado como arma.",
         "skillEffects": [
-          "Um cristal mágico vinculado ao catalisador pode ser usado uma vez adicional antes de ser consumido. Combinar um novo cristal com o catalisador requer uma Ação e destrói o cristal anterior. É frágil demais para ser usado como arma."
+          "Um cristal mágico vinculado ao catalisador pode ser usado uma vez adicional. Vincular um cristal com o catalisador requer uma Ação e destrói qualquer cristal anteriormente vinculado."
         ]
       },
       {
@@ -50,9 +50,9 @@
         "name": "Emblema da Sanidade",
         "value": 200,
         "tag": "Recurso",
-        "flavor": "Um acessório com jóias encantadas que protege a mente de seu portador, sendo bastante popular entre aventureiros solitários.",
+        "flavor": "Um acessório com jóias encantadas que protege a mente de seu portador, bastante popular entre os aventureiros mais solitários.",
         "skillEffects": [
-          "Até dois cristais mágicos podem ser vinculados ao Emblema. Quando o usuário receberia a condição Inconsciente 💤, Cativado ❤, Controlado 🕹️ ou Pacificado ☮ devido a um efeito inimigo, pode consumir um dos Cristais do emblema para substituir essa condição pela condição Atordoado 💫."
+          "Até dois cristais mágicos podem ser vinculados ao Emblema. Quando o usuário receberia a condição Inconsciente 💤, Cativado ❤, Controlado 🕹️ ou Pacificado ☮ devido a um efeito inimigo, o emblema consume um dos Cristais para substituir essa condição pela condição Atordoado 💫."
         ]
       }
     ]
@@ -69,7 +69,7 @@
         "value": 75,
         "skillName": "Proteger",
         "skillEffects": [
-          "Quando vestida, permite negar uma ocorrência de dano antes de ser danificada."
+          "[ [[useTag:1 Uso]] ] - Enquanto vestida, permite negar uma ocorrência de dano."
         ]
       },
       {
@@ -79,8 +79,8 @@
         "value": 150,
         "skillName": "Proteger 2",
         "skillEffects": [
-          "Requer Treinamento Marcial(id)",
-          "Quando vestida, permite negar duas ocorrências de dano antes de ser danificada."
+          "[ [[useTag:2 Usos]] ] - Permite negar uma ocorrência de dano.",
+          "Requer Treinamento Marcial(id)"
         ]
       },
       {
@@ -90,8 +90,8 @@
         "value": 500,
         "skillName": "Proteger 3",
         "skillEffects": [
-          "Requer Treinamento Marcial(id)",
-          "Quando vestida, permite negar três ocorrências de dano."
+          "[ [[useTag:3 Usos]] ] - Permite negar uma ocorrência de dano.",
+          "Requer Treinamento Marcial(id)"
         ]
       }
     ]

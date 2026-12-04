@@ -159,9 +159,9 @@ export const Compendium = {
         return `*${info.flavor}*\n\n${info.text}\n\n**${info.skillName}**:\n${bullets(info.skillEffects)}`;
       case "item": {
         const desc = bullets(info.skillEffects);
-        return info.flavor
-          ? `*${info.flavor}*\n\n${info.skillName} \n\n ${desc}`
-          : `${info.skillName} \n\n ${desc}`;
+        return info.skillName
+          ? `${this.getValue(info)} \n\n ${info.flavor ? "*" + info.flavor + "* \n" : ""} ${info.skillName ? info.skillName + ":\n" : ""} ${desc}`
+          : `${this.getValue(info)} \n\n ${info.flavor ? "*" + info.flavor + "* \n" : ""} ${desc}`;
       }
     }
   },
@@ -175,7 +175,9 @@ export const Compendium = {
       case "species":
         return `${info.text}\n\n${info.skillName}:\n${bullets(info.skillEffects)}`;
       case "item":
-        return `${info.skillName}:\n${bullets(info.skillEffects)}`;
+        return info.skillName
+          ? `${info.skillName}:\n${bullets(info.skillEffects)} \n\n ${this.getValue(info)}`
+          : `${bullets(info.skillEffects)} \n\n ${this.getValue(info)}`;
     }
   },
 
@@ -187,6 +189,18 @@ export const Compendium = {
       case "species":
       case "item":
         return "";
+    }
+  },
+
+  getValue(info: Info): string {
+    switch (info.type) {
+      case "guideText":
+      case "skill":
+      case "species":
+        return "";
+
+      case "item":
+        return `Valor: ${info.value} DO`;
     }
   },
 };
