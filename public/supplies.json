@@ -103,7 +103,7 @@
         "item": "smokeHerb",
         "desc": "Erva-de-fumo dos Pequenos",
         "value": 10,
-        "flavor": "Uma especialidade do povo-pequeno. Valorizada por muitos Conjuradores que dizem que a fumaça soprada é capaz de limpar a mente",
+        "flavor": "Uma especialidade do povo-pequeno. Valorizada por muitos Místicos que dizem que a fumaça soprada é capaz de limpar a mente",
         "effect": "Pode ser usada em combate como parte de sua ação. Ao ser consumida, concede um Dado Extra 🎲 em todas as rolagens de Ataques Mágicos ⛤ e Mente por 1 Hora.",
         "tag": "consumable"
       },
@@ -232,8 +232,8 @@
             "item": "magicCristal",
             "desc": "Cristal Mágico",
             "value": 50,
-            "flavor": "Pode ser encontrado encravado em cajados, varinhas e outros adereços de Conjuradores ou convertido em tinta mágica para Grimórios",
-            "effect": "Principal componente dos feitiços dos Conjuradores.",
+            "flavor": "Pode ser encontrado encravado em cajados, varinhas e outros adereços de Místicos ou convertido em tinta mágica para Grimórios",
+            "effect": "Principal componente dos feitiços dos Místicos.",
             "tag": "magic"
           },
           {

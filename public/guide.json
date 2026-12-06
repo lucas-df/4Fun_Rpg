@@ -66,56 +66,58 @@
     "title": "Conceitos Básicos: Personagens",
     "list": [
       {
-        "id": "characterElementos",
+        "id": "characterElements",
         "type": "guideText",
         "title": "Elementos do Personagem",
         "text": "Todo personagem é composto por: [[attributes:Atributos]], [[species:Espécie]], [[function:Função]], [[skills:Habilidades]] e [[feats:Feitos]]"
       },
       {
         "id": "attributes",
-        "type": "guideText",
+        "type": "subSection",
         "title": "Atributos",
-        "text": "Os atributos definem a quantidade de dados rolados pelo Jogador para ao fazer tarefas específicas."
-      },
-      {
-        "id": "agility",
-        "type": "guideText",
-        "title": "Agilidade",
-        "color": "darkgreen",
-        "text": "Representa a destreza e habilidades físicas de um personagem. Usado para principalmente para fazer [[attack:Ataques ⚔]] e ações físicas. Atributo principal dos [[assassin:Assassinos]]."
-      },
-      {
-        "id": "wit",
-        "type": "guideText",
-        "title": "Astúcia",
-        "color": "blue",
-        "text": "Representa a acuidade mental e intelecto de um personagem. Usada principalmente para fazer [[magicAttack:Ataques Mágicos ⛤]] e ações mentais. Atributo principal dos [[conjurer:Conjuradores]]."
-      },
-      {
-        "id": "resistance",
-        "type": "guideText",
-        "title": "Resistência",
-        "color": "tomato",
-        "text": "Representa o vigor e robustez de um personagem. Usada para se [[defend:Defender ⛨]] de [[attack:Ataques ⚔]] e resistir a efeitos físicos. Atributo principal dos [[bulwark:Brutamontes]]."
-      },
-      {
-        "id": "spirit",
-        "type": "guideText",
-        "title": "Espírito",
-        "color": "magenta",
-        "text": "Representa a força de vontade e determinação de um personagem. Usado para resistir a [[magic:Magias]] e efeitos mentais. Atributo principal dos [[devout:Devotos]]."
+        "text": "Os atributos definem a quantidade de dados rolados pelo Jogador para ao fazer tarefas específicas.",
+        "list": [
+          {
+            "id": "agility",
+            "type": "guideText",
+            "title": "Agilidade",
+            "color": "darkgreen",
+            "text": "Representa a destreza e habilidades físicas de um personagem. Usado para principalmente para fazer [[attack:Ataques ⚔]] e ações físicas. Atributo principal dos [[striker:Carrascos]]."
+          },
+          {
+            "id": "wit",
+            "type": "guideText",
+            "title": "Astúcia",
+            "color": "blue",
+            "text": "Representa a acuidade mental e intelecto de um personagem. Usada principalmente para fazer [[magicAttack:Ataques Mágicos ⛤]] e ações mentais. Atributo principal dos [[mystic:Místicos]]."
+          },
+          {
+            "id": "resistance",
+            "type": "guideText",
+            "title": "Resistência",
+            "color": "tomato",
+            "text": "Representa o vigor e robustez de um personagem. Usada para se [[defend:Defender ⛨]] de [[attack:Ataques ⚔]] e resistir a efeitos físicos. Atributo principal dos [[sentinel:Sentinelas]]."
+          },
+          {
+            "id": "spirit",
+            "type": "guideText",
+            "title": "Espírito",
+            "color": "magenta",
+            "text": "Representa a força de vontade e determinação de um personagem. Usado para resistir a [[magic:Magias]] e efeitos mentais. Atributo principal dos [[acolyte:Acólitos]]."
+          }
+        ]
       },
       {
         "id": "species",
         "type": "guideText",
         "title": "Espécie",
-        "text": "Define as características físicas e ancestralidade do personagem. Cada Espécie concede uma habilidade única. As opções de espécies disponíveis para os Jogadores são: [[human:Humano]], [[smallfolk:Povo-pequeno]], [[elf:Elfo]], [[beastfolk:Bestial]], [[ogre:Ogro]] e ([[subterranean:Subterrâneo]])."
+        "text": "Define as características físicas e ancestralidade cultural do personagem. Cada Espécie concede uma habilidade única. As opções de espécies disponíveis para os Jogadores são: [[human:Humano]], [[smallfolk:Povo-pequeno]], [[elf:Elfo]], [[beastfolk:Bestial]], [[ogre:Ogro]] e ([[subterranean:Subterrâneo]])."
       },
       {
         "id": "function",
         "type": "guideText",
         "title": "Função",
-        "text": "Cada personagem tem uma Função, com foco em um estilo de jogo: \n [[assassin:Assassino]]: [[attack:Atacar ⚔]] e causar dano aos seus alvos. \n [[bulwark:Brutamontes]]: [[defend:Defender ⛨]] a si mesmo e aliados, resistindo contra ataques e efeitos de Inimigos. \n [[conjurer:Conjurador]]: Conjurar efeitos [[magic:Magicos]] poderosos contra múltiplos Inimigos. \n [[devout:Devoto]]: Controlar o campo e fortalecendo e protegendo aliados contra efeitos mágicos."
+        "text": "Cada personagem tem uma Função que concede a ele acesso a habilidades com foco em um estilo de jogo: \n [[striker:Atacante]]: [[attack:Atacar ⚔]] e causar dano aos seus alvos. \n [[sentinel:Sentinela]]: [[defend:Defender ⛨]] a si mesmo e aliados, resistindo contra ataques e efeitos de Inimigos. \n [[mystic:Místico]]: Conjurar efeitos [[magic:Mágicos]] poderosos contra múltiplos Inimigos. \n [[devout:Devoto]]: Controlar o campo e fortalecendo e protegendo aliados contra efeitos mágicos."
       },
       {
         "id": "skills",
@@ -524,6 +526,20 @@
         "text": "Permite fabricar itens específicos a partir de um custo em materiais."
       },
       {
+        "id": "consumableTag",
+        "type": "guideText",
+        "title": "[Consumível]",
+        "color": "green",
+        "text": "Esse efeito pode ser usado apenas uma vez, consumindo o item permanentemente."
+      },
+      {
+        "id": "resourceTag",
+        "type": "guideText",
+        "title": "[Recurso]",
+        "color": "green",
+        "text": "Esse efeito consome um recurso para ser ativado, sendo geralmente um item consumível."
+      },
+      {
         "id": "plusTag",
         "type": "guideText",
         "title": "[+]",
@@ -533,7 +549,7 @@
         "id": "useTag",
         "type": "guideText",
         "title": "[X Usos]",
-        "text": "Pode ser usada X vezes. Se for um equipamento, ele é danificado. Todo equipamento tem [1 Uso] exceto quando especificado ou em condições especiais."
+        "text": "Pode ser usado até X vezes. Após isso, o item fica danificado e o efeito não pode ser usado novamente até que seja reparado."
       },
       {
         "id": "restTag",
@@ -669,14 +685,14 @@
     ]
   },
   {
-    "id": "assassinGuide",
+    "id": "strikerGuide",
     "type": "section",
-    "title": "Função: Assassino",
+    "title": "Função: Atacante",
     "list": [
       {
-        "id": "assassin",
+        "id": "striker",
         "type": "guideText",
-        "title": "Assassino",
+        "title": "Atacante",
         "color": "darkgreen",
         "text": "*Dano. Mobilidade. Ações.*\n Atributo base: [[agility:Agilidade]]",
         "img": "placeholders/Thief.gif"
@@ -692,7 +708,7 @@
         ]
       },
       {
-        "id": "assassinItems",
+        "id": "strikerItems",
         "type": "guideText",
         "title": "Itens Iniciais Recomendados",
         "text": "▪ Qualquer arma de Duas Mãos \n ▪ Armadura Leve \n ▪ Kits de Reparo para seus Equipamentos"
@@ -700,14 +716,14 @@
     ]
   },
   {
-    "id": "bulwarkGuide",
+    "id": "sentinelGuide",
     "type": "section",
-    "title": "Função: Baluarte",
+    "title": "Função: Sentinela",
     "list": [
       {
-        "id": "bulwark",
+        "id": "sentinel",
         "type": "guideText",
-        "title": "Baluarte",
+        "title": "Sentinela",
         "color": "tomato",
         "text": "*Sobrevivência. Controle. Reações.* \n Atributo base: [[resistance:Resistência]]",
         "img": "placeholders/Fighter.gif"
@@ -724,7 +740,7 @@
         ]
       },
       {
-        "id": "bulwarkItems",
+        "id": "sentinelItems",
         "type": "guideText",
         "title": "Itens Iniciais Recomendados",
         "text": "▪ Qualquer arma de Uma Mão \n ▪ Escudo \n ▪ Armadura Leve \n ▪ Kits de Reparo para seus Equipamentos"
@@ -732,20 +748,20 @@
     ]
   },
   {
-    "id": "conjurerGuide",
+    "id": "mysticGuide",
     "type": "section",
-    "title": "Função: Conjurador",
+    "title": "Função: Místico",
     "list": [
       {
-        "id": "conjurer",
+        "id": "mystic",
         "type": "guideText",
-        "title": "Conjurador",
+        "title": "Místico",
         "color": "blue",
         "text": "*Ataques Mágicos. Efeitos de Área. Ações.* \n Atributo base: [[wit:Astúcia]]",
         "img": "placeholders/BlackMage.gif"
       },
       {
-        "id": "conjurerBasic",
+        "id": "mysticBasic",
         "type": "skill",
         "skillName": "Habilidade Básica: Estudioso Arcano",
         "skillEffects": [
@@ -769,7 +785,7 @@
         ]
       },
       {
-        "id": "conjurerItems",
+        "id": "mysticItems",
         "type": "guideText",
         "title": "Itens Iniciais Recomendados",
         "text": "▪ Catalisador Arcano \n ▪ 2x Cristais Mágicos"

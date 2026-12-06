@@ -225,7 +225,7 @@ main section {
   text-align: left;
   white-space: pre-line;
   overflow-wrap: break-word;
-  hyphens: auto;
+  hyphens: none;
 }
 
 .topic:last-child {
@@ -236,6 +236,42 @@ main section {
   float: right;
   height: 52px;
   margin: -25px 0px 8px 16px;
+}
+
+.sub-group {
+  margin: 20px 0;
+  padding: 0 16px 4px;
+  background: var(--bg);
+  border-radius: var(--radius);
+}
+
+.sub-group .sub-title,
+.sub-group .sub-text {
+  margin: 0 -16px;
+  padding-inline: 16px;
+  background: var(--primary-soft);
+}
+
+.sub-group .sub-title {
+  padding: 12px;
+  font-size: 1.3rem;
+  color: var(--primary);
+}
+
+.sub-group .sub-text {
+  padding-bottom: 12px;
+  /*font-size: var(--fs-lg);*/
+  line-height: 1.4;
+  white-space: pre-line;
+}
+
+/* Opcional: barra lateral dourada. Uso: <div class="sub-group accent-bar"> */
+.sub-group.accent-bar {
+  border-left: 4px solid var(--accent);
+}
+
+.sub-group .topic {
+  border-bottom: 2px solid var(--border);
 }
 
 #section-nav {

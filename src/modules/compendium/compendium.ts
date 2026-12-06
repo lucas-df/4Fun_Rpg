@@ -66,15 +66,24 @@ const infoSchema = z.discriminatedUnion("type", [
   itemSchema,
 ]);
 
+const subSectionSchema = z.object({
+  id: z.string(),
+  type: z.literal("subSection"),
+  title: z.string(),
+  text: z.string().optional(),
+  list: z.array(infoSchema),
+});
+
 const sectionSchema = z.object({
   id: z.string(),
   type: z.literal("section"),
   title: z.string(),
-  list: z.array(infoSchema),
+  list: z.array(z.union([infoSchema, subSectionSchema])),
 });
 
 export type Info = z.infer<typeof infoSchema>;
 export type Section = z.infer<typeof sectionSchema>;
+export type SubSection = z.infer<typeof subSectionSchema>;
 
 export interface Keyword {
   text: string;
@@ -120,12 +129,17 @@ export const Compendium = {
     }
   },
 
+  /** Achata a list de uma seção: devolve os Info, incluindo os de dentro de subSections. */
+  flatten(list: Section["list"]): Info[] {
+    return list.flatMap((e) => (e.type === "subSection" ? e.list : [e]));
+  },
+
   /** Carrega todas as fontes e preenche o mapa de keywords. */
   async init(): Promise<void> {
     this.guideSections = await this.load(this.guideSrc);
     this.shopSections = await this.load(this.shopSrc);
     this.allSections = [...this.guideSections, ...this.shopSections];
-    this.register(this.allSections.flatMap((s) => s.list));
+    this.register(this.allSections.flatMap((s) => this.flatten(s.list)));
   },
 
   getKeyword(info: Info): Keyword {
@@ -160,8 +174,8 @@ export const Compendium = {
       case "item": {
         const desc = bullets(info.skillEffects);
         return info.skillName
-          ? `${this.getValue(info)} \n\n ${info.flavor ? "*" + info.flavor + "* \n" : ""} ${info.skillName ? "**" + info.skillName + ":**\n" : ""} ${desc}`
-          : `${this.getValue(info)} \n\n ${info.flavor ? "*" + info.flavor + "* \n" : ""} ${desc}`;
+          ? `${this.getValue(info)} \n ${info.flavor ? "*" + info.flavor + "* \n\n" : "\n"} ${info.skillName ? "**" + info.skillName + ":**\n" : ""} ${desc}`
+          : `${this.getValue(info)} \n ${info.flavor ? "*" + info.flavor + "* \n\n" : "\n"} ${desc}`;
       }
     }
   },

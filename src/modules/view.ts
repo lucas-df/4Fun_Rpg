@@ -164,12 +164,39 @@ export const ViewModule = {
       title: string;
       body: Node;
       img?: { src: string; alt: string };
+      subTitle?: string;
+      subText?: Node;
     }[],
   ) {
     box.scrollIntoView({ block: "start" });
     box.replaceChildren();
     toc.replaceChildren();
+    let lastSub: string | undefined;
+    let group: HTMLElement | null = null;
+
     for (const t of topics) {
+      if (t.subTitle !== lastSub) {
+        lastSub = t.subTitle;
+        group = null;
+        if (t.subTitle) {
+          group = document.createElement("div");
+          group.className = "sub-group";
+          box.appendChild(group);
+
+          const h3 = document.createElement("h3");
+          h3.className = "sub-title";
+          h3.textContent = t.subTitle;
+          group.appendChild(h3);
+
+          if (t.subText) {
+            const p = document.createElement("p");
+            p.className = "sub-text";
+            p.appendChild(t.subText);
+            group.appendChild(p);
+          }
+        }
+      }
+
       const div = document.createElement("div");
       div.className = "topic";
       div.id = t.id;
@@ -186,7 +213,7 @@ export const ViewModule = {
         div.appendChild(img);
       }
       div.appendChild(t.body);
-      box.appendChild(div);
+      (group ?? box).appendChild(div);
 
       const link = document.createElement("a");
       link.href = `#${t.id}`;

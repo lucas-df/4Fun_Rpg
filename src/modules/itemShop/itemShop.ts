@@ -1,6 +1,6 @@
 import { ViewModule as view } from "../view.js";
 import { Compendium } from "../compendium/compendium.js";
-import type { Keywords, Section } from "../compendium/compendium.js";
+import type { Info, Keywords, Section } from "../compendium/compendium.js";
 
 const defaultContent = {
   id: "default",
@@ -80,34 +80,58 @@ export const ShopModule = {
     view.updateSectionNav(index, this.content.length);
   },
 
+  /** Lista plana de Info da seção atual, com o título da subSection de origem. */
+  flatList(): (Info & { subTitle?: string; subText?: string })[] {
+    return this.selected.list.flatMap((e) =>
+      e.type === "subSection"
+        ? e.list.map((i) => ({
+            ...i,
+            subTitle: e.title,
+            ...(e.text ? { subText: e.text } : {}),
+          }))
+        : [e],
+    );
+  },
+
   fillShop() {
     const box = document.getElementById("guide-box");
     const toc = document.getElementById("toc");
     if (!box || !toc) return;
 
+    let lastSub: string | undefined;
+
     view.renderTopics(
       box,
       toc,
-      this.selected.list.map((info) => ({
-        id: info.id,
-        title: Compendium.getTitle(info),
-        body: view.parseText(
-          Compendium.getFullDescription(info),
-          this.keywords,
-        ),
-        ...(info.type === "guideText" && info.img
-          ? {
-              img: {
-                src: `${import.meta.env.BASE_URL}assets/images/${info.img}`,
-                alt: info.title,
-              },
-            }
-          : {}),
-      })),
+      this.flatList().map((info) => {
+        const isNewSub = info.subTitle !== lastSub;
+        lastSub = info.subTitle;
+
+        return {
+          id: info.id,
+          title: Compendium.getTitle(info),
+          ...(info.subTitle ? { subTitle: info.subTitle } : {}),
+          ...(isNewSub && info.subText
+            ? { subText: view.parseText(info.subText, this.keywords) }
+            : {}),
+          body: view.parseText(
+            Compendium.getFullDescription(info),
+            this.keywords,
+          ),
+          ...(info.type === "guideText" && info.img
+            ? {
+                img: {
+                  src: `${import.meta.env.BASE_URL}assets/images/${info.img}`,
+                  alt: info.title,
+                },
+              }
+            : {}),
+        };
+      }),
     );
 
     box.querySelectorAll<HTMLElement>(".topic").forEach((div) => {
-      const info = this.selected.list.find((i) => i.id === div.id);
+      const info = this.flatList().find((i) => i.id === div.id);
       if (info?.type !== "item") return;
       const btn = document.createElement("button");
       btn.className = "add-btn";
@@ -120,7 +144,7 @@ export const ShopModule = {
   },
 
   addToCart(id: string) {
-    const info = this.selected.list.find((i) => i.id === id);
+    const info = this.flatList().find((i) => i.id === id);
     if (!info || info.type !== "item") return;
     const existing = this.cart.find((c) => c.id === id);
     if (existing) existing.qty++;
