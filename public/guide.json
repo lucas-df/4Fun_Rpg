@@ -292,7 +292,7 @@
         "type": "guideText",
         "title": "Alcance",
         "icon": "⌾",
-        "text": "O Alcance ⌾ de uma criatura representa quais [[field:Linhas]] podem ser afetadas por seus [[attack:Ataques ⚔]]. Normalmente, criaturas têm Alcance ⌾ 1, então só podem atacar alvos [[close:Próximos]]: que ocupam a mesma Linha ou Linhas adjacentes à sua. "
+        "text": "O Alcance ⌾ de uma criatura representa quais [[field:Linhas]] podem ser afetadas por seus [[attack:Ataques ⚔]]. (Normalmente criaturas têm Alcance ⌾ 1, então só podem atacar alvos [[close:Próximos]]: que ocupam a mesma Linha ou Linhas adjacentes à sua.)"
       },
       {
         "id": "attack",
@@ -556,6 +556,12 @@
         "type": "guideText",
         "title": "[X/Descanso]",
         "text": "Pode ser usada X vezes e seus usos são recuperados após um Descanso."
+      },
+      {
+        "id": "selectionTag",
+        "type": "guideText",
+        "title": "[Escolha]",
+        "text": "Essa habilidade traz uma escolha ao ser adquirida. Pode ser um atributo, outra habilidade ou um de seus efeitos. Normalmente essa escolha não pode ser mudada."
       }
     ]
   },
@@ -591,8 +597,8 @@
       {
         "id": "creation5",
         "type": "guideText",
-        "title": "5 - Você tem 6 Rações e 200 DO para comprar equipamentos iniciais",
-        "text": "Você pode comprar o equipamento inicial recomendado da sua [[function:Função]] ou qualquer outro item a sua escolha e mantém o dinheiro restante."
+        "title": "5 - Compre seu equipamento inicial. ",
+        "text": "Você tem 6 Rações e 200 DO para comprar equipamentos. Podendo escolher o equipamento inicial recomendado da sua [[function:Função]] ou qualquer outros itens e mantém o dinheiro restante."
       },
       {
         "id": "creation6",
@@ -605,221 +611,6 @@
         "type": "guideText",
         "title": "Evolução de Personagem",
         "text": "Além de Feitos, existem outros meios mais incomuns para adquirir Habilidades durante uma aventura: Alguns itens mágicos, rituais específicos, tutores ou até criaturas mágicas podem ser capazes de conceder novas habilidades aos personagens."
-      }
-    ]
-  },
-  {
-    "id": "species",
-    "type": "section",
-    "title": "Espécies",
-    "list": [
-      {
-        "id": "human",
-        "type": "species",
-        "title": "Humano",
-        "flavor": "Adaptáveis. Perseverantes. Versáteis.",
-        "text": "Nativos da terra perdida de Huma. Humanos são conhecidos por sua adaptabilidade, encontrando prosperidade mesmo nas situações mais precárias, e frequentemente se encontram convivendo com outras espécies.",
-        "skillName": "Espírito Indomável",
-        "skillEffects": [
-          "[ [[restTag:1/Descanso]] ] - Quando você falha em uma rolagem, você pode escolher rolar novamente todos os dados que não obtiveram [[hit:Acertos ✔]] e usar esse novo resultado."
-        ],
-        "tags": ["/rest"]
-      },
-      {
-        "id": "elf",
-        "title": "Elfo",
-        "type": "species",
-        "flavor": "Exóticos. Independentes. Dedicados.",
-        "text": "Seres misteriosos, nativos de outro mundo. Elfos vivem vidas muito longas em relação às outras espécies. Por isso, costumam viver em comunidades pequenas e reservadas, protegendo seus costumes e artes secretas de olhos alheios.",
-        "skillName": "Maestria Élfica",
-        "skillEffects": [
-          "[ [[restTag:1/Descanso]] ] - Antes de fazer uma rolagem, você pode escolher fazer isso com foco absoluto, adicionando +1 a cada resultado. Isso transforma qualquer Erro Crítico ❌ em um erro comum e resultados 5 se tornam Acertos Críticos ❕."
-        ],
-        "tags": ["/rest"]
-      },
-      {
-        "id": "smallfolk",
-        "type": "species",
-        "title": "Povo-pequeno",
-        "flavor": "Solidários. Inventivos. Prestativos.",
-        "text": "Nome dado aos povos de tamanho diminuto que se abrigam nas profundezas das florestas e no subsolo.  Apesar da desconfiança com os gigantes forasteiros, sua sociedade acredita que cooperação é a chave para a sobrevivência, valorizando a dedicação a artes e ofícios.",
-        "skillName": "Habilidoso",
-        "skillEffects": [
-          "Ao receber essa Habilidade, você recebe uma Habilidade adicional à sua escolha."
-        ]
-      },
-      {
-        "id": "beastfolk",
-        "type": "species",
-        "title": "Bestial",
-        "flavor": "Leais. Honrados. Tenazes.",
-        "text": "Seres com características de animais, com costumes e origens tão variados quanto sua fisionomia. Apesar da aparência selvagem, sua cultura valoriza a civilidade e diplomacia. Se destacam como comerciantes confiáveis por sua disposição a sempre cumprir com a palavra a todo custo. Como consequência de serem frequentemente tratados como ingênuos ou bárbaros por outras espécies, costumam ser cautelosos com desconhecidos.",
-        "skillName": "Herança Bestial",
-        "skillEffects": [
-          "[ [[roundTag:1/Rodada]] ] - Suas características animalescas te dão vantagens em certas tarefas. Ao receber essa Habilidade, você escolhe um [[attribute:Atributo]] relacionado às suas características. Em Desafios ou uma vez por rodada em combate, quando você usa esse Atributo, você pode rolar um [[extraDice:Dado Extra 🎲]]."
-        ]
-      },
-      {
-        "id": "ogre",
-        "type": "species",
-        "title": "Ogro",
-        "flavor": "Adaptáveis. Perseverantes. Versáteis.",
-        "text": "Seres corpulentos de pele colorida e apetite voraz. A maioria dos Ogros vive como nômade, procurando locais com recursos em abundância. São famosos por tomarem o que desejam com sua força descomunal, no entanto, muitos Ogros só querem mesmo é ser deixados em paz.",
-        "skillName": "Devorador de Almas",
-        "skillEffects": [
-          "[ [[restTag:1/Descanso]] ] - Imediatamente após receber dano e ficar à Beira da Morte ✝, você pode fazer um [[attack:Ataque ⚔]] contra o Inimigo que o atingiu. Se este ataque matar o Inimigo, você recupera sua [[life:Vida ❤]]."
-        ],
-        "tags": ["/rest"]
-      },
-      {
-        "id": "subterranean",
-        "type": "species",
-        "title": "Subterrâno",
-        "flavor": "Forasteiros. Curiosos. ",
-        "text": "Uma raça insectóide que normalmente habita apenas o subterrâneo. Apesar do contato limitado com outras raças, alguns indivíduos decidem se aventurar, fascinados pelas estranhas luzes da superfície.",
-        "skillName": "Hexapoda",
-        "skillEffects": [
-          "Você possui um par de braços adicional capaz de empunhar equipamentos e armas. Porém, armaduras comuns são incompatíveis com sua anatomia e devem ser adaptadas por um artesão hábil, custando o dobro do preço comum."
-        ]
-      }
-    ]
-  },
-  {
-    "id": "strikerGuide",
-    "type": "section",
-    "title": "Função: Atacante",
-    "list": [
-      {
-        "id": "striker",
-        "type": "guideText",
-        "title": "Atacante",
-        "color": "darkgreen",
-        "text": "*Dano. Mobilidade. Ações.*\n Atributo base: [[agility:Agilidade]]",
-        "img": "placeholders/Thief.gif"
-      },
-      {
-        "id": "lethalEff",
-        "type": "skill",
-        "title": "Habilidade Básica",
-        "skillName": "Habilidade Básica: Eficiência Letal",
-        "skillEffects": [
-          "[ [[plusTag:+]] ] - Quando você faz um [[attack:Ataque ⚔]], você rola um [[extraDice:Dado Extra 🎲]] para cada [[criticalHit:Acerto Crítico !]].",
-          "Quando o número de [[hit:Acertos ✔]] do seu [[attack:Ataque ⚔]] supera a [[defend:Defesa ⛨]] do oponente, você pode usar o número de [[hit:Acertos ✔]] restantes para atacar novamente com essa mesma Ação."
-        ]
-      },
-      {
-        "id": "strikerItems",
-        "type": "guideText",
-        "title": "Itens Iniciais Recomendados",
-        "text": "▪ Qualquer arma de Duas Mãos \n ▪ Armadura Leve \n ▪ Kits de Reparo para seus Equipamentos"
-      }
-    ]
-  },
-  {
-    "id": "sentinelGuide",
-    "type": "section",
-    "title": "Função: Sentinela",
-    "list": [
-      {
-        "id": "sentinel",
-        "type": "guideText",
-        "title": "Sentinela",
-        "color": "tomato",
-        "text": "*Sobrevivência. Controle. Reações.* \n Atributo base: [[resistance:Resistência]]",
-        "img": "placeholders/Fighter.gif"
-      },
-      {
-        "id": "bodyGuard",
-        "type": "skill",
-        "skillName": "Habilidade Básica: Guarda-Costas",
-        "color": "tomato",
-        "skillEffects": [
-          "[ [[plusTag:+]] ] - Quando você faz uma [[defend:Defesa ⛨]], você rola um [[extraDice:Dado Extra 🎲]] para cada [[criticalHit:Acerto Crítico !]].",
-          "Quando você tem sucesso em um teste de [[defend:Defesa ⛨]], você recupera a sua [[reaction:Reação]]. Seu número máximo de [[defend:Defesas ⛨]] por rodada é igual a sua [[resistance:Resistência]].",
-          "[ [[reactionTag:Reação]] ] - Quando um aliado adjacente é alvejado por um [[attack:Ataque ⚔]] ou faz uma reação de [[defend:Defesa ⛨]], você pode se interpor ao ataque, se tornando o novo alvo. Faça uma reação de [[defend:Defesa ⛨]] no lugar do aliado ou, se ele já fez uma rolagem, adicione o número de [[hit:Acertos ✔]] dele à sua rolagem. Com sucesso, ambos evitam o dano. Caso contrário, você é acertado no lugar do aliado."
-        ]
-      },
-      {
-        "id": "sentinelItems",
-        "type": "guideText",
-        "title": "Itens Iniciais Recomendados",
-        "text": "▪ Qualquer arma de Uma Mão \n ▪ Escudo \n ▪ Armadura Leve \n ▪ Kits de Reparo para seus Equipamentos"
-      }
-    ]
-  },
-  {
-    "id": "mysticGuide",
-    "type": "section",
-    "title": "Função: Místico",
-    "list": [
-      {
-        "id": "mystic",
-        "type": "guideText",
-        "title": "Místico",
-        "color": "blue",
-        "text": "*Ataques Mágicos. Efeitos de Área. Ações.* \n Atributo base: [[wit:Astúcia]]",
-        "img": "placeholders/BlackMage.gif"
-      },
-      {
-        "id": "mysticBasic",
-        "type": "skill",
-        "skillName": "Habilidade Básica: Estudioso Arcano",
-        "skillEffects": [
-          "Ao receber essa Habilidade, você recebe a Habilidade [[magicAttack:Ataque Mágico ⛤]] e um [[arcane:Arcano]] à sua escolha.",
-          "Você tem a opção de adquirir Arcanos em vez de Habilidade.",
-          "[ [[plusTag:+]] ] - Quando você faz um [[magicAttack:Ataque Mágico ⛤]], para cada [[criticalHit:Acerto Crítico !]] obtido você multiplica o número total de [[hit:Acertos ✔]] por 2.",
-          "[ [[fabricateTag:Fabricação]] ] - Você pode fabricar Cristais Mágicos convertendo Tesouro equivalente ao dobro de seu custo."
-        ]
-      },
-      {
-        "id": "magicAttack",
-        "type": "skill",
-        "title": "Habilidade Básica",
-        "skillName": "Ataque Mágico",
-        "color": "blue",
-        "icon": "⛤",
-        "skillEffects": [
-          "O conjurador deve ter ambas as mãos livres ou estar empunhando um Catalisador Mágico e é necessário gastar um número de Cristais Mágicos igual ao nível do [[arcane:Arcano]] usado.",
-          "[ [[actionTag:Ação]] ] - Role [[wit:Astúcia]] e para cada [[hit:Acerto ✔]] a magia conjurada pode afetar um Inimigo à sua escolha na área. Conjurar normalmente leva tempo, você gasta os recursos imediatamente mas só causa os efeitos da magia ao final da rodada atual. Usar sua [[reaction:Reação]] ou ser atingido interrompe a conjuração e os recursos gastos são perdidos. ",
-          " Você pode escolher conjurar a magia imediatamente na sua Ação: fazendo isso, cada [[criticalMiss:Erro Crítico]] na rolagem anula um [[hit:Acerto ✔]] devido à natureza volátil da Magia."
-        ]
-      },
-      {
-        "id": "mysticItems",
-        "type": "guideText",
-        "title": "Itens Iniciais Recomendados",
-        "text": "▪ Catalisador Arcano \n ▪ 2x Cristais Mágicos"
-      }
-    ]
-  },
-  {
-    "id": "devoutGuide",
-    "type": "section",
-    "title": "Função: Devoto",
-    "list": [
-      {
-        "id": "devout",
-        "type": "guideText",
-        "title": "Devoto",
-        "color": "magenta",
-        "text": "*Assistência. Proteção Mágica. Reações.* \n Atributo base: [[spirit:Espírito]]",
-        "img": "placeholders/WhiteMage.gif"
-      },
-      {
-        "id": "devoutBasic",
-        "type": "skill",
-        "skillName": "Habilidade Básica: Intervenção Divina",
-        "skillEffects": [
-          "Sempre que você ou um aliado que você pode ver usa uma [[action:Ação]] ou [[reaction:Reação]], você pode conceder um [[extraDice:Dado Extra]] àquela criatura até o seu próximo turno. Você pode conceder um número máximo de dados por rodada igual ao seu [[spirit:Espírito]]. ",
-          "Gastando um [[extraDice:Dado Extra]] concedido por você, você e seus aliados podem fazer uma [[defend:Defesa ⛨]] sem gastar uma Reação. ",
-          "[ [[reactionTag:Reação]] ] -  Quando você ou um aliado que você pode ver falha em um [[attack:Ataque ⚔]], [[defend:Defesa ⛨]], ou qualquer teste contra um efeito durante o combate, você pode intervir no resultado com seus poderes divinos. Você rola [[spirit:Espírito]] e soma seu número de [[hit:Acertos ✔]] aos já obtidos no teste. Para cada [[criticalHit:Acerto Critico !]], você também concede ao alvo um [[extraDice:Dado Extra 🎲]]."
-        ]
-      },
-      {
-        "id": "devoutItems",
-        "type": "guideText",
-        "title": "Itens Iniciais Recomendados",
-        "text": "▪ Relíquia Sagrada \n ▪ Qualquer Arma com Munição ou Alcance \n ▪ Armadura Leve"
       }
     ]
   },
@@ -1035,14 +826,14 @@
         "type": "guideText",
         "title": "Amedrontado",
         "icon": "🐔",
-        "text": "Você não pode se aproximar voluntariamente de quem o amedrontou e tem CA -1 enquanto estiver na presença da fonte de seu medo."
+        "text": "Você não pode se aproximar voluntariamente de quem o amedrontou e tem [[acc:CA -1]] enquanto estiver na presença da fonte de seu medo."
       },
       {
         "id": "confused",
         "type": "guideText",
         "title": "Confuso",
         "icon": "?",
-        "text": "Você não consegue distinguir aliados ou Inimigos. Seus Alvos, sejam eles criaturas ou áreas, são escolhidos aleatoriamente."
+        "text": "Você não consegue distinguir aliados e inimigos. Seus alvos são escolhidos aleatoriamente entre as criaturas ou áreas possíveis."
       },
       {
         "id": "captivated",
@@ -1088,6 +879,13 @@
         "title": "Faminto",
         "icon": "🍽",
         "text": "Você não come a muito tempo. Uma vez por dia, Role [[resistance:Resistência]] contra o número de dias desde que você adquiriu essa condição. Caso falhe, todos os seus testes tem [[acc:CA -1]] até a próxima refeição."
+      },
+      {
+        "id": "suffocating",
+        "type": "guideText",
+        "title": "Sufocado",
+        "icon": "x",
+        "text": "Você não consegue respirar."
       },
       {
         "id": "withering",

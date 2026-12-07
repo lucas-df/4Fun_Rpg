@@ -1,0 +1,962 @@
+[
+  {
+    "id": "species",
+    "type": "section",
+    "title": "Espécies",
+    "list": [
+      {
+        "id": "human",
+        "type": "species",
+        "title": "Humano",
+        "flavor": "Adaptáveis. Perseverantes. Versáteis.",
+        "text": "Nativos da terra perdida de Huma. Humanos são conhecidos por sua adaptabilidade, encontrando prosperidade mesmo nas situações mais precárias, e frequentemente se encontram convivendo com outras espécies.",
+        "skillName": "Espírito Indomável",
+        "skillEffects": [
+          "[ [[restTag:1/Descanso]] ] - Quando você falha em uma rolagem, você pode escolher rolar novamente todos os dados que não obtiveram [[hit:Acertos ✔]] e usar esse novo resultado."
+        ],
+        "tags": ["/rest"]
+      },
+      {
+        "id": "elf",
+        "title": "Elfo",
+        "type": "species",
+        "flavor": "Exóticos. Independentes. Focados.",
+        "text": "Seres misteriosos, nativos de outro mundo. Elfos vivem vidas muito longas em relação às outras espécies. Por isso, costumam viver em comunidades pequenas e reservadas, protegendo seus costumes e artes secretas de olhos alheios.",
+        "skillName": "Maestria Élfica",
+        "skillEffects": [
+          "[ [[restTag:1/Descanso]] ] - Antes de fazer uma rolagem, você pode escolher fazer isso com foco absoluto, adicionando +1 a cada resultado. Isso transforma qualquer Erro Crítico ❌ em um erro comum e resultados 5 se tornam Acertos Críticos ❕."
+        ],
+        "tags": ["/rest"]
+      },
+      {
+        "id": "smallfolk",
+        "type": "species",
+        "title": "Povo-pequeno",
+        "flavor": "Solidários. Inventivos. Prestativos.",
+        "text": "Nome dado aos povos de tamanho diminuto que se abrigam nas profundezas das florestas e no subsolo.  Apesar da desconfiança com os gigantes forasteiros, sua sociedade acredita que cooperação é a chave para a sobrevivência, valorizando a dedicação a artes e ofícios.",
+        "skillName": "Dedicado",
+        "skillEffects": [
+          "Ao receber essa Habilidade, você recebe uma Habilidade comum adicional à sua escolha.",
+          "Em Desafios onde a Habilidade escolhida ou conhecimentos associados a ela se aplicam, você recebe um [[extraDice:Dado Extra 🎲]]."
+        ]
+      },
+      {
+        "id": "beastfolk",
+        "type": "species",
+        "title": "Bestial",
+        "flavor": "Leais. Honrados. Tenazes.",
+        "text": "Seres com características de animais, com costumes e origens tão variados quanto sua fisionomia. Apesar da aparência selvagem, sua cultura valoriza a civilidade e diplomacia. Se destacam como comerciantes confiáveis por sua disposição a sempre cumprir com a palavra a todo custo. Como consequência de serem tratados como ingênuos ou bárbaros por outras espécies, costumam ser cautelosos com desconhecidos.",
+        "skillName": "Herança Bestial",
+        "skillEffects": [
+          "[ [[roundTag:1/Rodada]] ] - Suas características animalescas te dão vantagens em certas tarefas. Ao receber essa Habilidade, você escolhe um [[attribute:Atributo]] relacionado às suas características. Em Desafios ou uma vez por rodada em combate, quando você usa esse Atributo, você pode rolar um [[extraDice:Dado Extra 🎲]]."
+        ]
+      },
+      {
+        "id": "ogre",
+        "type": "species",
+        "title": "Ogro",
+        "flavor": "Adaptáveis. Perseverantes. Versáteis.",
+        "text": "Seres corpulentos de pele colorida e apetite voraz. A maioria dos Ogros vive como nômade, procurando locais com recursos em abundância. São famosos por tomarem o que desejam com sua força descomunal, no entanto, muitos Ogros só querem mesmo é ser deixados em paz.",
+        "skillName": "Devorador de Almas",
+        "skillEffects": [
+          "[ [[restTag:1/Descanso]] ] - Imediatamente após receber dano e ficar à Beira da Morte ✝, você pode fazer um [[attack:Ataque ⚔]] contra o Inimigo que o atingiu. Se este ataque matar o Inimigo, você recupera sua [[life:Vida ❤]]."
+        ],
+        "tags": ["/rest"]
+      },
+      {
+        "id": "subterranean",
+        "type": "species",
+        "title": "Subterrâno",
+        "flavor": "Forasteiros. Curiosos. ",
+        "text": "Uma raça insectóide que normalmente habita apenas o subterrâneo. Apesar do contato limitado com outras raças, alguns indivíduos decidem se aventurar, fascinados pelas estranhas luzes da superfície.",
+        "skillName": "Hexapoda",
+        "skillEffects": [
+          "Você possui um par adicional de braços capaz de empunhar equipamentos e armas. Porém, armaduras comuns são incompatíveis com sua anatomia e precisam ser adaptadas, custando o dobro do preço."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "strikerFunction",
+    "type": "section",
+    "title": "Função: Atacante",
+    "list": [
+      {
+        "id": "striker",
+        "type": "guideText",
+        "title": "Atacante",
+        "color": "darkgreen",
+        "text": "*Dano. Mobilidade. Ações.*\n Atributo base: [[agility:Agilidade]]",
+        "img": "placeholders/Thief.gif"
+      },
+      {
+        "id": "lethalEff",
+        "type": "skill",
+        "skillName": "Habilidade Básica: Eficiência Letal",
+        "skillEffects": [
+          "[ [[plusTag:+]] ] - Quando você faz um [[attack:Ataque ⚔]], você rola um [[extraDice:Dado Extra 🎲]] para cada [[criticalHit:Acerto Crítico !]].",
+          "Quando o número de [[hit:Acertos ✔]] do seu [[attack:Ataque ⚔]] supera a [[defend:Defesa ⛨]] do oponente, você pode usar o número de [[hit:Acertos ✔]] restantes para atacar novamente com essa mesma Ação."
+        ]
+      },
+      {
+        "id": "strikerItems",
+        "type": "guideText",
+        "title": "Itens Iniciais Recomendados",
+        "text": "▪ Qualquer arma de Duas Mãos \n ▪ Armadura Leve \n ▪ Kits de Reparo para seus Equipamentos"
+      },
+      {
+        "id": "strikerSkills",
+        "type": "subSection",
+        "title": "Habilidades de Atacante",
+        "list": [
+          {
+            "id": "bloodthisrt",
+            "type": "skill",
+            "skillName": "Sede de Sangue",
+            "skillEffects": [
+              "Ao fazer um Ataque ⚔ contra qualquer inimigo que ainda não agiu no combate, você tem CA +1 .",
+              "Para cada Erro em uma rolagem de Ataque ⚔, você ganha um Dado Extra 🎲 para o próximo Ataque ⚔, até um número máximo igual à sua Agilidade."
+            ]
+          },
+          {
+            "id": "mobility",
+            "type": "skill",
+            "skillName": "Mobilidade",
+            "skillEffects": [
+              "Você pode se Mover ↪ para a linha de Frente como parte de um Ataque ⚔ e, caso acerte, pode se Mover ↪ para a linha de Fundo imediatamente depois."
+            ]
+          },
+          {
+            "id": "feint",
+            "type": "skill",
+            "skillName": "Finta",
+            "skillEffects": [
+              "[ [[reactionTag:Reação]] ] - Quando você ou um aliado erra um Ataque ⚔ contra um inimigo [[close:Próximo]] a você, você pode fazer uma finta. Com isso, você ou seu aliado pode refazer a rolagem de Ataque ⚔ contra esse inimigo com CA +1."
+            ]
+          },
+          {
+            "id": "quickdraw",
+            "type": "skill",
+            "skillName": "Saque Rápido",
+            "skillEffects": [
+              "Imediatamente depois de usar um efeito da sua arma, você pode Trocar de Arma."
+            ]
+          },
+          {
+            "id": "guardStance",
+            "type": "skill",
+            "skillName": "Postura de Guarda",
+            "skillEffects": [
+              "[ [[actionTag:Ação]] ] - Você pode adotar uma Postura defensiva até o início de seu próximo turno, preparando-se para contra-atacar.",
+              "Enquanto estiver na Postura de Guarda, quando um inimigo no seu Alcance ⌾ faz um Ataque ⚔ contra você, você pode rolar Agilidade para Defender ⛨ sem gastar a sua Reação. Caso tenha sucesso, você pode revidar imediatamente com um Ataque ⚔ contra esse inimigo.",
+              "O número máximo de Ataques ⚔ de qualquer Postura por rodada é igual a sua Agilidade. Ser atingido interrompe sua postura."
+            ]
+          },
+          {
+            "id": "assaultStance",
+            "type": "skill",
+            "skillName": "Postura de Investida",
+            "skillEffects": [
+              "[ [[actionTag:Ação]] ] - Você pode adotar uma postura agressiva até o início de seu próximo turno, preparando-se para explorar qualquer brecha de seus inimigos.",
+              "Enquanto estiver na Postura de Investida, quando um inimigo  dentro do seu Alcance ⌾ se Move ↪ ou Ataca ⚔ um de seus aliados, você pode atacá-lo imediatamente.",
+              "O número máximo de Ataques ⚔ de qualquer Postura por rodada é igual a sua Agilidade. Ser atingido interrompe sua postura."
+            ]
+          },
+          {
+            "id": "stanceChange",
+            "type": "skill",
+            "skillName": "Troca de Postura",
+            "skillEffects": [
+              "**Requisito:** [[guardStance:Postura de Guarda]] e [[assaultStance:Postura de Investida]]",
+              "[ [[plusTag:+]] ] - Suas Posturas podem ser mantidas até o fim do combate.",
+              "[ [[reactionTag:Reação]] ] - Você pode alternar entre a Postura de Guarda e Postura de Investida"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "artistExpansion",
+        "type": "subSection",
+        "title": "Expansão: Artista",
+        "text": "*Qualquer um pode matar alguém. O que realmente importa é fazer isso com estilo.*\n [[striker:Atacante]] + [[devout:Devoto]] \n\n **Requisitos:** \n [[spirit:Espírito]] 2+ \n Talentoso",
+        "color": "magenta",
+        "list": [
+          {
+            "id": "inspiration",
+            "type": "skill",
+            "skillName": "Inspiração",
+            "skillEffects": [
+              "No início do combate, você concede à si mesmo ou qualquer aliado um número de Dados Extras 🎲 igual ao seu [[spirit:Espírito]].",
+              "Quando você ou um aliado que você pode ver faz uma Ação ou Reação, você pode conceder àquela criatura um Dado Extra 🎲 para aquela rolagem. Você pode conceder um número máximo de dados por rodada desta forma igual ao seu [[spirit:Espírito]]"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "hunterExpansion",
+        "type": "subSection",
+        "title": "Expansão: Caçador",
+        "text": "*Sempre preparado para o inesperado.*\n [[striker:Atacante]] + [[sentinel:Sentinela]] \n\n **Requisitos:** \n [[resistance:Resistência]] 2+ \n Sentido do Perigo",
+        "color": "tomato",
+        "list": [
+          {
+            "id": "inspiration",
+            "type": "skill",
+            "skillName": "Antecipação",
+            "skillEffects": [
+              "Quando você faz um Ataque ⚔, para cada Acerto Crítico ❕ você recebe um Dado Extra 🎲 que pode ser usado na sua próxima rolagem de Defesa ⛨.",
+              "No início de seu turno, você pode escolher um inimigo em seu alcance como seu alvo marcado e recebe um efeito especial.",
+              "[ [[reactionTag:Reação]] ] - Se você age antes do seu alvo marcado, você pode fazer um Ataque ⚔ contra ele imediatamente antes da ação dele.",
+              "Se você age depois de seu alvo marcado, quando você tem sucesso em um teste de Defesa ⛨ contra ele, você recupera a sua Reação."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "masterExpansion",
+        "type": "subSection",
+        "title": "Expansão: Mestre Místico(?)",
+        "text": "*Enquanto alguns estudam a imensidão do cosmos e os segredos da magia, outros veem o potencial que existe em seu próprio ser.*\n [[striker:Atacante]] + [[mystic:Místico]] \n\n **Requisitos:** \n [[wit:Astúcia]] 2+ \n Conjurador Iniciante",
+        "color": "blue",
+        "list": [
+          {
+            "id": "secretTechnique",
+            "type": "skill",
+            "skillName": "Técnica Secreta",
+            "skillEffects": [
+              "Quando você faz um Ataque ⚔, para cada Acerto Crítico ❕ você recebe um Dado Extra 🎲 que pose ser usado no seu próximo Ataque Mágico ⛤.",
+              "[ [[restTag:1/Descanso]] ] Você pode usar a sua própria energia vital para criar um número de Cristais Mágicos igual a sua Astúcia. Os cristais só podem ser usados por você e desaparecem da próxima vez que esse efeito for usado. "
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sentinelFunction",
+    "type": "section",
+    "title": "Função: Sentinela",
+    "list": [
+      {
+        "id": "sentinel",
+        "type": "guideText",
+        "title": "Sentinela",
+        "color": "tomato",
+        "text": "*Sobrevivência. Controle. Reações.* \n Atributo base: [[resistance:Resistência]]",
+        "img": "placeholders/Fighter.gif"
+      },
+      {
+        "id": "bodyGuard",
+        "type": "skill",
+        "skillName": "Habilidade Básica: Guarda-Costas",
+        "color": "tomato",
+        "skillEffects": [
+          "[ [[plusTag:+]] ] - Quando você faz uma [[defend:Defesa ⛨]], você rola um [[extraDice:Dado Extra 🎲]] para cada [[criticalHit:Acerto Crítico !]].",
+          "Quando você tem sucesso em um teste de [[defend:Defesa ⛨]], você recupera a sua [[reaction:Reação]]. Seu número máximo de [[defend:Defesas ⛨]] por rodada é igual a sua [[resistance:Resistência]].",
+          "[ [[reactionTag:Reação]] ] - Quando um aliado adjacente é alvejado por um [[attack:Ataque ⚔]] ou faz uma reação de [[defend:Defesa ⛨]], você pode se interpor ao ataque, se tornando o novo alvo. Faça uma reação de [[defend:Defesa ⛨]] no lugar do aliado ou, se ele já fez uma rolagem, adicione o número de [[hit:Acertos ✔]] dele à sua rolagem. Com sucesso, ambos evitam o dano. Caso contrário, você é acertado no lugar do aliado."
+        ]
+      },
+      {
+        "id": "sentinelItems",
+        "type": "guideText",
+        "title": "Itens Iniciais Recomendados",
+        "text": "▪ Qualquer arma de Uma Mão \n ▪ Escudo \n ▪ Armadura Leve \n ▪ Kits de Reparo para seus Equipamentos"
+      },
+      {
+        "id": "sentinelSkills",
+        "type": "subSection",
+        "title": "Habilidades de Sentinela",
+        "list": [
+          {
+            "id": "counterattack",
+            "type": "skill",
+            "skillName": "Contra-ataque",
+            "skillEffects": [
+              "Quando você faz uma Defesa ⛨, você pode rolar um Ataque ⚔ contra o inimigo. Caso acerte, você o atinge primeiro."
+            ]
+          },
+          {
+            "id": "superinstinct",
+            "type": "skill",
+            "skillName": "Instinto Superior",
+            "skillEffects": [
+              "**Requisito:** [[counterattack:Contra-Ataque]]",
+              "[ [[plusTag:+]] ] - Quando você faz seu ataque usando o efeito da habilidade Contra-ataque, você adiciona o valor de Ataque ⚔ do inimigo ao seu número de Acertos ✔ na rolagem."
+            ]
+          },
+          {
+            "id": "taunt",
+            "type": "skill",
+            "skillName": "“Eu serei seu oponente!”",
+            "skillEffects": [
+              "[ [[actionTag:Ação]] ] - Você pode forçar criaturas [[close:Próximas]] a ter apenas você como alvo até o início de seu próximo turno. Você rola Resistência e para cada Acerto ✔, um inimigo à sua escolha é afetado."
+            ]
+          },
+          {
+            "id": "standProud",
+            "type": "skill",
+            "skillName": "Contra a Maré",
+            "skillEffects": [
+              "**Requisito:** [[taunt:“Eu serei seu oponente!”]]",
+              "[ [[plusTag:+]] ] - Quando você usa a habilidade “Eu serei seu oponente!”, se houver um número de inimigos adjacentes maior que seu atributo de Resistência, você não tem limite de Defesas ⛨ por rodada."
+            ]
+          },
+          {
+            "id": "obstruction",
+            "type": "skill",
+            "skillName": "Obstrução",
+            "skillEffects": [
+              "[ [[reactionTag:Reação]] ] - Quando um inimigo tenta se Mover ↪ entrando ou saindo de uma posição dentro do seu Alcance ⌾, você pode fazer uma rolagem de Defesa ⛨ contra a DIF da criatura. Com sucesso, você nega esse movimento, mantendo a criatura na posição inicial."
+            ]
+          },
+          {
+            "id": "shallNotPass",
+            "type": "skill",
+            "skillName": "“Você não passará!”",
+            "skillEffects": [
+              "**Requisito:** [[obstruction:Obstrução]]",
+              "[ [[plusTag:+]] ] - Quando você afeta uma criatura com a habilidade Obstrução, ela fica Amedrontada 🐔 até o fim do combate."
+            ]
+          },
+          {
+            "id": "tirelessDefense",
+            "type": "skill",
+            "skillName": "Defesa Incansável",
+            "skillEffects": [
+              "Enquanto não estiver vestindo Armaduras ou empunhando Escudos, você não tem limites para a quantidade de Defesas ⛨ por rodada e sempre recupera sua Reação, mesmo se falhar."
+            ]
+          },
+          {
+            "id": "legendaryResistance",
+            "type": "skill",
+            "skillName": "Resistência Lendária",
+            "skillEffects": [
+              "[ [[restTag:1/Descanso]] ] - Quando você falha em uma Defesa ⛨ ou teste para resistir a uma condição, você pode escolher focar totalmente em suas defesas. Fazendo isso, você abdica de sua próxima Ação, pode escolher o número de Acertos ✔ igual a sua Resistência suas rolagens de Defesa ⛨ até o fim da próxima rodada."
+            ]
+          },
+          {
+            "id": "builtDifferent",
+            "type": "skill",
+            "skillName": "Constituição Diferenciada",
+            "skillEffects": [
+              "Quando você está Ferido, você ignora a penalidade de CA dessa condição. Além disso, você só recebe dano por essa condição se for Ferido 3 vezes. ",
+              "Você tem CA+1 nas rolagens contra efeitos que causam as condições Envenenado ☠, Intoxicado ☠ e Sangrando 🩸.  Além disso, você automaticamente se recupera dessas condições se estiver consciente ao final de um combate."
+            ]
+          },
+          {
+            "id": "dieHard",
+            "type": "skill",
+            "skillName": "Duro de Matar",
+            "skillEffects": [
+              "Quando você recebe dano e fica à Beira da Morte ✝, você permanece de pé e não fica inconsciente. Nesse estado, você não pode fazer Ações e sua única opção de Reação é Defesa ⛨. Se receber dano novamente, fica Inconsciente 💤, mas pode permanecer de pé."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "savageExpansion",
+        "type": "subSection",
+        "title": "Expansão: Selvagem",
+        "text": "*A única lei de verdade é a lei do mais forte.*\n [[sentinel:Sentinela]] + [[striker:Atacante]] \n\n **Requisitos:** \n [[agility:Agilidade]] 2+ \n Frenesi",
+        "color": "darkgreen",
+        "list": [
+          {
+            "id": "fury",
+            "type": "skill",
+            "skillName": "Rancor",
+            "skillEffects": [
+              "Quando você faz uma Defesa ⛨, para cada Acerto Crítico ❕ você recebe um Dado Extra 🎲 que pode ser usado na sua próxima rolagem de Ataque ⚔.",
+              "Quando você faz um Ataque ⚔, caso o número de Acertos ✔ supere a Defesa ⛨ do oponente, você pode usar o número de Acertos ✔ restantes para outro Ataque ⚔ na mesma Ação."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "shamanExpansion",
+        "type": "subSection",
+        "title": "Expansão: Xamã",
+        "text": "*...*\n [[sentinel:Sentinela]] + [[devout:Devoto]] \n\n **Requisitos:** \n [[spirit:Espírito]] 2+ \n Canalização Espiritual",
+        "color": "magenta",
+        "list": [
+          {
+            "id": "spiritGuardian",
+            "type": "skill",
+            "skillName": "Guardião Espiritual",
+            "skillEffects": [
+              "Quando você faz uma Defesa ⛨ ou uma rolagem para resistir uma condição ou efeito, você pode conceder um Dado Extra 🎲 a si mesmo ou a um aliado adjacente. Você pode conceder um número máximo de dados por rodada igual ao seu Espírito.",
+              "Para cada Acerto Crítico ❕ nesses testes, você também recebe um Dado Extra 🎲."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mysticFunction",
+    "type": "section",
+    "title": "Função: Místico",
+    "list": [
+      {
+        "id": "mystic",
+        "type": "guideText",
+        "title": "Místico",
+        "color": "blue",
+        "text": "*Ataques Mágicos. Efeitos de Área. Ações.* \n Atributo base: [[wit:Astúcia]]",
+        "img": "placeholders/BlackMage.gif"
+      },
+      {
+        "id": "mysticBasic",
+        "type": "skill",
+        "skillName": "Habilidade Básica: Estudioso Arcano",
+        "skillEffects": [
+          "Ao receber essa Habilidade, você recebe a Habilidade [[magicAttack:Ataque Mágico ⛤]] e um [[arcane:Arcano]] à sua escolha.",
+          "Você tem a opção de adquirir Arcanos em vez de Habilidade.",
+          "[ [[plusTag:+]] ] - Quando você faz um [[magicAttack:Ataque Mágico ⛤]], para cada [[criticalHit:Acerto Crítico !]] obtido você multiplica o número total de [[hit:Acertos ✔]] por 2.",
+          "[ [[fabricateTag:Fabricação]] ] - Você pode fabricar Cristais Mágicos convertendo Tesouro equivalente ao dobro de seu custo."
+        ]
+      },
+      {
+        "id": "magicAttack",
+        "type": "skill",
+        "title": "Habilidade Básica",
+        "skillName": "Ataque Mágico",
+        "color": "blue",
+        "icon": "⛤",
+        "skillEffects": [
+          "O conjurador deve ter ambas as mãos livres ou estar empunhando um Catalisador Mágico e é necessário gastar um número de Cristais Mágicos igual ao nível do [[arcane:Arcano]] usado.",
+          "[ [[actionTag:Ação]] ] - Role [[wit:Astúcia]] e para cada [[hit:Acerto ✔]] a magia conjurada pode afetar um Inimigo à sua escolha na área. Conjurar normalmente leva tempo, você gasta os recursos imediatamente mas só causa os efeitos da magia ao final da rodada atual. Usar sua [[reaction:Reação]] ou ser atingido interrompe a conjuração e os recursos gastos são perdidos. ",
+          " Você pode escolher conjurar a magia imediatamente na sua Ação: fazendo isso, cada [[criticalMiss:Erro Crítico]] na rolagem anula um [[hit:Acerto ✔]] devido à natureza volátil da Magia."
+        ]
+      },
+      {
+        "id": "mysticItems",
+        "type": "guideText",
+        "title": "Itens Iniciais Recomendados",
+        "text": "▪ Catalisador Arcano \n ▪ 2x Cristais Mágicos"
+      },
+
+      {
+        "id": "mysticSkills",
+        "type": "subSection",
+        "title": "Habilidades de Místico",
+        "list": [
+          {
+            "id": "alchemicalTransmutation",
+            "type": "skill",
+            "skillName": "Transmutação Alquímica",
+            "skillEffects": [
+              "[ [[fabricateTag:Fabricação]] ] - Permite converter qualquer equipamento mundano em Tesouro equivalente à metade do custo."
+            ]
+          },
+          {
+            "id": "reverseTransmutation",
+            "type": "skill",
+            "skillName": "Transmutação Reversa",
+            "skillEffects": [
+              "**Requisito:** [[alchemicalTransmutation:Transmutação Alquímica]]",
+              "[ [[fabricateTag:Fabricação]] ] -  Você pode fabricar qualquer equipamento mundano convertendo Tesouro equivalente ao dobro de seu custo."
+            ]
+          },
+          {
+            "id": "cristalomania",
+            "type": "skill",
+            "skillName": "Cristalomania",
+            "skillEffects": [
+              "[ [[fabricateTag:Fabricação]] ] [ [[plusTag:+]] ] -  Você pode fabricar Cristais Mágicos convertendo Tesouro equivalente ao seu custo. Além disso, sempre que usar um cristal, você rola um único dado e se obter um Acerto ✔, o cristal não é consumido."
+            ]
+          },
+          {
+            "id": "warMage",
+            "type": "skill",
+            "skillName": "Mago de Guerra",
+            "skillEffects": [
+              "[ [[plusTag:+]] ] -  Você só precisa de uma mão livre para fazer Ataques Mágicos ⛤.",
+              "Você é capaz de encantar uma arma para que ataque com precisão letal. Fora do combate, você pode escolher encantar uma arma que possa empunhar. Apenas uma arma pode ser encantada por vez.",
+              "Você pode rolar Astúcia para fazer Ataques ⚔ com a sua arma encantada."
+            ]
+          },
+          {
+            "id": "enchantedArsenal",
+            "type": "skill",
+            "skillName": "Arsenal Encantado",
+            "skillEffects": [
+              "[ [[plusTag:+]] ] -  Você também pode encantar armaduras e escudos, permitindo que neguem ocorrências de dano mágico. Você pode encantar até três equipamentos por vez.",
+              "[ [[plusTag:+]] ] - Equipamentos encantados tem um uso adicional de sua habilidade antes de serem danificadas. Armas encantadas arremessadas retornam imediatamente após um Ataque ⚔. ",
+              "[ [[plusTag:+]] ] - Criaturas empunhando armas encantadas por você não podem ser Desarmadas ✋ contra a sua vontade."
+            ]
+          },
+          {
+            "id": "arcaneShield",
+            "type": "skill",
+            "skillName": "Escudo Arcano",
+            "skillEffects": [
+              "[ [[restTag:1/Descanso]] ] [ [[reactionTag:Reação]] ] - Quando você é alvo de um Ataque ⚔ ou efeito inimigo, você pode usar sua Reação para criar uma barreira mágica, evitando todos os efeitos inimigos contra você por uma rodada."
+            ]
+          },
+          {
+            "id": "arcaneCore",
+            "type": "skill",
+            "skillName": "Núcleo Arcano",
+            "skillEffects": [
+              "Você possui um Núcleo Arcano dentro de seu corpo que pode ser usado como um Catalisador Mágico permanente.",
+              "Seu corpo emana uma energia mágica incomum de forma natural. Ao obter esta Habilidade, escolha um Arcano que você tem acesso. Sua afinidade tem um efeito permanente em seu corpo. \n\n **Piromancia**: Seu corpo é sobrenaturalmente quente. Você ignora as condições: Incendiado 🔥 e Congelado ❄. \n **Criomancia**: Seu corpo é sobrenaturalmente frio. Quando você conjura uma magia, você pode Congelar ❄ um inimigo [[close:Próximo]] por uma rodada. \n **Geomancia**: Seu corpo é sobrenaturalmente resistente. Enquanto estiver conjurando uma magia, suas rolagens de Defesa ⛨ têm CA +1. \n **Necromancia**: A constituição de seu corpo é sobrenatural e estranha. Você ignora as condições: Envenenado ☠ e Intoxicado ☠. \n **Photomancia**: Seus olhos tem um brilho sobrenatural. Você ignora a condição Cego 👁️ e pode enxergar mesmo na escuridão completa."
+            ]
+          },
+          {
+            "id": "arcaneChimera",
+            "type": "skill",
+            "skillName": "Quimera Arcana",
+            "skillEffects": [
+              "**Requisito:** [[arcaneCore:Núcleo Arcano]]",
+              "Você expande seu Núcleo Arcano com o efeito de um Domínio Arcano adicional.",
+              "[ [[restTag:1/Descanso]] ] - Seu Núcleo Arcano tem uma carga de magia inata que pode ser usada como um Cristal Mágico durante o combate."
+            ]
+          },
+          {
+            "id": "pyromaniac",
+            "type": "skill",
+            "skillName": "Piromaníaco",
+            "skillEffects": [
+              "**Requisito:** Arcano: Piromancia Nível 1",
+              "[ [[plusTag:+]] ] - Ao fazer um Ataque Mágico ⛤ de Piromancia,  você pode gastar um Acerto ✔ adicional para deixar um alvo Incendiado 🔥. Alvos com qualquer tipo de resistência mágica não são afetados."
+            ]
+          },
+          {
+            "id": "absoluteZero",
+            "type": "skill",
+            "skillName": "Zero Absoluto",
+            "skillEffects": [
+              "**Requisito:** Arcano: Criomancia Nível 1",
+              "[ [[plusTag:+]] ] - Ao fazer um Ataque Mágico ⛤ de Criomancia, você pode gastar um Acerto ✔ adicional para causar dano a um alvo ou deixá-lo Paralisado. Alvos com qualquer tipo de resistência mágica não são afetados."
+            ]
+          },
+          {
+            "id": "bury",
+            "type": "skill",
+            "skillName": "Sepultar",
+            "skillEffects": [
+              "**Requisito:** Arcano: Geomancia Nível 1",
+              "[ [[plusTag:+]] ] - Ao fazer um Ataque Mágico ⛤ de Geomancia, você pode gastar um Acerto ✔ adicional para causar dano a um alvo ou estender os efeitos sobre ele por uma rodada adicional."
+            ]
+          },
+          {
+            "id": "illusionist",
+            "type": "skill",
+            "skillName": "Ilusionista",
+            "skillEffects": [
+              "**Requisito:** Arcano: Photomancia Nível 1",
+              "[ [[plusTag:+]] ] - Você pode usar magia para conjurar sons em conjunto com suas imagens ilusórias. Os sons podem ecoar sem origem específica ou ter origem em qualquer ponto que você possa ver, mas seu volume não pode ser significantemente mais alto que um grito.",
+              "[ [[restTag:1/Descanso]] ] - Quando estiver fora de combate, você pode conjurar um feitiço que distorce a luz e abafa os sons ao seu redor e ao redor de seus aliados. Você e seus aliados ficam Invisíveis até que recebam dano, façam uma Ação ou Reação, ou interajam diretamente com outras criaturas. Enquanto todos estiverem sob esse efeito, seu grupo automaticamente tem sucesso em testes para Espreitar e Esconder."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "metamancerExpansion",
+        "type": "subSection",
+        "title": "Expansão: Metamancer",
+        "text": "*O maior risco ao moldar magia é acabar sendo moldado por ela.*\n [[mystic:Místico]] + [[sentinel:Sentinela]] \n\n **Requisitos:** \n [[resistance:Resistência]] 2+ \n Núcleo Arcano",
+        "color": "tomato",
+        "list": [
+          {
+            "id": "selfPreservation",
+            "type": "skill",
+            "skillName": "Autopreservação ",
+            "skillEffects": [
+              "Quando você faz uma Defesa ⛨, você rola um Dado Extra 🎲 para cada Acerto Crítico ❕.",
+              "Fazer uma Defesa ⛨ não interrompe a conjuração de Ataques Mágicos.",
+              "[ [[reactionTag:Reação]] ] - Quando você é atacado por um inimigo [[close:Próximo]] enquanto conjura, role Astúcia contra a DIF do inimigo. Com sucesso, ele sofre os afeitos da magia imediatamente. Caso você não seja atingido, você pode continuar conjurando a magia normalmente."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "occultistExpansion",
+        "type": "subSection",
+        "title": "Expansão: Ocultista",
+        "text": "*O caminho para o domínio da magia é árduo. Felizmente, existem alguns atalhos.*\n [[mystic:Místico]] + [[devout:Devoto]] \n\n **Requisitos:** \n [[spirit:Espírito]] 2+ \n Pacto Sobrenatural",
+        "color": "magenta",
+        "list": [
+          {
+            "id": "occultInfluence",
+            "type": "skill",
+            "skillName": "Influência Oculta",
+            "skillEffects": [
+              "Sempre que um Inimigo que recebeu uma condição imposta por você morre, você pode colher a essência dele, recebendo um Dado Extra 🎲 que pode ser usado para um dos efeitos desta habilidade até o seu próximo Descanso. Você pode usar um número máximo desses dados igual ao seu Espírito por teste.",
+              "Quando você faz Ataques Mágicos ⛤, você pode consumir um Dado Extra 🎲 concedido por esta habilidade para ignorar um Erro Crítico ❌.",
+              "[ [[reactionTag:Reação]] ] - Quando você ou um aliado que você pode ver falha em um Ataque ⚔, Defesa ⛨, ou Ataque Mágico ⛤, você pode usar os Dados Extras 🎲 concedido por esta habilidade para influenciar o resultado a seu favor."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "devoutFunction",
+    "type": "section",
+    "title": "Função: Devoto",
+    "list": [
+      {
+        "id": "devout",
+        "type": "guideText",
+        "title": "Devoto",
+        "color": "magenta",
+        "text": "*Assistência. Proteção Mágica. Reações.* \n Atributo base: [[spirit:Espírito]]",
+        "img": "placeholders/WhiteMage.gif"
+      },
+      {
+        "id": "devoutBasic",
+        "type": "skill",
+        "skillName": "Habilidade Básica: Intervenção Divina",
+        "skillEffects": [
+          "Sempre que você ou um aliado que você pode ver usa uma [[action:Ação]] ou [[reaction:Reação]], você pode conceder um [[extraDice:Dado Extra]] àquela criatura até o seu próximo turno. Você pode conceder um número máximo de dados por rodada igual ao seu [[spirit:Espírito]]. ",
+          "Gastando um [[extraDice:Dado Extra]] concedido por você, você e seus aliados podem fazer uma [[defend:Defesa ⛨]] sem gastar uma Reação. ",
+          "[ [[reactionTag:Reação]] ] -  Quando você ou um aliado que você pode ver falha em um [[attack:Ataque ⚔]], [[defend:Defesa ⛨]], ou qualquer teste contra um efeito durante o combate, você pode intervir no resultado com seus poderes divinos. Você rola [[spirit:Espírito]] e soma seu número de [[hit:Acertos ✔]] aos já obtidos no teste. Para cada [[criticalHit:Acerto Critico !]], você também concede ao alvo um [[extraDice:Dado Extra 🎲]]."
+        ]
+      },
+      {
+        "id": "devoutItems",
+        "type": "guideText",
+        "title": "Itens Iniciais Recomendados",
+        "text": "▪ Relíquia Sagrada \n ▪ Qualquer Arma com Munição ou Alcance \n ▪ Armadura Leve"
+      },
+      {
+        "id": "devoutSkills",
+        "type": "subSection",
+        "title": "Habilidades de Devoto",
+        "list": [
+          {
+            "id": "blessedBody",
+            "type": "skill",
+            "skillName": "Corpo Fechado",
+            "skillEffects": [
+              "[ [[restTag:1/Descanso]] ] - Quando você faz um Defesa ⛨, ou um teste para evitar uma condição, você pode usar a sua Inspiração Divina nesse teste sem precisar usar sua Reação."
+            ]
+          },
+          {
+            "id": "shieldedFaith",
+            "type": "skill",
+            "skillName": "Fé Blindada",
+            "skillEffects": [
+              "[ [[restTag:1/Descanso]] ] - Quando você ou um aliado recebe dano, se você ou esse aliado possuir um Dado Extra 🎲 concedido por você, você pode gastá-lo para ignorar a ocorrência de dano."
+            ]
+          },
+          {
+            "id": "mantra",
+            "type": "skill",
+            "skillName": "Mantra",
+            "flavor": "Você foca em sussurar uma prece ou palavras sagradas, inspirando seus aliados.",
+            "skillEffects": [
+              "[ [[actionTag:Ação]] ] - Você concede um número de Dados Extras 🎲 igual ao seu Espírito para aliados à sua escolha que você possa ver."
+            ]
+          },
+          {
+            "id": "rebuke",
+            "type": "skill",
+            "skillName": "Repreensão",
+            "flavor": "Você pode impelir o medo no coração daqueles que desafiam sua autoridade.",
+            "skillEffects": [
+              "[ [[restTag:1/Descanso]] ] [ [[actionTag:Ação]] ] - Você rola Espírito e para cada Acerto ✔ obtido, um inimigo à sua escolha fica Amedrontado por você até seu próximo turno. Apenas criaturas hostis a você ou seus aliados podem ser afetadas. "
+            ]
+          },
+          {
+            "id": "divineEdict",
+            "type": "skill",
+            "skillName": "Édito Divino",
+            "flavor": "Você pode impelir o medo no coração daqueles que desafiam sua autoridade.",
+            "skillEffects": [
+              "**Requisito:** [[rebuke:Repreensão]]",
+              "[ [[plusTag:+]] ] - Os inimigos afetados por sua Repreensão também ficam Surpresos até seu próximo turno. Qualquer criatura com a condição Morto-Vivo fica também Paralisada.",
+              "[ [[plusTag:+]] ] - Sua Repreensão agora pode afetar qualquer criatura, mesmo que não seja hostil a você."
+            ]
+          },
+          {
+            "id": "ressucitate",
+            "type": "skill",
+            "skillName": "Ressucitar",
+            "skillEffects": [
+              "Ao fim de um combate, você pode tentar restaurar a [[life:Vida]] de um único aliado que esteja à [[nearDeath:Beira da Morte ✝]]. É um processo custoso e tanto você como o aliado ressuscitado recebem a condição Exausto 💧.",
+              "Ressuscitar uma criatura pela primeira vez sempre tem sucesso, mas ela recebe um ponto de [[karma:Karma Acumulado ☸]].",
+              "Para Ressuscitar uma criatura que tem [[karma:Karma Acumulado ☸]], você deve rolar Espírito com DIF igual ao valor de Karma do aliado. Com sucesso, ele recupera sua Vida e recebe mais um ponto de Karma."
+            ]
+          },
+          {
+            "id": "legendsNeverDie",
+            "type": "skill",
+            "skillName": "Lendas Nunca Morrem",
+            "skillEffects": [
+              "**Requisito:** [[ressucitate:Ressucitar]]",
+              "[ [[plusTag:+]] ] - Você pode Ressuscitar um número máximo de aliados igual a seu Espírito.",
+              "[ [[resourceTag:Recurso]] ] [ [[actionTag:Ação]] ] - Você pode Ressuscitar aliados que estejam à Beira da Morte ✝ durante o combate, consumindo uma Relíquia Sagrada para cada aliado. "
+            ]
+          },
+          {
+            "id": "counterspell",
+            "type": "skill",
+            "skillName": "Contrafeitiço",
+            "skillEffects": [
+              "[ [[reactionTag:Reação]] ] - Você é capaz de pressentir quando um inimigo usa algum efeito mágico contra você e seus aliados e pode tentar protegê-los desse efeito. Você pode rolar Espírito com DIF igual ao Ataque ⚔ da criatura, negando o efeito caso tenha sucesso no teste."
+            ]
+          },
+          {
+            "id": "sacredBarrier",
+            "type": "skill",
+            "skillName": "Barreira Sagrada",
+            "skillEffects": [
+              "[ [[actionTag:Ação]] ] - Você pode criar uma barreira sagrada, protegendo aliados de efeitos mágicos hostis. Escolha uma linha de seu campo, aliados posicionados nesta linha não são afetados por ataques mágicos ou efeitos mágicos hostis. Você pode ter apenas uma barreira sagrada ativa por vez."
+            ]
+          },
+          {
+            "id": "divineAbjuration",
+            "type": "skill",
+            "skillName": "Abjuração Divina",
+            "skillEffects": [
+              "**Requisito:** [[sacredBarrier:Barreira Sagrada]]",
+              "[ [[plusTag:+]] ] - Você pode escolher duas linhas como alvos de sua Barreira Sagrada, inclusive no campo inimigo.",
+              "[ [[plusTag:+]] ] - Inimigos dentro da sua Barreira Sagrada não podem usar magia ou efeitos mágicos. Criaturas com qualquer tipo de Resistência Mágica ignoram essa restrição."
+            ]
+          },
+          {
+            "id": "peacemaker",
+            "type": "skill",
+            "skillName": "Pacificador",
+            "skillEffects": [
+              "[ [[actionTag:Ação]] ] - Você pode tocar uma criatura adjacente que ainda não tenha sido atacada ou ameaçada por você e seus aliados, rolando Espírito contra a DIF da criatura. Com sucesso, ela fica Pacificada ☮ por uma rodada. Criaturas com qualquer tipo de Resistência Mágica ignoram esse efeito.",
+              "[ [[actionTag:Ação]] ] - Você pode tocar uma criatura adjacente não hostil ou Pacificada ☮ que ainda não tenha sido atacada ou ameaçada por você e seus aliados, rolando Espírito contra a DIF da criatura. Com sucesso, ela cai Inconsciente 💤 por um minuto. Criaturas com qualquer tipo de Resistência Mágica ignoram esse efeito."
+            ]
+          },
+          {
+            "id": "exorcist",
+            "type": "skill",
+            "skillName": "Exorcista",
+            "skillEffects": [
+              "[ [[fabricateTag:Fabricação]] ] - Você pode fabricar Água Benta convertendo Tesouro equivalente ao seu custo.",
+              "[ [[actionTag:Ação]] ] - Você pode despejar Água Benta sobre aliados [[close:Próximos]] e rolar Espírito. Para cada Acerto ✔ obtido, você pode encerrar uma Condição que os afeta."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "fanaticExpansion",
+        "type": "subSection",
+        "title": "Expansão: Ocultista",
+        "text": "*A justiça é cega, mas a lâmina dos justos não é.*\n [[devout:Devout]] + [[striker:Atacante]] \n\n **Requisitos:** \n [[agility:Agilidade]] 2+ \n Juramento Sagrado",
+        "color": "darkgreen",
+        "list": [
+          {
+            "id": "holyWar",
+            "type": "skill",
+            "skillName": "Guerra Santa",
+            "skillEffects": [
+              "Quando você faz um Ataque ⚔, você rola um Dado Extra 🎲 para cada Acerto Crítico ❕.",
+              "Quando você faz um Ataque ⚔ usando Dados Extras 🎲, você pode fazer um Ataque ⚔ adicional na mesma Ação."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "commonSkills",
+    "type": "section",
+    "title": "Comuns",
+    "list": [
+      {
+        "id": "inheritor",
+        "type": "skill",
+        "skillName": "Herdeiro",
+        "skillEffects": [
+          "**Requisito:** Só pode ser adquirida durante a criação de personagem.",
+          "Você tem 200 PO adicionais para seu equipamento inicial."
+        ]
+      },
+      {
+        "id": "martialTrainning",
+        "type": "skill",
+        "skillName": "Treinamento Marcial",
+        "skillEffects": [
+          "Todas as suas habilidades de armaduras e escudos tem um uso adicional antes do item ser danificado.",
+          "Você pode usar Armaduras Médias, Pesadas, e Escudos Grandes.",
+          "Sempre que você usa a habilidade de seu escudo, você pode fazer um Ataque ⚔ contra um inimigo adjacente."
+        ]
+      },
+      {
+        "id": "dangerSense",
+        "type": "skill",
+        "skillName": "Sentido do Perigo",
+        "skillEffects": [
+          "Você sempre pode usar reações contra ataques ou efeitos, mesmo que não possa ver a origem.",
+          "[ [[restTag:1/Descanso]] ] - Quando você ou seu grupo é emboscado, você pode rolar um Dado Extra 🎲 na sua ordem de ação e escolher onde vai se posicionar, independente da sua ordem."
+        ]
+      },
+      {
+        "id": "weaponMaster",
+        "type": "skill",
+        "skillName": "Mestre de Armas",
+        "skillEffects": [
+          "Todos os efeitos de armas e armaduras tem um uso adicional antes do item ser danificado, exceto as de arremesso e munição.",
+          "Você pode fazer o dobro do número de ataques com cada pacote de Munição.",
+          "Ao usar o efeito de uma arma, ele se aplica a todos os Ataques ⚔ e Defesas ⛨ com aquela arma até o seu próximo turno. "
+        ]
+      },
+      {
+        "id": "dualWield",
+        "type": "skill",
+        "skillName": "Empunhadura Dupla",
+        "skillEffects": [
+          "Enquanto empunhar um par de armas, você pode fazer uma Defesa ⛨ adicional por rodada, mas rola com CA -1.",
+          "[ [[restTag:1/Descanso]] ] - Quando você faz um Ataque ⚔ enquanto empunha uma arma em cada mão, você pode escolher causar duas ocorrências de dano."
+        ]
+      },
+      {
+        "id": "powerGrip",
+        "type": "skill",
+        "skillName": "Empunhadura Poderosa",
+        "skillEffects": [
+          "Quando você faz um Ataque ⚔ empunhando uma arma com as Duas Mãos você pode escolher rolar com CA -1. Se acertar, o alvo fica Ferido e tem 50% de chance de ter ordem de ação movida para fim da rodada."
+        ]
+      },
+      {
+        "id": "skulker",
+        "type": "skill",
+        "skillName": "Espreitador",
+        "skillEffects": [
+          "Quando explora um covil, você pode escolher Espreitar de forma independente de seu grupo. Fazer isso não aumenta o tempo gasto na exploração da sala.",
+          "Se você ou seu grupo iniciam um combate emboscando os inimigos, seus inimigos não ficam cientes da sua presença até que você faça uma Ação.",
+          "Quando você ou seu grupo iniciam um combate emboscando os inimigos, você tem um Dado Extra 🎲 que pode ser usado em qualquer rolagem durante a primeira rodada."
+        ]
+      },
+      {
+        "id": "talented",
+        "type": "skill",
+        "skillName": "Talentoso",
+        "skillEffects": [
+          "Quando você rola um Dado Extra 🎲, se o resultado não for um Acerto ✔, o dado não é gasto e pode ser usado novamente até seu próximo turno."
+        ]
+      },
+      {
+        "id": "frenzy",
+        "type": "skill",
+        "skillName": "Frenesi",
+        "skillEffects": [
+          "[ [[restTag:1/Descanso]] ] - Até o fim deste combate, você tem CA +1 nas rolagens de Ataque ⚔ e CA -1 nas rolagens de Defesa ⛨."
+        ]
+      },
+      {
+        "id": "gambler",
+        "type": "skill",
+        "skillName": "Apostador",
+        "skillEffects": [
+          "[ [[restTag:1/Descanso]] ] - Antes de fazer uma rolagem, você pode escolher jogar uma moeda e escolher cara ou coroa em vez de rolar dados. Se acertar o resultado, você tem sucesso. "
+        ]
+      },
+      {
+        "id": "unnarmedCombat",
+        "type": "skill",
+        "skillName": "Combate Desarmado",
+        "skillEffects": [
+          "Você pode causar dano em vez de Atordoar 💫 com ataques Desarmados ✋.",
+          "Ao receber essa habilidade, escolha uma habilidade dentre as habilidades de armas de uma mão, exceto as que concedem Alcance ⌾. ",
+          "[ [[restTag:1/Descanso]] ] - Você pode usar a habilidade escolhida com seus ataques desarmados uma vez por Descanso."
+        ]
+      },
+      {
+        "id": "martialArt",
+        "type": "skill",
+        "skillName": "Técnica Marcial",
+        "skillEffects": [
+          "**Requisito:** [[unnarmedCombat:Combate Desarmado]]",
+          "[ [[plusTag:+]] ] - Você agora tem 3 usos por Descanso da habilidade de arma adquirida com [[unnarmedCombat:Combate Desarmado]]",
+          "Ao receber essa habilidade, escolha uma habilidade dentre as habilidades de armas de duas mãos, exceto as que concedem Alcance⌾.",
+          "[ [[restTag:1/Descanso]] ] - Você pode usar a habilidade escolhida com seus ataques desarmados uma vez por Descanso."
+        ]
+      },
+      {
+        "id": "dungeonFood",
+        "type": "skill",
+        "skillName": "Comida de Masmorra",
+        "flavor": "Ao longo de suas viagens, você é capaz de preparar refeições nutritivas, seja com ingredientes que você encontra no caminho, ou das criaturas que abate.",
+        "skillEffects": [
+          "[ [[fabricateTag:Fabricação]] ] - Ao longo do dia, enquanto estiver em um covil, você é capaz de coletar materiais suficientes para preparar o equivalente a 4 Rações."
+        ]
+      },
+      {
+        "id": "repairMaster",
+        "type": "skill",
+        "skillName": "Mestre da Gambiarra",
+        "skillEffects": [
+          "[ [[fabricateTag:Fabricação]] ] - Você pode fabricar qualquer kit de reparo convertendo o dobro do seu custo em Tesouro.",
+          "[ [[restTag:1/Descanso]] ] [ [[actionTag:Ação]] ] - Você pode consertar um item durante um combate consumindo um kit de reparo adequado. Ao fim do combate, o item voltará a ficar danificado."
+        ]
+      },
+      {
+        "id": "monstronomicon",
+        "type": "skill",
+        "skillName": "Monstronomicon",
+        "skillEffects": [
+          "Você sabe o nome, tipo e os atributos de qualquer criatura que já tenha derrotado em combate.",
+          "[ [[restTag:1/Descanso]] ] - Você pode escolher uma criatura que nunca tenha visto antes e rolar Mente contra a DIF da Criatura. Caso tenha sucesso, você sabe o nome, tipo e atributos dessa criatura. Além disso, você descobre uma habilidade que ela ainda não tenha usado, se houver uma. Fica a critério do mestre qual habilidade é revelada."
+        ]
+      },
+      {
+        "id": "strategist",
+        "type": "skill",
+        "skillName": "Estrategista",
+        "skillEffects": [
+          "[ [[reactionTag:Reação]] ] - Quando um inimigo que você pode ver se Move ↪, você pode Mover  ↪ a si mesmo ou um de seus aliados.",
+          "[ [[actionTag:Ação]] ] - Você e seus aliados podem tentar uma retirada tática, fazendo um teste coletivo de Corpo para Fugir do combate em conjunto.",
+          "[ [[restTag:1/Descanso]] ] - No início de um combate, você pode rolar Mente. Para cada Acerto ✔, você descobre a Estratégia de um inimigo à sua escolha."
+        ]
+      },
+      {
+        "id": "dungeonDelver",
+        "type": "skill",
+        "skillName": "Explorador de Covil",
+        "skillEffects": [
+          "Após explorar a primeira área de um andar em um Covil, você pode rolar Mente. Para cada Acerto ✔, você descobre um efeito do Covil ou um tipo de criatura que o habita. Porém, isso não te permite saber quantos efeitos ou tipos de criaturas aquele Covil tem. Fica a critério do mestre quais são revelados.",
+          "Ao explorar um Covil, quando você entra em uma nova área, você tem 50% de chance de pressentir se há algum aspecto oculto ou escondido nela."
+        ]
+      },
+      {
+        "id": "conjurerInitiate",
+        "type": "skill",
+        "skillName": "Conjurador Iniciante",
+        "skillEffects": [
+          "Ao receber esta habilidade, você obtém a habilidade básica Ataque Mágico ⛤ do Conjurador e uma habilidade de Domínio Arcano à sua escolha.",
+          "Você tem a opção de adquirir níveis de Domínios Arcanos que em vez de outras habilidades."
+        ]
+      },
+      {
+        "id": "sacredVow",
+        "type": "skill",
+        "skillName": "Juramento Sagrado",
+        "skillEffects": [
+          "Ao receber esta habilidade, você faz um juramento dentro de uma ordem ou seita, prometendo representar e defender ideais sagrados. Você deve escolher de 1 a 3 Virtudes dentre as listadas, ou qualquer outra com a aprovação do Mestre. \n\n **Virtudes:**\n *Caridade \n Honra \n Compaixão \n Justiça \n Honestidade \n Coragem*",
+          "Qualquer criatura que age ou representa aspectos opostos às Virtudes do seu Juramento é considerado um Herege e, caso não seja possível convencê-lo com palavras, você é compelido a defender suas Virtudes e puni-lo. Esta punição deve ser justa e proporcional às infrações do Herege.",
+          "Para cada Virtude que um Herege infringe, você se torna mais implacável, contanto que você esteja ciente dessas transgressões. Você ganha CA +1 para cada Virtude que é infringida, até um máximo de CA +3. ",
+          "Se você agir contra qualquer uma de suas Virtudes, hesitar em defender uma Virtude ou punir um herege de maneira injusta, você imediatamente perde esta habilidade e recebe a habilidade “Juramento Quebrado” em seu lugar. Você sempre é capaz de pressentir se uma ação irá quebrar seu Juramento."
+        ]
+      },
+      {
+        "id": "spiritChanneling",
+        "type": "skill",
+        "skillName": "Canalização Espiritual",
+        "flavor": "Através de meditação profunda, você pode sintonizar-se com uma divindade, um aspecto natural ou um espírito ancestral, seja buscando orientação ou como uma representação de sua própria força interior.",
+        "skillEffects": [
+          "[ [[selectionTag:Escolha]] ] - Ao você receber essa habilidade, você escolhe um tipo de espírito.\n\n **Espírito Divino** - Você escolhe duas das seguintes condições. Cego 👁️, Incendiado 🔥, Congelado ❄, Envenenado ☠, Intoxicado ☠, Amedrontado 👻, Cativado ❤, Pacificado ☮.  Com a benção de um espírito divino, você pode ignorar os efeitos dessas condições. \n\n **Espírito Natural** - Escolha um atributo associado a um animal ou aspecto da natureza com o qual você tenha afinidade. Sempre que rolar este atributo, você rola um Dado Extra 🎲.  \n\n **Espírito Ancestral** - Escolha uma Habilidade Comum sem Requisitos com um efeito “[ [[restTag:1/Descanso]] ]”, dominada por um de seus ancestrais. Com a orientação dele, você pode usar esse efeito.",
+          "O tipo de espírito (Divino, Natural ou Ancestral) não pode ser mudado. Porém, sempre que fizer um descanso, você pode fazer uma nova escolha das características do efeito, substituindo o efeito anterior."
+        ]
+      },
+      {
+        "id": "spiritManifestation",
+        "type": "skill",
+        "skillName": "Manifestação Espiritual",
+        "flavor": "Através de meditação profunda, você pode sintonizar-se com uma divindade, um aspecto natural ou um espírito ancestral, seja buscando orientação ou como uma representação de sua própria força interior.",
+        "skillEffects": [
+          "**Requisito:** [[spiritChanneling:Canalização Espiritual]]",
+          "[ [[restTag:1/Descanso]] ] - Sua canalização se manifesta fisicamente: seja materializando uma entidade ou mudando a sua própria aparência e forma. Fazendo isso, você recebe um efeito pela duração do combate a depender do tipo de espírito da sua Canalização Espiritual: \n\n **Avatar Divino** - Até o fim do combate, se você falhar em uma rolagem, você tem 50% de chance de obter seu número máximo de Acertos ✔. \n\n **Avatar Natural** - Até o fim do combate, quando você rola o seu atributo escolhido, você rola um Dado Extra 🎲 para cada Acerto Crítico ❕ obtido.  Além disso, seus Ataques ⚔ sempre contam como ataques com arma e você tem um ponto de Vida Extra ❤. \n\n **Avatar Ancestral** - Escolha uma Habilidade Comum sem Requisitos com um efeito “(1/Descanso)”. Até o fim do combate, você recebe todos os efeitos dessa habilidade. Você pode escolher a mesma habilidade que escolheu com Canalização Espiritual."
+        ]
+      }
+    ]
+  }
+]

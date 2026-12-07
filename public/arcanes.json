@@ -1,0 +1,222 @@
+[
+  {
+    "id": "pyromancy",
+    "type": "section",
+    "title": "Piromancia",
+    "list": [
+      {
+        "id": "pyromancyGuide",
+        "type": "guideText",
+        "title": "Piromancia",
+        "text": "O uso de magia para conjurar chamas, explosões, relâmpagos e outras energias naturais destrutivas."
+      },
+      {
+        "id": "pyromancy0",
+        "type": "skill",
+        "skillName": "Nível 0: Fogo",
+        "skillEffects": [
+          "Você é capaz de manipular chamas e outras fontes de calor que não sejam maiores que seu punho: extinguindo ou controlando sua intensidade e aspectos como tamanho, cor e forma.",
+          "[ [[actionTag:Ação]] ] - Você pode criar uma esfera de chamas e usá-la para causar dano a um inimigo adjacente, ignorando qualquer Defesa ⛨. Alvos com qualquer tipo de resistência mágica não são afetados."
+        ]
+      },
+      {
+        "id": "pyromancy1",
+        "type": "skill",
+        "skillName": "Nível 1 - Relâmpago",
+        "skillEffects": [
+          "[ [[plusTag:+]] ] - Você pode manipular chamas que sejam menores que seu corpo. Além de chamas, você também é capaz de manipular eletricidade.",
+          "[ [[actionTag:Ação]] ] - Você pode lançar rajadas de fogo ou eletricidade, fazendo um Ataque Mágico ⛤ contra inimigos posicionados numa mesma linha, causando dano mágico."
+        ]
+      },
+      {
+        "id": "pyromancy2",
+        "type": "skill",
+        "skillName": "Nível 2 - Explosão",
+        "skillEffects": [
+          "[ [[plusTag:+]] ] - Você domina todas as formas de energia, sendo capaz de manipular qualquer chama ou fonte de calor que possa ver e pode manipular chamas do tamanho de seu corpo. ",
+          "[ [[actionTag:Ação]] ] - Você pode criar uma pequena esfera de energia densa que se expande instantâneamente em uma explosão, fazendo um Ataque Mágico ⛤ contra inimigos posicionados no mesmo Campo."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cryomancy",
+    "type": "section",
+    "title": "Criomancia",
+    "list": [
+      {
+        "id": "cryomancyGuide",
+        "type": "guideText",
+        "title": "Criomancia",
+        "text": "O uso de magia para congelar e parar."
+      },
+      {
+        "id": "cryomancy0",
+        "type": "skill",
+        "skillName": "Nível 0: Frio",
+        "skillEffects": [
+          "Você é capaz de remover o calor de tudo que toca e é capaz de congelar instantâneamente qualquer volume líquido que não seja maior que seu punho.",
+          "[ [[actionTag:Ação]] ] - Você pode criar uma camada de gelo ao redor de um inimigo adjacente, tocando-o ou congelando o próprio ar ou superfícies ao seu redor sem precisar fazer um ataque. O inimigo não recebe dano, mas fica [[frozen:Congelado ❄]] até o fim da próxima rodada. Alvos com qualquer tipo de resistência mágica não são afetados."
+        ]
+      },
+      {
+        "id": "cryomancy1",
+        "type": "skill",
+        "skillName": "Nível 1 - Gelo",
+        "skillEffects": [
+          "Sua influência sobre o frio te permite criar cristais de gelo que não sejam maiores que seus punhos a partir do próprio ar.",
+          "[ [[plusTag:+]] ] - Você agora pode congelar um volume de líquido que seja menor que seu corpo.",
+          "[ [[actionTag:Ação]] ] - Você pode lançar uma torrente de estacas de gelo congelantes, fazendo um Ataque Mágico ⛤ contra todas as criaturas no Campo inimigo. Inimigos afetados não recebem dano, mas ficam [[frozen:Congelados ❄]] até o fim da próxima rodada."
+        ]
+      },
+      {
+        "id": "cryomancy2",
+        "type": "skill",
+        "skillName": "Nível 2 - Vento",
+        "skillEffects": [
+          "Você pode usar seu controle sobre a temperatura do ar para gerar ventos constantes, fortes o suficiente para empurrar criaturas e objetos significativamente mais leves que você.",
+          "[ [[plusTag:+]] ] - Você agora domina o zero absoluto, sendo capaz de criar cristais de gelo do tamanho de seu corpo e congelar toda superfície líquida que possa ver, contanto que toque algum ponto dessa superfície.",
+          "[ [[actionTag:Ação]] ] - Você pode convocar uma grande tempestade de ventos súbitos, fazendo um Ataque Mágico ⛤ contra todas as criaturas no combate. Você pode posicionar cada criatura afetada, seja você, um aliado disposto ou qualquer inimigo, em uma linha a sua escolha. Inimigos afetados não recebem dano mas ficam [[frozen:Congelados ❄]] até o seu próximo turno."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "geomancy",
+    "type": "section",
+    "title": "Geomancia",
+    "list": [
+      {
+        "id": "geomancyGuide",
+        "type": "guideText",
+        "title": "Geomancia",
+        "text": "O uso de magia para alterar, distorcer e manipular a matéria e o espaço."
+      },
+      {
+        "id": "geomancy0",
+        "type": "skill",
+        "skillName": "Nível 0: Areia",
+        "flavor": "Você é capaz de manipular a matéria que compõe o mundo ao seu redor.",
+        "skillEffects": [
+          "Você é capaz de controlar características, como consistência cor e forma, de um volume de solo natural que você possa ver e não seja significativamente maior que seu corpo.",
+          "Você pode mover magicamente esse volume a uma velocidade muito lenta. Os efeitos que você causa não são permanentes e você só pode afetar um volume por vez.",
+          "[ [[actionTag:Ação]] ] - Você pode distorcer o terreno abaixo de um inimigo, impedindo que ele se mova. A criatura afetada fica [[immobilized:Imobilizado ⚓]]. Não pode afetar criaturas que estão [[flying:Voando 🕊]]."
+        ]
+      },
+      {
+        "id": "geomancy1",
+        "type": "skill",
+        "skillName": "Nível 1 - Rocha",
+        "flavor": "Sua influência se estende à toda matéria que o cerca.",
+        "skillEffects": [
+          "[ [[plusTag:+]] ] - Agora você pode manipular qualquer material sólido não-mágico, incluindo construções e rocha sólida, contanto que esteja em contato com algum ponto de sua superfície.",
+          "[ [[plusTag:+]] ] - Os efeitos que você causa são permanentes e você é capaz de solidificar o material que manipula, transformando-o em rocha sólida, ou pulverizá-lo, transformando-o em areia. ",
+          "[ [[actionTag:Ação]] ] - Você pode erguer uma muralha de rocha sólida para isolar inimigos, fazendo um Ataque Mágico ⛤ contra inimigos numa mesma linha. Os inimigos afetados ficam [[immobilized:Imobilizado ⚓]] e [[isolated:Isolados ⛝]] até o fim da próxima rodada enquanto a muralha estiver de pé. Não pode afetar criaturas que estão [[flying:Voando 🕊]]. Qualquer criatura pode tentar atacar e destruir a muralha. A muralha tem Defesa ⛨ igual ao número de Acertos ✔ do seu Ataque Mágico ⛤. Você pode desfazer sua muralha livremente a qualquer momento e só pode ter uma muralha ativa por vez.",
+          "[ [[actionTag:Ação]] ] - Alternativamente, você pode escolher erguer uma muralha para isolar aliados dispostos ou a si mesmo dessa mesma forma, até um número máximo de criaturas igual a sua Astúcia. ",
+          "[ [[reactionTag:Reação]] ] - Você pode erguer uma pequena muralha para se isolar dessa mesma forma. "
+        ]
+      },
+      {
+        "id": "geomancy2",
+        "type": "skill",
+        "skillName": "Nível 2 - Espaço",
+        "flavor": "Você domina o próprio espaço, e a matéria se dobra à sua vontade.",
+        "skillEffects": [
+          "[ [[plusTag:+]] ] -  Você pode manipular um volume ilimitado de qualquer material inorgânico não-mágico que possa ver, contanto que esteja em contato direto com algum ponto de sua superfície.",
+          "[ [[plusTag:+]] ] - Você pode manipular livremente o estado desse material, tornando-o sólido, líquido ou gasoso.",
+          "[ [[actionTag:Ação]] ] - Em combate, você pode criar distorções no espaço para isolar inimigos em um bolsão dimensional, fazendo um Ataque Mágico ⛤ contra todas as criaturas no Campo à sua escolha. Os inimigos afetados ficam [[immobilized:Imobilizado ⚓]] e [[isolated:Isolados ⛝]] até o fim da próxima rodada. Fica a sua escolha se criaturas isoladas podem ser vistas e ouvidas. Você pode desfazer cada bolsão individual livremente a qualquer momento.",
+          "[ [[plusTag:+]] ] [ [[reactionTag:Reação]] ] - Você pode posicionar um único aliado disposto ou a si mesmo em um desses bolsões, isolando a criatura dessa mesma forma."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "necromancy",
+    "type": "section",
+    "title": "Necromancia",
+    "list": [
+      {
+        "id": "necromancyGuide",
+        "type": "guideText",
+        "title": "Necromancia",
+        "text": "O uso de magia para manipular seres vivos, almas e a própria morte."
+      },
+      {
+        "id": "necromancy0",
+        "type": "skill",
+        "skillName": "Nível 0: Corpo",
+        "flavor": "Você está familiarizado com a essência vital dos seres vivos",
+        "skillEffects": [
+          " Ao tocar uma criatura viva ou morta, você pode rolar Astúcia e para cada Acerto ✔ obtido, você pode tentar obter magicamente uma das seguintes informações à discrição do Mestre:\n *Um Atributo (Ataque ⚔ ou Defesa ⛨) \n Idade. \n Ferimentos, Doenças ou Causa da morte* \n Essa resposta é curta e vaga, e você só pode tentar obter essas informações de uma mesma criatura uma única vez.",
+          "[ [[actionTag:Ação]] ] - Você pode reerguer o cadáver de uma criatura próxima que não tinha a condição [[undead:Morto-vivo ❤]] e tenha morrido neste combate. A criatura se torna uma imitação de vida: um Servo Morto-Vivo. Para isso, você deve rolar Astúcia contra a DIF da criatura. Com sucesso, a criatura se torna um aliado com as mesmas habilidades que tinha em vida, mas não tem consciência, e recebe as condições [[undead:Morto-vivo ❤]] e [[controlled:Controlado 🕹️]] por você. Você só pode erguer e controlar uma criatura por vez e ela não poderá ser reerguida caso morra novamente. A magia se dissipa no fim do combate."
+        ]
+      },
+      {
+        "id": "necromancy1",
+        "type": "skill",
+        "skillName": "Nível 1 - Alma",
+        "flavor": "Você é capaz de entrar em contato com a verdadeira essência de um ser, mesmo após a morte.",
+        "skillEffects": [
+          "[ [[plusTag:+]] ] - Ao tocar o corpo de uma criatura, se ela é ou foi um ser consciente, você pode também buscar as seguintes informações de sua alma: \n *Uma Habilidade \n Nome \n Contexto da Morte*",
+          "[ [[plusTag:+]] ] - Ao fim de um combate você pode usar um [[magicCristal:Cristal Mágico]] para fazer com que seu Servo Morto-Vivo se torne permanente, habitado por uma imitação semi-consciente de sua alma original. Você pode manter número máximos de servos igual a sua Astúcia."
+        ]
+      },
+      {
+        "id": "necromancy2",
+        "type": "skill",
+        "skillName": "Nível 2 - Morte",
+        "flavor": "Você está ciente que a morte é um processo como qualquer outro, um processo que você já dominou completamente.",
+        "skillEffects": [
+          "[ [[plusTag:+]] ] - Você pode reerguer corpos de qualquer tipo de criatura, independente de quando ela tenha morrido.",
+          "[ [[reactionTag:Reação]] ] - Quando uma criatura morre, você pode usar sua reação para capturar sua alma e prendê-la em um [[magicCristal:Cristal Mágico]]. Enquanto você estiver tocando o cristal, você pode buscar informações livremente e fazer perguntas diretas, mas a alma não é compelida a responder. Esse cristal pode ser implantado em qualquer cadaver, erguendo-o como um novo Servo Morto-Vivo, ou em um Servo já existente. A consciência no cristal passará a habitar o corpo, mas continuará [[controlled:Controlado 🕹️]] por você.",
+          "[ [[actionTag:Ação]] ] - Consumindo um número de Cristais Mágicos igual a DIF do alvo, você pode tocar um inimigo adjacente. O inimigo afetado morre instantâneamente, ignorando qualquer efeito que concede [[extraLife:Vida Extra ❤]].",
+          "Ao morrer, você pode escolher armazenar sua própria alma em um [[magicCristal:Cristal Mágico]] que esteja carregando. Enquanto sua alma estiver neste cristal, seus Servos continuam seguindo suas ordens. Caso o cristal seja implantado em um Servo Morto-vivo, você tomará o controle daquele corpo e poderá usar suas próprias Habilidades normalmente, assim como as Habilidades dele."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "photomancy",
+    "type": "section",
+    "title": "Photomancia",
+    "list": [
+      {
+        "id": "photomancyGuide",
+        "type": "guideText",
+        "title": "Photomancia",
+        "text": "O uso de magia para manipular luz, sombras e imagens."
+      },
+      {
+        "id": "photomancy0",
+        "type": "skill",
+        "skillName": "Nível 0: Sombras",
+        "skillEffects": [
+          "Você pode envolver uma área que abrangida pelo seu campo de visão com um véu de escuridão densa. A escuridão surge de forma gradual ao longo de alguns segundos e pode se mover com você.  Fontes de luz no interior de uma área não iluminam o exterior, nem o contrário. Dessa forma, uma área sem fontes de luz internas se torna uma escuridão completa. Você enxerga normalmente nessa área, mesmo na escuridão completa.",
+          "[ [[actionTag:Ação]] ] - Você pode criar uma cortina de escuridão entre os campos até seu próximo turno. Criaturas em cada campo ficam [[hidden:Ocultas 🗡]] para as criaturas fora dele. Enquanto não houverem inimigos no campo, todos podem [[flee:Fugir]] automaticamente do combate. Você pode Fugir como parte desta ação.",
+          "[ [[actionTag:Ação]] ] - Você pode criar uma cortina de escuridão isolando uma das linhas de Fundo até seu próximo turno. Criaturas naquela linha ficam [[hidden:Ocultas 🗡]] para as criaturas fora dele, e vice-versa."
+        ]
+      },
+      {
+        "id": "photomancy1",
+        "type": "skill",
+        "skillName": "Nível 1 - Luz",
+        "skillEffects": [
+          "Você pode criar orbes luminosos que iluminam a área ao seu redor ou com um feixe de luz focado iluminando um ponto dentro de sua visão. Você pode fazer os orbes surgirem em qualquer ponto que possa ver, mover eles a uma velocidade lenta e controlar a cor, formato e intensidade da luz, não sendo maiores que sua mão ou mais intensa que a luz do dia.",
+          "Os orbes se dissipam se seu contato visual for interrompido e você pode criar um número máximo igual a sua Astúcia.",
+          "[ [[actionTag:Ação]] ] - Você pode conjurar um feixe de luz súbito, fazendo um Ataque Mágico ⛤ contra inimigos que possam te ver. Inimigos afetados ficam [[ofuscated:Ofuscados ✴]] até seu próximo turno."
+        ]
+      },
+      {
+        "id": "photomancy2",
+        "type": "skill",
+        "skillName": "Nível 2 - Cores",
+        "skillEffects": [
+          "Você é capaz de conjurar uma imagem tridimensional com a aparência exata de qualquer criatura ou um objeto que não seja significativamente maior que você. Você pode emitir luz pela imagem e fazê-la se mover como uma imitação da realidade. As imagens não são sólidas e nem emitem sons, mas são extremamente realistas e outras criaturas não podem enxergar através delas.",
+          "As imagens se dissipam se seu contato visual for interrompido por um minuto e você pode criar um número máximo igual a sua Astúcia.",
+          "[ [[reactionTag:Reação]] ] - Quando um inimigo ataca você ou um de seus aliados [[close:Próximos]], você pode consumir um Cristal Mágico para conjurar uma explosão de luz concentrada, [[blind:Cegando 🕶]] o inimigo até seu próximo turno.",
+          "[ [[actionTag:Ação]] ] - Você pode conjurar ilusões para confundir seus inimigos. Fazendo um Ataque Mágico ⛤, para cada Acerto ✔ você cria uma imagem sua ou de um aliado à sua escolha. Sempre que um inimigo alveja uma criatura que tem imagens ilusórias, há 50% de chance dele alvejar uma imagem. Se isso ocorrer, a imagem é afetada em vez da criatura e se dissipa. As imagens duram até o fim do combate."
+        ]
+      }
+    ]
+  }
+]

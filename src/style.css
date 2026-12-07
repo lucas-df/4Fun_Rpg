@@ -469,9 +469,13 @@ main section {
   text-align: right;
 }
 #cart td button {
+  margin-left: 3px;
+  width: 22px;
+  height: 22px;
   background: none;
-  color: var(--text);
-  opacity: 0.5;
+  color: #b00020;
+  font-weight: 800;
+  opacity: 0.8;
 }
 #cart td button:hover {
   opacity: 1;
@@ -492,10 +496,11 @@ main section {
 /* ========== 9. Responsivo e acessibilidade ========== */
 @media (min-width: 1300px) {
   .content {
-    max-width: 1200px;
-    grid-template-columns: 220px 1fr 200px;
+    max-width: 1300px;
+    grid-template-columns: 220px 1fr 280px;
   }
 }
+
 @media (max-width: 1300px) {
   #toc {
     display: none;
@@ -504,8 +509,8 @@ main section {
 
 @media (min-width: 1200px) {
   .sidebar.closed ~ main .content {
-    max-width: 1300px;
-    grid-template-columns: 220px 1fr 200px;
+    max-width: 1400px;
+    grid-template-columns: 220px 1fr 280px;
   }
 }
 

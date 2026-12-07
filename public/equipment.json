@@ -9,8 +9,10 @@
         "type": "item",
         "name": "Pacote de Rações",
         "value": 10,
-        "flavor": "Contém todos os nutrientes, vitaminas e minerais essenciais para um aventureiro.",
-        "skillEffects": ["Comida conservada para emergência"]
+        "flavor": "Contém todos os nutrientes, vitaminas e minerais essenciais para um aventureiro em fase de crescimento.",
+        "skillEffects": [
+          "[ [[consumableTag:Consumível]] ] - Comida em conserva. Pode ser consumida sem riscos à saude em qualquer situação."
+        ]
       },
       {
         "id": "medicalSupplies",
@@ -19,7 +21,7 @@
         "value": 10,
         "flavor": "Pomadas, bandagens e remédios diversos",
         "skillEffects": [
-          "Usados para recuperar jogadores de algumas condições nocivas fora de combate"
+          "[ [[consumableTag:Consumível]] ] - Usados para recuperar jogadores de algumas condições nocivas fora de combate"
         ]
       },
       {
@@ -33,7 +35,7 @@
             "name": "Kit de Reparo [Mini]",
             "value": 10,
             "skillEffects": [
-              "Permite consertar equipamentos mundanos de até 25 DO."
+              "[ [[consumableTag:Consumível]] ] - Permite consertar equipamentos mundanos de até 25 DO."
             ]
           },
           {
@@ -42,7 +44,7 @@
             "name": "Kit de Reparo [P]",
             "value": 25,
             "skillEffects": [
-              "Permite consertar equipamentos mundanos de até 50 DO."
+              "[ [[consumableTag:Consumível]] ] - Permite consertar equipamentos mundanos de até 50 DO."
             ]
           },
           {
@@ -51,7 +53,7 @@
             "name": "Kit de Reparo [M]",
             "value": 50,
             "skillEffects": [
-              "Permite consertar equipamentos mundanos de até 100 DO."
+              "[ [[consumableTag:Consumível]] ] - Permite consertar equipamentos mundanos de até 100 DO."
             ]
           },
           {
@@ -60,7 +62,7 @@
             "name": "Kit de Reparo [G]",
             "value": 100,
             "skillEffects": [
-              "Permite consertar equipamentos mundanos de até 200 DO."
+              "[ [[consumableTag:Consumível]] ] - Permite consertar equipamentos mundanos de até 200 DO."
             ]
           }
         ]
@@ -73,19 +75,19 @@
           {
             "id": "arrowPack",
             "type": "item",
-            "name": "Conjunto de Flechas",
+            "name": "Pacote de Flechas",
             "value": 10,
             "skillEffects": [
-              "Permite fazer 3 Ataques ⚔ com Arcos antes de ser consumido."
+              "[ [[consumableTag:Consumível]] ] - Permite fazer 3 Ataques ⚔ com Arcos antes de ser consumido."
             ]
           },
           {
             "id": "boltPack",
             "type": "item",
-            "name": "Conjunto de Setas",
+            "name": "Pacote de Setas",
             "value": 25,
             "skillEffects": [
-              "Permite fazer 3 Ataques ⚔ com Bestas antes de ser consumido."
+              "[ [[consumableTag:Consumível]] ] - Permite fazer 3 Ataques ⚔ com Bestas antes de ser consumido."
             ]
           }
         ]
@@ -294,7 +296,7 @@
             "value": 50,
             "skillName": "Trespassar",
             "skillEffects": [
-              "[ [[useTag:1 Uso]] ] - Ao acertar um inimigo, você pode usar a mesma rolagem para Atacar ⚔ outro Inimigo na mesma linha."
+              "[ [[useTag:1 Uso]] ] - Ao acertar um inimigo, você pode usar a mesma quantidade de Acertos para Atacar ⚔ outro Inimigo na mesma linha."
             ]
           },
           {
@@ -344,7 +346,7 @@
             "value": 100,
             "skillName": "Dizimar",
             "skillEffects": [
-              "[ [[useTag:1 Uso]] ] - Você pode fazer um Ataque ⚔ contra todos os inimigos em uma linha ao mesmo tempo. Você faz um único Ataque ⚔ contra o oponente de maior Defesa ⛨ na linha. Se acertar, este ataque acerta também todos os outros inimigos na linha."
+              "[ [[useTag:1 Uso]] ] - Você pode fazer um Ataque ⚔ contra todos os inimigos em uma linha ao mesmo tempo. Você faz um único Ataque ⚔ contra o oponente com maior Defesa ⛨ na linha. Se acertar, este ataque acerta também todos os outros inimigos na linha."
             ]
           },
           {
@@ -352,9 +354,9 @@
             "type": "item",
             "name": "Lança Longa",
             "value": 50,
-            "skillName": "Empalar",
+            "skillName": "Estender",
             "skillEffects": [
-              "[ [[useTag:1 Uso]] ] - Você pode fazer um Ataque ⚔ com Alcance ⌾ 3."
+              "[ [[useTag:1 Uso]] ] - Você pode fazer um Ataque ⚔ com [[reach:Alcance ⌾ 3]]."
             ]
           },
           {
@@ -364,7 +366,7 @@
             "value": 25,
             "skillName": "Disparar",
             "skillEffects": [
-              "[ [[resourceTag:Recurso]] ] - Você pode fazer Ataques ⚔ com Alcance ⌾ 3 enquanto tiver Flechas. Você não pode alvejar inimigos Próximos a você. Flechas precisam ser certeiras para infligir golpes letais, por isso, rolagens de Ataque ⚔ desta arma tem CA -1."
+              "[ [[resourceTag:Recurso]] ] - Você pode fazer [[attack:Ataques ⚔]] com [[reach:Alcance ⌾ 3]] enquanto tiver um pacote de [[arrowPack:Flechas]]. Você não pode alvejar inimigos [[close:Próximos]] a você. Flechas precisam ser certeiras para infligir golpes letais, por isso, seus ataques tem CA -1."
             ]
           },
           {
@@ -374,7 +376,7 @@
             "value": 50,
             "skillName": "Cravar",
             "skillEffects": [
-              "[ [[resourceTag:Recurso]] ] - Você pode fazer Ataques ⚔ com Alcance ⌾ 3 enquanto tiver Setas. Você não pode alvejar inimigos Próximos a você. Bestas precisam ser recarregadas com uma Reação após cada Ataques ⚔."
+              "[ [[resourceTag:Recurso]] ] - Você pode fazer [[attack:Ataques ⚔]] com [[reach:Alcance ⌾ 3]] enquanto tiver um pacote de [[boltPack:Setas]]. Você não pode alvejar inimigos [[close:Próximos]] a você. Bestas precisam ser recarregadas com uma Reação após cada ataque."
             ]
           }
         ]
@@ -420,7 +422,7 @@
             "value": 25,
             "flavor": "Uma runa que permite potencializar a conjuração de magias. Pode ser encontrada entalhada em talismãs, ou em pequenos acessórios, como anéis. Uma vez consumida, a runa desaparece do objeto sem deixar rastros.",
             "skillEffects": [
-              "Ao fazer um Ataque Mágico ⛤, os efeitos imediatos da magia são duplicados. Se o efeito da magia causa uma condição, ela é prolongada por uma rodada adicional."
+              "[ [[consumableTag:Consumível]] ] - Ao fazer um Ataque Mágico ⛤, os efeitos imediatos da magia são duplicados. Se o efeito da magia causa uma condição, ela é prolongada por uma rodada adicional."
             ]
           },
           {
@@ -430,7 +432,7 @@
             "value": 25,
             "flavor": "Uma runa que permite potencializar a conjuração de magias. Pode ser encontrada entalhada em talismãs, ou em pequenos acessórios, como anéis. Uma vez consumida, a runa desaparece do objeto sem deixar rastros.",
             "skillEffects": [
-              "Você pode conjurar uma magia usando sua Reação. Fazendo isso, além dos efeitos de conjurar uma magia imediatamente, você se esgota e não pode usar Ataques Mágicos ⛤ na sua próxima Ação."
+              "[ [[consumableTag:Consumível]] ] - Você pode conjurar uma magia usando sua Reação. Fazendo isso, além dos efeitos de conjurar uma magia imediatamente, você se esgota e não pode usar Ataques Mágicos ⛤ na sua próxima Ação."
             ]
           },
           {
@@ -440,7 +442,7 @@
             "value": 25,
             "flavor": "Uma runa que permite potencializar a conjuração de magias. Pode ser encontrada entalhada em talismãs, ou em pequenos acessórios, como anéis. Uma vez consumida, a runa desaparece do objeto sem deixar rastros.",
             "skillEffects": [
-              "Os efeitos de Erros Críticos ❌ de um Ataque Mágico ⛤ são ignorados e você considera qualquer resultado 5+ como um Acerto Crítico ❕."
+              "[ [[consumableTag:Consumível]] ] - Os efeitos de Erros Críticos ❌ de um Ataque Mágico ⛤ são ignorados e você considera qualquer resultado 5+ como um Acerto Crítico ❕."
             ]
           },
           {
@@ -450,7 +452,7 @@
             "value": 25,
             "flavor": "Uma runa que permite potencializar a conjuração de magias. Pode ser encontrada entalhada em talismãs, ou em pequenos acessórios, como anéis. Uma vez consumida, a runa desaparece do objeto sem deixar rastros.",
             "skillEffects": [
-              "Você faz um Ataque Mágico ⛤ com poder além dos seus limites, rolando com CA-1, mas o total de Acertos ✔ é duplicado ao fim das rolagens."
+              "[ [[consumableTag:Consumível]] ] - Você faz um Ataque Mágico ⛤ com poder além dos seus limites, rolando com CA-1, mas o total de Acertos ✔ é duplicado ao fim das rolagens."
             ]
           }
         ]
@@ -491,7 +493,7 @@
         "value": 200,
         "flavor": "Pequeno frasco com um elixir vermelho.",
         "skillEffects": [
-          "Beber essa poção restaura a Vida ❤ e Vidas Extras ❤ de uma criatura. Além disso, um jogador pode usar este elixir imediatamente após um combate para reviver um aliado que esteja à Beira da Morte ✝ sem efeitos negativos"
+          "[ [[consumableTag:Consumível]] ] - Beber essa poção restaura a Vida ❤ e Vidas Extras ❤ de uma criatura. Além disso, um jogador pode usar este elixir imediatamente após um combate para reviver um aliado que esteja à Beira da Morte ✝ sem efeitos negativos"
         ]
       },
       {
@@ -501,7 +503,7 @@
         "value": 25,
         "flavor": "Tem gosto de Espinafre",
         "skillEffects": [
-          "Pode ser usada em combate como parte de sua ação. Concede um Dado Extra 🎲 em todas as rolagens de Ataques ⚔, Defesa ⛨ e Corpo por 1 Hora."
+          "[ [[consumableTag:Consumível]] ] - Pode ser usada em combate como parte de sua ação. Concede um Dado Extra 🎲 em todas as rolagens de Ataques ⚔, Defesa ⛨ e Corpo por 1 Hora."
         ]
       },
       {
@@ -511,7 +513,7 @@
         "value": 10,
         "flavor": "Uma especialidade do povo-pequeno. Valorizada por muitos Místicos que dizem que a fumaça soprada é capaz de limpar a mente",
         "skillEffects": [
-          "Pode ser usada em combate como parte de sua ação. Ao ser consumida, concede um Dado Extra 🎲 em todas as rolagens de Ataques Mágicos ⛤ e Mente por 1 Hora."
+          "[ [[consumableTag:Consumível]] ] - Pode ser usada em combate como parte de sua ação. Ao ser consumida, concede um Dado Extra 🎲 em todas as rolagens de Ataques Mágicos ⛤ e Mente por 1 Hora."
         ]
       },
       {
@@ -521,7 +523,7 @@
         "value": 25,
         "flavor": "Pequeno frasco com líquido abençoado, criado para expurgar o mal. O líquido transparente em seu interior é indistinguível de água comum.",
         "skillEffects": [
-          "Pode ser arremessado com uma ação de Ataque ⚔ com Alcance ⌾ 2, e caso atinja uma criatura com a condição Morto-vivo ❤, o líquido explode em uma nuvem de chamas azuladas que não podem ser apagadas normalmente, Incendiando-o 🔥."
+          "[ [[consumableTag:Consumível]] ] - Pode ser arremessado com uma ação de Ataque ⚔ com Alcance ⌾ 2, e caso atinja uma criatura com a condição Morto-vivo ❤, o líquido explode em uma nuvem de chamas azuladas que não podem ser apagadas normalmente, Incendiando-o 🔥."
         ]
       },
       {
@@ -530,7 +532,7 @@
         "name": "Bomba de Fumaça",
         "value": 50,
         "skillEffects": [
-          "Arremessar esta pequena esfera no chão a seus pés cobre sua linha atual com uma fumaça densa por uma rodada. As criaturas nesta linha não podem ver ou ser vistas por criaturas fora da linha. Criaturas dentro da fumaça podem Fugir automaticamente do combate se não estiverem sendo vistas por inimigos, e você pode Fugir como parte desta ação."
+          "[ [[consumableTag:Consumível]] ] - Arremessar esta pequena esfera no chão a seus pés cobre sua linha atual com uma fumaça densa por uma rodada. As criaturas nesta linha não podem ver ou ser vistas por criaturas fora da linha. Criaturas dentro da fumaça podem Fugir automaticamente do combate se não estiverem sendo vistas por inimigos, e você pode Fugir como parte desta ação."
         ]
       },
       {
@@ -539,7 +541,7 @@
         "name": "Bomba Incendiária",
         "value": 25,
         "skillEffects": [
-          "Você pode arremessar a bomba e fazer um Ataque ⚔ com Alcance ⌾ 2, Incendiando 🔥 o alvo se acertar."
+          "[ [[consumableTag:Consumível]] ] - Você pode arremessar a bomba e fazer um Ataque ⚔ com Alcance ⌾ 2, Incendiando 🔥 o alvo se acertar."
         ]
       },
       {
@@ -553,7 +555,7 @@
             "name": "Toxina [1]",
             "value": 25,
             "skillEffects": [
-              "Você pode envenenar sua arma como parte de um Ataque ⚔. Na primeira vez que acertar um alvo, ele ficará Intoxicado ☠ caso sua Dificuldade seja igual ou inferior à 1. Toda rolagem contra a criatura intoxicada tem CA +1"
+              "[ [[consumableTag:Consumível]] ] - Você pode envenenar sua arma como parte de um Ataque ⚔. Na primeira vez que acertar um alvo, ele ficará Intoxicado ☠ caso sua Dificuldade seja igual ou inferior à 1. Toda rolagem contra a criatura intoxicada tem CA +1"
             ]
           },
           {
@@ -562,7 +564,7 @@
             "name": "Toxina [2]",
             "value": 50,
             "skillEffects": [
-              "Você pode envenenar sua arma como parte de um Ataque ⚔. Na primeira vez que acertar um alvo, ele ficará Intoxicado ☠ caso sua Dificuldade seja igual ou inferior à 2. Toda rolagem contra a criatura intoxicada tem CA +1"
+              "[ [[consumableTag:Consumível]] ] - Você pode envenenar sua arma como parte de um Ataque ⚔. Na primeira vez que acertar um alvo, ele ficará Intoxicado ☠ caso sua Dificuldade seja igual ou inferior à 2. Toda rolagem contra a criatura intoxicada tem CA +1"
             ]
           },
           {
@@ -571,7 +573,7 @@
             "name": "Toxina [3]",
             "value": 150,
             "skillEffects": [
-              "Você pode envenenar sua arma como parte de um Ataque ⚔. Na primeira vez que acertar um alvo, ele ficará Intoxicado ☠ caso sua Dificuldade seja igual ou inferior à 3. Toda rolagem contra a criatura intoxicada tem CA +1"
+              "[ [[consumableTag:Consumível]] ] - Você pode envenenar sua arma como parte de um Ataque ⚔. Na primeira vez que acertar um alvo, ele ficará Intoxicado ☠ caso sua Dificuldade seja igual ou inferior à 3. Toda rolagem contra a criatura intoxicada tem CA +1"
             ]
           },
           {
@@ -580,7 +582,7 @@
             "name": "Toxina [4]",
             "value": 300,
             "skillEffects": [
-              "Você pode envenenar sua arma como parte de um Ataque ⚔. Na primeira vez que acertar um alvo, ele ficará Intoxicado ☠ caso sua Dificuldade seja igual ou inferior à 4. Toda rolagem contra a criatura intoxicada tem CA +1"
+              "[ [[consumableTag:Consumível]] ] - Você pode envenenar sua arma como parte de um Ataque ⚔. Na primeira vez que acertar um alvo, ele ficará Intoxicado ☠ caso sua Dificuldade seja igual ou inferior à 4. Toda rolagem contra a criatura intoxicada tem CA +1"
             ]
           },
           {
@@ -589,7 +591,7 @@
             "name": "Toxina [5]",
             "value": 1000,
             "skillEffects": [
-              "Você pode envenenar sua arma como parte de um Ataque ⚔. Na primeira vez que acertar um alvo, ele ficará Intoxicado ☠ caso sua Dificuldade seja igual ou inferior à 5. Toda rolagem contra a criatura intoxicada tem CA +1"
+              "[ [[consumableTag:Consumível]] ] - Você pode envenenar sua arma como parte de um Ataque ⚔. Na primeira vez que acertar um alvo, ele ficará Intoxicado ☠ caso sua Dificuldade seja igual ou inferior à 5. Toda rolagem contra a criatura intoxicada tem CA +1"
             ]
           }
         ]
@@ -605,7 +607,7 @@
             "name": "Veneno [1]",
             "value": 25,
             "skillEffects": [
-              "Você pode envenenar sua arma como parte de um Ataque ⚔. Na primeira vez que acertar um alvo, ele ficará Envenenado ☠ caso sua Dificuldade seja igual ou inferior à 1."
+              "[ [[consumableTag:Consumível]] ] - Você pode envenenar sua arma como parte de um Ataque ⚔. Na primeira vez que acertar um alvo, ele ficará Envenenado ☠ caso sua Dificuldade seja igual ou inferior à 1."
             ]
           },
           {
@@ -614,7 +616,7 @@
             "name": "Veneno [2]",
             "value": 50,
             "skillEffects": [
-              "Você pode envenenar sua arma como parte de um Ataque ⚔. Na primeira vez que acertar um alvo, ele ficará Envenenado ☠ caso sua Dificuldade seja igual ou inferior à 2."
+              "[ [[consumableTag:Consumível]] ] - Você pode envenenar sua arma como parte de um Ataque ⚔. Na primeira vez que acertar um alvo, ele ficará Envenenado ☠ caso sua Dificuldade seja igual ou inferior à 2."
             ]
           },
           {
@@ -623,7 +625,7 @@
             "name": "Veneno [3]",
             "value": 150,
             "skillEffects": [
-              "Você pode envenenar sua arma como parte de um Ataque ⚔. Na primeira vez que acertar um alvo, ele ficará Envenenado ☠ caso sua Dificuldade seja igual ou inferior à 3."
+              "[ [[consumableTag:Consumível]] ] - Você pode envenenar sua arma como parte de um Ataque ⚔. Na primeira vez que acertar um alvo, ele ficará Envenenado ☠ caso sua Dificuldade seja igual ou inferior à 3."
             ]
           },
           {
@@ -632,7 +634,7 @@
             "name": "Veneno [4]",
             "value": 300,
             "skillEffects": [
-              "Você pode envenenar sua arma como parte de um Ataque ⚔. Na primeira vez que acertar um alvo, ele ficará Envenenado ☠ caso sua Dificuldade seja igual ou inferior à 4."
+              "[ [[consumableTag:Consumível]] ] - Você pode envenenar sua arma como parte de um Ataque ⚔. Na primeira vez que acertar um alvo, ele ficará Envenenado ☠ caso sua Dificuldade seja igual ou inferior à 4."
             ]
           },
           {
@@ -641,7 +643,7 @@
             "name": "Veneno [5]",
             "value": 1000,
             "skillEffects": [
-              "Você pode envenenar sua arma como parte de um Ataque ⚔. Na primeira vez que acertar um alvo, ele ficará Envenenado ☠ caso sua Dificuldade seja igual ou inferior à 5."
+              "[ [[consumableTag:Consumível]] ] - Você pode envenenar sua arma como parte de um Ataque ⚔. Na primeira vez que acertar um alvo, ele ficará Envenenado ☠ caso sua Dificuldade seja igual ou inferior à 5."
             ]
           }
         ]

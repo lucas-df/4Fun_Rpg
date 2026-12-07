@@ -20,6 +20,7 @@ const skillSchema = z.object({
   flavor: z.string().optional(),
   skillName: z.string().optional(),
   skillEffects: z.array(z.string()),
+  skillOptions: z.array(z.string()).optional(), // Quando um efeito da skill tem a tag "escolha", uma dessas opções de efeitos vai ser adicionado ou substituir o efeito com a tag.
   tags: z.array(tagSchema).optional(),
   icon: z.string().optional(),
   color: z.string().optional(),
@@ -98,9 +99,13 @@ const bullets = (effects: string[]) => "\u25AA " + effects.join("\n\n \u25AA ");
 export const Compendium = {
   keywords: {} as Keywords,
   guideSections: [] as Section[],
+  skillSections: [] as Section[],
+  arcaneSections: [] as Section[],
   shopSections: [] as Section[],
   allSections: [] as Section[],
   guideSrc: `${import.meta.env.BASE_URL}guide.json`,
+  skillSrc: `${import.meta.env.BASE_URL}skills.json`,
+  arcaneSrc: `${import.meta.env.BASE_URL}arcanes.json`,
   shopSrc: `${import.meta.env.BASE_URL}equipment.json`,
 
   /** Carrega e valida guide.json. Em caso de erro, loga e retorna lista vazia. */
@@ -137,8 +142,15 @@ export const Compendium = {
   /** Carrega todas as fontes e preenche o mapa de keywords. */
   async init(): Promise<void> {
     this.guideSections = await this.load(this.guideSrc);
+    this.skillSections = await this.load(this.skillSrc);
+    this.arcaneSections = await this.load(this.arcaneSrc);
     this.shopSections = await this.load(this.shopSrc);
-    this.allSections = [...this.guideSections, ...this.shopSections];
+    this.allSections = [
+      ...this.guideSections,
+      ...this.skillSections,
+      ...this.arcaneSections,
+      ...this.shopSections,
+    ];
     this.register(this.allSections.flatMap((s) => this.flatten(s.list)));
   },
 
