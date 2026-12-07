@@ -203,6 +203,7 @@
         "skillEffects": [
           "Você pode criar orbes luminosos que iluminam a área ao seu redor ou com um feixe de luz focado iluminando um ponto dentro de sua visão. Você pode fazer os orbes surgirem em qualquer ponto que possa ver, mover eles a uma velocidade lenta e controlar a cor, formato e intensidade da luz, não sendo maiores que sua mão ou mais intensa que a luz do dia.",
           "Os orbes se dissipam se seu contato visual for interrompido e você pode criar um número máximo igual a sua Astúcia.",
+          "[ [[reactionTag:Reação]] ] - Quando um inimigo ataca você ou um de seus aliados [[close:Próximos]], você pode consumir um Cristal Mágico para conjurar uma explosão de luz concentrada, [[blind:Cegando 🕶]] o inimigo até seu próximo turno.",
           "[ [[actionTag:Ação]] ] - Você pode conjurar um feixe de luz súbito, fazendo um Ataque Mágico ⛤ contra inimigos que possam te ver. Inimigos afetados ficam [[ofuscated:Ofuscados ✴]] até seu próximo turno."
         ]
       },
@@ -213,7 +214,6 @@
         "skillEffects": [
           "Você é capaz de conjurar uma imagem tridimensional com a aparência exata de qualquer criatura ou um objeto que não seja significativamente maior que você. Você pode emitir luz pela imagem e fazê-la se mover como uma imitação da realidade. As imagens não são sólidas e nem emitem sons, mas são extremamente realistas e outras criaturas não podem enxergar através delas.",
           "As imagens se dissipam se seu contato visual for interrompido por um minuto e você pode criar um número máximo igual a sua Astúcia.",
-          "[ [[reactionTag:Reação]] ] - Quando um inimigo ataca você ou um de seus aliados [[close:Próximos]], você pode consumir um Cristal Mágico para conjurar uma explosão de luz concentrada, [[blind:Cegando 🕶]] o inimigo até seu próximo turno.",
           "[ [[actionTag:Ação]] ] - Você pode conjurar ilusões para confundir seus inimigos. Fazendo um Ataque Mágico ⛤, para cada Acerto ✔ você cria uma imagem sua ou de um aliado à sua escolha. Sempre que um inimigo alveja uma criatura que tem imagens ilusórias, há 50% de chance dele alvejar uma imagem. Se isso ocorrer, a imagem é afetada em vez da criatura e se dissipa. As imagens duram até o fim do combate."
         ]
       }
