@@ -302,7 +302,7 @@
         "color": "green",
         "flavor": "A [[action:Ação]] básica de combate.",
         "effects": [
-          "[ [[actionTag:Ação]] ] -  Você pode usar a Ação para atacar uma criatura dentro do seu [[reach:Alcance ⌾]], e acerta se ele não puder se [[defend:Defender ⛨]]. Ao atacar um alvo que tenta se defender, você rola [[agility:Agilidade]] contra a [[defendse:Defesa]] do alvo. Com sucesso, ele é atingido e recebe dano."
+          "[ [[actionTag:Ação]] ] -  Você pode atacar uma criatura dentro do seu [[reach:Alcance ⌾]], e acerta se ele não puder se [[defend:Defender ⛨]]. Ao atacar um alvo que tenta se defender, você rola [[agility:Agilidade]] contra a [[defendse:Defesa]] do alvo. Com sucesso, ele é atingido e recebe dano."
         ]
       },
       {
@@ -319,7 +319,7 @@
         "color": "tomato",
         "flavor": "A [[reaction:Reação]] básica de combate.",
         "effects": [
-          "[ [[reactionTag:Reação]] ] - Quando você é alvo de um um [[attack:Ataque ⚔]] Inimigo, você pode usar sua Reação para tentar se defender. Você rola [[resistance:Resistência]] contra o ataque. Com sucesso, o ataque erra e não causa dano."
+          "[ [[reactionTag:Reação]] ] - Quando você é alvo de um um [[attack:Ataque ⚔]] Inimigo, você pode tentar se defender. Você rola [[resistance:Resistência]] contra o ataque. Com sucesso, o ataque erra e não causa dano."
         ]
       },
       {
@@ -329,7 +329,7 @@
         "icon": "↪",
         "color": "darkcyan",
         "effects": [
-          "[ [[actionTag:Ação]] ] - Você pode usar a [[action:Ação]] para trocar sua posição no campo, se movendo para uma linha adjacente à sua posição atual."
+          "[ [[actionTag:Ação]] ] - Você pode trocar sua posição no campo, se movendo para uma linha adjacente à sua posição atual."
         ]
       },
       {
@@ -338,7 +338,7 @@
         "skillName": "Trocar de Arma",
         "icon": "⇄",
         "effects": [
-          "[ [[actionTag:Ação]] ] - Você pode usar a [[action:Ação]] para guardar o que estiver segurando e equipar uma nova arma ou escudo em cada mão"
+          "[ [[actionTag:Ação]] ] - Você pode guardar o que estiver segurando e equipar uma nova arma ou escudo em cada mão"
         ]
       },
       {
@@ -473,6 +473,12 @@
             "type": "guideText",
             "title": "Usando Itens",
             "text": "A maioria dos itens pode ser usado ou consumido livremente enquanto estiver sendo carregado pelo jogador, mesmo em sua bolsa. Porém, usar itens demanda tempo e apenas itens com efeitos específicos, como os de ação e reação, podem ser usados em combate.\n\n Apenas um tipo de item pode ser vestido por vez (Não se pode vestir duas armaduras ou dois pares de botas).\n\n Alguns itens, como Armas e escudos, precisam estar sendo empunhados com uma ou duas mãos para que possam ser usados. Empunhar um escudo ocupa uma das mãos e armas especificam se precisam ocupar uma ou duas mãos."
+          },
+          {
+            "id": "buyingSpecial",
+            "type": "guideText",
+            "title": "Itens Mágicos e Especiais",
+            "text": "Alguns itens não estão disponíveis em lojas comuns, mas podem ser comprados durante a criação do personagem ou encontrados durante aventuras. Algumas lojas de baixa reputação vendem versões falsificadas desses itens."
           }
         ]
       },

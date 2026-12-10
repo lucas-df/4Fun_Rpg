@@ -490,7 +490,7 @@
             "type": "skill",
             "skillName": "Escudo Arcano",
             "effects": [
-              "[ [[restTag:1/Descanso]] ] [ [[reactionTag:Reação]] ] - Quando você é alvo de um Ataque ⚔ ou efeito inimigo, você pode usar sua Reação para criar uma barreira mágica, evitando todos os efeitos inimigos contra você por uma rodada."
+              "[ [[restTag:1/Descanso]] ] [ [[reactionTag:Reação]] ] - Quando você é alvo de um Ataque ⚔ ou efeito inimigo você pode criar uma barreira mágica, evitando todos os efeitos inimigos contra você por uma rodada."
             ]
           },
           {
@@ -771,7 +771,7 @@
         ]
       },
       {
-        "id": "martialTrainning",
+        "id": "martialTraining",
         "type": "skill",
         "skillName": "Treinamento Marcial",
         "effects": [
@@ -955,6 +955,18 @@
         "effects": [
           "**Requisito:** [[spiritChanneling:Canalização Espiritual]]",
           "[ [[restTag:1/Descanso]] ] - Sua canalização se manifesta fisicamente: seja materializando uma entidade ou mudando a sua própria aparência e forma. Fazendo isso, você recebe um efeito pela duração do combate a depender do tipo de espírito da sua Canalização Espiritual: \n\n **Avatar Divino** - Até o fim do combate, se você falhar em uma rolagem, você tem 50% de chance de obter seu número máximo de Acertos ✔. \n\n **Avatar Natural** - Até o fim do combate, quando você rola o seu atributo escolhido, você rola um Dado Extra 🎲 para cada Acerto Crítico ❕ obtido.  Além disso, seus Ataques ⚔ sempre contam como ataques com arma e você tem um ponto de Vida Extra ❤. \n\n **Avatar Ancestral** - Escolha uma Habilidade Comum sem Requisitos com um efeito “(1/Descanso)”. Até o fim do combate, você recebe todos os efeitos dessa habilidade. Você pode escolher a mesma habilidade que escolheu com Canalização Espiritual."
+        ]
+      },
+      {
+        "id": "helper",
+        "type": "skill",
+        "skillName": "Ajudante",
+        "flavor": "Você tem uma criatura apta ao combate que luta ao seu lado, seja um animal adestrado, um espírito invocado ou até mesmo um leal escudeiro.",
+        "effects": [
+          "Em combate, a criatura age na sua iniciativa e segue suas ordens. Ajudantes normalmente não podem usar equipamentos e seus Ataques ⚔ sem armas são considerados como Desarmados ✋",
+          "O ajudante possui os seguintes atributos: \n Ataque ⚔: 1 \n Defesa ⛨: 1",
+          "[ [[optionTag:Opção]] ] - O ajudante tem uma das seguintes habilidades sua escolha:\n\n **Agressivo:**\n ▪ O Ataque ⚔ do ajudante aumenta em 1. \n ▪ [ [[actionTag:Ação]] ] - O ajudante alveja um inimigo Próximo a ele. O próximo ataque contra aquele inimigo recebe um número de Dados Extras 🎲 igual ao Ataque ⚔ do ajudante. \n\n  **Defensor:** \n ▪ A Defesa ⛨ do ajudante aumenta em 1. \n ▪ [ [[actionTag:Ação]] ] - O ajudante se Move ↪ para a posição de um aliado Próximo para defendê-lo. Enquanto estiverem na mesma posição, esse aliado recebe um número de Dados Extras 🎲 igual a Defesa ⛨ do ajudante em todos os seus testes de Defesa ⛨.",
+          "O ajudante recebe uma habilidade referente a seu tipo:\n\n **Animal:** \n ▪ Segue as mesmas regras referentes a dano, morte e necessidades de um jogador, como comida e descanso. Porém, necessita apenas de metade da comida. \n ▪ Quando participa na solução de um Desafio, outros jogadores recebem um Dado Extra 🎲 no teste. \n\n **Construto:** \n ▪ Se for morto, pode ser restaurado consumindo 500 PO de Tesouro e materiais mundanos. \n\n **Espírito:** \n ▪ Se for morto, pode ser restaurado consumindo um ou mais itens mágicos de no mínimo 300 PO. \n\n **Escudeiro:** \n ▪ Segue as mesmas regras referentes a dano, morte e necessidades de um jogador, como comida e descanso. \n ▪ Pode usar itens e equipamentos como escudos, armas e suas habilidades. \n\n **Morto-vivo:** \n ▪ Se for morto, pode ser restaurado consumindo um Cristal Mágico e o cadáver de uma criatura orgânica com atributos iguais ou maiores aos do ajudante. \n ▪ Tem a condição Morto-vivo. \n\n **Diabrete:** \n ▪ Se for morto, pode ser restaurado consumindo um Cristal Mágico e sangue do jogador vinculado ao ajudante. O jogador afetado fica anêmico e tem a condição Exausto 💧 até o próximo descanso."
         ]
       }
     ]

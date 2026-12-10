@@ -78,13 +78,22 @@ const infoSchema = z.discriminatedUnion("type", [
   guideTableSchema,
 ]);
 
+const referenceSchema = z.object({
+  id: z.string(), // id do objeto referenciado
+  type: z.literal("reference"),
+});
+
+const entrySchema = z.union([infoSchema, referenceSchema]);
+
+export type Reference = z.infer<typeof referenceSchema>;
+
 const listSchema = z.object({
   id: z.string(),
   type: z.literal("list"),
   title: z.string(),
   headers: z.array(z.string()),
   render: z.array(z.string()), // keys exibidas, na ordem das colunas
-  list: z.array(infoSchema),
+  list: z.array(entrySchema),
 });
 
 export type List = z.infer<typeof listSchema>;
@@ -94,14 +103,14 @@ const subSectionSchema = z.object({
   type: z.literal("subSection"),
   title: z.string(),
   text: z.string().optional(),
-  list: z.array(z.union([infoSchema, listSchema])),
+  list: z.array(z.union([entrySchema, listSchema])),
 });
 
 const sectionSchema = z.object({
   id: z.string(),
   type: z.literal("section"),
   title: z.string(),
-  list: z.array(z.union([infoSchema, subSectionSchema, listSchema])),
+  list: z.array(z.union([entrySchema, subSectionSchema, listSchema])),
 });
 
 export type Info = z.infer<typeof infoSchema>;
@@ -158,8 +167,25 @@ export const Compendium = {
 
   /** Achata a list de uma seção: devolve os Info, incluindo os de dentro de subSections. */
   flatten(list: Section["list"]): Info[] {
-    return list.flatMap((e) =>
-      e.type === "subSection" || e.type === "list" ? this.flatten(e.list) : [e],
+    return list.flatMap((e) => {
+      if (e.type === "subSection" || e.type === "list")
+        return this.flatten(e.list);
+      return e.type === "reference" ? [] : [e];
+    });
+  },
+  /** Troca uma referência pelo Info indicado. */
+  resolve(entry: Info | Reference): Info {
+    if (entry.type !== "reference") return entry;
+    const found = this.flatten(this.allSections.flatMap((s) => s.list)).find(
+      (i) => i.id === entry.id,
+    );
+    return (
+      found ?? {
+        id: entry.id,
+        type: "guideText",
+        title: "Referência não encontrada",
+        text: entry.id,
+      }
     );
   },
   /** Carrega todas as fontes e preenche o mapa de keywords. */
@@ -269,14 +295,15 @@ export const Compendium = {
       type: "guideTable",
       title: list.title,
       headers: list.headers,
-      content: list.list.map((info) =>
-        list.render.map((key) =>
+      content: list.list.map((entry) => {
+        const info = this.resolve(entry);
+        return list.render.map((key) =>
           [(info as Record<string, unknown>)[key]]
-            .flat() // string e array de strings recebem o mesmo tratamento
+            .flat()
             .filter((v) => typeof v === "string" || typeof v === "number")
             .join("\n"),
-        ),
-      ),
+        );
+      }),
     };
   },
 };

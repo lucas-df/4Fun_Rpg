@@ -3,6 +3,7 @@ import { Compendium } from "../compendium/compendium.js";
 import type {
   Info,
   List,
+  Reference,
   Keywords,
   Section,
 } from "../compendium/compendium.js";
@@ -75,9 +76,8 @@ export class SectionPage {
   }
 
   flatList(): (Info & { subTitle?: string; subText?: string })[] {
-    const toInfo = (e: Info | List) =>
-      e.type === "list" ? Compendium.toGuideTable(e) : e;
-
+    const toInfo = (e: Info | Reference | List) =>
+      e.type === "list" ? Compendium.toGuideTable(e) : Compendium.resolve(e);
     return this.selected.list.flatMap((e) => {
       if (e.type !== "subSection") return [toInfo(e)];
       return e.list.map((i) => ({

@@ -106,7 +106,8 @@
         "value": 25,
         "skillName": "Bloquear",
         "effects": [
-          "[ [[useTag:1 Uso]] ] - Enquanto empunhado em uma das mãos, você tem um Dado Extra 🎲 nas suas rolagens de Defesa ⛨"
+          "Enquanto empunhado em uma das mãos, você tem um Dado Extra 🎲 nas suas rolagens de Defesa ⛨",
+          "[ [[useTag:1 Uso]] ] - Quando você falha em uma Defesa, você pode rolar novamente e usar o novo resultado."
         ]
       },
       {
@@ -118,7 +119,7 @@
         "effects": [
           "Enquanto empunhado em uma das mãos, você tem um Dado Extra 🎲 nas suas rolagens de Defesa ⛨",
           "[ [[useTag:1 Uso]] ] - Permite negar uma ocorrência de dano, mesmo que seja mágico.",
-          "Requer Treinamento Marcial(id)"
+          "Requer [[martialTraining:Treinamento Marcial]]"
         ]
       },
       {
@@ -131,7 +132,7 @@
             "type": "item",
             "name": "Armadura Leve",
             "value": 75,
-            "skillName": "Proteção",
+            "skillName": "Proteção Leve",
             "effects": [
               "[ [[useTag:1 Uso]] ] - Enquanto vestida, permite negar uma ocorrência de dano."
             ]
@@ -141,10 +142,10 @@
             "type": "item",
             "name": "Armadura Média",
             "value": 150,
-            "skillName": "Proteção II",
+            "skillName": "Proteção Média",
             "effects": [
               "[ [[useTag:2 Usos]] ] - Permite negar uma ocorrência de dano.",
-              "Requer Treinamento Marcial(id)"
+              "Requer [[martialTraining:Treinamento Marcial]]"
             ]
           },
           {
@@ -152,10 +153,10 @@
             "type": "item",
             "name": "Armadura Pesada",
             "value": 500,
-            "skillName": "Proteção III",
+            "skillName": "Proteção Pesada",
             "effects": [
               "[ [[useTag:3 Usos]] ] - Permite negar uma ocorrência de dano.",
-              "Requer Treinamento Marcial(id)"
+              "Requer [[martialTraining:Treinamento Marcial]]"
             ]
           }
         ]
@@ -284,9 +285,9 @@
             "type": "item",
             "name": "Bastão",
             "value": 25,
-            "skillName": "Afastar",
+            "skillName": "Saltar",
             "effects": [
-              "[ [[useTag:1 Uso]] ] - Após um Ataque ⚔, você pode se Mover para a linha de Fundo."
+              "[ [[useTag:1 Uso]] ] - Após um Ataque ⚔, você pode se Mover."
             ]
           },
           {
@@ -346,7 +347,7 @@
             "value": 100,
             "skillName": "Dizimar",
             "effects": [
-              "[ [[useTag:1 Uso]] ] - Você pode fazer um Ataque ⚔ contra todos os inimigos em uma linha ao mesmo tempo. Você faz um único Ataque ⚔ contra o oponente com maior Defesa ⛨ na linha. Se acertar, este ataque acerta também todos os outros inimigos na linha."
+              "[ [[useTag:1 Uso]] ] - Você pode fazer um Ataque ⚔ contra todos os inimigos em uma linha ao mesmo tempo. Você faz um único Ataque ⚔ contra o oponente com maior Defesa ⛨ na linha. Se acertar, todos os outros inimigos na linha também são acertados pelo ataque."
             ]
           },
           {
@@ -388,6 +389,10 @@
     "type": "section",
     "title": "Suprimentos Mágicos",
     "list": [
+      {
+        "id": "buyingSpecial",
+        "type": "reference"
+      },
       {
         "id": "catalizer",
         "type": "item",
@@ -486,6 +491,10 @@
     "type": "section",
     "title": "Suprimentos Especiais",
     "list": [
+      {
+        "id": "buyingSpecial",
+        "type": "reference"
+      },
       {
         "id": "lifePotion",
         "type": "item",
@@ -644,6 +653,276 @@
             "value": 1000,
             "effects": [
               "[ [[consumableTag:Consumível]] ] - Você pode envenenar sua arma como parte de um Ataque ⚔. Na primeira vez que acertar um alvo, ele ficará Envenenado ☠ caso sua Dificuldade seja igual ou inferior à 5."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "rareItens",
+    "type": "section",
+    "title": "Equipamentos Raros",
+    "list": [
+      {
+        "id": "buyingSpecial",
+        "type": "reference"
+      },
+      {
+        "id": "magic1hWeapons",
+        "type": "subSection",
+        "title": "Armas Mágicas de uma mão",
+        "list": [
+          {
+            "id": "magicDagger",
+            "type": "item",
+            "name": "Adaga Encantada",
+            "value": 100,
+            "skillName": "Degolar II",
+            "effects": [
+              "[ [[useTag:2 Usos]] ] - Ao emboscar um inimigo com um ataque antes que ele note sua presença ou antes que ele tenha uma ação em combate, você acerta automaticamente."
+            ]
+          },
+          {
+            "id": "magicDuelistDagger",
+            "type": "item",
+            "name": "Adaga de Duelista Encantada",
+            "value": 250,
+            "skillName": "Aparar II",
+            "effects": [
+              "[ [[useTag:2 Usos]] ] - Após uma Defesa ⛨ bem sucedida, você pode desequilibrar o inimigo para um contra-ataque, deixando-o Vulnerável."
+            ]
+          },
+          {
+            "id": "magicRapier",
+            "type": "item",
+            "name": "Rapieira Encantada",
+            "value": 500,
+            "skillName": "Perfurar II",
+            "effects": [
+              "[ [[useTag:2 Usos]] ] - Você pode atacar inimigos no ponto crítico, rolando um Dado Extra 🎲 para cada Acerto Crítico ❕."
+            ]
+          },
+          {
+            "id": "magicLongSword",
+            "type": "item",
+            "name": "Espada Longa Encantada",
+            "value": 500,
+            "skillName": "Desviar II",
+            "effects": [
+              "[ [[useTag:2 Usos]] ] - Você pode rolar Agilidade em um teste de Defesa ⛨"
+            ]
+          },
+          {
+            "id": "magicThrowingDagger",
+            "type": "item",
+            "name": "Adaga de Arremesso do Retorno",
+            "value": 150,
+            "skillName": "Arremessar II",
+            "effects": [
+              "[ [[useTag:2 Usos]] ] - Você pode sacar esta arma fazendo um único Ataque ⚔ com Alcance ⌾ 2 para arremessá-la.",
+              "Após ser arremessada, essa arma não é danificada e retorna ao usuário."
+            ]
+          },
+          {
+            "id": "magicAxe",
+            "type": "item",
+            "name": "Machado Encantado",
+            "value": 250,
+            "skillName": "Brutalizar II",
+            "effects": [
+              "[ [[useTag:2 Usos]] ] - Após uma rolagem de Ataque ⚔ com esta arma, você pode escolher rolar novamente cada Erro Crítico ❌."
+            ]
+          },
+          {
+            "id": "magicShortSpear",
+            "type": "item",
+            "name": "Lança Curta Encantada",
+            "value": 250,
+            "skillName": "Lançar II",
+            "effects": [
+              "[ [[useTag:2 Usos]] ] - Você pode arremessar essa arma e fazer um único Ataque ⚔ com Alcance ⌾ 3.",
+              "Após ser arremessada, essa arma não é danificada e retorna ao usuário."
+            ]
+          },
+          {
+            "id": "magicSerratedBlade",
+            "type": "item",
+            "name": "Lâmina Serrada Encantada",
+            "value": 250,
+            "skillName": "Rasgar II",
+            "effects": [
+              "[ [[useTag:2 Usos]] ] - Alvos acertados por seu Ataque ⚔ são incapazes de recuperar Vida ou Vida Extra até o fim da próxima rodada."
+            ]
+          },
+          {
+            "id": "magicMace",
+            "type": "item",
+            "name": "Porrete Encantado",
+            "value": 100,
+            "skillName": "Atordoar II",
+            "effects": [
+              "[ [[useTag:2 Usos]] ] - Alvos acertados por seu Ataque ⚔ ficam Atordoados 💫."
+            ]
+          },
+          {
+            "id": "magicHammer",
+            "type": "item",
+            "name": "Martelo Encantado",
+            "value": 250,
+            "skillName": "Impactar II",
+            "effects": [
+              "[ [[useTag:2 Usos]] ] - Quando um inimigo nega o dano do seu Ataque ⚔, você pode atingir o oponente com maior impacto, causando duas ocorrências de dano."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "magic2hWeapons",
+        "type": "subSection",
+        "title": "Armas Mágicas de duas mãos",
+        "list": [
+          {
+            "id": "magicStaff",
+            "type": "item",
+            "name": "Bastão Encantada",
+            "value": 250,
+            "skillName": "Saltar II",
+            "effects": [
+              "[ [[useTag:2 Usos]] ] - Após um Ataque ⚔, você pode se Mover."
+            ]
+          },
+          {
+            "id": "magicGreatAxe",
+            "type": "item",
+            "name": "Machado Grande Encantado",
+            "value": 500,
+            "skillName": "Trespassar II",
+            "effects": [
+              "[ [[useTag:2 Usos]] ] - Ao acertar um inimigo, você usa a mesma rolagem para Atacar ⚔ outro Inimigo na mesma linha."
+            ]
+          },
+          {
+            "id": "magicGreatSword",
+            "type": "item",
+            "name": "Espadão Encantado",
+            "value": 750,
+            "skillName": "Revidar II",
+            "effects": [
+              "[ [[useTag:2 Usos]] ] - Após uma Defesa ⛨, você imediatamente pode fazer um Ataque ⚔."
+            ]
+          },
+          {
+            "id": "magicKatana",
+            "type": "item",
+            "name": "Katana Encantada",
+            "value": 1000,
+            "skillName": "Retalhar",
+            "effects": [
+              "Enquanto estiver afiada, você rola dois Dados Extras 🎲 para cada Acerto Crítico ❕ em seus Ataques ⚔. Esta arma exótica exige técnica e precisão nos cortes: seus Ataques ⚔ tem CA -1 e o fio delicado desta arma é danificado se você errar um Ataque ⚔."
+            ]
+          },
+          {
+            "id": "magicMaul",
+            "type": "item",
+            "name": "Malho Encantado",
+            "value": 1000,
+            "skillName": "Empurrar II",
+            "effects": [
+              "[ [[useTag:2 Usos]] ] - Alvos acertados por seu Ataque ⚔ são empurrados, sendo movidos para uma linha próxima de sua escolha."
+            ]
+          },
+          {
+            "id": "magicWarPick",
+            "type": "item",
+            "name": "Picareta de Guerra Encantada",
+            "value": 750,
+            "skillName": "Penetrar II",
+            "effects": [
+              "[ [[useTag:2 Usos]] ] - Quando inimigos negam o dano do seu Ataque ⚔, você pode ignorar esse efeito."
+            ]
+          },
+          {
+            "id": "magicHalberd",
+            "type": "item",
+            "name": "Alabarda Encantada",
+            "value": 1000,
+            "skillName": "Dizimar II",
+            "effects": [
+              "[ [[useTag:2 Usos]] ] - Você pode fazer um Ataque ⚔ contra todos os inimigos em uma linha ao mesmo tempo. Você faz um único Ataque ⚔ contra o oponente de maior Defesa ⛨ na linha. Se acertar, todos os outros inimigos na linha também são acertados pelo ataque."
+            ]
+          },
+          {
+            "id": "magicLongSpear",
+            "type": "item",
+            "name": "Lança Longa Encantada",
+            "value": 500,
+            "skillName": "Estender II",
+            "effects": [
+              "[ [[useTag:2 Usos]] ] - Você pode fazer um Ataque ⚔ com Alcance ⌾ 3."
+            ]
+          },
+          {
+            "id": "magicBow",
+            "type": "item",
+            "name": "Arco Encantado",
+            "value": 1000,
+            "flavor": "Um arco de madeira encantada, fabricado com precisão por artesãos élficos.",
+            "skillName": "Disparar II",
+            "effects": [
+              "Você pode fazer Ataques ⚔ com Alcance ⌾ 3 enquanto tiver Flechas. Você não pode alvejar inimigos que estejam Próximos a você.",
+              "Suas flechas são mais potentes. Atacar com essa arma não impõe penalidade de CA de Arcos comuns."
+            ]
+          },
+          {
+            "id": "magicCrossbow",
+            "type": "item",
+            "name": "Besta Encantada",
+            "value": 1000,
+            "flavor": "Um instrumento letal, fruto da cruel engenhosidade humana.",
+            "skillName": "Cravar II",
+            "effects": [
+              "Você pode fazer Ataques ⚔ com Alcance ⌾ 3 enquanto tiver Setas. Você não pode alvejar inimigos que estejam Próximos a você.",
+              "Pode disparar um pacote inteiro de Setas antes de precisar recarregar com uma Reação."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "magicArmors",
+        "type": "subSection",
+        "title": "Armaduras Mágicas",
+        "list": [
+          {
+            "id": "lightArmor",
+            "type": "item",
+            "name": "Armadura Leve Encantada",
+            "value": 750,
+            "skillName": "Proteção Leve II",
+            "effects": [
+              "[ [[useTag:2 Uso]] ] - Enquanto vestida, permite negar uma ocorrência de dano."
+            ]
+          },
+          {
+            "id": "mediumArmor",
+            "type": "item",
+            "name": "Armadura Média Encantada",
+            "value": 1500,
+            "skillName": "Proteção Média II",
+            "effects": [
+              "[ [[useTag:4 Usos]] ] - Permite negar uma ocorrência de dano.",
+              "Requer [[martialTraining:Treinamento Marcial]]"
+            ]
+          },
+          {
+            "id": "heavyArmor",
+            "type": "item",
+            "name": "Armadura Pesada Encantada",
+            "value": 5000,
+            "skillName": "Proteção Pesada II",
+            "effects": [
+              "[ [[useTag:6 Usos]] ] - Permite negar uma ocorrência de dano.",
+              "Requer [[martialTraining:Treinamento Marcial]]"
             ]
           }
         ]
