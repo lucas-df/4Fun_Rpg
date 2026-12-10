@@ -19,7 +19,7 @@ const skillSchema = z.object({
   type: z.literal("skill"),
   flavor: z.string().optional(),
   skillName: z.string().optional(),
-  skillEffects: z.array(z.string()),
+  effects: z.array(z.string()),
   skillOptions: z.array(z.string()).optional(), // Quando um efeito da skill tem a tag "escolha", uma dessas opções de efeitos vai ser adicionado ou substituir o efeito com a tag.
   tags: z.array(tagSchema).optional(),
   icon: z.string().optional(),
@@ -33,7 +33,7 @@ const speciesSchema = z.object({
   flavor: z.string(),
   text: z.string(),
   skillName: z.string(),
-  skillEffects: z.array(z.string()),
+  effects: z.array(z.string()),
   tags: z.array(tagSchema).optional(),
   icon: z.string().optional(),
 });
@@ -48,13 +48,23 @@ const guideSchema = z.object({
   img: z.string().optional(),
 });
 
+const guideTableSchema = z.object({
+  id: z.string(),
+  type: z.literal("guideTable"),
+  title: z.string(),
+  headers: z.array(z.string()),
+  content: z.array(z.array(z.string())),
+});
+
+export type GuideTable = Extract<Info, { type: "guideTable" }>;
+
 const itemSchema = z.object({
   id: z.string(),
   name: z.string(),
   type: z.literal("item"),
   flavor: z.string().optional(),
   skillName: z.string().optional(),
-  skillEffects: z.array(z.string()),
+  effects: z.array(z.string()),
   tags: z.array(tagSchema).optional(),
   icon: z.string().optional(),
   value: z.number(),
@@ -65,21 +75,33 @@ const infoSchema = z.discriminatedUnion("type", [
   guideSchema,
   speciesSchema,
   itemSchema,
+  guideTableSchema,
 ]);
+
+const listSchema = z.object({
+  id: z.string(),
+  type: z.literal("list"),
+  title: z.string(),
+  headers: z.array(z.string()),
+  render: z.array(z.string()), // keys exibidas, na ordem das colunas
+  list: z.array(infoSchema),
+});
+
+export type List = z.infer<typeof listSchema>;
 
 const subSectionSchema = z.object({
   id: z.string(),
   type: z.literal("subSection"),
   title: z.string(),
   text: z.string().optional(),
-  list: z.array(infoSchema),
+  list: z.array(z.union([infoSchema, listSchema])),
 });
 
 const sectionSchema = z.object({
   id: z.string(),
   type: z.literal("section"),
   title: z.string(),
-  list: z.array(z.union([infoSchema, subSectionSchema])),
+  list: z.array(z.union([infoSchema, subSectionSchema, listSchema])),
 });
 
 export type Info = z.infer<typeof infoSchema>;
@@ -136,9 +158,10 @@ export const Compendium = {
 
   /** Achata a list de uma seção: devolve os Info, incluindo os de dentro de subSections. */
   flatten(list: Section["list"]): Info[] {
-    return list.flatMap((e) => (e.type === "subSection" ? e.list : [e]));
+    return list.flatMap((e) =>
+      e.type === "subSection" || e.type === "list" ? this.flatten(e.list) : [e],
+    );
   },
-
   /** Carrega todas as fontes e preenche o mapa de keywords. */
   async init(): Promise<void> {
     this.guideSections = await this.load(this.guideSrc);
@@ -164,12 +187,15 @@ export const Compendium = {
   getTitle(info: Info): string {
     switch (info.type) {
       case "guideText":
+
       case "species":
         return [info.icon ?? "", info.title].join(" ");
       case "skill":
         return [info.icon ?? "", info.skillName ?? ""].join(" ");
       case "item":
         return [info.icon ?? "", info.name ?? ""].join(" ");
+      case "guideTable":
+        return info.title;
     }
   },
 
@@ -178,17 +204,19 @@ export const Compendium = {
       case "guideText":
         return info.text;
       case "skill": {
-        const desc = bullets(info.skillEffects);
+        const desc = bullets(info.effects);
         return info.flavor ? `*${info.flavor}*\n\n${desc}` : desc;
       }
       case "species":
-        return `*${info.flavor}*\n\n${info.text}\n\n**${info.skillName}**:\n${bullets(info.skillEffects)}`;
+        return `*${info.flavor}*\n\n${info.text}\n\n**${info.skillName}**:\n${bullets(info.effects)}`;
       case "item": {
-        const desc = bullets(info.skillEffects);
+        const desc = bullets(info.effects);
         return info.skillName
           ? `${this.getValue(info)} \n ${info.flavor ? "*" + info.flavor + "* \n\n" : "\n"} ${info.skillName ? "**" + info.skillName + ":**\n" : ""} ${desc}`
           : `${this.getValue(info)} \n ${info.flavor ? "*" + info.flavor + "* \n\n" : "\n"} ${desc}`;
       }
+      case "guideTable":
+        return "";
     }
   },
 
@@ -197,13 +225,15 @@ export const Compendium = {
       case "guideText":
         return info.text;
       case "skill":
-        return bullets(info.skillEffects);
+        return bullets(info.effects);
       case "species":
-        return `${info.text}\n\n${info.skillName}:\n${bullets(info.skillEffects)}`;
+        return `${info.text}\n\n${info.skillName}:\n${bullets(info.effects)}`;
       case "item":
         return info.skillName
-          ? `${info.skillName}:\n${bullets(info.skillEffects)} \n\n ${this.getValue(info)}`
-          : `${bullets(info.skillEffects)} \n\n ${this.getValue(info)}`;
+          ? `${info.skillName}:\n${bullets(info.effects)} \n\n ${this.getValue(info)}`
+          : `${bullets(info.effects)} \n\n ${this.getValue(info)}`;
+      case "guideTable":
+        return "";
     }
   },
 
@@ -214,6 +244,7 @@ export const Compendium = {
         return info.color ?? "";
       case "species":
       case "item":
+      case "guideTable":
         return "";
     }
   },
@@ -221,6 +252,7 @@ export const Compendium = {
   getValue(info: Info): string {
     switch (info.type) {
       case "guideText":
+      case "guideTable":
       case "skill":
       case "species":
         return "";
@@ -228,5 +260,23 @@ export const Compendium = {
       case "item":
         return `Valor: ${info.value} DO`;
     }
+  },
+
+  /** Converte uma list em guideTable, exibindo apenas as keys listadas em render. */
+  toGuideTable(list: List): GuideTable {
+    return {
+      id: list.id,
+      type: "guideTable",
+      title: list.title,
+      headers: list.headers,
+      content: list.list.map((info) =>
+        list.render.map((key) =>
+          [(info as Record<string, unknown>)[key]]
+            .flat() // string e array de strings recebem o mesmo tratamento
+            .filter((v) => typeof v === "string" || typeof v === "number")
+            .join("\n"),
+        ),
+      ),
+    };
   },
 };

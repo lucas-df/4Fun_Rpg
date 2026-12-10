@@ -308,4 +308,28 @@ export const ViewModule = {
     frag.append(text.slice(last));
     return frag;
   },
+  renderTable(
+    headers: string[],
+    rows: string[][],
+    keywords: Keywords = {},
+  ): HTMLTableElement {
+    const table = document.createElement("table");
+    table.className = "topic-table";
+
+    const head = table.createTHead().insertRow();
+    for (const h of headers) {
+      const th = document.createElement("th");
+      th.append(this.parseText(h, keywords));
+      head.appendChild(th);
+    }
+
+    const body = table.createTBody();
+    for (const row of rows) {
+      const tr = body.insertRow();
+      for (const cell of row) {
+        tr.insertCell().append(this.parseText(cell, keywords));
+      }
+    }
+    return table;
+  },
 };

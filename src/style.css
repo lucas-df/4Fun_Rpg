@@ -9,6 +9,8 @@
   --surface-alt-hover: #d0d0d0;
   --primary: #14213d; /* sidebar, aba ativa, destaques */
   --accent: #fca311; /* item ativo da sidebar */
+  --inactive: #788296;
+  --inactive-text: #afb7c5;
   --text: #222;
   --text-inverse: #e5e9f0;
   --border: #ddd;
@@ -93,6 +95,11 @@ button {
 .sidebar button.active {
   background: var(--accent);
   color: var(--text);
+}
+
+.sidebar button.inactive {
+  background: var(--inactive);
+  color: var(--inactive-text);
 }
 
 .sidebar .toggle {
@@ -236,6 +243,22 @@ main section {
   float: right;
   height: 52px;
   margin: -25px 0px 8px 16px;
+}
+.topic-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.topic-table th,
+.topic-table td {
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  text-align: left;
+  white-space: pre-line;
+}
+.topic-table th {
+  background: var(--primary-soft);
+  color: var(--primary);
 }
 
 .sub-group {

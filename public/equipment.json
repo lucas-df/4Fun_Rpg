@@ -10,7 +10,7 @@
         "name": "Pacote de Rações",
         "value": 10,
         "flavor": "Contém todos os nutrientes, vitaminas e minerais essenciais para um aventureiro em fase de crescimento.",
-        "skillEffects": [
+        "effects": [
           "[ [[consumableTag:Consumível]] ] - Comida em conserva. Pode ser consumida sem riscos à saude em qualquer situação."
         ]
       },
@@ -20,7 +20,7 @@
         "name": "Suprimentos Médicos",
         "value": 10,
         "flavor": "Pomadas, bandagens e remédios diversos",
-        "skillEffects": [
+        "effects": [
           "[ [[consumableTag:Consumível]] ] - Usados para recuperar jogadores de algumas condições nocivas fora de combate"
         ]
       },
@@ -34,7 +34,7 @@
             "type": "item",
             "name": "Kit de Reparo [Mini]",
             "value": 10,
-            "skillEffects": [
+            "effects": [
               "[ [[consumableTag:Consumível]] ] - Permite consertar equipamentos mundanos de até 25 DO."
             ]
           },
@@ -43,7 +43,7 @@
             "type": "item",
             "name": "Kit de Reparo [P]",
             "value": 25,
-            "skillEffects": [
+            "effects": [
               "[ [[consumableTag:Consumível]] ] - Permite consertar equipamentos mundanos de até 50 DO."
             ]
           },
@@ -52,7 +52,7 @@
             "type": "item",
             "name": "Kit de Reparo [M]",
             "value": 50,
-            "skillEffects": [
+            "effects": [
               "[ [[consumableTag:Consumível]] ] - Permite consertar equipamentos mundanos de até 100 DO."
             ]
           },
@@ -61,7 +61,7 @@
             "type": "item",
             "name": "Kit de Reparo [G]",
             "value": 100,
-            "skillEffects": [
+            "effects": [
               "[ [[consumableTag:Consumível]] ] - Permite consertar equipamentos mundanos de até 200 DO."
             ]
           }
@@ -77,7 +77,7 @@
             "type": "item",
             "name": "Pacote de Flechas",
             "value": 10,
-            "skillEffects": [
+            "effects": [
               "[ [[consumableTag:Consumível]] ] - Permite fazer 3 Ataques ⚔ com Arcos antes de ser consumido."
             ]
           },
@@ -86,7 +86,7 @@
             "type": "item",
             "name": "Pacote de Setas",
             "value": 25,
-            "skillEffects": [
+            "effects": [
               "[ [[consumableTag:Consumível]] ] - Permite fazer 3 Ataques ⚔ com Bestas antes de ser consumido."
             ]
           }
@@ -105,7 +105,7 @@
         "name": "Escudo",
         "value": 25,
         "skillName": "Bloquear",
-        "skillEffects": [
+        "effects": [
           "[ [[useTag:1 Uso]] ] - Enquanto empunhado em uma das mãos, você tem um Dado Extra 🎲 nas suas rolagens de Defesa ⛨"
         ]
       },
@@ -115,7 +115,7 @@
         "name": "Escudo Grande",
         "value": 100,
         "skillName": "Cobertura",
-        "skillEffects": [
+        "effects": [
           "Enquanto empunhado em uma das mãos, você tem um Dado Extra 🎲 nas suas rolagens de Defesa ⛨",
           "[ [[useTag:1 Uso]] ] - Permite negar uma ocorrência de dano, mesmo que seja mágico.",
           "Requer Treinamento Marcial(id)"
@@ -132,7 +132,7 @@
             "name": "Armadura Leve",
             "value": 75,
             "skillName": "Proteção",
-            "skillEffects": [
+            "effects": [
               "[ [[useTag:1 Uso]] ] - Enquanto vestida, permite negar uma ocorrência de dano."
             ]
           },
@@ -142,7 +142,7 @@
             "name": "Armadura Média",
             "value": 150,
             "skillName": "Proteção II",
-            "skillEffects": [
+            "effects": [
               "[ [[useTag:2 Usos]] ] - Permite negar uma ocorrência de dano.",
               "Requer Treinamento Marcial(id)"
             ]
@@ -153,7 +153,7 @@
             "name": "Armadura Pesada",
             "value": 500,
             "skillName": "Proteção III",
-            "skillEffects": [
+            "effects": [
               "[ [[useTag:3 Usos]] ] - Permite negar uma ocorrência de dano.",
               "Requer Treinamento Marcial(id)"
             ]
@@ -178,7 +178,7 @@
             "name": "Adaga",
             "value": 10,
             "skillName": "Degolar",
-            "skillEffects": [
+            "effects": [
               "[ [[useTag:1 Uso]] ] - Ao emboscar um inimigo com um ataque antes que ele note sua presença ou antes que ele tenha uma ação em combate, você acerta automaticamente."
             ]
           },
@@ -188,7 +188,7 @@
             "name": "Adaga de Duelista",
             "value": 25,
             "skillName": "Aparar",
-            "skillEffects": [
+            "effects": [
               "[ [[useTag:1 Uso]] ] - Após uma Defesa ⛨ bem sucedida, você pode desequilibrar o inimigo para um contra-ataque, deixando-o Vulnerável."
             ]
           },
@@ -198,7 +198,7 @@
             "name": "Rapieira",
             "value": 50,
             "skillName": "Perfurar",
-            "skillEffects": [
+            "effects": [
               "[ [[useTag:1 Uso]] ] - Você pode atacar inimigos no ponto crítico, rolando um Dado Extra 🎲 para cada Acerto Crítico ❕."
             ]
           },
@@ -208,7 +208,7 @@
             "name": "Espada Longa",
             "value": 50,
             "skillName": "Desviar",
-            "skillEffects": [
+            "effects": [
               "[ [[useTag:1 Uso]] ] - Você pode rolar Agilidade em um teste de Defesa ⛨."
             ]
           },
@@ -218,7 +218,7 @@
             "name": "Adaga de Arremesso",
             "value": 15,
             "skillName": "Arremessar",
-            "skillEffects": [
+            "effects": [
               "[ [[useTag:1 Uso]] ] - Você pode sacar esta arma fazendo um único Ataque ⚔ com Alcance ⌾ 2 para arremessá-la. Acertando ou não, a arma só poderá ser recuperada ao final do combate."
             ]
           },
@@ -228,7 +228,7 @@
             "name": "Machado",
             "value": 25,
             "skillName": "Brutalizar",
-            "skillEffects": [
+            "effects": [
               "[ [[useTag:1 Uso]] ] - Após uma rolagem de Ataque ⚔ com esta arma, você pode escolher rolar novamente cada Erro Crítico ❌."
             ]
           },
@@ -238,7 +238,7 @@
             "name": "Lança Curta",
             "value": 25,
             "skillName": "Lançar",
-            "skillEffects": [
+            "effects": [
               "[ [[useTag:1 Uso]] ] - Você pode arremessar essa arma e fazer um único Ataque ⚔ com Alcance ⌾ 3. Acertando ou não, a arma só poderá ser recuperada ao final do combate."
             ]
           },
@@ -248,7 +248,7 @@
             "name": "Lâmina Serrada",
             "value": 25,
             "skillName": "Rasgar",
-            "skillEffects": [
+            "effects": [
               "[ [[useTag:1 Uso]] ] - Alvos acertados por seu Ataque ⚔ são incapazes de recuperar Vida ou Vida Extra até o fim da próxima rodada."
             ]
           },
@@ -258,7 +258,7 @@
             "name": "Porrete",
             "value": 10,
             "skillName": "Atordoar",
-            "skillEffects": [
+            "effects": [
               "[ [[useTag:1 Uso]] ] - Alvos acertados por seu Ataque ⚔ ficam Atordoados 💫."
             ]
           },
@@ -268,7 +268,7 @@
             "name": "Martelo",
             "value": 25,
             "skillName": "Impactar",
-            "skillEffects": [
+            "effects": [
               "[ [[useTag:1 Uso]] ] - Quando um inimigo tenta negar o dano do seu Ataque ⚔, você atinge com impacto suficiente para causar duas ocorrências de dano."
             ]
           }
@@ -285,7 +285,7 @@
             "name": "Bastão",
             "value": 25,
             "skillName": "Afastar",
-            "skillEffects": [
+            "effects": [
               "[ [[useTag:1 Uso]] ] - Após um Ataque ⚔, você pode se Mover para a linha de Fundo."
             ]
           },
@@ -295,7 +295,7 @@
             "name": "Machado Grande",
             "value": 50,
             "skillName": "Trespassar",
-            "skillEffects": [
+            "effects": [
               "[ [[useTag:1 Uso]] ] - Ao acertar um inimigo, você pode usar a mesma quantidade de Acertos para Atacar ⚔ outro Inimigo na mesma linha."
             ]
           },
@@ -305,7 +305,7 @@
             "name": "Espadão",
             "value": 75,
             "skillName": "Revidar",
-            "skillEffects": [
+            "effects": [
               "[ [[useTag:1 Uso]] ] - Após uma Defesa ⛨, você imediatamente pode fazer um Ataque ⚔."
             ]
           },
@@ -315,7 +315,7 @@
             "name": "Katana",
             "value": 100,
             "skillName": "Retalhar",
-            "skillEffects": [
+            "effects": [
               "[ [[useTag:1 Uso]] ] - Enquanto estiver afiada, você rola um Dado Extra 🎲 para cada Acerto Crítico ❕ em seus Ataques ⚔. Esta arma exótica exige técnica e precisão nos cortes: seus Ataques ⚔ tem CA -1 e o fio delicado desta arma é danificado se você errar um Ataque ⚔."
             ]
           },
@@ -325,7 +325,7 @@
             "name": "Malho",
             "value": 100,
             "skillName": "Empurrar",
-            "skillEffects": [
+            "effects": [
               "[ [[useTag:1 Uso]] ] - Alvos acertados por seu Ataque ⚔ são empurrados, sendo movidos para a linha de Fundo."
             ]
           },
@@ -335,7 +335,7 @@
             "name": "Picareta de Guerra",
             "value": 75,
             "skillName": "Penetrar",
-            "skillEffects": [
+            "effects": [
               "[ [[useTag:1 Uso]] ] - Quando inimigos negam o dano do seu Ataque ⚔, você pode ignorar esse efeito."
             ]
           },
@@ -345,7 +345,7 @@
             "name": "Alabarda",
             "value": 100,
             "skillName": "Dizimar",
-            "skillEffects": [
+            "effects": [
               "[ [[useTag:1 Uso]] ] - Você pode fazer um Ataque ⚔ contra todos os inimigos em uma linha ao mesmo tempo. Você faz um único Ataque ⚔ contra o oponente com maior Defesa ⛨ na linha. Se acertar, este ataque acerta também todos os outros inimigos na linha."
             ]
           },
@@ -355,7 +355,7 @@
             "name": "Lança Longa",
             "value": 50,
             "skillName": "Estender",
-            "skillEffects": [
+            "effects": [
               "[ [[useTag:1 Uso]] ] - Você pode fazer um Ataque ⚔ com [[reach:Alcance ⌾ 3]]."
             ]
           },
@@ -365,7 +365,7 @@
             "name": "Arco",
             "value": 25,
             "skillName": "Disparar",
-            "skillEffects": [
+            "effects": [
               "[ [[resourceTag:Recurso]] ] - Você pode fazer [[attack:Ataques ⚔]] com [[reach:Alcance ⌾ 3]] enquanto tiver um pacote de [[arrowPack:Flechas]]. Você não pode alvejar inimigos [[close:Próximos]] a você. Flechas precisam ser certeiras para infligir golpes letais, por isso, seus ataques tem CA -1."
             ]
           },
@@ -375,7 +375,7 @@
             "name": "Besta",
             "value": 50,
             "skillName": "Cravar",
-            "skillEffects": [
+            "effects": [
               "[ [[resourceTag:Recurso]] ] - Você pode fazer [[attack:Ataques ⚔]] com [[reach:Alcance ⌾ 3]] enquanto tiver um pacote de [[boltPack:Setas]]. Você não pode alvejar inimigos [[close:Próximos]] a você. Bestas precisam ser recarregadas com uma Reação após cada ataque."
             ]
           }
@@ -395,7 +395,7 @@
         "value": 100,
         "tag": ["Recurso", "2M"],
         "flavor": "Um cajado, varinha, grimório ou outro objeto esotérico que concede ao usuário maior controle sobre a natureza caótica da magia. É frágil demais para ser usado como arma.",
-        "skillEffects": [
+        "effects": [
           "[ [[resourceTag:Recurso ]] ] - Um cristal mágico vinculado ao catalisador pode ser usado uma vez adicional. Vincular um cristal com o catalisador requer uma Ação e destrói qualquer outro cristal anteriormente vinculado."
         ]
       },
@@ -405,7 +405,7 @@
         "name": "Cristal Mágico",
         "value": 50,
         "flavor": "Pode ser encontrado encravado em cajados, varinhas e outros adereços de Místicos ou convertido em tinta mágica para Grimórios",
-        "skillEffects": [
+        "effects": [
           "[ [[consumableTag:Consumível]] ] - Principal componente dos Arcanos dos Místicos."
         ],
         "tag": "magic"
@@ -421,7 +421,7 @@
             "name": "Runa do Poder",
             "value": 25,
             "flavor": "Uma runa que permite potencializar a conjuração de magias. Pode ser encontrada entalhada em talismãs, ou em pequenos acessórios, como anéis. Uma vez consumida, a runa desaparece do objeto sem deixar rastros.",
-            "skillEffects": [
+            "effects": [
               "[ [[consumableTag:Consumível]] ] - Ao fazer um Ataque Mágico ⛤, os efeitos imediatos da magia são duplicados. Se o efeito da magia causa uma condição, ela é prolongada por uma rodada adicional."
             ]
           },
@@ -431,7 +431,7 @@
             "name": "Runa da Agilidade",
             "value": 25,
             "flavor": "Uma runa que permite potencializar a conjuração de magias. Pode ser encontrada entalhada em talismãs, ou em pequenos acessórios, como anéis. Uma vez consumida, a runa desaparece do objeto sem deixar rastros.",
-            "skillEffects": [
+            "effects": [
               "[ [[consumableTag:Consumível]] ] - Você pode conjurar uma magia usando sua Reação. Fazendo isso, além dos efeitos de conjurar uma magia imediatamente, você se esgota e não pode usar Ataques Mágicos ⛤ na sua próxima Ação."
             ]
           },
@@ -441,7 +441,7 @@
             "name": "Runa do Foco",
             "value": 25,
             "flavor": "Uma runa que permite potencializar a conjuração de magias. Pode ser encontrada entalhada em talismãs, ou em pequenos acessórios, como anéis. Uma vez consumida, a runa desaparece do objeto sem deixar rastros.",
-            "skillEffects": [
+            "effects": [
               "[ [[consumableTag:Consumível]] ] - Os efeitos de Erros Críticos ❌ de um Ataque Mágico ⛤ são ignorados e você considera qualquer resultado 5+ como um Acerto Crítico ❕."
             ]
           },
@@ -451,7 +451,7 @@
             "name": "Runa do Infinito",
             "value": 25,
             "flavor": "Uma runa que permite potencializar a conjuração de magias. Pode ser encontrada entalhada em talismãs, ou em pequenos acessórios, como anéis. Uma vez consumida, a runa desaparece do objeto sem deixar rastros.",
-            "skillEffects": [
+            "effects": [
               "[ [[consumableTag:Consumível]] ] - Você faz um Ataque Mágico ⛤ com poder além dos seus limites, rolando com CA-1, mas o total de Acertos ✔ é duplicado ao fim das rolagens."
             ]
           }
@@ -463,7 +463,7 @@
         "name": "Relíquia Sagrada",
         "value": 75,
         "flavor": "Um catalizador de pequenos milagres. Este artefato abriga uma centelha divina e pode ser encontrado nas mais diversas formas.",
-        "skillEffects": [
+        "effects": [
           "[ [[consumableTag:Consumível]] ] - Um jogador pode consumir a centelha para obter o número máximo de Acertos em uma rolagem."
         ],
         "tag": "magic"
@@ -475,7 +475,7 @@
         "value": 200,
         "tag": "Recurso",
         "flavor": "Um acessório com jóias encantadas que protege a mente de seu portador, bastante popular entre aventureiros solitários.",
-        "skillEffects": [
+        "effects": [
           "Até dois cristais mágicos podem ser vinculados ao Emblema. Quando o usuário receberia a condição Inconsciente 💤, Cativado ❤, Controlado 🕹️ ou Pacificado ☮ devido a um efeito inimigo, o emblema consume um dos Cristais para substituir essa condição pela condição Atordoado 💫."
         ]
       }
@@ -492,7 +492,7 @@
         "name": "Poção de Vida",
         "value": 200,
         "flavor": "Pequeno frasco com um elixir vermelho.",
-        "skillEffects": [
+        "effects": [
           "[ [[consumableTag:Consumível]] ] - Beber essa poção restaura a Vida ❤ e Vidas Extras ❤ de uma criatura. Além disso, um jogador pode usar este elixir imediatamente após um combate para reviver um aliado que esteja à Beira da Morte ✝ sem efeitos negativos"
         ]
       },
@@ -502,7 +502,7 @@
         "name": "Poção da Força do Marinheiro",
         "value": 25,
         "flavor": "Tem gosto de Espinafre",
-        "skillEffects": [
+        "effects": [
           "[ [[consumableTag:Consumível]] ] - Pode ser usada em combate como parte de sua ação. Concede um Dado Extra 🎲 em todas as rolagens de Ataques ⚔, Defesa ⛨ e Corpo por 1 Hora."
         ]
       },
@@ -512,7 +512,7 @@
         "name": "Erva-de-fumo dos Pequenos",
         "value": 10,
         "flavor": "Uma especialidade do povo-pequeno. Valorizada por muitos Místicos que dizem que a fumaça soprada é capaz de limpar a mente",
-        "skillEffects": [
+        "effects": [
           "[ [[consumableTag:Consumível]] ] - Pode ser usada em combate como parte de sua ação. Ao ser consumida, concede um Dado Extra 🎲 em todas as rolagens de Ataques Mágicos ⛤ e Mente por 1 Hora."
         ]
       },
@@ -522,7 +522,7 @@
         "name": "Água Benta",
         "value": 25,
         "flavor": "Pequeno frasco com líquido abençoado, criado para expurgar o mal. O líquido transparente em seu interior é indistinguível de água comum.",
-        "skillEffects": [
+        "effects": [
           "[ [[consumableTag:Consumível]] ] - Pode ser arremessado com uma ação de Ataque ⚔ com Alcance ⌾ 2, e caso atinja uma criatura com a condição Morto-vivo ❤, o líquido explode em uma nuvem de chamas azuladas que não podem ser apagadas normalmente, Incendiando-o 🔥."
         ]
       },
@@ -531,7 +531,7 @@
         "type": "item",
         "name": "Bomba de Fumaça",
         "value": 50,
-        "skillEffects": [
+        "effects": [
           "[ [[consumableTag:Consumível]] ] - Arremessar esta pequena esfera no chão a seus pés cobre sua linha atual com uma fumaça densa por uma rodada. As criaturas nesta linha não podem ver ou ser vistas por criaturas fora da linha. Criaturas dentro da fumaça podem Fugir automaticamente do combate se não estiverem sendo vistas por inimigos, e você pode Fugir como parte desta ação."
         ]
       },
@@ -540,7 +540,7 @@
         "type": "item",
         "name": "Bomba Incendiária",
         "value": 25,
-        "skillEffects": [
+        "effects": [
           "[ [[consumableTag:Consumível]] ] - Você pode arremessar a bomba e fazer um Ataque ⚔ com Alcance ⌾ 2, Incendiando 🔥 o alvo se acertar."
         ]
       },
@@ -554,7 +554,7 @@
             "type": "item",
             "name": "Toxina [1]",
             "value": 25,
-            "skillEffects": [
+            "effects": [
               "[ [[consumableTag:Consumível]] ] - Você pode envenenar sua arma como parte de um Ataque ⚔. Na primeira vez que acertar um alvo, ele ficará Intoxicado ☠ caso sua Dificuldade seja igual ou inferior à 1. Toda rolagem contra a criatura intoxicada tem CA +1"
             ]
           },
@@ -563,7 +563,7 @@
             "type": "item",
             "name": "Toxina [2]",
             "value": 50,
-            "skillEffects": [
+            "effects": [
               "[ [[consumableTag:Consumível]] ] - Você pode envenenar sua arma como parte de um Ataque ⚔. Na primeira vez que acertar um alvo, ele ficará Intoxicado ☠ caso sua Dificuldade seja igual ou inferior à 2. Toda rolagem contra a criatura intoxicada tem CA +1"
             ]
           },
@@ -572,7 +572,7 @@
             "type": "item",
             "name": "Toxina [3]",
             "value": 150,
-            "skillEffects": [
+            "effects": [
               "[ [[consumableTag:Consumível]] ] - Você pode envenenar sua arma como parte de um Ataque ⚔. Na primeira vez que acertar um alvo, ele ficará Intoxicado ☠ caso sua Dificuldade seja igual ou inferior à 3. Toda rolagem contra a criatura intoxicada tem CA +1"
             ]
           },
@@ -581,7 +581,7 @@
             "type": "item",
             "name": "Toxina [4]",
             "value": 300,
-            "skillEffects": [
+            "effects": [
               "[ [[consumableTag:Consumível]] ] - Você pode envenenar sua arma como parte de um Ataque ⚔. Na primeira vez que acertar um alvo, ele ficará Intoxicado ☠ caso sua Dificuldade seja igual ou inferior à 4. Toda rolagem contra a criatura intoxicada tem CA +1"
             ]
           },
@@ -590,7 +590,7 @@
             "type": "item",
             "name": "Toxina [5]",
             "value": 1000,
-            "skillEffects": [
+            "effects": [
               "[ [[consumableTag:Consumível]] ] - Você pode envenenar sua arma como parte de um Ataque ⚔. Na primeira vez que acertar um alvo, ele ficará Intoxicado ☠ caso sua Dificuldade seja igual ou inferior à 5. Toda rolagem contra a criatura intoxicada tem CA +1"
             ]
           }
@@ -606,7 +606,7 @@
             "type": "item",
             "name": "Veneno [1]",
             "value": 25,
-            "skillEffects": [
+            "effects": [
               "[ [[consumableTag:Consumível]] ] - Você pode envenenar sua arma como parte de um Ataque ⚔. Na primeira vez que acertar um alvo, ele ficará Envenenado ☠ caso sua Dificuldade seja igual ou inferior à 1."
             ]
           },
@@ -615,7 +615,7 @@
             "type": "item",
             "name": "Veneno [2]",
             "value": 50,
-            "skillEffects": [
+            "effects": [
               "[ [[consumableTag:Consumível]] ] - Você pode envenenar sua arma como parte de um Ataque ⚔. Na primeira vez que acertar um alvo, ele ficará Envenenado ☠ caso sua Dificuldade seja igual ou inferior à 2."
             ]
           },
@@ -624,7 +624,7 @@
             "type": "item",
             "name": "Veneno [3]",
             "value": 150,
-            "skillEffects": [
+            "effects": [
               "[ [[consumableTag:Consumível]] ] - Você pode envenenar sua arma como parte de um Ataque ⚔. Na primeira vez que acertar um alvo, ele ficará Envenenado ☠ caso sua Dificuldade seja igual ou inferior à 3."
             ]
           },
@@ -633,7 +633,7 @@
             "type": "item",
             "name": "Veneno [4]",
             "value": 300,
-            "skillEffects": [
+            "effects": [
               "[ [[consumableTag:Consumível]] ] - Você pode envenenar sua arma como parte de um Ataque ⚔. Na primeira vez que acertar um alvo, ele ficará Envenenado ☠ caso sua Dificuldade seja igual ou inferior à 4."
             ]
           },
@@ -642,7 +642,7 @@
             "type": "item",
             "name": "Veneno [5]",
             "value": 1000,
-            "skillEffects": [
+            "effects": [
               "[ [[consumableTag:Consumível]] ] - Você pode envenenar sua arma como parte de um Ataque ⚔. Na primeira vez que acertar um alvo, ele ficará Envenenado ☠ caso sua Dificuldade seja igual ou inferior à 5."
             ]
           }

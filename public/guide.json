@@ -301,7 +301,7 @@
         "icon": "⚔",
         "color": "green",
         "flavor": "A [[action:Ação]] básica de combate.",
-        "skillEffects": [
+        "effects": [
           "[ [[actionTag:Ação]] ] -  Você pode usar a Ação para atacar uma criatura dentro do seu [[reach:Alcance ⌾]], e acerta se ele não puder se [[defend:Defender ⛨]]. Ao atacar um alvo que tenta se defender, você rola [[agility:Agilidade]] contra a [[defendse:Defesa]] do alvo. Com sucesso, ele é atingido e recebe dano."
         ]
       },
@@ -318,7 +318,7 @@
         "icon": "⛨",
         "color": "tomato",
         "flavor": "A [[reaction:Reação]] básica de combate.",
-        "skillEffects": [
+        "effects": [
           "[ [[reactionTag:Reação]] ] - Quando você é alvo de um um [[attack:Ataque ⚔]] Inimigo, você pode usar sua Reação para tentar se defender. Você rola [[resistance:Resistência]] contra o ataque. Com sucesso, o ataque erra e não causa dano."
         ]
       },
@@ -328,7 +328,7 @@
         "skillName": "Mover",
         "icon": "↪",
         "color": "darkcyan",
-        "skillEffects": [
+        "effects": [
           "[ [[actionTag:Ação]] ] - Você pode usar a [[action:Ação]] para trocar sua posição no campo, se movendo para uma linha adjacente à sua posição atual."
         ]
       },
@@ -337,7 +337,7 @@
         "type": "skill",
         "skillName": "Trocar de Arma",
         "icon": "⇄",
-        "skillEffects": [
+        "effects": [
           "[ [[actionTag:Ação]] ] - Você pode usar a [[action:Ação]] para guardar o que estiver segurando e equipar uma nova arma ou escudo em cada mão"
         ]
       },
@@ -345,7 +345,7 @@
         "id": "flee",
         "type": "skill",
         "skillName": "Fugir",
-        "skillEffects": [
+        "effects": [
           "[ [[actionTag:Ação]] ] - Você pode usar sua [[action:Ação]] para fugir do combate se estiver no [[back:Fundo]].",
           "[ [[actionTag:Ação]] ] - Um [[player:Jogador]] na [[front:Frente]] também pode usar sua Ação para tentar fugir rolando [[agility:Agilidade]] contra a maior [[diff:DIF]] dos [[enemy:Inimigos]] adjacentes a ele. Inimigos só conseguem fugir se todos os Jogadores falharem em um teste de Agilidade contra sua DIF para perseguí-lo."
         ],
@@ -374,7 +374,7 @@
         "id": "target",
         "type": "guideText",
         "title": "Alvejar",
-        "text": "Ser Alvejado significa se tornar alvo de algum efeito: áreas, objetos e criaturas que não estão Ocultas podem ser alvos. Intervir com o Alvo pode impedir que o efeito ocorra. (Exemplo: [[defend:Defender ⛨]] e [[bodyGuard:Guarda-Costas]] impedem que o alvo sofra efeitos do [[attack:Ataque ⚔]])."
+        "text": "Ser Alvejado significa se tornar alvo de algum efeito: áreas, objetos e criaturas que não estão [[hidden:Ocultas ⍰]] podem ser alvos. Intervir com o Alvo pode impedir que o efeito ocorra. (Exemplo: [[defend:Defender ⛨]] e [[bodyGuard:Guarda-Costas]] impedem que o alvo sofra efeitos do [[attack:Ataque ⚔]])."
       },
       {
         "id": "affect",
@@ -448,6 +448,370 @@
         "type": "guideText",
         "title": "Respirar",
         "text": "Jogadores podem ficar sem respirar por um número de rodadas consecutivas igual a sua [[resistance:Resistência]]. Depois disso, ficam [[unconscious:Inconscientes 💤]] pelo mesmo número de rodadas antes de morrer."
+      }
+    ]
+  },
+  {
+    "id": "treasure",
+    "type": "section",
+    "title": "Itens, Tesouros e Recursos",
+    "list": [
+      {
+        "id": "items",
+        "type": "subSection",
+        "title": "Itens e Equipamentos",
+        "text": "Itens podem ser encontrados pelos jogadores, comprados em lojas ou fabricados a partir de recursos por um jogador com uma habilidade adequada.",
+        "list": [
+          {
+            "id": "ItemDurability",
+            "type": "guideText",
+            "title": "Durabilidade",
+            "text": "Quase todos os itens tem uso limitado: Itens Consumíveis são gastos após o uso e não podem ser reparados. \n\n Equipamentos são itens com um efeito que possui uma quantidade limitada de usos de seus efeitos antes de ficarem danificados. \n\n Equipamentos danificados podem continuar sendo usados normalmente, apenas sem o efeito que foi usado. O efeito recupera todos os seus usos consumindo um [[repairKit:Kit de reparo]] adequado de acordo para o valor do equipamento. \n\n Itens com efeitos de Recurso consomem outro item específico a cada uso e não ficam danificados."
+          },
+          {
+            "id": "ItemDurability",
+            "type": "guideText",
+            "title": "Usando Itens",
+            "text": "A maioria dos itens pode ser usado ou consumido livremente enquanto estiver sendo carregado pelo jogador, mesmo em sua bolsa. Porém, usar itens demanda tempo e apenas itens com efeitos específicos, como os de ação e reação, podem ser usados em combate.\n\n Apenas um tipo de item pode ser vestido por vez (Não se pode vestir duas armaduras ou dois pares de botas).\n\n Alguns itens, como Armas e escudos, precisam estar sendo empunhados com uma ou duas mãos para que possam ser usados. Empunhar um escudo ocupa uma das mãos e armas especificam se precisam ocupar uma ou duas mãos."
+          }
+        ]
+      },
+      {
+        "id": "treasures",
+        "type": "subSection",
+        "title": "Tesouros",
+        "text": "Tesouros encontrados em um covil são a principal moeda de troca de aventureiros para negociar em lojas e geralmente são encontrados na forma de moedas ou outros itens de valor, como jóias, peças de metais preciosos ou obras de arte. Seu valor é representado em Moedas D'Ouro (DO).",
+        "list": [
+          {
+            "id": "goldGuide",
+            "type": "guideText",
+            "title": "D'Ouro",
+            "text": "Um material fantástico produzido a partir do ouro comum e que pode ser transmutado em outros materiais. É a principal moeda de troca pela sua pureza e propriedades alquímicas sobrenaturais. \n\n            **Efeito:** Pode ser usado como recurso para Fabricação de itens."
+          },
+          {
+            "id": "treasureGold",
+            "type": "list",
+            "title": "Tesouros",
+            "headers": ["Valor", "Tesouro em D'Ouro"],
+            "render": ["value", "name"],
+            "list": [
+              {
+                "id": "gold1",
+                "type": "item",
+                "name": "Uma moeda D'Ouro",
+                "value": 1,
+                "flavor": "Um material fantástico produzido a partir do ouro comum e que pode ser transmutado em outros materiais. É a principal moeda de troca pela sua pureza e propriedades alquímicas.",
+                "effects": ["Pode ser usado como recurso para Fabricação"]
+              },
+              {
+                "id": "gold2",
+                "type": "item",
+                "name": "Punhado de moedas",
+                "flavor": "Um material fantástico produzido a partir do ouro comum e que pode ser transmutado em outros materiais. É a principal moeda de troca pela sua pureza e propriedades alquímicas.",
+                "value": 10,
+                "effects": ["Pode ser usado como recurso para Fabricação"]
+              },
+              {
+                "id": "gold3",
+                "type": "item",
+                "name": "Saco de moedas",
+                "flavor": "Um material fantástico produzido a partir do ouro comum e que pode ser transmutado em outros materiais. É a principal moeda de troca pela sua pureza e propriedades alquímicas.",
+                "value": 100,
+                "effects": ["Pode ser usado como recurso para Fabricação"]
+              },
+              {
+                "id": "gold4",
+                "type": "item",
+                "name": "Baú de Moedas",
+                "flavor": "Um material fantástico produzido a partir do ouro comum e que pode ser transmutado em outros materiais. É a principal moeda de troca pela sua pureza e propriedades alquímicas.",
+                "value": 1000,
+                "effects": ["Pode ser usado como recurso para Fabricação"]
+              },
+              {
+                "id": "gold5",
+                "type": "item",
+                "name": "Cofre com barras D'Ouro",
+                "flavor": "Um material fantástico produzido a partir do ouro comum e que pode ser transmutado em outros materiais. É a principal moeda de troca pela sua pureza e propriedades alquímicas.",
+                "value": 10000,
+                "effects": ["Pode ser usado como recurso para Fabricação"]
+              }
+            ]
+          },
+          {
+            "id": "valuableGuide",
+            "type": "guideText",
+            "title": "Objetos de Valor",
+            "text": "Muitas vezes, os tesouros encontrados vem na forma de obras de arte, peças de decoração, joias, ou metais preciosos. Tem pouca utilidade para o povo comum, mas na mão do colecionador certo, pode valer uma fortuna. O seu valor varia com o material e geralmente é necessário um olho treinado para avaliar o verdadeiro valor.  \n\n            **Efeito:** 50% de chance de valor de venda dobrado ao negociar em cidades."
+          },
+          {
+            "id": "treasureValuable",
+            "type": "list",
+            "title": "Objetos de Valor",
+            "headers": ["Valor [DO]", "Material do objeto"],
+            "render": ["value", "name"],
+            "list": [
+              {
+                "id": "valuable1",
+                "type": "item",
+                "name": "Objeto de Marfim, Granito ou Quartzo",
+                "flavor": "Tem pouca utilidade para o povo comum, mas na mão do colecionador certo, pode valer uma fortuna. O seu valor varia com o material e geralmente é necessário um olho treinado para avaliar o verdadeiro valor.",
+                "value": 1,
+                "effects": [
+                  "50% de chance de valor de venda dobrado ao negociar em cidades."
+                ]
+              },
+              {
+                "id": "valuable2",
+                "type": "item",
+                "name": "Objeto de Prata, Seda, ou Ametista",
+                "flavor": "Tem pouca utilidade para o povo comum, mas na mão do colecionador certo, pode valer uma fortuna. O seu valor varia com o material e geralmente é necessário um olho treinado para avaliar o verdadeiro valor.",
+                "value": 10,
+                "effects": [
+                  "50% de chance de valor de venda dobrado ao negociar em cidades."
+                ]
+              },
+              {
+                "id": "valuable3",
+                "type": "item",
+                "name": "Objeto de Ouro, Veludo ou Rubi",
+                "flavor": "Tem pouca utilidade para o povo comum, mas na mão do colecionador certo, pode valer uma fortuna. O seu valor varia com o material e geralmente é necessário um olho treinado para avaliar o verdadeiro valor.",
+                "value": 100,
+                "effects": [
+                  "50% de chance de valor de venda dobrado ao negociar em cidades."
+                ]
+              },
+              {
+                "id": "valuable4",
+                "type": "item",
+                "name": "Objeto de Platina, Obsidiana ou Safira",
+                "flavor": "Tem pouca utilidade para o povo comum, mas na mão do colecionador certo, pode valer uma fortuna. O seu valor varia com o material e geralmente é necessário um olho treinado para avaliar o verdadeiro valor.",
+                "value": 1000,
+                "effects": [
+                  "50% de chance de valor de venda dobrado ao negociar em cidades."
+                ]
+              },
+              {
+                "id": "valuable5",
+                "type": "item",
+                "name": "Objeto de Jade ou Diamante",
+                "flavor": "Tem pouca utilidade para o povo comum, mas na mão do colecionador certo, pode valer uma fortuna. O seu valor varia com o material e geralmente é necessário um olho treinado para avaliar o verdadeiro valor.",
+                "value": 10000,
+                "effects": [
+                  "50% de chance de valor de venda dobrado ao negociar em cidades."
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "resources",
+        "type": "subSection",
+        "title": "Recursos",
+        "text": "Recursos especiais são encontrados naturalmente em regiões mais isoladas e remotas, onde a presença de criaturas sobrenaturais e a influência de magia transmuta o próprio ambiente. Podem tem efeitos especiais, ser usados para Fabricação de itens ou vendidos à comerciantes. Alguns comerciantes pagam mais por certos tipos de recurso.",
+        "list": [
+          {
+            "id": "medicinalGuide",
+            "type": "guideText",
+            "title": "Suprimentos Medicinais",
+            "text": "**Efeito:** Pode produzir um item medicinal com um desafio de Mente. O suprimento é destruído caso falhe."
+          },
+          {
+            "id": "medicinalResource",
+            "type": "list",
+            "title": "Suprimentos Medicinais",
+            "headers": [
+              "Valor [DO]",
+              "Suprimento  medicinal",
+              "Item Produzido"
+            ],
+            "render": ["value", "name", "effects"],
+            "list": [
+              {
+                "id": "littleHerb",
+                "type": "item",
+                "name": "Pequenerva",
+                "value": 1,
+                "effects": [
+                  "Pode produzir uma Erva-de-Fumo dos Pequenos com um desafio de Mente DIF 1. O suprimento é destruído caso falhe."
+                ]
+              },
+              {
+                "id": "greenSalt",
+                "type": "item",
+                "name": "Sal-verde da Maresia",
+                "value": 10,
+                "effects": [
+                  "Pode produzir uma Poção da Força do Marinheiro com um desafio de Mente DIF 2. O suprimento é destruído caso falhe."
+                ]
+              },
+              {
+                "id": "seraphBlood",
+                "type": "item",
+                "name": "Sangue de Sérafo",
+                "value": 100,
+                "effects": [
+                  "Pode produzir uma Poção da Vida com um desafio de Mente DIF 3. O suprimento é destruído caso falhe."
+                ]
+              }
+            ]
+          },
+          {
+            "id": "mineralGuide",
+            "type": "guideText",
+            "title": "Minério Mítico",
+            "text": "**Efeito:** Valor dobrado ao ser usado para fabricação de equipamentos."
+          },
+          {
+            "id": "mineralResource",
+            "type": "list",
+            "title": "Minério Mítico",
+            "headers": ["Valor [DO]", "Minério"],
+            "render": ["value", "name"],
+            "list": [
+              {
+                "id": "coldIron",
+                "type": "item",
+                "name": "Ferro Frio",
+
+                "value": 1,
+                "effects": [
+                  "Valor dobrado ao ser usado para fabricação de equipamentos."
+                ]
+              },
+              {
+                "id": "thunderStone",
+                "type": "item",
+                "name": "Pedra-Trovão",
+                "value": 10,
+                "effects": [
+                  "Valor dobrado ao ser usado para fabricação de equipamentos."
+                ]
+              },
+              {
+                "id": "infernalSteel",
+                "type": "item",
+                "name": "Aço Infernal",
+                "value": 100,
+                "effects": [
+                  "Valor dobrado ao ser usado para fabricação de equipamentos."
+                ]
+              },
+              {
+                "id": "mithril",
+                "type": "item",
+                "name": "Mithril",
+                "value": 10000,
+                "effects": [
+                  "Valor dobrado ao ser usado para fabricação de equipamentos."
+                ]
+              }
+            ]
+          },
+          {
+            "id": "magicGuide",
+            "type": "guideText",
+            "title": "Material Mágico",
+            "text": "**Efeito:**Valor dobrado ao ser usado para fabricação de itens mágicos."
+          },
+          {
+            "id": "magicResource",
+            "type": "list",
+            "title": "Material Mágico",
+            "headers": ["Valor [DO]", "Material"],
+            "render": ["value", "name"],
+            "list": [
+              {
+                "id": "carbCrystal",
+                "type": "item",
+                "name": "Cristal de Carbúnculo",
+                "value": 1,
+                "effects": [
+                  "Valor dobrado ao ser usado para fabricação de itens mágicos."
+                ]
+              },
+              {
+                "id": "shadowSilk",
+                "type": "item",
+                "name": "Seda Umbral",
+                "value": 10,
+                "effects": [
+                  "Valor dobrado ao ser usado para fabricação de itens mágicos."
+                ]
+              },
+              {
+                "id": "stormBottle",
+                "type": "item",
+                "name": "Tempesatade Engarrafada",
+                "value": 100,
+                "effects": [
+                  "Valor dobrado ao ser usado para fabricação de itens mágicos."
+                ]
+              },
+              {
+                "id": "cosmicCristal",
+                "type": "item",
+                "name": "Pó de Cristal Cósmico",
+                "value": 10000,
+                "effects": [
+                  "Valor dobrado ao ser usado para fabricação de itens mágicos."
+                ]
+              }
+            ]
+          },
+          {
+            "id": "foodGuide",
+            "type": "guideText",
+            "title": "Iguaria Comestível",
+            "text": "**Efeito:** Equivale a uma ração. Pode ser consumida para obter um efeito especial pelas próximas 24h.."
+          },
+          {
+            "id": "foodResource",
+            "type": "list",
+            "title": "Iguaria Comestível",
+            "headers": ["Valor [DO]", "Iguaria", "Efeito"],
+            "render": ["value", "name", "effects"],
+            "list": [
+              {
+                "id": "ogreTruffle",
+                "type": "item",
+                "name": "Trufa Estômago-de-Ogro.",
+
+                "value": 1,
+                "effects": [
+                  "Equivale a uma ração. Você não sente fome ou sede pelas próximas 24h."
+                ]
+              },
+              {
+                "id": "eyeBerry",
+                "type": "item",
+                "name": "Frutóculos",
+                "value": 10,
+                "effects": [
+                  "Equivale a uma ração. Você não sente sono e não pode ser emboscado pelas próximas 24h."
+                ]
+              },
+              {
+                "id": "witchMushroom",
+                "type": "item",
+                "name": "Congumelo Chapéu-de-Bruxa",
+                "value": 100,
+                "effects": [
+                  "Equivale a uma ração. Você ignora a próxima condição mágica imposta a você pelas próximas 24h."
+                ]
+              },
+              {
+                "id": "ambrosiaHoney",
+                "type": "item",
+                "name": "Mel de Ambrósia",
+                "value": 1000,
+                "effects": [
+                  "Equivale a uma ração. Você tem duas Vidas Extras pelas próximas 24h."
+                ]
+              }
+            ]
+          }
+        ]
       }
     ]
   },
@@ -558,7 +922,7 @@
         "text": "Pode ser usada X vezes e seus usos são recuperados após um Descanso."
       },
       {
-        "id": "selectionTag",
+        "id": "optionTag",
         "type": "guideText",
         "title": "[Escolha]",
         "text": "Essa habilidade traz uma escolha ao ser adquirida. Pode ser um atributo, outra habilidade ou um de seus efeitos. Normalmente essa escolha não pode ser mudada."
@@ -614,8 +978,9 @@
       }
     ]
   },
+
   {
-    "id": "guideTexts",
+    "id": "conditions",
     "type": "section",
     "title": "Condições",
     "list": [
@@ -631,7 +996,7 @@
         "type": "guideText",
         "title": "Isolado",
         "icon": "⛝",
-        "text": "Você não pode se [[move:Mover ↪]] e foi separado do resto do campo, ficando [[hidden:Oculto]] e não pode [[target:Alvejar]], [[affect:Afetar]], nem ser alvejado ou afetado por outras criaturas."
+        "text": "Você não pode se [[move:Mover ↪]] e foi separado do resto do campo. Todas as criaturas ficam [[hidden:Ocultas ⍰]] para você, e você também fica Oculto para elas."
       },
       {
         "id": "bleeding",
@@ -756,7 +1121,7 @@
         "type": "guideText",
         "title": "Ofuscado",
         "icon": "✴",
-        "text": "Outras criaturas que não estão [[close:Próximas]] ficam [[hidden:Ocultas]] para você."
+        "text": "Outras criaturas que não estão [[close:Próximas]] ficam [[hidden:Ocultas ⍰]] para você."
       },
       {
         "id": "close",
@@ -770,13 +1135,13 @@
         "type": "guideText",
         "title": "Cego",
         "icon": "🕶",
-        "text": "Outras criaturas ficam [[hidden:Ocultas]] para você."
+        "text": "Outras criaturas ficam [[hidden:Ocultas ⍰]] para você."
       },
       {
         "id": "hidden",
         "type": "guideText",
         "title": "Oculto",
-        "icon": "🗡",
+        "icon": "⍰",
         "text": "Você não pode ser alvejado e sua posição no campo é desconhecida para [[enemy:Inimigos]]. Ao usar uma Ação ou Reação, seus [[enemy:Inimigos]] ficam [[surprised:Surpresos]]. Ser atingido ou [[interactions:Interagir]] com outra criatura interrompe essa condição."
       },
       {
@@ -784,7 +1149,7 @@
         "type": "guideText",
         "title": "Invisível",
         "icon": "⬚",
-        "text": "Você pode ficar [[hidden:Oculto]] ao final de seu turno."
+        "text": "Você pode ficar [[hidden:Oculto ⍰]] ao final de seu turno."
       },
       {
         "id": "incorporeal",

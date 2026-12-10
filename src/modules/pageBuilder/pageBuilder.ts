@@ -1,6 +1,11 @@
 import { ViewModule as view } from "../view.js";
 import { Compendium } from "../compendium/compendium.js";
-import type { Info, Keywords, Section } from "../compendium/compendium.js";
+import type {
+  Info,
+  List,
+  Keywords,
+  Section,
+} from "../compendium/compendium.js";
 
 const defaultContent: Section = {
   id: "default",
@@ -70,15 +75,17 @@ export class SectionPage {
   }
 
   flatList(): (Info & { subTitle?: string; subText?: string })[] {
-    return this.selected.list.flatMap((e) =>
-      e.type === "subSection"
-        ? e.list.map((i) => ({
-            ...i,
-            subTitle: e.title,
-            ...(e.text ? { subText: e.text } : {}),
-          }))
-        : [e],
-    );
+    const toInfo = (e: Info | List) =>
+      e.type === "list" ? Compendium.toGuideTable(e) : e;
+
+    return this.selected.list.flatMap((e) => {
+      if (e.type !== "subSection") return [toInfo(e)];
+      return e.list.map((i) => ({
+        ...toInfo(i),
+        subTitle: e.title,
+        ...(e.text ? { subText: e.text } : {}),
+      }));
+    });
   }
 
   fill() {
@@ -102,10 +109,13 @@ export class SectionPage {
           ...(isNewSub && info.subText
             ? { subText: view.parseText(info.subText, this.keywords) }
             : {}),
-          body: view.parseText(
-            Compendium.getFullDescription(info),
-            this.keywords,
-          ),
+          body:
+            info.type === "guideTable"
+              ? view.renderTable(info.headers, info.content, this.keywords)
+              : view.parseText(
+                  Compendium.getFullDescription(info),
+                  this.keywords,
+                ),
           ...(info.type === "guideText" && info.img
             ? {
                 img: {
