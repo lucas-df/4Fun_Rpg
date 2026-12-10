@@ -2,7 +2,7 @@
   {
     "id": "enemies",
     "type": "section",
-    "title": "Imimigos e Perigos",
+    "title": "Sobre Imimigos e Perigos",
     "list": [
       {
         "id": "dangers",
@@ -80,6 +80,94 @@
             "type": "guideText",
             "title": "Colosso",
             "text": "Inimigos épicos, cuja influência se estende além dos covis que habitam. Colossos são inimigos únicos compostos por múltiplas partes com habilidades independentes. *ex: Uma Congregação de Bruxas, Dragões (Cabeça, Corpo, Asas e Cauda), Observadores (Corpo + vários Olhos Extras), Kaijus (Cabeça, Braços e Pernas).*"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "slimes",
+    "type": "section",
+    "title": "Gosmas",
+    "list": [
+      {
+        "id": "smallSlime",
+        "type": "enemy",
+        "name": "Gosma Pequena",
+        "flavor": "Um pequeno monstro amorfo e gosmento.",
+        "attack": 1,
+        "defense": 1,
+        "diff": 1,
+        "strat": [
+          "Covarde.",
+          "Se estiver sozinha ou isolada de outras gosmas, prefere fugir."
+        ],
+        "skills": [
+          {
+            "skillName": "Fusão",
+            "effects": [
+              "No início do combate, pode se juntar com uma outra criatura do mesmo tipo para formar uma única criatura com as mesmas Habilidades dessa. A nova criatura terá o total de atributos de Ataque ⚔, Defesa ⛨ e número de Vidas das criaturas combinadas."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "slime",
+        "type": "enemy",
+        "name": "Gosma",
+        "flavor": "Um monstro amorfo e gosmento.",
+        "attack": 1,
+        "defense": 1,
+        "diff": 1,
+        "strat": [
+          "Covarde.",
+          "Se estiver sozinha ou isolada de outras gosmas, prefere fugir."
+        ],
+        "skills": [
+          {
+            "skillName": "Amalgama",
+            "effects": [
+              "No início do combate, pode se juntar com até 4 outras criaturas do mesmo tipo para formar uma única criatura com as mesmas Habilidades dessa. A nova criatura terá o total de atributos de Ataque ⚔, Defesa ⛨ e número de Vidas das criaturas combinadas."
+            ]
+          },
+          {
+            "skillName": "Divisão",
+            "effects": [
+              "Ao receber dano, essa criatura pode se dividir em duas, cada uma com metade de seus atributos, arredondados para baixo."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "greatSlime",
+        "type": "enemy",
+        "name": "Grande Gosma",
+        "flavor": "Um grande monstro amorfo e gosmento.",
+        "attack": 1,
+        "defense": 1,
+        "diff": 1,
+        "strat": [
+          "Covarde.",
+          "Se estiver sozinha ou isolada de outras gosmas, prefere fugir."
+        ],
+        "skills": [
+          {
+            "skillName": "Amalgama",
+            "effects": [
+              "No início do combate, pode se juntar com até 4 outras criaturas do mesmo tipo para formar uma única criatura com as mesmas Habilidades desta. A nova criatura terá o total de atributos de Ataque ⚔, Defesa ⛨ e número de Vidas das criaturas combinadas."
+            ]
+          },
+          {
+            "skillName": "Divisão",
+            "effects": [
+              "Ao receber dano, essa criatura pode se dividir em duas com as mesmas Habilidades, cada uma com metade de seus atributos, arredondados para baixo."
+            ]
+          },
+          {
+            "skillName": "Multiplicação",
+            "effects": [
+              "Ao receber dano, essa criatura tem 50% de chance de criar uma Gosma. Se essa criatura se divide, apenas uma recebe essa habilidade."
+            ]
           }
         ]
       }

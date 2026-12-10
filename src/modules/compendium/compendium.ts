@@ -26,6 +26,24 @@ const skillSchema = z.object({
   color: z.string().optional(),
 });
 
+const simpleSkillSchema = z.object({
+  skillName: z.string().optional(),
+  effects: z.array(z.string()),
+  tags: z.array(tagSchema).optional(),
+});
+
+const enemySchema = z.object({
+  id: z.string(),
+  type: z.literal("enemy"),
+  name: z.string(),
+  flavor: z.string(),
+  attack: z.number(),
+  defense: z.number(),
+  diff: z.number(),
+  strat: z.array(z.string()),
+  skills: z.array(simpleSkillSchema),
+});
+
 const speciesSchema = z.object({
   id: z.string(),
   type: z.literal("species"),
@@ -73,6 +91,7 @@ const itemSchema = z.object({
 const infoSchema = z.discriminatedUnion("type", [
   skillSchema,
   guideSchema,
+  enemySchema,
   speciesSchema,
   itemSchema,
   guideTableSchema,
@@ -190,7 +209,6 @@ export const Compendium = {
   getTitle(info: Info): string {
     switch (info.type) {
       case "guideText":
-
       case "species":
         return [info.icon ?? "", info.title].join(" ");
       case "skill":
@@ -199,6 +217,8 @@ export const Compendium = {
         return [info.icon ?? "", info.name ?? ""].join(" ");
       case "guideTable":
         return info.title;
+      case "enemy":
+        return `${info.name} - DIF ${info.diff}`;
     }
   },
 
@@ -220,6 +240,12 @@ export const Compendium = {
       }
       case "guideTable":
         return "";
+      case "enemy":
+        let desc = `${info.flavor ? "*" + info.flavor + "* \n\n" : ""} **Ataque: ${info.attack}    Defesa: ${info.attack} \n\n Estratégia:** *${info.strat.join(" ")}* \n\n **Habilidades:** \n`;
+        info.skills.forEach((skill) => {
+          desc += `**${skill.skillName}:** ${skill.effects.join("\n")}`;
+        });
+        return desc;
     }
   },
 
@@ -237,6 +263,8 @@ export const Compendium = {
           : `${bullets(info.effects)} \n\n ${this.getValue(info)}`;
       case "guideTable":
         return "";
+      case "enemy":
+        return "";
     }
   },
 
@@ -249,6 +277,9 @@ export const Compendium = {
       case "item":
       case "guideTable":
         return "";
+
+      case "enemy":
+        return "red";
     }
   },
 
@@ -258,6 +289,7 @@ export const Compendium = {
       case "guideTable":
       case "skill":
       case "species":
+      case "enemy":
         return "";
 
       case "item":
