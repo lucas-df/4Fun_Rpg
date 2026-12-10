@@ -15,3 +15,8 @@ export const ArcaneModule = new SectionPage({
   partial: `${import.meta.env.BASE_URL}arcane.html`,
   getSections: () => Compendium.arcaneSections,
 });
+
+export const EnemyModule = new SectionPage({
+  partial: `${import.meta.env.BASE_URL}enemy.html`,
+  getSections: () => Compendium.enemySections,
+});

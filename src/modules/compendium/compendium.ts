@@ -124,11 +124,13 @@ export const Compendium = {
   skillSections: [] as Section[],
   arcaneSections: [] as Section[],
   shopSections: [] as Section[],
+  enemySections: [] as Section[],
   allSections: [] as Section[],
   guideSrc: `${import.meta.env.BASE_URL}guide.json`,
   skillSrc: `${import.meta.env.BASE_URL}skills.json`,
   arcaneSrc: `${import.meta.env.BASE_URL}arcanes.json`,
   shopSrc: `${import.meta.env.BASE_URL}equipment.json`,
+  enemySrc: `${import.meta.env.BASE_URL}enemy.json`,
 
   /** Carrega e valida guide.json. Em caso de erro, loga e retorna lista vazia. */
   async load(source: string): Promise<Section[]> {
@@ -168,6 +170,7 @@ export const Compendium = {
     this.skillSections = await this.load(this.skillSrc);
     this.arcaneSections = await this.load(this.arcaneSrc);
     this.shopSections = await this.load(this.shopSrc);
+    this.enemySections = await this.load(this.enemySrc);
     this.allSections = [
       ...this.guideSections,
       ...this.skillSections,

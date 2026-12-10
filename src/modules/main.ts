@@ -1,7 +1,12 @@
 // Ponto de entrada: carregado por index.html para importar e inicializar os módulos.
 // Por ora só inicializa a página inicial, o módulo Guide.
 import { ViewModule } from "./view.js";
-import { GuideModule, SkillsModule, ArcaneModule } from "./guide/guide.js";
+import {
+  GuideModule,
+  SkillsModule,
+  ArcaneModule,
+  EnemyModule,
+} from "./guide/guide.js";
 import { ShopModule } from "./itemShop/itemShop.js";
 import { Compendium } from "./compendium/compendium.js";
 
@@ -18,6 +23,9 @@ async function loadPage(page: string) {
       break;
     case "shop":
       await ShopModule.init();
+      break;
+    case "enemy":
+      await EnemyModule.init();
       break;
   }
 }
