@@ -254,7 +254,8 @@ main section {
 .topic-table td {
   padding: 6px 10px;
   border: 1px solid var(--border);
-  text-align: left;
+  text-align: center;
+  vertical-align: middle; /* centraliza também na vertical */
   white-space: pre-line;
 }
 .topic-table th {

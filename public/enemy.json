@@ -20,31 +20,31 @@
         "id": "enemyAttack",
         "type": "guideText",
         "title": "Ataque ⚔",
-        "text": "Representa a Dificuldade se Defender do inimigo. "
+        "text": "Representa a Dificuldade para se [[defend:Defender]] do inimigo. "
       },
       {
         "id": "enemyDefense",
         "type": "guideText",
         "title": "Defesa ⛨",
-        "text": "Representa a Dificuldade para acertar o inimigo com um Ataque ⚔."
+        "text": "Representa a Dificuldade para acertar o inimigo com um [[attack:Ataque ⚔]]."
       },
       {
         "id": "enemyDiff",
         "type": "guideText",
         "title": "Dificuldade",
-        "text": "A dificuldade de uma criatura representa a dificuldade de testes que não são de Ataque ⚔ ou Defesa ⛨, como habilidades que impõem condições ou efeitos especiais aos jogadores, refletindo seu poder total. A dificuldade de um inimigo é igual à média de seu Ataque ⚔ e Defesa ⛨, arredondada para cima."
+        "text": "A dificuldade de uma criatura representa a dificuldade de testes que não são de Ataque ⚔ ou Defesa ⛨, como habilidades que impõem condições ou efeitos especiais aos jogadores. A dificuldade de um inimigo é igual à média de seu Ataque ⚔ e Defesa ⛨, arredondada para cima."
       },
       {
         "id": "enemySkills",
         "type": "guideText",
         "title": "Habilidades",
-        "text": "Cada inimigo tem entre 1 a 3 habilidades, a depender de sua categoria."
+        "text": "Cada inimigo tem de 1 a 3 habilidades, a depender de sua categoria. Lacaios tem 1 Habilidade, Rivais tem 2 Habilidades e Chefes tem 3 Habilidades."
       },
       {
         "id": "enemyStrat",
         "type": "guideText",
         "title": "Estratégia",
-        "text": "Duas frases curtas que representam como o Inimigo pensa e age, respectivamente. O objetivo é guiar o Mestre ao controlar cada monstro, e não é uma regra que precisa ser seguida à risca."
+        "text": "Duas frases curtas que representam como o Inimigo pensa e age em combate, respectivamente. O objetivo é guiar o Mestre ao controlar cada monstro, e não é uma regra que precisa ser seguida à risca."
       },
       {
         "id": "enemyStrat",
@@ -125,7 +125,7 @@
         ],
         "skills": [
           {
-            "skillName": "Amalgama",
+            "skillName": "Amálgama",
             "effects": [
               "No início do combate, pode se juntar com até 4 outras criaturas do mesmo tipo para formar uma única criatura com as mesmas Habilidades dessa. A nova criatura terá o total de atributos de Ataque ⚔, Defesa ⛨ e número de Vidas das criaturas combinadas."
             ]
@@ -152,7 +152,7 @@
         ],
         "skills": [
           {
-            "skillName": "Amalgama",
+            "skillName": "Amálgama",
             "effects": [
               "No início do combate, pode se juntar com até 4 outras criaturas do mesmo tipo para formar uma única criatura com as mesmas Habilidades desta. A nova criatura terá o total de atributos de Ataque ⚔, Defesa ⛨ e número de Vidas das criaturas combinadas."
             ]
@@ -166,7 +166,7 @@
           {
             "skillName": "Multiplicação",
             "effects": [
-              "Ao receber dano, essa criatura tem 50% de chance de criar uma Gosma. Se essa criatura se divide, apenas uma recebe essa habilidade."
+              "Ao receber dano, essa criatura tem 50% de chance de criar uma Gosma. Se essa criatura se divide, apenas uma pode receber essa habilidade."
             ]
           }
         ]

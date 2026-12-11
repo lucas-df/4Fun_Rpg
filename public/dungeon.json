@@ -1,0 +1,351 @@
+[
+  {
+    "id": "dungeonMaking",
+    "type": "section",
+    "title": "Criando um Covil",
+    "list": [
+      {
+        "id": "dungeonFeatures",
+        "type": "subSection",
+        "title": "Características básicas de um Covil",
+        "text": "Conceitos que servem como molde para construir um covil único.",
+        "list": [
+          {
+            "id": "dungeonDiff",
+            "type": "guideText",
+            "title": "Dificuldade do Covil",
+            "text": "A DIF do Covil determina a dificuldade dos desafios e inimigos que o habitam."
+          },
+          {
+            "id": "dungeonExploration",
+            "type": "guideText",
+            "title": "Nível de Civilização do Covil",
+            "text": "Um valor que varia de 1 a 5. Quanto menor, mais fácil encontrar recursos mágicos e criaturas selvagens. Quanto maior, mais fácil encontrar seres civilizados e recursos mundanos de outros exploradores."
+          },
+          {
+            "id": "dungeonLevels",
+            "type": "guideText",
+            "title": "Andares e Áreas",
+            "text": "Cada Covil normalmente tem 3 níveis ou andares, com um Chefe de Covil no 4º andar. \n Cada andar tem um número de áreas que devem ser percorridas até chegar ao próximo andar (em média 1d6 x DIF do Covil). \n Níveis e Áreas são definições abstratas."
+          },
+          {
+            "id": "dungeonEffects",
+            "type": "guideText",
+            "title": "Efeitos de Covil",
+            "text": "Cada Covil pode ter de 1 a 3 efeitos de Covil. \n Derrotar o Chefe de Covil remove o efeito daquele covil até que um novo Chefe tome sua posição."
+          },
+          {
+            "id": "dungeonLevels",
+            "type": "guideText",
+            "title": "Chefe de Covil",
+            "text": "Cada Covil tem pelo menos um Chefe de Covil, sendo a criatura mais poderosa com DIF e Atributos aumentados em 1."
+          },
+          {
+            "id": "dungeonLevels",
+            "type": "guideText",
+            "title": "Encontros, Inimigos e Recurso único",
+            "text": "Cada Covil tem uma lista Encontros, com possíveis Desafios e obstáculos para os jogadores durante a exploração. \n\n Cada Covil tem uma Lista de Inimigos que podem ser encontradas pelos jogadores, que pode ser distinta para Áreas Selvagens e Exploradas. \n\n Além disso, cada Covil tem um recurso único que só pode ser encontrado nele."
+          }
+        ]
+      },
+      {
+        "id": "dungeonMapping",
+        "type": "subSection",
+        "title": "Mapeando o Covil",
+        "text": "O conteúdo de um covil pode ser preparado pelo mestre com antecedência ou em tempo real, à medida que os jogadores exploram cada Nível. \n Para cada Nível, role um d6 por DIF do Covil. Esse é o número de áreas que os jogadores têm que percorrer para chegar ao próximo nível.",
+        "list": [
+          {
+            "id": "dungeonMapping",
+            "type": "guideText",
+            "title": "Mapeando o Nível",
+            "text": "Role um d6 em cada área para mapear o caminho até o próximo nível de acordo com a tabela abaixo. Se obter um resultado \"Sem Saída\" antes de ter o número de áreas requerido para esse andar, volte até a próxima Bifurcação ou Encruzilhada e siga mapeando a partir daí (Se houver apenas um único caminho, ignore esse resultado e considere como se fosse uma \"Área pequena\"). Quando mapear o número de áreas requerido para esse andar, coloque a passagem para o próximo nível na última área. Caso ainda tenha caminhos alternativos não determinados, feche-os com uma área \"Sem Saída\"."
+          },
+          {
+            "id": "mappingTable",
+            "type": "guideTable",
+            "title": "",
+            "headers": ["Resultado", "Caminhos"],
+            "content": [
+              ["1", "Sem Saída"],
+              ["2", "Bifurcação (2 Caminhos)"],
+              ["3", "Encruzilhada (3 Caminhos) "],
+              ["4", "Área Normal (Média)"],
+              ["5", "Área Normal (Grande)"],
+              ["6", "Área Especial"]
+            ]
+          },
+          {
+            "id": "areaType",
+            "type": "guideText",
+            "title": "Determinar Área Selvagem ou Civilizada",
+            "text": "Em cada área, role um d6 para determinar se é uma área selvagem ou Civilizada. Caso o resultado seja menor que o Nível de Exploração do Covil, será uma área Selvagem, caso contrário, será uma área Civilizada. Toda àrea Selvagem contem Recursos Naturais que podem ser encontrados pelo grupo ao Explorar. Áreas Civilizadas não tem Recursos Naturais, mas nelas é possível encontrar itens úteis."
+          },
+          {
+            "id": "specialAreas",
+            "type": "guideText",
+            "title": "Áreas Especiais",
+            "text": "Áreas Especiais tem um conteúdo especial, além do conteúdo comum, que pode ser encontrado pelos jogadores com um Desafio de Mente contra a DIF do Covil + 1. Role um d6 para determinar o tipo de conteúdo de acordo com a tabela para uma área selvagem ou Civilizada."
+          },
+          {
+            "id": "wildAreas",
+            "type": "list",
+            "title": "",
+            "headers": ["Resultado", "Área Selvagem", ""],
+            "render": ["icon", "title", "text"],
+            "list": [
+              {
+                "id": "secretPassage",
+                "type": "guideText",
+                "title": "Passagem Secreta",
+                "text": "A área se conecta a outra área aleatória.",
+                "icon": "1"
+              },
+              {
+                "id": "naturalShelter",
+                "type": "guideText",
+                "title": "Abrigo Natural",
+                "icon": "2",
+                "text": "O grupo pode descansar sem precisar se Esconder."
+              },
+              {
+                "id": "secretPassage",
+                "type": "guideText",
+                "title": "Fonte de água e comida",
+                "icon": "3",
+                "text": "O grupo encontra água e comida equivalente a d6 Rações."
+              },
+              {
+                "id": "secretPassage",
+                "type": "guideText",
+                "title": "Recursos Naturais x3",
+                "icon": "4",
+                "text": "A quantidade de Recursos Naturais da área é multiplicada por 3."
+              },
+              {
+                "id": "secretPassage",
+                "type": "guideText",
+                "title": "Abrigo Natural com Encontro amigável",
+                "icon": "5",
+                "text": "O grupo pode descansar sem precisar se Esconder. No Abrigo há uma criatura amigável."
+              },
+              {
+                "id": "secretPassage",
+                "type": "guideText",
+                "title": "MONSTER HOUSE",
+                "icon": "6",
+                "text": "Se houver um combate na área, multiplique o número de Inimigos por 3."
+              }
+            ]
+          },
+          {
+            "id": "exploredAreas",
+            "type": "list",
+            "title": "",
+            "headers": ["Resultado", "Área Selvagem", ""],
+            "render": ["icon", "title", "text"],
+            "list": [
+              {
+                "id": "secretPassage",
+                "type": "reference"
+              },
+              {
+                "id": "naturalShelter",
+                "type": "guideText",
+                "title": "Abrigo",
+                "icon": "2",
+                "text": "O grupo pode descansar sem precisar se Esconder."
+              },
+              {
+                "id": "secretPassage",
+                "type": "guideText",
+                "title": "Suprimentos",
+                "icon": "3",
+                "text": "O grupo encontra água e comida preservada equivalente a d6 Rações."
+              },
+              {
+                "id": "secretPassage",
+                "type": "guideText",
+                "title": "Tesouro Escondido",
+                "icon": "4",
+                "text": "Role Achados mesmo se não houver Combate."
+              },
+              {
+                "id": "secretPassage",
+                "type": "guideText",
+                "title": "Abrigo com Mercador",
+                "icon": "5",
+                "text": "O grupo pode descansar sem precisar se Esconder. No Abrigo há um mercador: Role um d6 para determinar seu tipo na tabela de Lojas."
+              },
+              {
+                "id": "secretPassage",
+                "type": "reference"
+              }
+            ]
+          },
+          {
+            "id": "areaContent",
+            "type": "guideText",
+            "title": "Conteúdo da Área",
+            "text": "Em cada área, role um d6 para determinar o tipo de conteúdo de acordo com a Tabela. \n Para o resultado \"Encontro\", role na coluna seguinte para determinar o tipo. Cada covil uma lista com Encontros para cada tipo. \n"
+          },
+          {
+            "id": "mappingTable",
+            "type": "guideTable",
+            "title": "",
+            "headers": ["Resultado", "Conteúdo", "Encontros"],
+            "content": [
+              ["1", "**Vazio**", "Especial do covil"],
+              ["2", "**Vazio**", "Criatura Agressiva"],
+              ["3", "**Encontro**", "Perigo da Vegetação ou Terreno"],
+              ["4", "**Encontro**", "Passagem Impedida"],
+              ["5", "**Inimigos**", "Armadilha ou Emboscada"],
+              [
+                "6",
+                "**Inimigos (Emboscada)**",
+                "**Encontro e Inimigos**\n *Role Novamente \n para determinar o Encontro*"
+              ]
+            ]
+          },
+          {
+            "id": "areaEnemies",
+            "type": "guideText",
+            "title": "Inimigos na Área",
+            "text": "Quando houver Inimigos em uma área, role um d6 para cada Jogador para determinar o tipo e quantidade de Inimigos de acordo com a Tabela. Escolha os Inimigos de cada tipo a partir da Lista de Inimigos do Covil."
+          },
+          {
+            "id": "enemyTable",
+            "type": "guideTable",
+            "title": "",
+            "headers": ["Resultado", "Inimigos"],
+            "content": [
+              ["1", "1x Lacaio"],
+              ["2", "2x Lacaios"],
+              ["3", "3x Lacaios"],
+              ["4", "1x Rival"],
+              ["5", "2x Rivais"],
+              ["6", "1x Chefe"]
+            ]
+          }
+        ]
+      },
+      {
+        "id": "rewards",
+        "type": "subSection",
+        "title": "Recompensas",
+        "text": "As recompensas encontradas pelos jogadores em cadda área do covil vão depender se a área é Selvagem ou Explorada",
+        "list": [
+          {
+            "id": "naturalResources",
+            "type": "guideText",
+            "title": "Recursos Naturais",
+            "text": "Ao explorar uma área Selvagem, role um d6 para determinar a categoria de Recurso na área e o tipo de rolagem para a quantidade de acordo com a Tabela. O tipo e valor do Recurso encontrado depende da DIF do Covil. Na rolagem do d6 Explosivo, role o dado novamente para o resultado 6, até um máximo de dados igual ao Nível onde a área se encontra."
+          },
+          {
+            "id": "findingResources",
+            "type": "guideTable",
+            "title": "",
+            "headers": ["Resultado", "Recurso", "Quantidade"],
+            "content": [
+              ["1", "Recurso Medicinal", "d6 Explosivo"],
+              ["2", "Iguaria Comestível", "d6 Explosivo"],
+              ["3", "Material Mágico", "d6 Explosivo"],
+              ["4", "Minério Mítico", "d6 Explosivo"],
+              ["5", "Achados em Baú ou Cadáver", "d6"],
+              ["6", "Recurso Único do Covil", "d6"]
+            ]
+          },
+          {
+            "id": "loot",
+            "type": "guideText",
+            "title": "Achados",
+            "text": "Após um combate em uma área Civilizada, o grupo encontra itens com as criaturas que acabaram de derrotar, em acampamentos ou baús próximos, ou até em cadáveres de vitimas recentes. Para determinar o valor (em DO) desses Achados, role um d6 x DIF do Covil x 50. \n\n A cada 100 DO em achados, parte do valor vem na forma de um Item Mundano. Role na tabela para determinar o item.  \n\n A cada 1000 PO de tesouro, adicione parte do valor total na forma de um Item Especial. \n\n No caso de Equipamentos, use a ordem da rolagem para determinar seu valor na sequência: 10-25-75-200-500."
+          },
+          {
+            "id": "lootTable",
+            "type": "guideTable",
+            "title": "",
+            "headers": ["Resultado", "Achado"],
+            "content": [
+              ["1", "Tesouro: D'ouro (1d6)"],
+              ["2", "Tesouro: Obras de Arte(1d6)"],
+              ["3", "Suprimentos(1d6)"],
+              ["4", "Equipamentos Quebrados"],
+              ["5", "Recurso Natural"],
+              ["6", "Item Especial"]
+            ]
+          },
+          {
+            "id": "lootTable",
+            "type": "guideTable",
+            "title": "",
+            "headers": [
+              "",
+              "Suprimentos",
+              "Consumíveis",
+              "Suprimentos Mágicos",
+              "Equipamentos Quebrados"
+            ],
+            "content": [
+              [
+                "1",
+                "Ração",
+                "Poção da Força do Marinheiro",
+                "Cristal Mágico",
+                "Escudo"
+              ],
+              [
+                "2",
+                "Kit de Reparo",
+                "Erva-de-fumo dos Pequenos",
+                "Cristal Mágico",
+                "Armadura"
+              ],
+              [
+                "3",
+                "Consumível",
+                "Bomba de Fumaça",
+                "Cristal Mágico",
+                "Arma de 1 Mão"
+              ],
+              [
+                "4",
+                "Flechas/Setas",
+                "Bomba Incendiária",
+                "Cristal Mágico",
+                "Arma de 1 Mão"
+              ],
+              [
+                "5",
+                "Suprimentos Médicos",
+                "Toxina",
+                "Runa Mágica",
+                "Arma de 2 Mãos"
+              ],
+              [
+                "6",
+                "Suprimentos Mágicos",
+                "Veneno",
+                "Relíquia Sagrada",
+                "Equipamento Intacto"
+              ]
+            ]
+          },
+          {
+            "id": "lootTable",
+            "type": "guideTable",
+            "title": "",
+            "headers": ["Resultado", "Itens Especiais"],
+            "content": [
+              ["1", "Catalisador Mágico"],
+              ["2", "Emblema da Sanidade"],
+              ["3", "Equipamento Encantado"],
+              ["4", "Poção de Vida"],
+              ["5", "Equipamento Mágico"],
+              ["6", "Item Lendário"]
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]

@@ -6,6 +6,7 @@ import {
   SkillsModule,
   ArcaneModule,
   EnemyModule,
+  DungeonModule,
 } from "./guide/guide.js";
 import { ShopModule } from "./itemShop/itemShop.js";
 import { Compendium } from "./compendium/compendium.js";
@@ -26,6 +27,9 @@ async function loadPage(page: string) {
       break;
     case "enemy":
       await EnemyModule.init();
+      break;
+    case "dungeon":
+      await DungeonModule.init();
       break;
   }
 }

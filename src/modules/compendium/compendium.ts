@@ -153,12 +153,14 @@ export const Compendium = {
   arcaneSections: [] as Section[],
   shopSections: [] as Section[],
   enemySections: [] as Section[],
+  dungeonSections: [] as Section[],
   allSections: [] as Section[],
   guideSrc: `${import.meta.env.BASE_URL}guide.json`,
   skillSrc: `${import.meta.env.BASE_URL}skills.json`,
   arcaneSrc: `${import.meta.env.BASE_URL}arcanes.json`,
-  shopSrc: `${import.meta.env.BASE_URL}equipment.json`,
+  shopSrc: `${import.meta.env.BASE_URL}items.json`,
   enemySrc: `${import.meta.env.BASE_URL}enemy.json`,
+  dungeonSrc: `${import.meta.env.BASE_URL}dungeon.json`,
 
   /** Carrega e valida guide.json. Em caso de erro, loga e retorna lista vazia. */
   async load(source: string): Promise<Section[]> {
@@ -216,11 +218,13 @@ export const Compendium = {
     this.arcaneSections = await this.load(this.arcaneSrc);
     this.shopSections = await this.load(this.shopSrc);
     this.enemySections = await this.load(this.enemySrc);
+    this.dungeonSections = await this.load(this.dungeonSrc);
     this.allSections = [
       ...this.guideSections,
       ...this.skillSections,
       ...this.arcaneSections,
       ...this.shopSections,
+      ...this.dungeonSections,
     ];
     this.register(this.allSections.flatMap((s) => this.flatten(s.list)));
   },
@@ -269,7 +273,7 @@ export const Compendium = {
       case "enemy":
         let desc = `${info.flavor ? "*" + info.flavor + "* \n\n" : ""} **Ataque: ${info.attack}    Defesa: ${info.attack} \n\n Estratégia:** *${info.strat.join(" ")}* \n\n **Habilidades:** \n`;
         info.skills.forEach((skill) => {
-          desc += `**${skill.skillName}:** ${skill.effects.join("\n")}`;
+          desc += `**${skill.skillName}:** ${skill.effects.join("\n")} \n`;
         });
         return desc;
     }
