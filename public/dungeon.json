@@ -129,7 +129,7 @@
                 "text": "O grupo pode descansar sem precisar se Esconder. No Abrigo há uma criatura amigável."
               },
               {
-                "id": "secretPassage",
+                "id": "monsterHouse",
                 "type": "guideText",
                 "title": "MONSTER HOUSE",
                 "icon": "6",
@@ -177,7 +177,7 @@
                 "text": "O grupo pode descansar sem precisar se Esconder. No Abrigo há um mercador: Role um d6 para determinar seu tipo na tabela de Lojas."
               },
               {
-                "id": "secretPassage",
+                "id": "monsterHouse",
                 "type": "reference"
               }
             ]

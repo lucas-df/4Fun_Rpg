@@ -117,6 +117,72 @@ const listSchema = z.object({
 
 export type List = z.infer<typeof listSchema>;
 
+const waySchema = z.discriminatedUnion("id", [
+  z.object({ id: "noway", desc: "Sem Saída", ways: 0 }),
+  z.object({ id: "smallWay", desc: "Área Normal (Pequena)", ways: 1 }),
+  z.object({ id: "twoway", desc: "Bifurcação", ways: 2 }),
+  z.object({ id: "crossway", desc: "Encruzilhada", ways: 3 }),
+  z.object({ id: "medWay", desc: "Área Normal (Média)", ways: 1 }),
+  z.object({ id: "bigWay", desc: "Área Normal (Grande)", ways: 1 }),
+  z.object({ id: "special", desc: "Área Especial", ways: 1 }),
+]);
+
+type Way = z.infer<typeof waySchema>;
+
+const contentSchema = z.enum([
+  "none",
+  "uniqueEncounter",
+  "creatureHazard",
+  "ambientHazard",
+  "blockedPassage",
+  "trap",
+  "combat",
+  "secretPath",
+  "shelter",
+  "foundFood",
+  "friendlyShelter",
+  "shopShelter",
+  "hiddenTreasure",
+  "extraResources",
+  "monsterHouse",
+]);
+
+/*
+  {
+    "id": "slimeWell",
+    "type": "dungeon",
+    "title": "Poço de Gosmas",
+    "flavor": "",
+    "diff": 1,
+    "civ": 5,
+    "effects": [],
+    "boss": [],
+    "encounters": [],
+    "enemyList": [],
+    "uniqueResource": "",
+    "map": [],
+    "list": []
+  },
+  {
+    "type": "area",
+    "ways": 1,
+    "desc": "Área Normal (Média)",
+    "wild": true,
+    "special": "",
+    "content": [],
+    "rewards": []
+  }*/
+
+const areaSchema = z.object({
+  type: z.literal("area"),
+  ways: z.number(),
+  desc: z.string(),
+  wild: z.boolean(),
+  special: z.string().optional(),
+  content: z.array(z.string()).optional(),
+  rewards: z.array(itemSchema).optional(),
+});
+
 const subSectionSchema = z.object({
   id: z.string(),
   type: z.literal("subSection"),
