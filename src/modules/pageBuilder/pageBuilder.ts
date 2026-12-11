@@ -34,6 +34,17 @@ export interface PageConfig {
   onInit?: () => void;
 }
 
+/** Aba extra, após as seções: exibe um conteúdo próprio no lugar do guide-box. */
+export interface ExtraTab {
+  title: string;
+  render: (box: HTMLElement) => void;
+}
+
+export interface PageConfig {
+  // ...campos existentes
+  extraTabs?: () => ExtraTab[];
+}
+
 export class SectionPage {
   content: Section[] = [defaultContent];
   selected: Section = defaultContent;
@@ -41,38 +52,58 @@ export class SectionPage {
 
   constructor(private cfg: PageConfig) {}
 
+  extras: ExtraTab[] = [];
+  index = 0;
+
   async init(): Promise<void> {
     await view.renderPartialPage(this.cfg.partial);
     const sections = this.cfg.getSections();
     this.content = sections.length ? sections : [defaultContent];
+    this.extras = this.cfg.extraTabs?.() ?? [];
     this.keywords = Compendium.keywords;
 
     const tabs = document.getElementById("tabs");
     if (tabs) {
-      this.content.forEach((section, index) => {
+      const titles = [
+        ...this.content.map((s) => s.title),
+        ...this.extras.map((e) => e.title),
+      ];
+      titles.forEach((title, index) => {
         const tab = document.createElement("button");
         tab.className = "tab-btn";
-        tab.textContent = section.title;
+        tab.textContent = title;
         tab.addEventListener("click", () => this.selectSection(index));
         tabs.appendChild(tab);
       });
     }
 
-    view.setupSectionNav((d) =>
-      this.selectSection(this.content.indexOf(this.selected) + d),
-    );
+    view.setupSectionNav((d) => this.selectSection(this.index + d));
     this.selectSection(0);
     this.cfg.onInit?.();
   }
 
   selectSection(index: number) {
-    const section = this.content[index];
     const tabs = document.getElementById("tabs");
-    if (!section || !tabs) return;
-    this.selected = section;
+    const box = document.getElementById("guide-box");
+    const toc = document.getElementById("toc");
+    const extraBox = document.getElementById("extra-box");
+    const total = this.content.length + this.extras.length;
+    if (!tabs || !box || !toc || index < 0 || index >= total) return;
+
+    this.index = index;
     view.selectTab(tabs, index);
-    this.fill();
-    view.updateSectionNav(index, this.content.length);
+
+    const extra = this.extras[index - this.content.length];
+    box.hidden = toc.hidden = !!extra;
+    if (extraBox) extraBox.hidden = !extra;
+
+    if (extra && extraBox) {
+      extra.render(extraBox);
+    } else {
+      this.selected = this.content[index]!;
+      this.fill();
+    }
+    view.updateSectionNav(index, total);
   }
 
   flatList(): (Info & { subTitle?: string; subText?: string })[] {

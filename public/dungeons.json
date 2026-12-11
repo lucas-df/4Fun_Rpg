@@ -1,0 +1,86 @@
+[
+  {
+    "id": "slimeDungeon",
+    "type": "dungeon",
+    "name": "Poço Gosmento",
+    "diff": 1,
+    "civ": 1,
+    "effects": [
+      { "skillName": "Curto", "effects": ["O Covil tem um andar a menos."] }
+    ],
+    "boss": [{ "id": "bigSlime", "type": "reference" }],
+    "enemyList": [{ "id": "bigSlime", "type": "reference" }],
+    "encounters": [
+      "Encounter Example",
+      "Encounter Example",
+      "Encounter Example",
+      "Encounter Example",
+      "Encounter Example",
+      "Encounter Example"
+    ],
+    "uniqueResource": {
+      "id": "slimeBall",
+      "type": "item",
+      "name": "Bola de Slime",
+      "value": 10,
+      "flavor": "Eca...",
+      "effects": [
+        "[ [[consumableTag:Consumível]] ] - Joga na cara de alguem, sei lá. Eu que não quero tocar nisso aí."
+      ]
+    },
+    "map": [
+      [
+        {
+          "id": 0,
+          "type": "area",
+          "ways": {
+            "id": "smallWay",
+            "desc": "Área Normal (Pequena)",
+            "ways": 1
+          },
+          "wild": false,
+          "exit": false,
+          "content": ["none"]
+        },
+        {
+          "id": 1,
+          "type": "area",
+          "ways": {
+            "id": "smallWay",
+            "desc": "Área Normal (Pequena)",
+            "ways": 1
+          },
+          "wild": false,
+          "exit": true,
+          "content": ["none"]
+        }
+      ],
+      [
+        {
+          "id": 2,
+          "type": "area",
+          "ways": {
+            "id": "smallWay",
+            "desc": "Área Normal (Pequena)",
+            "ways": 1
+          },
+          "wild": false,
+          "exit": false,
+          "content": ["none"]
+        },
+        {
+          "id": 3,
+          "type": "area",
+          "ways": {
+            "id": "smallWay",
+            "desc": "Área Normal (Pequena)",
+            "ways": 1
+          },
+          "wild": false,
+          "exit": true,
+          "content": ["none"]
+        }
+      ]
+    ]
+  }
+]

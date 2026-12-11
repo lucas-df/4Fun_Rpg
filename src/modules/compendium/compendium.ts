@@ -118,13 +118,46 @@ const listSchema = z.object({
 export type List = z.infer<typeof listSchema>;
 
 const waySchema = z.discriminatedUnion("id", [
-  z.object({ id: "noway", desc: "Sem Saída", ways: 0 }),
-  z.object({ id: "smallWay", desc: "Área Normal (Pequena)", ways: 1 }),
-  z.object({ id: "twoway", desc: "Bifurcação", ways: 2 }),
-  z.object({ id: "crossway", desc: "Encruzilhada", ways: 3 }),
-  z.object({ id: "medWay", desc: "Área Normal (Média)", ways: 1 }),
-  z.object({ id: "bigWay", desc: "Área Normal (Grande)", ways: 1 }),
-  z.object({ id: "special", desc: "Área Especial", ways: 1 }),
+  z.object({
+    id: z.literal("noway"),
+    desc: z.literal("Sem Saída"),
+    ways: z.literal(0),
+  }),
+  z.object({
+    id: z.literal("smallWay"),
+    desc: z.literal("Área Normal (Pequena)"),
+    ways: z.literal(1),
+  }),
+  z.object({
+    id: z.literal("twoway"),
+    desc: z.literal("Bifurcação"),
+    ways: z.literal(2),
+  }),
+  z.object({
+    id: z.literal("crossway"),
+    desc: z.literal("Encruzilhada"),
+    ways: z.literal(3),
+  }),
+  z.object({
+    id: z.literal("medWay"),
+    desc: z.literal("Área Normal (Média)"),
+    ways: z.literal(1),
+  }),
+  z.object({
+    id: z.literal("bigWay"),
+    desc: z.literal("Área Normal (Grande)"),
+    ways: z.literal(1),
+  }),
+  z.object({
+    id: z.literal("special"),
+    desc: z.literal("Área Especial"),
+    ways: z.literal(1),
+  }),
+  z.object({
+    id: z.literal("exit"),
+    desc: z.literal("Saída"),
+    ways: z.literal(1),
+  }),
 ]);
 
 type Way = z.infer<typeof waySchema>;
@@ -174,14 +207,32 @@ const contentSchema = z.enum([
   }*/
 
 const areaSchema = z.object({
+  id: z.number(),
   type: z.literal("area"),
-  ways: z.number(),
-  desc: z.string(),
+  ways: waySchema,
   wild: z.boolean(),
-  special: z.string().optional(),
-  content: z.array(z.string()).optional(),
-  rewards: z.array(itemSchema).optional(),
+  exit: z.boolean(),
+  content: z.array(contentSchema),
+  rewards: z.array(referenceSchema).optional(),
+  enemies: z.array(referenceSchema).optional(),
 });
+
+const dungeonSchema = z.object({
+  id: z.string(),
+  type: z.literal("dungeon"),
+  name: z.string(),
+  flavor: z.string().optional(),
+  diff: z.number(),
+  civ: z.number(),
+  effects: z.array(simpleSkillSchema),
+  boss: z.array(referenceSchema),
+  enemyList: z.array(referenceSchema),
+  encounters: z.array(z.string()),
+  uniqueResource: itemSchema,
+  map: z.array(z.array(areaSchema)),
+});
+
+export type Dungeon = z.infer<typeof dungeonSchema>;
 
 const subSectionSchema = z.object({
   id: z.string(),
@@ -226,7 +277,10 @@ export const Compendium = {
   arcaneSrc: `${import.meta.env.BASE_URL}arcanes.json`,
   shopSrc: `${import.meta.env.BASE_URL}items.json`,
   enemySrc: `${import.meta.env.BASE_URL}enemy.json`,
-  dungeonSrc: `${import.meta.env.BASE_URL}dungeon.json`,
+  dungeonSrc: `${import.meta.env.BASE_URL}dungeonGuide.json`,
+
+  dungeons: [] as Dungeon[],
+  dungeonsSrc: `${import.meta.env.BASE_URL}dungeons.json`,
 
   /** Carrega e valida guide.json. Em caso de erro, loga e retorna lista vazia. */
   async load(source: string): Promise<Section[]> {
@@ -293,6 +347,7 @@ export const Compendium = {
       ...this.dungeonSections,
     ];
     this.register(this.allSections.flatMap((s) => this.flatten(s.list)));
+    this.dungeons = await this.loadDungeons(this.dungeonsSrc);
   },
 
   getKeyword(info: Info): Keyword {
@@ -410,5 +465,23 @@ export const Compendium = {
         );
       }),
     };
+  },
+  /** Carrega e valida dungeons.json. Em caso de erro, loga e retorna lista vazia. */
+  async loadDungeons(source: string): Promise<Dungeon[]> {
+    try {
+      const response = await fetch(source);
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      return z.array(dungeonSchema).parse(await response.json());
+    } catch (error) {
+      console.error("Erro ao carregar os covils:", error);
+      if (error instanceof z.ZodError) {
+        for (const issue of error.issues) {
+          console.error(
+            `[${issue.path.join(".")}] ${issue.code}: ${issue.message}`,
+          );
+        }
+      }
+      return [];
+    }
   },
 };

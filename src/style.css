@@ -518,6 +518,31 @@ main section {
   top: 125%;
 }
 
+.map-areas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.area-btn {
+  padding: 10px 14px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  border-radius: var(--radius);
+}
+.area-btn:hover {
+  background: var(--primary-soft-hover);
+}
+[hidden] {
+  display: none !important;
+}
+
+#extra-box {
+  padding: 20px;
+  background: var(--surface);
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
 /* ========== 9. Responsivo e acessibilidade ========== */
 @media (min-width: 1300px) {
   .content {

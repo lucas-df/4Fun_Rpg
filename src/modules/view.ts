@@ -332,4 +332,38 @@ export const ViewModule = {
     }
     return table;
   },
+
+  /**
+   * Renderiza o mapa do covil: cada andar é uma linha e cada área é um botão.
+   * @param box Elemento que recebe o mapa.
+   * @param map Matriz de andares, cada um com suas áreas.
+   * @param onSelect Chamado com a área clicada.
+   */
+  renderDungeonMap(
+    box: HTMLElement,
+    map: { id: number; exit: boolean }[][],
+    onSelect: (areaId: number) => void,
+  ) {
+    box.replaceChildren();
+    map.forEach((level, i) => {
+      const row = document.createElement("div");
+      row.className = "map-level";
+
+      const title = document.createElement("h3");
+      title.textContent = `Andar ${i + 1}`;
+      row.appendChild(title);
+
+      const areas = document.createElement("div");
+      areas.className = "map-areas";
+      for (const area of level) {
+        const btn = document.createElement("button");
+        btn.className = "area-btn";
+        btn.textContent = `Área ${area.id}${area.exit ? " ➜" : ""}`;
+        btn.addEventListener("click", () => onSelect(area.id));
+        areas.appendChild(btn);
+      }
+      row.appendChild(areas);
+      box.appendChild(row);
+    });
+  },
 };

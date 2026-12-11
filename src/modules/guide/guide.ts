@@ -20,8 +20,3 @@ export const EnemyModule = new SectionPage({
   partial: `${import.meta.env.BASE_URL}enemy.html`,
   getSections: () => Compendium.enemySections,
 });
-
-export const DungeonModule = new SectionPage({
-  partial: `${import.meta.env.BASE_URL}enemy.html`,
-  getSections: () => Compendium.dungeonSections,
-});
