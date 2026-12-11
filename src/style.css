@@ -69,6 +69,7 @@ button {
 }
 
 .sidebar.closed h1,
+.sidebar.closed h3,
 .sidebar.closed .page-btn {
   display: none;
 }

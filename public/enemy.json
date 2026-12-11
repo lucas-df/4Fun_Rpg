@@ -1,0 +1,176 @@
+[
+  {
+    "id": "enemies",
+    "type": "section",
+    "title": "Sobre Imimigos e Perigos",
+    "list": [
+      {
+        "id": "dangers",
+        "type": "guideText",
+        "title": "Perigos",
+        "text": "Perigos são criaturas ou obstáculos com efeitos para atrapalhar o progresso dos jogadores, impôr desvantagens e até ferí-los diretamente. Perigos não são enfrentados em combate e geralmente são superados através de um Desafio. \n *ex: Um grupo de coiotes famintos, Um ninho de vespas, uma estátua encantada para cuspir fogo.*"
+      },
+      {
+        "id": "enemyGuide",
+        "type": "guideText",
+        "title": "O que é um Inimigo?",
+        "text": "Qualquer criatura hostil aos jogadores que é capaz de matá-los é considerada um inimigo (Criaturas capazes de atrapalhar ou apenas ferir os jogadores são tratadas como Perigos). \n Inimigos são criaturas similares aos Jogadores, mas são controlados pelo mestre e não fazem testes ou rolagens. Inimigos possuem apenas 5 características: Ataque ⚔, Defesa ⛨, Dificuldade, Habilidades e Estratégia."
+      },
+      {
+        "id": "enemyAttack",
+        "type": "guideText",
+        "title": "Ataque ⚔",
+        "text": "Representa a Dificuldade se Defender do inimigo. "
+      },
+      {
+        "id": "enemyDefense",
+        "type": "guideText",
+        "title": "Defesa ⛨",
+        "text": "Representa a Dificuldade para acertar o inimigo com um Ataque ⚔."
+      },
+      {
+        "id": "enemyDiff",
+        "type": "guideText",
+        "title": "Dificuldade",
+        "text": "A dificuldade de uma criatura representa a dificuldade de testes que não são de Ataque ⚔ ou Defesa ⛨, como habilidades que impõem condições ou efeitos especiais aos jogadores, refletindo seu poder total. A dificuldade de um inimigo é igual à média de seu Ataque ⚔ e Defesa ⛨, arredondada para cima."
+      },
+      {
+        "id": "enemySkills",
+        "type": "guideText",
+        "title": "Habilidades",
+        "text": "Cada inimigo tem entre 1 a 3 habilidades, a depender de sua categoria."
+      },
+      {
+        "id": "enemyStrat",
+        "type": "guideText",
+        "title": "Estratégia",
+        "text": "Duas frases curtas que representam como o Inimigo pensa e age, respectivamente. O objetivo é guiar o Mestre ao controlar cada monstro, e não é uma regra que precisa ser seguida à risca."
+      },
+      {
+        "id": "enemyStrat",
+        "type": "guideText",
+        "title": "Escolhendo alvos, ameaça e vulnerabilidade",
+        "text": "A Estratégia de um Lobo Feroz é: “Agressivo. Agrupa-se com outros Lobos para atacar o alvo mais vulnerável.”. Isso significa que lobos não vão fugir de um combate e tentam atacar juntos focando em um único alvo. \n\n Nem toda criatura vai ter uma Estratégia complexa, como é o caso de um Zumbi que “Age por instinto. Ataca o alvo mais próximo.”, sendo facilmente controlado em grandes números.\n\n Quando o inimigo busca o alvo mais vulnerável, serão os personagens sem armadura ou proteção, que foram já atacados ou que agem por último na rodada, nessa ordem de prioridade. Os inimigos menos vulneráveis são os mais ameaçadores. \n\n Quando há mais de uma criatura à mesma distância, a criatura mais próxima na ordem de ação estará mais próxima.\n\n Quando há mais de um alvo válido para os inimigos, recomenda-se priorizar o alvo que age primeiro na rodada."
+      },
+      {
+        "id": "enemyRank",
+        "type": "subSection",
+        "title": "Categorias de Inimigos",
+        "list": [
+          {
+            "id": "enemySkills",
+            "type": "guideText",
+            "title": "Lacaios",
+            "text": "É o tipo de inimigo mais comum. Geralmente são mais fracos e encontrados em maior número que os jogadores. Por padrão, são inimigos que possuem apenas uma habilidade. *ex: Goblins, Aprendiz de Feiticeiro, Kobolds, Eis que leto.*"
+          },
+          {
+            "id": "enemySkills",
+            "type": "guideText",
+            "title": "Rival",
+            "text": "Um inimigo com poder para desafiar um Jogador. Podem ser encontrados em grupos ou liderando Capangas. Possuem duas Habilidades. *ex: Orc, Necromante, Leão, Espectro.*"
+          },
+          {
+            "id": "enemySkills",
+            "type": "guideText",
+            "title": "Chefe",
+            "text": "Inimigos mais poderosos e raramente encontrados em grandes números. Possuem três habilidades. *ex: Golem, Troll, Arquimago, Banshee.*"
+          },
+          {
+            "id": "enemySkills",
+            "type": "guideText",
+            "title": "Colosso",
+            "text": "Inimigos épicos, cuja influência se estende além dos covis que habitam. Colossos são inimigos únicos compostos por múltiplas partes com habilidades independentes. *ex: Uma Congregação de Bruxas, Dragões (Cabeça, Corpo, Asas e Cauda), Observadores (Corpo + vários Olhos Extras), Kaijus (Cabeça, Braços e Pernas).*"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "slimes",
+    "type": "section",
+    "title": "Gosmas",
+    "list": [
+      {
+        "id": "smallSlime",
+        "type": "enemy",
+        "name": "Gosma Pequena",
+        "flavor": "Um pequeno monstro amorfo e gosmento.",
+        "attack": 1,
+        "defense": 1,
+        "diff": 1,
+        "strat": [
+          "Covarde.",
+          "Se estiver sozinha ou isolada de outras gosmas, prefere fugir."
+        ],
+        "skills": [
+          {
+            "skillName": "Fusão",
+            "effects": [
+              "No início do combate, pode se juntar com uma outra criatura do mesmo tipo para formar uma única criatura com as mesmas Habilidades dessa. A nova criatura terá o total de atributos de Ataque ⚔, Defesa ⛨ e número de Vidas das criaturas combinadas."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "slime",
+        "type": "enemy",
+        "name": "Gosma",
+        "flavor": "Um monstro amorfo e gosmento.",
+        "attack": 1,
+        "defense": 1,
+        "diff": 1,
+        "strat": [
+          "Covarde.",
+          "Se estiver sozinha ou isolada de outras gosmas, prefere fugir."
+        ],
+        "skills": [
+          {
+            "skillName": "Amalgama",
+            "effects": [
+              "No início do combate, pode se juntar com até 4 outras criaturas do mesmo tipo para formar uma única criatura com as mesmas Habilidades dessa. A nova criatura terá o total de atributos de Ataque ⚔, Defesa ⛨ e número de Vidas das criaturas combinadas."
+            ]
+          },
+          {
+            "skillName": "Divisão",
+            "effects": [
+              "Ao receber dano, essa criatura pode se dividir em duas, cada uma com metade de seus atributos, arredondados para baixo."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "greatSlime",
+        "type": "enemy",
+        "name": "Grande Gosma",
+        "flavor": "Um grande monstro amorfo e gosmento.",
+        "attack": 1,
+        "defense": 1,
+        "diff": 1,
+        "strat": [
+          "Covarde.",
+          "Se estiver sozinha ou isolada de outras gosmas, prefere fugir."
+        ],
+        "skills": [
+          {
+            "skillName": "Amalgama",
+            "effects": [
+              "No início do combate, pode se juntar com até 4 outras criaturas do mesmo tipo para formar uma única criatura com as mesmas Habilidades desta. A nova criatura terá o total de atributos de Ataque ⚔, Defesa ⛨ e número de Vidas das criaturas combinadas."
+            ]
+          },
+          {
+            "skillName": "Divisão",
+            "effects": [
+              "Ao receber dano, essa criatura pode se dividir em duas com as mesmas Habilidades, cada uma com metade de seus atributos, arredondados para baixo."
+            ]
+          },
+          {
+            "skillName": "Multiplicação",
+            "effects": [
+              "Ao receber dano, essa criatura tem 50% de chance de criar uma Gosma. Se essa criatura se divide, apenas uma recebe essa habilidade."
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]
