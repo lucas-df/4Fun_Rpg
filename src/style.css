@@ -642,6 +642,94 @@ main section {
   background: var(--primary-soft);
 }
 
+.dungeon-info {
+  padding: 20px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  white-space: pre-line;
+}
+.dungeon-info h2 {
+  margin: 0 0 6px;
+  font-size: var(--fs-lg);
+}
+
+.dungeon-info > .topic:first-child h2 {
+  font-size: 1.6rem;
+  color: var(--primary);
+}
+.dungeon-info > .topic:first-child {
+  font-size: var(--fs-lg);
+  padding: 16px;
+  background: var(--primary-soft);
+  border-radius: var(--radius);
+  border-bottom: none;
+  display: flow-root;
+}
+
+.dungeon-info > .sub-group:last-child {
+  border-left: 4px solid var(--accent);
+}
+
+.dungeon-extras {
+  float: right;
+  width: min(300px, 100%);
+  margin: 0 0 8px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.dungeon-extras summary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  text-align: center;
+  background: var(--surface);
+  color: var(--primary);
+  border: 1px solid var(--primary);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+}
+.dungeon-extras summary:hover {
+  background: var(--primary-soft-hover);
+}
+
+.dungeon-extras summary::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform 0.2s;
+}
+
+.dungeon-extras details[open] > summary::after {
+  transform: rotate(-135deg);
+  margin-bottom: -4px;
+}
+.dungeon-extras summary::after {
+  margin-bottom: 4px;
+}
+.dungeon-extras summary::-webkit-details-marker {
+  display: none;
+}
+.dungeon-extras details[open] > summary {
+  background: var(--primary);
+  color: var(--text-inverse);
+}
+.dungeon-extras .topic-table {
+  margin-top: 8px;
+}
+.dungeon-extras .topic-table {
+  background: var(--surface);
+}
+.dungeon-extras .topic-table th {
+  background: var(--primary);
+  color: var(--text-inverse);
+}
+
 /* ========== 9. Responsivo e acessibilidade ========== */
 @media (min-width: 1300px) {
   .content {

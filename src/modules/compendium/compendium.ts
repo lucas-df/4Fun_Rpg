@@ -319,6 +319,7 @@ export const Compendium = {
       ...this.skillSections,
       ...this.arcaneSections,
       ...this.shopSections,
+      ...this.enemySections,
       ...this.dungeonSections,
     ];
     this.register(this.allSections.flatMap((s) => this.flatten(s.list)));

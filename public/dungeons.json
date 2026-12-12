@@ -21,7 +21,7 @@
     "uniqueResource": {
       "id": "slimeBall",
       "type": "item",
-      "name": "Bola de Slime",
+      "name": "Bolas de Slime",
       "value": 10,
       "flavor": "Eca...",
       "effects": [
