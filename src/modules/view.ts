@@ -145,13 +145,14 @@ export const ViewModule = {
       ?.addEventListener("click", () => onStep(1));
   },
 
-  updateSectionNav(index: number, total: number) {
-    const prev = document.getElementById(
-      "prev-section",
-    ) as HTMLButtonElement | null;
-    const next = document.getElementById(
-      "next-section",
-    ) as HTMLButtonElement | null;
+  updateSectionNav(
+    index: number,
+    total: number,
+    prevId = "prev-section",
+    nextId = "next-section",
+  ) {
+    const prev = document.getElementById(prevId) as HTMLButtonElement | null;
+    const next = document.getElementById(nextId) as HTMLButtonElement | null;
     if (prev) prev.disabled = index <= 0;
     if (next) next.disabled = index >= total - 1;
   },
@@ -333,37 +334,127 @@ export const ViewModule = {
     return table;
   },
 
-  /**
-   * Renderiza o mapa do covil: cada andar é uma linha e cada área é um botão.
-   * @param box Elemento que recebe o mapa.
-   * @param map Matriz de andares, cada um com suas áreas.
-   * @param onSelect Chamado com a área clicada.
-   */
   renderDungeonMap(
     box: HTMLElement,
-    map: { id: number; exit: boolean }[][],
+    map: {
+      id: number;
+      branch: number;
+      exit: boolean;
+      path: { ways: number };
+    }[][],
     onSelect: (areaId: number) => void,
   ) {
     box.replaceChildren();
-    map.forEach((level, i) => {
-      const row = document.createElement("div");
-      row.className = "map-level";
+    const wrap = document.createElement("div");
+    wrap.id = "dungeon-map";
+    const tabs = document.createElement("div");
+    tabs.className = "map-tabs";
+    const viewport = document.createElement("div");
+    viewport.className = "map-viewport";
+    const canvas = document.createElement("div");
+    canvas.className = "map-canvas";
+    const nav = document.createElement("div");
+    nav.className = "floor-nav";
+    viewport.append(canvas, nav);
+    wrap.append(tabs, viewport);
+    box.appendChild(wrap);
 
-      const title = document.createElement("h3");
-      title.textContent = `Andar ${i + 1}`;
-      row.appendChild(title);
+    let current = 0;
+    const arrow = (id: string, label: string, text: string, delta: number) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.id = id;
+      btn.textContent = text;
+      btn.setAttribute("aria-label", label);
+      btn.addEventListener("click", () => drawLevel(current + delta));
+      return btn;
+    };
+    nav.append(
+      arrow("prev-floor", "Andar anterior", "▲", -1),
+      arrow("next-floor", "Próximo andar", "▼", 1),
+    );
+    this.renderTabs(
+      tabs,
+      map.map((_, i) => `Andar ${i + 1}`),
+      (i) => drawLevel(i),
+    );
 
-      const areas = document.createElement("div");
-      areas.className = "map-areas";
-      for (const area of level) {
+    const drawLevel = (i: number) => {
+      if (i < 0 || i >= map.length) return;
+      current = i;
+      canvas.replaceChildren();
+      const level = map[i]!;
+      this.selectTab(tabs, i);
+      this.updateSectionNav(i, map.length, "prev-floor", "next-floor");
+
+      const cols = Math.max(...level.map((a) => a.branch)) + 1;
+      // Linha do grid = posição do id dentro do andar (mesmo id = mesma linha)
+      const ids = [...new Set(level.map((a) => a.id))].sort((a, b) => a - b);
+      const rowOf = (a: { id: number }) => ids.indexOf(a.id);
+      const order = [...level].sort(
+        (a, b) => a.branch - b.branch || rowOf(a) - rowOf(b),
+      );
+      const grid = document.createElement("div");
+      grid.className = "map-areas";
+      grid.style.gridTemplateColumns = `repeat(${cols}, auto)`;
+
+      const NS = "http://www.w3.org/2000/svg";
+      const svg = document.createElementNS(NS, "svg");
+      svg.classList.add("map-lines");
+      grid.appendChild(svg);
+
+      const btns: HTMLButtonElement[] = [];
+      level.forEach((area, r) => {
         const btn = document.createElement("button");
         btn.className = "area-btn";
-        btn.textContent = `Área ${area.id}${area.exit ? " ➜" : ""}`;
+        btn.textContent = `${order.indexOf(area) + 1}`;
+        btn.title = `Área ${area.id}`;
+        btn.style.gridColumn = `${area.branch + 1}`;
+        btn.style.gridRow = `${rowOf(area) + 1}`;
         btn.addEventListener("click", () => onSelect(area.id));
-        areas.appendChild(btn);
-      }
-      row.appendChild(areas);
-      box.appendChild(row);
-    });
+        grid.appendChild(btn);
+        btns.push(btn);
+        btn.classList.toggle("exit", area.exit);
+      });
+
+      canvas.appendChild(grid);
+
+      // Desenha após o layout, quando as posições dos botões já existem
+      requestAnimationFrame(() => {
+        svg.setAttribute("width", `${grid.scrollWidth}`);
+        svg.setAttribute("height", `${grid.scrollHeight}`);
+
+        const link = (a: HTMLButtonElement, b: HTMLButtonElement) => {
+          const x1 = a.offsetLeft + a.offsetWidth / 2;
+          const y1 = a.offsetTop + a.offsetHeight;
+          const x2 = b.offsetLeft + b.offsetWidth / 2;
+          const y2 = b.offsetTop;
+          const midY = (y1 + y2) / 2;
+
+          const path = document.createElementNS(NS, "polyline");
+          path.setAttribute(
+            "points",
+            `${x1},${y1} ${x1},${midY} ${x2},${midY} ${x2},${y2}`,
+          );
+          svg.appendChild(path);
+        };
+
+        // Próxima área (abaixo) de um branch
+        const next = (from: number, branch: number) =>
+          level.findIndex(
+            (a) => a.branch === branch && rowOf(a) > rowOf(level[from]!),
+          );
+
+        level.forEach((area, r) => {
+          const same = next(r, area.branch);
+          if (same >= 0) link(btns[r]!, btns[same]!);
+          if (area.path.ways > 1) {
+            const fork = next(r, area.branch + 1);
+            if (fork >= 0) link(btns[r]!, btns[fork]!);
+          }
+        });
+      });
+    };
+    drawLevel(0);
   },
 };

@@ -17,6 +17,8 @@
   --border-soft: #eee;
   --primary-soft: #e3e7f0; /* botões secundários (ex.: adicionar ao carrinho) */
   --primary-soft-hover: #cfd6e6;
+  --exit: #5b7db1; /* destaque sutil da saída */
+  --exit-soft: #d9e0ef; /* fundo da saída */
 
   /* Tipografia */
   --font: system-ui, sans-serif;
@@ -308,7 +310,12 @@ main section {
   z-index: 10;
 }
 
-#section-nav button {
+#section-nav button,
+.floor-nav button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-bottom: 8px;
   width: 44px;
   height: 44px;
   border-radius: 50%;
@@ -319,7 +326,8 @@ main section {
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
 }
 
-#section-nav button:disabled {
+#section-nav button:disabled,
+.floor-nav button:disabled {
   opacity: 0.35;
   cursor: default;
 }
@@ -518,17 +526,6 @@ main section {
   top: 125%;
 }
 
-.map-areas {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-.area-btn {
-  padding: 10px 14px;
-  background: var(--primary-soft);
-  color: var(--primary);
-  border-radius: var(--radius);
-}
 .area-btn:hover {
   background: var(--primary-soft-hover);
 }
@@ -536,11 +533,113 @@ main section {
   display: none !important;
 }
 
+.map-areas {
+  display: grid;
+  gap: 20px 16px;
+  position: relative;
+}
+.map-lines {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: visible;
+}
+.map-lines polyline {
+  fill: none;
+  stroke: var(--primary);
+  stroke-width: 2;
+}
 #extra-box {
-  padding: 20px;
-  background: var(--surface);
+  padding: 0;
+  overflow: hidden;
+}
+
+/* Janela */
+#dungeon-map {
+  border: 1px solid var(--border);
   border-radius: 8px;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+/* Abas de andar: reaproveita .tab-btn */
+.map-tabs {
+  display: flex;
+  gap: 4px;
+  padding: 8px 8px 0;
+  background: var(--primary-soft);
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+.map-tabs .tab-btn {
+  width: auto;
+  flex: none;
+  border-radius: var(--radius) var(--radius) 0 0;
+}
+
+/* Área do mapa */
+.map-viewport {
+  position: relative;
+  background-color: var(--bg);
+  background-image: radial-gradient(var(--border) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+.map-canvas {
+  min-height: 360px;
+  max-height: 70vh;
+  padding: 24px 24px 24px 64px;
+  overflow: auto;
+}
+
+/* Botões flutuantes, estilo zoom de mapas */
+.floor-nav {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  border-radius: var(--radius);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+  overflow: hidden;
+  z-index: 1;
+}
+.floor-nav button {
+  width: 36px;
+  height: 36px;
+  border-radius: 0;
+  box-shadow: none;
+  font-size: 0.9rem;
+}
+
+/* Grid de áreas */
+.map-areas {
+  width: max-content;
+  margin-inline: auto;
+  gap: 28px 24px;
+}
+.area-btn {
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 2px solid var(--primary);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  color: var(--primary);
+  font-size: var(--fs-md);
+  font-weight: 600;
+}
+.area-btn.exit {
+  border-color: var(--accent);
+  background: var(--primary-soft);
+}
+.area-btn.exit:hover {
+  border-color: var(--accent);
+  background: var(--primary-soft-hover);
+  color: var(--surface);
+}
+.area-btn:hover {
+  background: var(--primary-soft);
 }
 
 /* ========== 9. Responsivo e acessibilidade ========== */

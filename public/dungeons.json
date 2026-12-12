@@ -31,9 +31,10 @@
     "map": [
       [
         {
+          "branch": 0,
           "id": 0,
           "type": "area",
-          "ways": {
+          "path": {
             "id": "smallWay",
             "desc": "Área Normal (Pequena)",
             "ways": 1
@@ -43,11 +44,38 @@
           "content": ["none"]
         },
         {
+          "branch": 0,
           "id": 1,
           "type": "area",
-          "ways": {
-            "id": "smallWay",
-            "desc": "Área Normal (Pequena)",
+          "path": {
+            "id": "twoway",
+            "desc": "Bifurcação",
+            "ways": 2
+          },
+          "wild": false,
+          "exit": false,
+          "content": ["none"]
+        },
+        {
+          "branch": 0,
+          "id": 2,
+          "type": "area",
+          "path": {
+            "id": "noway",
+            "desc": "Sem Saída",
+            "ways": 0
+          },
+          "wild": false,
+          "exit": false,
+          "content": ["none"]
+        },
+        {
+          "branch": 1,
+          "id": 2,
+          "type": "area",
+          "path": {
+            "id": "exit",
+            "desc": "Saída",
             "ways": 1
           },
           "wild": false,
@@ -57,9 +85,10 @@
       ],
       [
         {
-          "id": 2,
+          "branch": 0,
+          "id": 0,
           "type": "area",
-          "ways": {
+          "path": {
             "id": "smallWay",
             "desc": "Área Normal (Pequena)",
             "ways": 1
@@ -69,9 +98,10 @@
           "content": ["none"]
         },
         {
-          "id": 3,
+          "branch": 0,
+          "id": 1,
           "type": "area",
-          "ways": {
+          "path": {
             "id": "smallWay",
             "desc": "Área Normal (Pequena)",
             "ways": 1

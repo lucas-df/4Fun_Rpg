@@ -117,7 +117,7 @@ const listSchema = z.object({
 
 export type List = z.infer<typeof listSchema>;
 
-const waySchema = z.discriminatedUnion("id", [
+const pathSchema = z.discriminatedUnion("id", [
   z.object({
     id: z.literal("noway"),
     desc: z.literal("Sem Saída"),
@@ -160,7 +160,7 @@ const waySchema = z.discriminatedUnion("id", [
   }),
 ]);
 
-type Way = z.infer<typeof waySchema>;
+type Path = z.infer<typeof pathSchema>;
 
 const contentSchema = z.enum([
   "none",
@@ -180,36 +180,11 @@ const contentSchema = z.enum([
   "monsterHouse",
 ]);
 
-/*
-  {
-    "id": "slimeWell",
-    "type": "dungeon",
-    "title": "Poço de Gosmas",
-    "flavor": "",
-    "diff": 1,
-    "civ": 5,
-    "effects": [],
-    "boss": [],
-    "encounters": [],
-    "enemyList": [],
-    "uniqueResource": "",
-    "map": [],
-    "list": []
-  },
-  {
-    "type": "area",
-    "ways": 1,
-    "desc": "Área Normal (Média)",
-    "wild": true,
-    "special": "",
-    "content": [],
-    "rewards": []
-  }*/
-
 const areaSchema = z.object({
+  branch: z.number(),
   id: z.number(),
   type: z.literal("area"),
-  ways: waySchema,
+  path: pathSchema,
   wild: z.boolean(),
   exit: z.boolean(),
   content: z.array(contentSchema),
