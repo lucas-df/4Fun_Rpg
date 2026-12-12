@@ -730,6 +730,24 @@ main section {
   color: var(--text-inverse);
 }
 
+#toc.area-info {
+  display: flex;
+  padding: 16px;
+  background: var(--surface);
+  border-left: none;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  font-size: var(--fs-md);
+  line-height: 1.4;
+  opacity: 1;
+}
+#toc.area-info::before {
+  content: none;
+}
+#toc.area-info h2 {
+  margin: 0 0 6px;
+  font-size: var(--fs-lg);
+}
 /* ========== 9. Responsivo e acessibilidade ========== */
 @media (min-width: 1300px) {
   .content {

@@ -334,16 +334,14 @@ export const ViewModule = {
     return table;
   },
 
-  renderDungeonMap(
-    box: HTMLElement,
-    map: {
+  renderDungeonMap<
+    T extends {
       id: number;
       branch: number;
       exit: boolean;
       path: { ways: number };
-    }[][],
-    onSelect: (areaId: number) => void,
-  ) {
+    },
+  >(box: HTMLElement, map: T[][], onSelect: (area: T) => void) {
     box.replaceChildren();
     const wrap = document.createElement("div");
     wrap.id = "dungeon-map";
@@ -411,7 +409,7 @@ export const ViewModule = {
         btn.title = `Área ${area.id}`;
         btn.style.gridColumn = `${area.branch + 1}`;
         btn.style.gridRow = `${rowOf(area) + 1}`;
-        btn.addEventListener("click", () => onSelect(area.id));
+        btn.addEventListener("click", () => onSelect(area));
         grid.appendChild(btn);
         btns.push(btn);
         btn.classList.toggle("exit", area.exit);

@@ -95,6 +95,7 @@ export class SectionPage {
 
     const extra = this.extras[index - this.content.length];
     box.hidden = toc.hidden = !!extra;
+    toc.classList.remove("area-info");
     if (extraBox) extraBox.hidden = !extra;
 
     if (extra && extraBox) {

@@ -1,7 +1,59 @@
 import { SectionPage } from "../pageBuilder/pageBuilder.js";
 import { Compendium } from "../compendium/compendium.js";
 import { ViewModule } from "../view.js";
-import type { Dungeon, Info } from "../compendium/compendium.js";
+import type { Dungeon, Info, Reference } from "../compendium/compendium.js";
+
+type Area = Dungeon["map"][number][number];
+
+const contentLabels: Record<Area["content"][number], string> = {
+  none: "Vazio",
+  uniqueEncounter: "Especial do covil",
+  creatureHazard: "Criatura Agressiva",
+  ambientHazard: "Perigo da Vegetação ou Terreno",
+  blockedPassage: "Passagem Impedida",
+  trap: "Armadilha ou Emboscada",
+  combat: "Combate",
+  secretPath: "Passagem Secreta",
+  shelter: "Abrigo",
+  foundFood: "Suprimentos",
+  friendlyShelter: "Abrigo com Encontro amigável",
+  shopShelter: "Abrigo com Mercador",
+  hiddenTreasure: "Tesouro Escondido",
+  extraResources: "Recursos Naturais x3",
+  monsterHouse: "Monster House",
+};
+
+/** Mostra as informações da área na coluna da direita (#toc). */
+const showArea = (a: Area) => {
+  const toc = document.getElementById("toc");
+  if (!toc) return;
+
+  const names = (refs?: Reference[]) =>
+    refs?.length
+      ? refs.map((r) => Compendium.getTitle(Compendium.resolve(r))).join("\n")
+      : "Nenhum";
+
+  const rows: [string, string][] = [
+    [`Área ${a.id}`, a.wild ? "**Selvagem**" : ""],
+    ["Descrição", a.path.desc],
+    ["Caminhos", String(a.path.ways)],
+    ["Conteúdo", a.content.map((c) => contentLabels[c]).join("\n")],
+    ["Inimigos", names(a.enemies)],
+    ["Recompensas", names(a.rewards)],
+  ];
+
+  toc.hidden = false;
+  toc.classList.add("area-info");
+  ViewModule.renderTopics(
+    toc,
+    document.createElement("nav"), // sem TOC: o nav fica solto
+    rows.map(([title, text], i) => ({
+      id: `area-${a.id}-${i}`,
+      title,
+      body: ViewModule.parseText(text, Compendium.keywords),
+    })),
+  );
+};
 
 /** Converte um Info em tópico para o renderTopics. */
 const toTopic = (info: Info, subTitle?: string) => ({
@@ -87,9 +139,7 @@ export const DungeonModule = new SectionPage({
           dungeonTopics(d),
         );
         info.querySelector(".topic")?.prepend(dungeonExtras(d));
-        ViewModule.renderDungeonMap(map, d.map, (id) =>
-          console.log("Área selecionada:", id),
-        );
+        ViewModule.renderDungeonMap(map, d.map, showArea);
       },
     })),
 });
