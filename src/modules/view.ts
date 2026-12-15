@@ -337,6 +337,7 @@ export const ViewModule = {
   renderDungeonMap<
     T extends {
       id: number;
+      depth: number;
       branch: number;
       exit: boolean;
       path: { ways: number };
@@ -387,8 +388,10 @@ export const ViewModule = {
 
       const cols = Math.max(...level.map((a) => a.branch)) + 1;
       // Linha do grid = posição do id dentro do andar (mesmo id = mesma linha)
-      const ids = [...new Set(level.map((a) => a.id))].sort((a, b) => a - b);
-      const rowOf = (a: { id: number }) => ids.indexOf(a.id);
+      const depths = [...new Set(level.map((a) => a.depth))].sort(
+        (a, b) => a - b,
+      );
+      const rowOf = (a: { depth: number }) => depths.indexOf(a.depth);
       const order = [...level].sort(
         (a, b) => a.branch - b.branch || rowOf(a) - rowOf(b),
       );
@@ -406,10 +409,12 @@ export const ViewModule = {
         const btn = document.createElement("button");
         btn.className = "area-btn";
         btn.textContent = `${order.indexOf(area) + 1}`;
-        btn.title = `Área ${area.id}`;
         btn.style.gridColumn = `${area.branch + 1}`;
         btn.style.gridRow = `${rowOf(area) + 1}`;
-        btn.addEventListener("click", () => onSelect(area));
+        btn.addEventListener("click", () => {
+          this.activateBtn(grid, btn);
+          onSelect(area);
+        });
         grid.appendChild(btn);
         btns.push(btn);
         btn.classList.toggle("exit", area.exit);

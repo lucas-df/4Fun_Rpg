@@ -182,6 +182,7 @@ const contentSchema = z.enum([
 
 const areaSchema = z.object({
   branch: z.number(),
+  depth: z.number(),
   id: z.number(),
   type: z.literal("area"),
   path: pathSchema,

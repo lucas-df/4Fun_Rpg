@@ -34,7 +34,9 @@ const showArea = (a: Area) => {
       : "Nenhum";
 
   const rows: [string, string][] = [
-    [`Área ${a.id}`, a.wild ? "**Selvagem**" : ""],
+    ...(a.wild
+      ? [["Selvagem", "Esta área é selvagem."] as [string, string]]
+      : []),
     ["Descrição", a.path.desc],
     ["Caminhos", String(a.path.ways)],
     ["Conteúdo", a.content.map((c) => contentLabels[c]).join("\n")],

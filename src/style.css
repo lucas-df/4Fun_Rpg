@@ -748,6 +748,11 @@ main section {
   margin: 0 0 6px;
   font-size: var(--fs-lg);
 }
+.area-btn.active {
+  background: var(--primary);
+  color: var(--text-inverse);
+}
+
 /* ========== 9. Responsivo e acessibilidade ========== */
 @media (min-width: 1300px) {
   .content {

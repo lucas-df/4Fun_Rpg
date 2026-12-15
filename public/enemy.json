@@ -13,26 +13,28 @@
       {
         "id": "enemyGuide",
         "type": "guideText",
-        "title": "O que é um Inimigo?",
-        "text": "Qualquer criatura hostil aos jogadores que é capaz de matá-los é considerada um inimigo (Criaturas capazes de atrapalhar ou apenas ferir os jogadores são tratadas como Perigos). \n Inimigos são criaturas similares aos Jogadores, mas são controlados pelo mestre e não fazem testes ou rolagens. Inimigos possuem apenas 5 características: Ataque ⚔, Defesa ⛨, Dificuldade, Habilidades e Estratégia."
+        "title": "Inimigo",
+        "text": "Qualquer criatura hostil que seja capaz de matar os [[players:Jogadores]] é considerada um inimigo (Criaturas capazes de atrapalhar ou apenas ferir os jogadores são tratadas como Perigos). \n Inimigos são criaturas similares aos Jogadores, mas são controlados pelo mestre e não fazem testes ou rolagens. Inimigos possuem apenas 5 características: Valor de [[attackValue:Ataque ⚔]], [[defenseValue:Valor de Defesa ⛨]], [[diffValue:Valor de Dificuldade]], Habilidades e Estratégia."
       },
       {
-        "id": "enemyAttack",
+        "id": "attackValue",
         "type": "guideText",
-        "title": "Ataque ⚔",
-        "text": "Representa a Dificuldade para se [[defend:Defender]] do inimigo. "
+        "title": "Valor de Ataque ⚔",
+        "color": "darkgreen",
+        "text": "É a quantidade padrão de acertos do [[attack:Ataque ⚔]] desse inimigo, representando a Dificuldade para se [[defend:Defender ⛨]] dele. "
       },
       {
-        "id": "enemyDefense",
+        "id": "defenseValue",
         "type": "guideText",
-        "title": "Defesa ⛨",
-        "text": "Representa a Dificuldade para acertar o inimigo com um [[attack:Ataque ⚔]]."
+        "title": "Valor de Defesa ⛨",
+        "color": "tomato",
+        "text": "É a quantidade padrão de acertos da [[defend:Defesa ⛨]] desse inimigo, representando a Dificuldade para acertar o inimigo com um [[attack:Ataque ⚔]]."
       },
       {
-        "id": "enemyDiff",
+        "id": "diffValue",
         "type": "guideText",
-        "title": "Dificuldade",
-        "text": "A dificuldade de uma criatura representa a dificuldade de testes que não são de Ataque ⚔ ou Defesa ⛨, como habilidades que impõem condições ou efeitos especiais aos jogadores. A dificuldade de um inimigo é igual à média de seu Ataque ⚔ e Defesa ⛨, arredondada para cima."
+        "title": "Valor de Dificuldade",
+        "text": "O Valor de Dificuldade de uma criatura representa a Dificuldade de testes que não sejam de [[attack:Ataque ⚔]] ou [[defend:Defesa ⛨]], como habilidades que impõem condições ou efeitos especiais aos jogadores. O Valor de Dificuldade de um inimigo é igual à média de seu [[attackValue:Valor de Ataque ⚔]] e [[defenseValue:Valor de Defesa ⛨]], arredondada para cima."
       },
       {
         "id": "enemySkills",
@@ -127,7 +129,7 @@
           {
             "skillName": "Amálgama",
             "effects": [
-              "No início do combate, pode se juntar com até 4 outras criaturas do mesmo tipo para formar uma única criatura com as mesmas Habilidades dessa. A nova criatura terá o total de atributos de Ataque ⚔, Defesa ⛨ e número de Vidas das criaturas combinadas."
+              "No início do combate, pode se juntar com até 4 outras criaturas do mesmo tipo para formar uma única criatura com as mesmas Habilidades dessa. A nova criatura terá o total combinado do Valor de Ataque ⚔, Valor de Defesa ⛨ e número de [[life:Vidas]] das criaturas."
             ]
           },
           {
