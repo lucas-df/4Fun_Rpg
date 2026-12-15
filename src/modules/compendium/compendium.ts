@@ -1,5 +1,15 @@
 import { z } from "zod";
 
+const formSchema = z.object({
+  id: z.string(),
+  type: z.literal("form"),
+  title: z.string(),
+  input: z.enum(["text", "number"]).optional(),
+});
+
+const formRowSchema = z.array(formSchema);
+
+export type Form = Extract<Info, { type: "form" }>;
 const tagSchema = z.enum([
   "action",
   "reaction",
@@ -95,6 +105,7 @@ const infoSchema = z.discriminatedUnion("type", [
   speciesSchema,
   itemSchema,
   guideTableSchema,
+  formSchema,
 ]);
 
 const referenceSchema = z.object({
@@ -222,7 +233,9 @@ const sectionSchema = z.object({
   id: z.string(),
   type: z.literal("section"),
   title: z.string(),
-  list: z.array(z.union([entrySchema, subSectionSchema, listSchema])),
+  list: z.array(
+    z.union([entrySchema, subSectionSchema, listSchema, formRowSchema]),
+  ),
 });
 
 export type Info = z.infer<typeof infoSchema>;
@@ -257,6 +270,8 @@ export const Compendium = {
 
   dungeons: [] as Dungeon[],
   dungeonsSrc: `${import.meta.env.BASE_URL}dungeons.json`,
+  generatorSections: [] as Section[],
+  generatorSrc: `${import.meta.env.BASE_URL}generator.json`,
 
   /** Carrega e valida guide.json. Em caso de erro, loga e retorna lista vazia. */
   async load(source: string): Promise<Section[]> {
@@ -287,6 +302,7 @@ export const Compendium = {
   /** Achata a list de uma seção: devolve os Info, incluindo os de dentro de subSections. */
   flatten(list: Section["list"]): Info[] {
     return list.flatMap((e) => {
+      if (Array.isArray(e)) return e;
       if (e.type === "subSection" || e.type === "list")
         return this.flatten(e.list);
       return e.type === "reference" ? [] : [e];
@@ -315,6 +331,7 @@ export const Compendium = {
     this.shopSections = await this.load(this.shopSrc);
     this.enemySections = await this.load(this.enemySrc);
     this.dungeonSections = await this.load(this.dungeonSrc);
+    this.generatorSections = await this.load(this.generatorSrc);
     this.allSections = [
       ...this.guideSections,
       ...this.skillSections,
@@ -344,6 +361,7 @@ export const Compendium = {
       case "item":
         return [info.icon ?? "", info.name ?? ""].join(" ");
       case "guideTable":
+      case "form":
         return info.title;
       case "enemy":
         return `${info.name} - DIF ${info.diff}`;
@@ -367,6 +385,7 @@ export const Compendium = {
           : `${this.getValue(info)} \n ${info.flavor ? "*" + info.flavor + "* \n\n" : "\n"} ${desc}`;
       }
       case "guideTable":
+      case "form":
         return "";
       case "enemy":
         let desc = `${info.flavor ? "*" + info.flavor + "* \n\n" : ""} **Ataque: ${info.attack}    Defesa: ${info.attack} \n\n Estratégia:** *${info.strat.join(" ")}* \n\n **Habilidades:** \n`;
@@ -390,6 +409,7 @@ export const Compendium = {
           ? `${info.skillName}:\n${bullets(info.effects)} \n\n ${this.getValue(info)}`
           : `${bullets(info.effects)} \n\n ${this.getValue(info)}`;
       case "guideTable":
+      case "form":
         return "";
       case "enemy":
         return "";
@@ -404,6 +424,7 @@ export const Compendium = {
       case "species":
       case "item":
       case "guideTable":
+      case "form":
         return "";
 
       case "enemy":
@@ -418,6 +439,7 @@ export const Compendium = {
       case "skill":
       case "species":
       case "enemy":
+      case "form":
         return "";
 
       case "item":

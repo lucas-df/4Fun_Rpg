@@ -6,6 +6,7 @@ import type {
   Reference,
   Keywords,
   Section,
+  Form,
 } from "../compendium/compendium.js";
 
 const defaultContent: Section = {
@@ -32,6 +33,8 @@ export interface PageConfig {
   ) => void;
   /** Chamado ao final do init. */
   onInit?: () => void;
+  /** Cria o campo de preenchimento para um item do tipo "form". */
+  renderForm?: (form: Form) => Node;
 }
 
 /** Aba extra, após as seções: exibe um conteúdo próprio no lugar do guide-box. */
@@ -107,10 +110,11 @@ export class SectionPage {
     view.updateSectionNav(index, total);
   }
 
-  flatList(): (Info & { subTitle?: string; subText?: string })[] {
+  flatList(): (Info & { subTitle?: string; subText?: string; row?: string })[] {
     const toInfo = (e: Info | Reference | List) =>
       e.type === "list" ? Compendium.toGuideTable(e) : Compendium.resolve(e);
     return this.selected.list.flatMap((e) => {
+      if (Array.isArray(e)) return e.map((f) => ({ ...f, row: e[0]!.id }));
       if (e.type !== "subSection") return [toInfo(e)];
       return e.list.map((i) => ({
         ...toInfo(i),
@@ -128,38 +132,64 @@ export class SectionPage {
     const list = this.flatList();
     let lastSub: string | undefined;
 
-    view.renderTopics(
-      box,
-      toc,
-      list.map((info) => {
-        const isNewSub = info.subTitle !== lastSub;
-        lastSub = info.subTitle;
-        return {
-          id: info.id,
-          title: Compendium.getTitle(info),
-          ...(info.subTitle ? { subTitle: info.subTitle } : {}),
-          ...(isNewSub && info.subText
-            ? { subText: view.parseText(info.subText, this.keywords) }
-            : {}),
-          body:
-            info.type === "guideTable"
+    const mapped = list.map((info) => {
+      const isNewSub = info.subTitle !== lastSub;
+      lastSub = info.subTitle;
+      return {
+        id: info.id,
+        title: Compendium.getTitle(info),
+        ...(info.subTitle ? { subTitle: info.subTitle } : {}),
+        ...(isNewSub && info.subText
+          ? { subText: view.parseText(info.subText, this.keywords) }
+          : {}),
+        body:
+          info.type === "form"
+            ? this.formCell(info)
+            : info.type === "guideTable"
               ? view.renderTable(info.headers, info.content, this.keywords)
               : view.parseText(
                   Compendium.getFullDescription(info),
                   this.keywords,
                 ),
-          ...(info.type === "guideText" && info.img
-            ? {
-                img: {
-                  src: `${import.meta.env.BASE_URL}assets/images/${info.img}`,
-                  alt: info.title,
-                },
-              }
-            : {}),
-        };
-      }),
-    );
+        ...(info.type === "guideText" && info.img
+          ? {
+              img: {
+                src: `${import.meta.env.BASE_URL}assets/images/${info.img}`,
+                alt: info.title,
+              },
+            }
+          : {}),
+      };
+    });
 
+    // Junta os forms de um mesmo grupo (row) em um único tópico, sem título.
+    const topics = mapped.reduce<typeof mapped>((acc, t, i) => {
+      const row = list[i]?.row;
+      if (!row) return [...acc, t];
+      const prev = acc.at(-1);
+      if (prev?.id === row) {
+        (prev.body as HTMLElement).append(...t.body.childNodes);
+        return acc;
+      }
+      return [...acc, { ...t, id: row, title: "" }];
+    }, []);
+
+    view.renderTopics(box, toc, topics);
     this.cfg.onRender?.(box, list);
+  }
+
+  /** Campo do form; se estiver em grupo, vira uma célula com rótulo dentro da linha. */
+  private formCell(info: Form & { row?: string }): Node {
+    const field =
+      this.cfg.renderForm?.(info) ?? document.createDocumentFragment();
+    if (!info.row) return field;
+    const row = document.createElement("div");
+    row.className = "form-row";
+    const label = document.createElement("label");
+    const span = document.createElement("span");
+    span.textContent = info.title;
+    label.append(span, field);
+    row.appendChild(label);
+    return row;
   }
 }

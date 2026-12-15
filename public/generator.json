@@ -1,0 +1,51 @@
+[
+  {
+    "id": "dungeonGenerator",
+    "type": "section",
+    "title": "Gerador de Covil",
+    "list": [
+      [{ "id": "genName", "type": "form", "title": "Nome" }],
+      [
+        {
+          "id": "genDiff",
+          "type": "form",
+          "title": "Dificuldade",
+          "input": "number"
+        },
+        {
+          "id": "genCiv",
+          "type": "form",
+          "title": "Nível de Civilização",
+          "input": "number"
+        },
+        {
+          "id": "genFloors",
+          "type": "form",
+          "title": "Andares",
+          "input": "number"
+        }
+      ],
+      [
+        { "id": "genEffect1", "type": "form", "title": "Efeito 1" },
+        { "id": "genEffect2", "type": "form", "title": "Efeito 2" },
+        { "id": "genEffect3", "type": "form", "title": "Efeito 3" }
+      ],
+      {
+        "id": "genBoss",
+        "type": "form",
+        "title": "Chefe de Covil",
+        "input": "select",
+        "options": "enemyList"
+      },
+      { "id": "genEnemyList", "type": "form", "title": "Lista de Inimigos" },
+      [
+        { "id": "genEncount1", "type": "form", "title": "Encontro 1" },
+        { "id": "genEncount2", "type": "form", "title": "Encontro 2" },
+        { "id": "genEncount3", "type": "form", "title": "Encontro 3" },
+        { "id": "genEncount4", "type": "form", "title": "Encontro 4" }
+      ],
+      { "id": "genSpecialEncount", "type": "form", "title": "Encontro Único" },
+      { "id": "genSpecialResource", "type": "form", "title": "Recurso Único" }
+    ]
+  }
+]

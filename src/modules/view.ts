@@ -202,9 +202,11 @@ export const ViewModule = {
       div.className = "topic";
       div.id = t.id;
 
-      const h2 = document.createElement("h2");
-      h2.textContent = t.title;
-      div.appendChild(h2);
+      if (t.title) {
+        const h2 = document.createElement("h2");
+        h2.textContent = t.title;
+        div.appendChild(h2);
+      }
 
       if (t.img) {
         const img = document.createElement("img");
@@ -216,10 +218,12 @@ export const ViewModule = {
       div.appendChild(t.body);
       (group ?? box).appendChild(div);
 
-      const link = document.createElement("a");
-      link.href = `#${t.id}`;
-      link.textContent = t.title;
-      toc.appendChild(link);
+      if (t.title) {
+        const link = document.createElement("a");
+        link.href = `#${t.id}`;
+        link.textContent = t.title;
+        toc.appendChild(link);
+      }
     }
   },
 
