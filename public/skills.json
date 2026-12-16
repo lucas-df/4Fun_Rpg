@@ -296,7 +296,22 @@
         "text": "Seres com características de animais, com costumes e origens tão variados quanto sua fisionomia. Apesar da aparência selvagem, sua cultura valoriza a civilidade e diplomacia. Se destacam como comerciantes confiáveis por sua disposição a sempre cumprir com a palavra a todo custo. Como consequência de serem tratados como ingênuos ou bárbaros por outras espécies, costumam ser cautelosos com desconhecidos.",
         "skillName": "Herança Bestial",
         "effects": [
-          "[ [[roundTag:1/Rodada]] ] - Suas características animalescas te dão vantagens em certas tarefas. Ao receber essa Habilidade, você escolhe um [[attribute:Atributo]] relacionado às suas características. Em Desafios ou uma vez por rodada em combate, quando você usa esse Atributo, você pode rolar um [[extraDice:Dado Extra 🎲]]."
+          "[ [[roundTag:1/Rodada]] ] - Suas características animalescas te dão vantagens em certas tarefas. Ao receber essa Habilidade, você escolhe um [[attribute:Atributo]] relacionado às suas características.",
+          "Em Desafios ou uma vez por rodada em combate, quando você usa o Atributo escolhido, você pode rolar um [[extraDice:Dado Extra 🎲]]."
+        ],
+        "skillOptions": [
+          {
+            "id": "resistance",
+            "effects": [
+              "Em Desafios ou uma vez por rodada em combate, quando você usa [[resistance:Resistência]], você pode rolar um [[extraDice:Dado Extra 🎲]]."
+            ]
+          },
+          {
+            "id": "agility",
+            "effects": [
+              "Em Desafios ou uma vez por rodada em combate, quando você usa [[agility:Agilidade]], você pode rolar um [[extraDice:Dado Extra 🎲]]."
+            ]
+          }
         ]
       },
       {

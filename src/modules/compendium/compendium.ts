@@ -26,17 +26,48 @@ const tagSchema = z.enum([
   "select",
 ]);
 
+const skillOptionSchema = z.object({
+  id: z.string(),
+  effects: z.array(z.string()),
+});
+
+const skillSelectSchema = z.object({
+  type: z.enum(["skill", "item", "enemy"]), // o que pode ser escolhido
+  idFilter: z.string().optional(), // section, subSection ou list
+  filter: z
+    .object({
+      key: z.string(),
+      value: z.union([z.string(), z.number(), z.boolean()]),
+    })
+    .optional(),
+  effects: z.array(z.string()).optional(), // texto final, com {campo}
+});
+
 const skillSchema = z.object({
   id: z.string(),
   type: z.literal("skill"),
   flavor: z.string().optional(),
   skillName: z.string().optional(),
   effects: z.array(z.string()),
-  skillOptions: z.array(z.string()).optional(), // Quando um efeito da skill tem a tag "escolha", uma dessas opções de efeitos vai ser adicionado ou substituir o efeito com a tag.
+  skillOptions: z.array(z.union([z.string(), skillOptionSchema])).optional(),
+  select: skillSelectSchema.optional(),
   tags: z.array(tagSchema).optional(),
   icon: z.string().optional(),
   color: z.string().optional(),
 });
+
+// substitui o speciesSchema atual
+const speciesSchema = skillSchema.extend({
+  type: z.literal("species"),
+  title: z.string(),
+  flavor: z.string(),
+  text: z.string(),
+  skillName: z.string(),
+});
+
+export type Skill = Extract<Info, { type: "skill" }>;
+
+export type Species = Extract<Info, { type: "species" }>;
 
 const simpleSkillSchema = z.object({
   skillName: z.string().optional(),
@@ -55,18 +86,6 @@ const enemySchema = z.object({
   diff: z.number(),
   strat: z.array(z.string()),
   skills: z.array(simpleSkillSchema),
-});
-
-const speciesSchema = z.object({
-  id: z.string(),
-  type: z.literal("species"),
-  title: z.string(),
-  flavor: z.string(),
-  text: z.string(),
-  skillName: z.string(),
-  effects: z.array(z.string()),
-  tags: z.array(tagSchema).optional(),
-  icon: z.string().optional(),
 });
 
 /*
@@ -129,6 +148,7 @@ const referenceSchema = z.object({
   type: z.literal("reference"),
   quantity: z.number().optional(),
   selection: z.string().optional(),
+  typeOf: z.enum(["species", "skill", "item"]).optional(),
 });
 
 const entrySchema = z.union([infoSchema, referenceSchema]);
@@ -267,22 +287,19 @@ export interface Keyword {
 
 export type Keywords = Record<string, Keyword>;
 
-const refOf = <T extends string>(type: T) =>
-  z.object({ id: z.string(), type: z.literal(type) });
-
 const characterSchema = z.object({
   id: z.number(),
   type: z.literal("player"),
   name: z.string(),
-  species: refOf("species"),
+  species: referenceSchema,
   function: z.enum(["Atacante", "Sentinela", "Místico", "Devoto"]),
   life: z.boolean(),
   agility: z.number(),
   resistance: z.number(),
   wit: z.number(),
   spirit: z.number(),
-  skills: z.array(refOf("skill")),
-  items: z.array(refOf("item").extend({ quantity: z.number().optional() })),
+  skills: z.array(referenceSchema),
+  items: z.array(referenceSchema),
   feats: z.array(z.string()).optional(),
 });
 
@@ -356,6 +373,11 @@ export const Compendium = {
     const found = this.flatten(this.allSections.flatMap((s) => s.list)).find(
       (i) => i.id === entry.id,
     );
+    if (
+      (found?.type === "skill" || found?.type === "species") &&
+      entry.selection
+    )
+      return this.applySelection(found, entry.selection);
     return (
       found ?? {
         id: entry.id,
@@ -519,5 +541,29 @@ export const Compendium = {
       console.error(`Erro ao carregar ${source}:`, error);
       return [];
     }
+  },
+  applySelection<T extends Skill | Species>(skill: T, selection: string): T {
+    if (skill.select) {
+      const chosen = this.resolve({
+        id: selection,
+        type: "reference",
+      }) as Record<string, unknown>;
+      const effects = (skill.select.effects ?? skill.effects).map((text) =>
+        text.replace(/\{(\w+)\}/g, (match: string, key: string) => {
+          const value = chosen[key];
+          return typeof value === "string" ? value : match;
+        }),
+      );
+      return { ...skill, effects };
+    }
+
+    const option = skill.skillOptions?.find(
+      (o, i) => (typeof o === "string" ? String(i) : o.id) === selection,
+    );
+    if (!option) return skill;
+    return {
+      ...skill,
+      effects: typeof option === "string" ? [option] : option.effects,
+    };
   },
 };

@@ -3,7 +3,7 @@
     "id": 1,
     "type": "player",
     "name": "Kramas",
-    "species": { "id": "ogre", "type": "species" },
+    "species": { "id": "ogre", "type": "reference", "typeOf": "species" },
     "function": "Atacante",
     "life": true,
     "agility": 3,
@@ -11,23 +11,28 @@
     "wit": 1,
     "spirit": 1,
     "skills": [
-      { "id": "lethalEff", "type": "skill" },
-      { "id": "bloodthisrt", "type": "skill" },
-      { "id": "assaultStance", "type": "skill" },
-      { "id": "weaponMaster", "type": "skill" },
-      { "id": "frenzy", "type": "skill" }
+      { "id": "lethalEff", "type": "reference", "typeOf": "skill" },
+      { "id": "bloodthisrt", "type": "reference", "typeOf": "skill" },
+      { "id": "assaultStance", "type": "reference", "typeOf": "skill" },
+      { "id": "weaponMaster", "type": "reference", "typeOf": "skill" },
+      { "id": "frenzy", "type": "reference", "typeOf": "skill" }
     ],
     "items": [
-      { "id": "lightArmor", "type": "item" },
-      { "id": "halberd", "type": "item" },
-      { "id": "rations", "type": "item", "quantity": 5 }
+      { "id": "lightArmor", "type": "reference", "typeOf": "item" },
+      { "id": "halberd", "type": "reference", "typeOf": "item" },
+      { "id": "rations", "type": "reference", "typeOf": "item", "quantity": 5 }
     ]
   },
   {
     "id": 2,
     "type": "player",
     "name": "Minos",
-    "species": { "id": "beastfolk", "type": "species" },
+    "species": {
+      "id": "beastfolk",
+      "type": "reference",
+      "typeOf": "species",
+      "selection": "resistance"
+    },
     "function": "Sentinela",
     "life": true,
     "agility": 1,
@@ -35,26 +40,26 @@
     "wit": 1,
     "spirit": 2,
     "skills": [
-      { "id": "bodyGuard", "type": "skill" },
-      { "id": "martialTraining", "type": "skill" },
-      { "id": "inheritor", "type": "skill" },
-      { "id": "taunt", "type": "skill" },
-      { "id": "obstruction", "type": "skill" }
+      { "id": "bodyGuard", "type": "reference", "typeOf": "skill" },
+      { "id": "martialTraining", "type": "reference", "typeOf": "skill" },
+      { "id": "inheritor", "type": "reference", "typeOf": "skill" },
+      { "id": "taunt", "type": "reference", "typeOf": "skill" },
+      { "id": "obstruction", "type": "reference", "typeOf": "skill" }
     ],
     "items": [
-      { "id": "mediumArmor", "type": "item" },
-      { "id": "axe", "type": "item" },
-      { "id": "greatShield", "type": "item" },
-      { "id": "miniRepairKit", "type": "item" },
-      { "id": "largeRepairKit", "type": "item" },
-      { "id": "rations", "type": "item" }
+      { "id": "mediumArmor", "type": "reference", "typeOf": "item" },
+      { "id": "axe", "type": "reference", "typeOf": "item" },
+      { "id": "greatShield", "type": "reference", "typeOf": "item" },
+      { "id": "miniRepairKit", "type": "reference", "typeOf": "item" },
+      { "id": "largeRepairKit", "type": "reference", "typeOf": "item" },
+      { "id": "rations", "type": "reference", "typeOf": "item" }
     ]
   },
   {
     "id": 3,
     "type": "player",
     "name": "Dorin Funde-Rocha",
-    "species": { "id": "smallfolk", "type": "species" },
+    "species": { "id": "smallfolk", "type": "reference", "typeOf": "species" },
     "function": "Místico",
     "life": true,
     "agility": 1,
@@ -62,24 +67,29 @@
     "wit": 3,
     "spirit": 1,
     "skills": [
-      { "id": "mysticBasic", "type": "skill" },
-      { "id": "magicAttack", "type": "skill" },
-      { "id": "crystalomania", "type": "skill" },
-      { "id": "pyromancy0", "type": "skill" },
-      { "id": "pyromancy1", "type": "skill" },
-      { "id": "geomancy0", "type": "skill" },
-      { "id": "geomancy1", "type": "skill" }
+      { "id": "mysticBasic", "type": "reference", "typeOf": "skill" },
+      { "id": "magicAttack", "type": "reference", "typeOf": "skill" },
+      { "id": "crystalomania", "type": "reference", "typeOf": "skill" },
+      { "id": "pyromancy0", "type": "reference", "typeOf": "skill" },
+      { "id": "pyromancy1", "type": "reference", "typeOf": "skill" },
+      { "id": "geomancy0", "type": "reference", "typeOf": "skill" },
+      { "id": "geomancy1", "type": "reference", "typeOf": "skill" }
     ],
     "items": [
-      { "id": "catalizer", "type": "item" },
-      { "id": "magicCrystal", "type": "item", "quantity": 2 }
+      { "id": "catalizer", "type": "reference", "typeOf": "item" },
+      {
+        "id": "magicCrystal",
+        "type": "reference",
+        "typeOf": "item",
+        "quantity": 2
+      }
     ]
   },
   {
     "id": 4,
     "type": "player",
     "name": "Trezza Bellore",
-    "species": { "id": "elf", "type": "species" },
+    "species": { "id": "elf", "type": "reference", "typeOf": "species" },
     "function": "Devoto",
     "life": true,
     "agility": 2,
@@ -87,18 +97,18 @@
     "wit": 1,
     "spirit": 3,
     "skills": [
-      { "id": "devoutBasic", "type": "skill" },
-      { "id": "mantra", "type": "skill" },
-      { "id": "ressuscitate", "type": "skill" },
-      { "id": "counterspell", "type": "skill" },
-      { "id": "shieldedFaith", "type": "skill" }
+      { "id": "devoutBasic", "type": "reference", "typeOf": "skill" },
+      { "id": "mantra", "type": "reference", "typeOf": "skill" },
+      { "id": "ressuscitate", "type": "reference", "typeOf": "skill" },
+      { "id": "counterspell", "type": "reference", "typeOf": "skill" },
+      { "id": "shieldedFaith", "type": "reference", "typeOf": "skill" }
     ],
     "items": [
-      { "id": "bow", "type": "item" },
-      { "id": "arrowPack", "type": "item" },
-      { "id": "rations", "type": "item", "quantity": 3 },
-      { "id": "lightArmor", "type": "item" },
-      { "id": "sacredRelic", "type": "item" }
+      { "id": "bow", "type": "reference", "typeOf": "item" },
+      { "id": "arrowPack", "type": "reference", "typeOf": "item" },
+      { "id": "rations", "type": "reference", "typeOf": "item", "quantity": 3 },
+      { "id": "lightArmor", "type": "reference", "typeOf": "item" },
+      { "id": "sacredRelic", "type": "reference", "typeOf": "item" }
     ]
   }
 ]

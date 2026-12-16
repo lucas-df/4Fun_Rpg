@@ -1,6 +1,6 @@
 import { SectionPage } from "../pageBuilder/pageBuilder.js";
 import { Compendium } from "../compendium/compendium.js";
-import type { Form } from "../compendium/compendium.js";
+import type { Form, Skill } from "../compendium/compendium.js";
 import { ViewModule } from "../view.js";
 
 import type {
@@ -8,6 +8,7 @@ import type {
   List,
   Section,
   SubSection,
+  Species,
 } from "../compendium/compendium.js";
 
 /** Busca section, subSection ou list com o id dado, em qualquer profundidade da fonte. */
@@ -401,4 +402,38 @@ const openFiltered = (list: List, render: (visible: List) => Node) => {
   body.append(content);
   show();
   openPanel(list, body);
+};
+
+export const getChoices = (
+  skill: Skill | Species,
+): { id: string; label: string }[] => {
+  if (!skill.select) {
+    return (skill.skillOptions ?? []).map((o, i) =>
+      typeof o === "string"
+        ? { id: String(i), label: o }
+        : { id: o.id, label: o.effects.join("\n") },
+    );
+  }
+
+  const { type, idFilter, filter } = skill.select;
+  const sources = {
+    skill: Compendium.skillSections,
+    item: Compendium.shopSections,
+    enemy: Compendium.enemySections,
+  };
+
+  return buildList(sources[type], {
+    id: `choice-${skill.id}`,
+    title: skill.skillName ?? "",
+    headers: ["Nome"],
+    render: [type === "skill" ? "skillName" : "name"],
+    type,
+    ...(idFilter ? { idFilter } : {}),
+    ...(filter ? { filter } : {}),
+  })
+    .list.filter((e) => e.id !== skill.id)
+    .map((e) => {
+      const info = Compendium.resolve(e);
+      return { id: info.id, label: Compendium.getTitle(info) };
+    });
 };
