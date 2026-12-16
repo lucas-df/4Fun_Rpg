@@ -53,7 +53,7 @@
   {
     "id": 3,
     "type": "player",
-    "name": "Durin Funde-Rocha",
+    "name": "Dorin Funde-Rocha",
     "species": { "id": "smallfolk", "type": "species" },
     "function": "Místico",
     "life": true,
@@ -62,19 +62,43 @@
     "wit": 3,
     "spirit": 1,
     "skills": [
-      { "id": "bodyGuard", "type": "skill" },
-      { "id": "martialTraining", "type": "skill" },
-      { "id": "inheritor", "type": "skill" },
-      { "id": "taunt", "type": "skill" },
-      { "id": "obstruction", "type": "skill" }
+      { "id": "mysticBasic", "type": "skill" },
+      { "id": "magicAttack", "type": "skill" },
+      { "id": "crystalomania", "type": "skill" },
+      { "id": "pyromancy0", "type": "skill" },
+      { "id": "pyromancy1", "type": "skill" },
+      { "id": "geomancy0", "type": "skill" },
+      { "id": "geomancy1", "type": "skill" }
     ],
     "items": [
-      { "id": "mediumArmor", "type": "item" },
-      { "id": "axe", "type": "item" },
-      { "id": "greatShield", "type": "item" },
-      { "id": "miniRepairKit", "type": "item" },
-      { "id": "largeRepairKit", "type": "item" },
-      { "id": "rations", "type": "item" }
+      { "id": "catalizer", "type": "item" },
+      { "id": "magicCrystal", "type": "item", "quantity": 2 }
+    ]
+  },
+  {
+    "id": 4,
+    "type": "player",
+    "name": "Trezza Bellore",
+    "species": { "id": "elf", "type": "species" },
+    "function": "Devoto",
+    "life": true,
+    "agility": 2,
+    "resistance": 1,
+    "wit": 1,
+    "spirit": 3,
+    "skills": [
+      { "id": "devoutBasic", "type": "skill" },
+      { "id": "mantra", "type": "skill" },
+      { "id": "ressuscitate", "type": "skill" },
+      { "id": "counterspell", "type": "skill" },
+      { "id": "shieldedFaith", "type": "skill" }
+    ],
+    "items": [
+      { "id": "bow", "type": "item" },
+      { "id": "arrowPack", "type": "item" },
+      { "id": "rations", "type": "item", "quantity": 3 },
+      { "id": "lightArmor", "type": "item" },
+      { "id": "sacredRelic", "type": "item" }
     ]
   }
 ]

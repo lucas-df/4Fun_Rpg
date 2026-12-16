@@ -722,7 +722,7 @@
             ]
           },
           {
-            "id": "cristalomania",
+            "id": "crystalomania",
             "type": "skill",
             "skillName": "Cristalomania",
             "effects": [
@@ -942,9 +942,9 @@
             ]
           },
           {
-            "id": "ressucitate",
+            "id": "ressuscitate",
             "type": "skill",
-            "skillName": "Ressucitar",
+            "skillName": "Ressuscitar",
             "effects": [
               "Ao fim de um combate, você pode tentar restaurar a [[life:Vida]] de um único aliado que esteja à [[nearDeath:Beira da Morte ✝]]. É um processo custoso e tanto você como o aliado ressuscitado recebem a condição [[exhausted:Exausto 💧]].",
               "Ressuscitar uma criatura pela primeira vez sempre tem sucesso, mas ela recebe um ponto de [[karma:Karma Acumulado ☸]].",
