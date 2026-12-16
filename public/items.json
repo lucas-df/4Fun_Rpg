@@ -8,7 +8,7 @@
         "id": "rations",
         "type": "item",
         "name": "Pacote de Rações",
-        "value": 10,
+        "value": 5,
         "flavor": "Contém todos os nutrientes, vitaminas e minerais essenciais para um aventureiro em fase de crescimento.",
         "effects": [
           "[ [[consumableTag:Consumível]] ] - Comida em conserva. Pode ser consumida sem riscos à saude em qualquer situação."
@@ -62,7 +62,7 @@
             "name": "Kit de Reparo [G]",
             "value": 100,
             "effects": [
-              "[ [[consumableTag:Consumível]] ] - Permite consertar equipamentos mundanos de até 200 DO."
+              "[ [[consumableTag:Consumível]] ] - Permite consertar equipamentos mundanos de qualquer custo."
             ]
           }
         ]

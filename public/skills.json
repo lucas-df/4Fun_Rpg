@@ -304,10 +304,10 @@
         "type": "species",
         "title": "Ogro",
         "flavor": "Adaptáveis. Perseverantes. Versáteis.",
-        "text": "Seres corpulentos de pele colorida e apetite voraz. A maioria dos Ogros vive como nômade, procurando locais com recursos em abundância. São famosos por tomarem o que desejam com sua força descomunal, no entanto, muitos Ogros só querem mesmo é ser deixados em paz.",
+        "text": "Seres corpulentos de pele colorida e apetite voraz. A maioria dos ogros vive como nômade, sempre buscando em lugares com recursos em abundância. São famosos por tomarem o que desejam com sua força descomunal, no entanto, muitos ogros só querem mesmo é ser deixados em paz.",
         "skillName": "Devorador de Almas",
         "effects": [
-          "[ [[restTag:1/Descanso]] ] - Imediatamente após receber dano e ficar à Beira da Morte ✝, você pode fazer um [[attack:Ataque ⚔]] contra o Inimigo que o atingiu. Se este ataque matar o Inimigo, você recupera sua [[life:Vida ❤]]."
+          "[ [[restTag:1/Descanso]] ] - Imediatamente após receber dano e ficar à [[nearDeath:Beira da Morte ✝]], você pode fazer um [[attack:Ataque ⚔]] contra o Inimigo que o atingiu. Se este ataque matar o Inimigo, você recupera sua [[life:Vida ❤]]."
         ],
         "tags": ["/rest"]
       },
@@ -564,7 +564,7 @@
             "type": "skill",
             "skillName": "Obstrução",
             "effects": [
-              "[ [[reactionTag:Reação]] ] - Quando um inimigo tenta se Mover ↪ entrando ou saindo de uma posição dentro do seu [[reach:Alcance ⟷]], você pode fazer uma rolagem de [[defend:Defesa ⛨]] contra a DIF da criatura. Com sucesso, você nega esse movimento, mantendo a criatura na posição inicial."
+              "Quando um inimigo tenta Voar ou se Mover ↪ em uma posição dentro do seu [[reach:Alcance ⟷]], você pode fazer uma rolagem de [[defend:Defesa ⛨]] contra a DIF da criatura. Com sucesso, você nega esse movimento, mantendo a criatura na posição inicial."
             ]
           },
           {

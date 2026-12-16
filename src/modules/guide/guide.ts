@@ -1,5 +1,11 @@
 import { SectionPage } from "../pageBuilder/pageBuilder.js";
 import { Compendium } from "../compendium/compendium.js";
+import type {
+  Character,
+  Reference,
+  Section,
+} from "../compendium/compendium.js";
+import { ViewModule as view } from "../view.js";
 
 export const GuideModule = new SectionPage({
   partial: `${import.meta.env.BASE_URL}guide.html`,
@@ -19,4 +25,110 @@ export const ArcaneModule = new SectionPage({
 export const EnemyModule = new SectionPage({
   partial: `${import.meta.env.BASE_URL}enemy.html`,
   getSections: () => Compendium.enemySections,
+});
+
+const ref = ({ id }: { id: string }): Reference => ({ id, type: "reference" });
+
+const toSection = (c: Character): Section => ({
+  id: `character-${c.id}-info`,
+  type: "section",
+  title: c.name,
+  list: [
+    {
+      id: `character-${c.id}-${c.function}-info`,
+      type: "guideTable",
+      title: `${c.name} · ${c.function}`,
+      headers: [
+        "[[agility:Agilidade]]",
+        "[[resistance:Resistência]]",
+        "[[wit:Astúcia]]",
+        "[[spirit:Espírito]]",
+      ],
+      content: [[c.agility, c.resistance, c.wit, c.spirit].map(String)],
+    },
+    {
+      id: "charSpecies",
+      type: "list",
+      title: "Espécie",
+      headers: [],
+      render: ["title", "skillName"],
+      list: [ref(c.species)],
+    },
+    {
+      id: "charSkills",
+      type: "list",
+      title: "Habilidades",
+      headers: ["Habilidade", "Tags"],
+      render: ["skillName", "tags"],
+      list: c.skills.map(ref),
+    },
+    {
+      id: "charItems",
+      type: "list",
+      title: "Itens",
+      headers: ["Item", "Qtd."],
+      render: ["name", "quantity"],
+      list: c.items.map((item) => {
+        const entry = {
+          ...Compendium.resolve(ref(item)),
+          quantity: item.quantity ?? 1,
+        };
+        return entry;
+      }),
+    },
+  ],
+});
+
+/** Adiciona às tabelas um botão que alterna para a descrição completa. */
+const addExpand = (box: HTMLElement, section: Section) => {
+  const row = document.createElement("div");
+  row.className = "table-row";
+  for (const list of section.list) {
+    if (Array.isArray(list) || list.type !== "list") continue;
+    if (list.type !== "list") continue;
+    const div = box.querySelector<HTMLElement>(`#${list.id}`);
+    const table = div?.querySelector("table");
+    const h2 = div?.querySelector("h2");
+    if (!div || !table || !h2) continue;
+
+    const full = document.createElement("div");
+    full.hidden = true;
+    for (const entry of list.list) {
+      const info = Compendium.resolve(entry);
+      const topic = document.createElement("div");
+      topic.className = "topic";
+      const title = document.createElement("h2");
+      title.textContent = Compendium.getTitle(info);
+      topic.append(
+        title,
+        view.parseText(
+          Compendium.getFullDescription(info),
+          Compendium.keywords,
+        ),
+      );
+      full.append(topic);
+    }
+
+    const btn = document.createElement("button");
+    btn.className = "add-btn";
+    btn.textContent = "⤢";
+    btn.setAttribute("aria-label", `Expandir ${list.title}`);
+    btn.addEventListener("click", () => {
+      full.hidden = !full.hidden;
+      table.hidden = !full.hidden;
+      div.classList.toggle("expanded", !full.hidden);
+    });
+
+    h2.classList.add("has-add");
+    h2.append(btn);
+    div.append(full);
+    if (!row.isConnected) div.before(row);
+    row.append(div);
+  }
+};
+
+export const CharacterModule: SectionPage = new SectionPage({
+  partial: `${import.meta.env.BASE_URL}characters.html`,
+  getSections: () => Compendium.characters.map(toSection),
+  onRender: (box) => addExpand(box, CharacterModule.selected),
 });

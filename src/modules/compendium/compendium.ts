@@ -69,6 +69,19 @@ const speciesSchema = z.object({
   icon: z.string().optional(),
 });
 
+/*
+const functionSchema = z.object({
+  id: z.string(),
+  type: z.literal("function"),
+  title: z.string(),
+  flavor: z.string(),
+  text: z.string(),
+  skillName: z.string(),
+  effects: z.array(z.string()),
+  tags: z.array(tagSchema).optional(),
+  icon: z.string().optional(),
+}); */
+
 const guideSchema = z.object({
   id: z.string(),
   type: z.literal("guideText"),
@@ -114,6 +127,8 @@ const infoSchema = z.discriminatedUnion("type", [
 const referenceSchema = z.object({
   id: z.string(), // id do objeto referenciado
   type: z.literal("reference"),
+  quantity: z.number().optional(),
+  selection: z.string().optional(),
 });
 
 const entrySchema = z.union([infoSchema, referenceSchema]);
@@ -252,21 +267,26 @@ export interface Keyword {
 
 export type Keywords = Record<string, Keyword>;
 
+const refOf = <T extends string>(type: T) =>
+  z.object({ id: z.string(), type: z.literal(type) });
+
 const characterSchema = z.object({
   id: z.number(),
   type: z.literal("player"),
   name: z.string(),
-  species: speciesSchema,
-  function: z.enum(["striker", "sentinel", "mystic", "devout"]),
+  species: refOf("species"),
+  function: z.enum(["Atacante", "Sentinela", "Místico", "Devoto"]),
   life: z.boolean(),
   agility: z.number(),
   resistance: z.number(),
   wit: z.number(),
   spirit: z.number(),
-  skills: z.array(skillSchema),
-  items: z.array(itemSchema),
-  feats: z.array(z.string()),
+  skills: z.array(refOf("skill")),
+  items: z.array(refOf("item").extend({ quantity: z.number().optional() })),
+  feats: z.array(z.string()).optional(),
 });
+
+export type Character = z.infer<typeof characterSchema>;
 
 const bullets = (effects: string[]) => "\u25AA " + effects.join("\n\n \u25AA ");
 
@@ -291,6 +311,8 @@ export const Compendium = {
   dungeonsSrc: `${import.meta.env.BASE_URL}dungeons.json`,
   generatorSections: [] as Section[],
   generatorSrc: `${import.meta.env.BASE_URL}generator.json`,
+  characters: [] as Character[],
+  charactersSrc: `${import.meta.env.BASE_URL}defaultCharacters.json`,
 
   /** Carrega e valida guide.json. Em caso de erro, loga e retorna lista vazia. */
   async load(source: string): Promise<Section[]> {
@@ -361,7 +383,8 @@ export const Compendium = {
       ...this.dungeonSections,
     ];
     this.register(this.allSections.flatMap((s) => this.flatten(s.list)));
-    this.dungeons = await this.loadDungeons(this.dungeonsSrc);
+    this.dungeons = await this.loadJson(this.dungeonsSrc, dungeonSchema);
+    this.characters = await this.loadJson(this.charactersSrc, characterSchema);
   },
 
   getKeyword(info: Info): Keyword {
@@ -487,21 +510,13 @@ export const Compendium = {
       }),
     };
   },
-  /** Carrega e valida dungeons.json. Em caso de erro, loga e retorna lista vazia. */
-  async loadDungeons(source: string): Promise<Dungeon[]> {
+  async loadJson<T>(source: string, schema: z.ZodType<T>): Promise<T[]> {
     try {
       const response = await fetch(source);
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
-      return z.array(dungeonSchema).parse(await response.json());
+      return z.array(schema).parse(await response.json());
     } catch (error) {
-      console.error("Erro ao carregar os covils:", error);
-      if (error instanceof z.ZodError) {
-        for (const issue of error.issues) {
-          console.error(
-            `[${issue.path.join(".")}] ${issue.code}: ${issue.message}`,
-          );
-        }
-      }
+      console.error(`Erro ao carregar ${source}:`, error);
       return [];
     }
   },

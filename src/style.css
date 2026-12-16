@@ -818,6 +818,85 @@ main section {
   border-radius: var(--radius);
 }
 
+.table-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 16px;
+}
+.table-row > .topic {
+  flex: 1 1 280px;
+  min-width: 0;
+}
+.table-row > .topic.expanded {
+  flex-basis: 100%;
+}
+.table-row .topic-table {
+  line-height: 1.25;
+}
+.table-row .topic-table th,
+.table-row .topic-table td {
+  padding: 3px 6px;
+}
+
+.topic[id^="character-"][id$="-info"] {
+  padding: 16px;
+  background: var(--primary-soft);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--radius);
+}
+
+.topic[id^="character-"][id*="-Atacante-"] {
+  border-left-color: green;
+}
+.topic[id^="character-"][id*="-Sentinela-"] {
+  border-left-color: tomato;
+}
+.topic[id^="character-"][id*="-Místico-"] {
+  border-left-color: blue;
+}
+.topic[id^="character-"][id*="-Devoto-"] {
+  border-left-color: magenta;
+}
+
+.topic[id^="character-"][id$="-info"] h2 {
+  margin-bottom: 12px;
+  font-size: 1.6rem;
+  color: var(--primary);
+  text-transform: capitalize;
+}
+.topic[id^="character-"][id$="-info"] .topic-table {
+  table-layout: fixed;
+  background: var(--surface);
+}
+.topic[id^="character-"][id$="-info"] th {
+  font-size: var(--fs-sm);
+}
+.topic[id^="character-"][id$="-info"] td {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+.table-row > #charSpecies {
+  font-size: 1.2rem;
+  flex: 0 1 420px; /* não estica; ajuste a largura aqui */
+}
+/* quebra de linha logo após a Espécie */
+.table-row > #charSpecies {
+  order: -2;
+}
+.table-row::before {
+  content: "";
+  order: -1;
+  flex-basis: 100%;
+  margin-top: -16px; /* compensa o gap extra */
+}
+
+#charSpecies .topic-table th,
+#charSpecies .topic-table td {
+  padding-block: 20px; /* ajuste a altura aqui */
+}
+
 /* ========== 12. Responsivo e acessibilidade ========== */
 @media (min-width: 1300px) {
   .content {

@@ -6,6 +6,7 @@ import {
   SkillsModule,
   ArcaneModule,
   EnemyModule,
+  CharacterModule,
 } from "./guide/guide.js";
 import { ShopModule } from "./itemShop/itemShop.js";
 import { DungeonModule } from "./dungeonCrawler/dungeonCrawler.js";
@@ -34,6 +35,9 @@ async function loadPage(page: string) {
       break;
     case "generator":
       await GeneratorModule.init();
+      break;
+    case "characters":
+      await CharacterModule.init();
       break;
   }
 }
