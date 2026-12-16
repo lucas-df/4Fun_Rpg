@@ -17,8 +17,6 @@
   --border-soft: #eee;
   --primary-soft: #e3e7f0; /* botões secundários (ex.: adicionar ao carrinho) */
   --primary-soft-hover: #cfd6e6;
-  --exit: #5b7db1; /* destaque sutil da saída */
-  --exit-soft: #d9e0ef; /* fundo da saída */
 
   /* Tipografia */
   --font: system-ui, sans-serif;
@@ -52,6 +50,10 @@ button {
   border: none;
   font: inherit;
   cursor: pointer;
+}
+
+[hidden] {
+  display: none !important;
 }
 
 /* ========== 3. Sidebar ========== */
@@ -158,6 +160,7 @@ main section {
   color: var(--text);
   opacity: 0.75;
 }
+
 /* ========== 5. Guia: layout (abas + conteúdo) ========== */
 .content {
   display: grid;
@@ -180,16 +183,21 @@ main section {
   scrollbar-width: thin;
   scrollbar-color: var(--border) transparent;
 }
-#tabs::-webkit-scrollbar {
+
+#tabs::-webkit-scrollbar,
+#toc::-webkit-scrollbar {
   width: 6px;
 }
-#tabs::-webkit-scrollbar-thumb {
+#tabs::-webkit-scrollbar-thumb,
+#toc::-webkit-scrollbar-thumb {
   background: var(--border);
   border-radius: 3px;
 }
-#tabs::-webkit-scrollbar-thumb:hover {
+#tabs::-webkit-scrollbar-thumb:hover,
+#toc::-webkit-scrollbar-thumb:hover {
   background: var(--primary);
 }
+
 .tab-btn {
   width: 200px;
   padding: 10px 14px;
@@ -247,6 +255,7 @@ main section {
   height: 52px;
   margin: -25px 0px 8px 16px;
 }
+
 .topic-table {
   width: 100%;
   border-collapse: collapse;
@@ -257,9 +266,10 @@ main section {
   padding: 6px 10px;
   border: 1px solid var(--border);
   text-align: center;
-  vertical-align: middle; /* centraliza também na vertical */
+  vertical-align: middle;
   white-space: pre-line;
 }
+
 .topic-table th {
   background: var(--primary-soft);
   color: var(--primary);
@@ -287,7 +297,6 @@ main section {
 
 .sub-group .sub-text {
   padding-bottom: 12px;
-  /*font-size: var(--fs-lg);*/
   line-height: 1.4;
   white-space: pre-line;
 }
@@ -332,10 +341,10 @@ main section {
   cursor: default;
 }
 
+/* ========== 8. TOC, tooltips e botões ========== */
 #toc {
   position: sticky;
   top: 20px;
-  max-height: calc(100vh - 40px);
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-width: thin;
@@ -372,18 +381,6 @@ main section {
   opacity: 1;
 }
 
-#toc::-webkit-scrollbar {
-  width: 6px;
-}
-#toc::-webkit-scrollbar-thumb {
-  background: var(--border);
-  border-radius: 3px;
-}
-#toc::-webkit-scrollbar-thumb:hover {
-  background: var(--primary);
-}
-
-/* ========== 8. Tooltips ========== */
 .tooltip {
   --tip-clr: var(--text);
   position: relative;
@@ -424,11 +421,11 @@ main section {
   visibility: visible;
 }
 
-.topic h2.has-add {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
+/* Tooltips que abrem para baixo (carrinho e tabelas do painel) */
+#cart .tooltip::after,
+#toc .topic-table .tooltip::after {
+  bottom: auto;
+  top: 125%;
 }
 
 .add-btn {
@@ -450,7 +447,14 @@ main section {
   background: var(--primary-soft-hover);
 }
 
-/* Coluna lateral direita: carrinho + TOC */
+.topic h2.has-add {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+/* ========== 9. Shop: coluna lateral e carrinho ========== */
 .side {
   grid-column: 1 / -1; /* fallback: abaixo do conteúdo em telas estreitas */
   position: sticky;
@@ -460,9 +464,9 @@ main section {
   flex-direction: column;
   gap: 16px;
 }
+
 .side #toc {
   position: static;
-  max-height: none;
   overflow: visible;
 }
 
@@ -474,33 +478,35 @@ main section {
   font-size: var(--fs-sm);
 }
 
-#cart[hidden] {
-  display: none;
-}
-
 #cart h3 {
   margin: 0 0 8px;
   font-size: var(--fs-md);
   color: var(--primary);
 }
+
 #cart table {
   width: 100%;
   border-collapse: collapse;
 }
+
 #cart td {
   padding: 4px 0;
 }
+
 #cart td:first-child {
   width: 2.5em;
 }
+
 #cart td:nth-child(3) {
   text-align: right;
   white-space: nowrap;
 }
+
 #cart td:last-child {
   width: 1.5em;
   text-align: right;
 }
+
 #cart td button {
   margin-left: 3px;
   width: 22px;
@@ -510,9 +516,11 @@ main section {
   font-weight: 800;
   opacity: 0.8;
 }
+
 #cart td button:hover {
   opacity: 1;
 }
+
 .cart-total {
   display: flex;
   justify-content: space-between;
@@ -521,34 +529,7 @@ main section {
   border-top: 1px solid var(--border);
 }
 
-#cart .tooltip::after {
-  bottom: auto;
-  top: 125%;
-}
-
-.area-btn:hover {
-  background: var(--primary-soft-hover);
-}
-[hidden] {
-  display: none !important;
-}
-
-.map-areas {
-  display: grid;
-  gap: 20px 16px;
-  position: relative;
-}
-.map-lines {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  overflow: visible;
-}
-.map-lines polyline {
-  fill: none;
-  stroke: var(--primary);
-  stroke-width: 2;
-}
+/* ========== 10. Covil: mapa e informações ========== */
 #extra-box {
   padding: 0;
   overflow: hidden;
@@ -570,6 +551,7 @@ main section {
   overflow-x: auto;
   scrollbar-width: thin;
 }
+
 .map-tabs .tab-btn {
   width: auto;
   flex: none;
@@ -583,6 +565,7 @@ main section {
   background-image: radial-gradient(var(--border) 1px, transparent 1px);
   background-size: 20px 20px;
 }
+
 .map-canvas {
   min-height: 360px;
   max-height: 70vh;
@@ -603,6 +586,7 @@ main section {
   overflow: hidden;
   z-index: 1;
 }
+
 .floor-nav button {
   width: 36px;
   height: 36px;
@@ -613,10 +597,26 @@ main section {
 
 /* Grid de áreas */
 .map-areas {
+  display: grid;
+  position: relative;
   width: max-content;
   margin-inline: auto;
   gap: 28px 24px;
 }
+
+.map-lines {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.map-lines polyline {
+  fill: none;
+  stroke: var(--primary);
+  stroke-width: 2;
+}
+
 .area-btn {
   width: 48px;
   height: 48px;
@@ -629,17 +629,25 @@ main section {
   font-size: var(--fs-md);
   font-weight: 600;
 }
+
 .area-btn.exit {
   border-color: var(--accent);
   background: var(--primary-soft);
 }
+
 .area-btn.exit:hover {
   border-color: var(--accent);
   background: var(--primary-soft-hover);
   color: var(--surface);
 }
+
 .area-btn:hover {
   background: var(--primary-soft);
+}
+
+.area-btn.active {
+  background: var(--primary);
+  color: var(--text-inverse);
 }
 
 .dungeon-info {
@@ -648,6 +656,7 @@ main section {
   border-bottom: 1px solid var(--border);
   white-space: pre-line;
 }
+
 .dungeon-info h2 {
   margin: 0 0 6px;
   font-size: var(--fs-lg);
@@ -657,6 +666,7 @@ main section {
   font-size: 1.6rem;
   color: var(--primary);
 }
+
 .dungeon-info > .topic:first-child {
   font-size: var(--fs-lg);
   padding: 16px;
@@ -691,45 +701,47 @@ main section {
   border: 1px solid var(--primary);
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
 }
+
 .dungeon-extras summary:hover {
   background: var(--primary-soft-hover);
+}
+
+.dungeon-extras summary::-webkit-details-marker {
+  display: none;
 }
 
 .dungeon-extras summary::after {
   content: "";
   width: 6px;
   height: 6px;
+  margin-bottom: 4px;
   border-right: 2px solid currentColor;
   border-bottom: 2px solid currentColor;
   transform: rotate(45deg);
   transition: transform 0.2s;
 }
 
-.dungeon-extras details[open] > summary::after {
-  transform: rotate(-135deg);
-  margin-bottom: -4px;
-}
-.dungeon-extras summary::after {
-  margin-bottom: 4px;
-}
-.dungeon-extras summary::-webkit-details-marker {
-  display: none;
-}
 .dungeon-extras details[open] > summary {
   background: var(--primary);
   color: var(--text-inverse);
 }
+
+.dungeon-extras details[open] > summary::after {
+  transform: rotate(-135deg);
+  margin-bottom: -4px;
+}
+
 .dungeon-extras .topic-table {
   margin-top: 8px;
-}
-.dungeon-extras .topic-table {
   background: var(--surface);
 }
+
 .dungeon-extras .topic-table th {
   background: var(--primary);
   color: var(--text-inverse);
 }
 
+/* ========== 11. Painel de área/lista (#toc) e Gerador ========== */
 #toc.area-info {
   display: flex;
   padding: 16px;
@@ -740,17 +752,27 @@ main section {
   font-size: var(--fs-md);
   line-height: 1.4;
   opacity: 1;
+  max-height: none;
+  overflow: visible;
+  min-height: 80vh;
 }
+
 #toc.area-info::before {
   content: none;
 }
+
 #toc.area-info h2 {
   margin: 0 0 6px;
   font-size: var(--fs-lg);
 }
-.area-btn.active {
-  background: var(--primary);
-  color: var(--text-inverse);
+
+#toc.list-panel {
+  position: static;
+}
+
+#toc select {
+  margin-bottom: 20px;
+  margin-right: 8px;
 }
 
 .form-row {
@@ -758,6 +780,7 @@ main section {
   flex-wrap: wrap;
   gap: 16px;
 }
+
 .form-row label {
   display: flex;
   flex-direction: column;
@@ -765,17 +788,54 @@ main section {
   font-weight: 600;
 }
 
-/* ========== 9. Responsivo e acessibilidade ========== */
+.select-field {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.multi-field {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.multi-field .add-btn {
+  margin-top: 8px;
+}
+
+.select-field input,
+.select-field select,
+#guide-box input[type="text"],
+#guide-box input[type="number"],
+#guide-box select,
+#toc select {
+  height: 36px;
+  padding: 0 10px;
+  font: inherit;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+/* ========== 12. Responsivo e acessibilidade ========== */
 @media (min-width: 1300px) {
   .content {
     max-width: 1300px;
     grid-template-columns: 220px 1fr 280px;
+  }
+  .side {
+    grid-column: auto;
   }
 }
 
 @media (max-width: 1300px) {
   #toc {
     display: none;
+  }
+  /* painel de lista abaixo do conteúdo, na mesma coluna do #guide-box */
+  #toc.list-panel {
+    grid-column: 2;
   }
 }
 
@@ -784,11 +844,12 @@ main section {
     max-width: 1400px;
     grid-template-columns: 220px 1fr 280px;
   }
-}
-
-@media (min-width: 1200px) {
   .sidebar.closed ~ main #toc {
     display: flex;
+  }
+  .sidebar.closed ~ main .side,
+  .sidebar.closed ~ main #toc.list-panel {
+    grid-column: auto;
   }
 }
 
@@ -831,9 +892,11 @@ main section {
   .sidebar.closed ~ main {
     margin-left: 0;
   }
-
   .content {
     grid-template-columns: 1fr;
+  }
+  #toc.list-panel {
+    grid-column: 1;
   }
   #tabs {
     position: static;
@@ -868,13 +931,10 @@ main section {
   }
 }
 
-@media (min-width: 1300px) {
-  .side {
-    grid-column: auto;
-  }
-}
-@media (min-width: 1200px) {
-  .sidebar.closed ~ main .side {
-    grid-column: auto;
+@media (min-width: 1700px) {
+  .content,
+  .sidebar.closed ~ main .content {
+    max-width: 1700px;
+    grid-template-columns: 220px 1fr 400px;
   }
 }

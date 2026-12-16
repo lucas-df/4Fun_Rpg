@@ -2,6 +2,74 @@
   {
     "id": "dungeonGenerator",
     "type": "section",
+    "title": "Criar Personagem",
+    "list": [
+      [{ "id": "genName", "type": "form", "title": "Nome" }],
+      [
+        {
+          "id": "genSpecies",
+          "type": "form",
+          "title": "Espécie",
+          "input": "select",
+          "options": "speciesList"
+        },
+        {
+          "id": "genFunction",
+          "type": "form",
+          "title": "Função",
+          "input": "enum",
+          "choices": ["Atacante", "Sentinela", "Místico", "Devoto"]
+        }
+      ],
+      [
+        {
+          "id": "genAgility",
+          "type": "form",
+          "title": "Agilidade",
+          "input": "number"
+        },
+        {
+          "id": "genResistance",
+          "type": "form",
+          "title": "Resistência",
+          "input": "number"
+        },
+        {
+          "id": "genWit",
+          "type": "form",
+          "title": "Astúcia",
+          "input": "number"
+        },
+        {
+          "id": "genSpirit",
+          "type": "form",
+          "title": "Espírito",
+          "input": "number"
+        }
+      ],
+      [
+        {
+          "id": "genSkillList",
+          "type": "form",
+          "title": "Habilidades",
+          "input": "multiselect",
+          "options": "allSkillsList"
+        }
+      ],
+      [
+        {
+          "id": "genItemList",
+          "type": "form",
+          "title": "Itens Iniciais",
+          "input": "multiselect",
+          "options": "allItemsList"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "dungeonGenerator",
+    "type": "section",
     "title": "Gerador de Covil",
     "list": [
       [{ "id": "genName", "type": "form", "title": "Nome" }],
@@ -35,9 +103,15 @@
         "type": "form",
         "title": "Chefe de Covil",
         "input": "select",
-        "options": "enemyList"
+        "options": "bossList"
       },
-      { "id": "genEnemyList", "type": "form", "title": "Lista de Inimigos" },
+      {
+        "id": "genEnemyList",
+        "type": "form",
+        "title": "Lista de Inimigos",
+        "input": "multiselect",
+        "options": "allEnemiesList"
+      },
       [
         { "id": "genEncount1", "type": "form", "title": "Encontro 1" },
         { "id": "genEncount2", "type": "form", "title": "Encontro 2" },
@@ -45,7 +119,13 @@
         { "id": "genEncount4", "type": "form", "title": "Encontro 4" }
       ],
       { "id": "genSpecialEncount", "type": "form", "title": "Encontro Único" },
-      { "id": "genSpecialResource", "type": "form", "title": "Recurso Único" }
+      {
+        "id": "genSpecialResource",
+        "type": "form",
+        "title": "Recurso Único",
+        "input": "select",
+        "options": "allItemsList"
+      }
     ]
   }
 ]

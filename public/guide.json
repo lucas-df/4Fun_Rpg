@@ -848,7 +848,7 @@
         "id": "basicSkills",
         "type": "guideText",
         "title": "Habilidade Básicas",
-        "text": "São as principais habilidades que todas as criaturas possuem. \n Cada Personagem recebe também as Habilidades Básicas exclusivas de sua Função, que definem seu estilo de jogo. \n Caso cumpra os requisitos, um personagem pode receber também as Habilidades Básicas de uma [[expansion:Expansão]]."
+        "text": "As Habilidades Básicas Comuns são as principais habilidades do jogo que todas as criaturas possuem, como [[attack:Atacar ⚔]] e [[defend:Defender ⛨]]. \n Os [[player:Jogadores]] recebem também as Habilidades Básicas exclusivas de sua Função, que definem seu estilo de jogo. \n Caso cumpra os requisitos, um personagem pode receber também as Habilidades Básicas de uma [[expansion:Expansão]]."
       },
       {
         "id": "expansion",

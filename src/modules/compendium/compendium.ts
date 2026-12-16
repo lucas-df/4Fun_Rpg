@@ -4,7 +4,9 @@ const formSchema = z.object({
   id: z.string(),
   type: z.literal("form"),
   title: z.string(),
-  input: z.enum(["text", "number"]).optional(),
+  input: z.enum(["text", "number", "select", "multiselect", "enum"]).optional(),
+  choices: z.array(z.string()).optional(), // opções do input "enum"
+  options: z.string().optional(), // chave de GeneratorLists
 });
 
 const formRowSchema = z.array(formSchema);
@@ -46,6 +48,7 @@ const enemySchema = z.object({
   id: z.string(),
   type: z.literal("enemy"),
   name: z.string(),
+  rank: z.enum(["lackey", "rival", "boss"]),
   flavor: z.string(),
   attack: z.number(),
   defense: z.number(),
@@ -249,6 +252,22 @@ export interface Keyword {
 
 export type Keywords = Record<string, Keyword>;
 
+const characterSchema = z.object({
+  id: z.number(),
+  type: z.literal("player"),
+  name: z.string(),
+  species: speciesSchema,
+  function: z.enum(["striker", "sentinel", "mystic", "devout"]),
+  life: z.boolean(),
+  agility: z.number(),
+  resistance: z.number(),
+  wit: z.number(),
+  spirit: z.number(),
+  skills: z.array(skillSchema),
+  items: z.array(itemSchema),
+  feats: z.array(z.string()),
+});
+
 const bullets = (effects: string[]) => "\u25AA " + effects.join("\n\n \u25AA ");
 
 /** Carrega os JSON, mantém o mapa único id → dica e formata o conteúdo para exibição. */
@@ -308,6 +327,7 @@ export const Compendium = {
       return e.type === "reference" ? [] : [e];
     });
   },
+
   /** Troca uma referência pelo Info indicado. */
   resolve(entry: Info | Reference): Info {
     if (entry.type !== "reference") return entry;
@@ -428,7 +448,7 @@ export const Compendium = {
         return "";
 
       case "enemy":
-        return "red";
+        return "";
     }
   },
 
@@ -456,12 +476,14 @@ export const Compendium = {
       headers: list.headers,
       content: list.list.map((entry) => {
         const info = this.resolve(entry);
-        return list.render.map((key) =>
+        const row = list.render.map((key) =>
           [(info as Record<string, unknown>)[key]]
             .flat()
             .filter((v) => typeof v === "string" || typeof v === "number")
             .join("\n"),
         );
+        if (row[0]) row[0] = `[[${entry.id}:${row[0]}]]`;
+        return row;
       }),
     };
   },
