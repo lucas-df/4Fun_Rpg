@@ -286,7 +286,14 @@
         "effects": [
           "Ao receber essa Habilidade, você recebe uma Habilidade comum adicional à sua escolha.",
           "Em Desafios onde a Habilidade escolhida ou conhecimentos associados a ela se aplicam, você recebe um [[extraDice:Dado Extra 🎲]]."
-        ]
+        ],
+        "select": {
+          "type": "skill",
+          "effects": [
+            "Em Desafios onde a Habilidade [[{id}:{skillName}]] ou conhecimentos associados a ela se aplicam, você recebe um [[extraDice:Dado Extra 🎲]]."
+          ],
+          "name": "[[{id}:{skillName}]]"
+        }
       },
       {
         "id": "beastfolk",
@@ -296,21 +303,37 @@
         "text": "Seres com características de animais, com costumes e origens tão variados quanto sua fisionomia. Apesar da aparência selvagem, sua cultura valoriza a civilidade e diplomacia. Se destacam como comerciantes confiáveis por sua disposição a sempre cumprir com a palavra a todo custo. Como consequência de serem tratados como ingênuos ou bárbaros por outras espécies, costumam ser cautelosos com desconhecidos.",
         "skillName": "Herança Bestial",
         "effects": [
-          "[ [[roundTag:1/Rodada]] ] - Suas características animalescas te dão vantagens em certas tarefas. Ao receber essa Habilidade, você escolhe um [[attribute:Atributo]] relacionado às suas características.",
-          "Em Desafios ou uma vez por rodada em combate, quando você usa o Atributo escolhido, você pode rolar um [[extraDice:Dado Extra 🎲]]."
+          "Ao receber essa Habilidade, você escolhe um [[attribute:Atributo]] relacionado aos seus traços animalescos.",
+          "[ [[roundTag:1/Rodada]] ] - Em Desafios ou uma vez por rodada em combate, quando você usa o Atributo escolhido, você pode rolar um [[extraDice:Dado Extra 🎲]]."
         ],
         "skillOptions": [
           {
-            "id": "resistance",
-            "effects": [
-              "Em Desafios ou uma vez por rodada em combate, quando você usa [[resistance:Resistência]], você pode rolar um [[extraDice:Dado Extra 🎲]]."
-            ]
-          },
-          {
             "id": "agility",
             "effects": [
-              "Em Desafios ou uma vez por rodada em combate, quando você usa [[agility:Agilidade]], você pode rolar um [[extraDice:Dado Extra 🎲]]."
-            ]
+              "[ [[roundTag:1/Rodada]] ] - Em Desafios ou uma vez por rodada em combate, quando você usa [[agility:Agilidade]], você pode rolar um [[extraDice:Dado Extra 🎲]]."
+            ],
+            "name": "Agilidade"
+          },
+          {
+            "id": "resistance",
+            "effects": [
+              "[ [[roundTag:1/Rodada]] ] - Em Desafios ou uma vez por rodada em combate, quando você usa [[resistance:Resistência]], você pode rolar um [[extraDice:Dado Extra 🎲]]."
+            ],
+            "name": "Resistência"
+          },
+          {
+            "id": "wit",
+            "effects": [
+              "[ [[roundTag:1/Rodada]] ] - Em Desafios ou uma vez por rodada em combate, quando você usa [[wit:Astúcia]], você pode rolar um [[extraDice:Dado Extra 🎲]]."
+            ],
+            "name": "Astúcia"
+          },
+          {
+            "id": "spirit",
+            "effects": [
+              "[ [[roundTag:1/Rodada]] ] - Em Desafios ou uma vez por rodada em combate, quando você usa [[spirit:Espírito]], você pode rolar um [[extraDice:Dado Extra 🎲]]."
+            ],
+            "name": "Espírito"
           }
         ]
       },
@@ -378,7 +401,7 @@
             "type": "skill",
             "skillName": "Sede de Sangue",
             "effects": [
-              "Ao fazer um [[attack:Ataque ⚔]] contra qualquer inimigo que já foi atacaddo no combate, você tem CA +1 .",
+              "Ao fazer um [[attack:Ataque ⚔]] contra qualquer inimigo que já foi atacado no combate, você tem [[acc:CA +1]] .",
               "Para cada Erro em uma rolagem de [[attack:Ataque ⚔]], você ganha um [[extraDice:Dado Extra 🎲]] para o próximo [[attack:Ataque ⚔]], até um número máximo igual à sua [[agility:Agilidade]]."
             ]
           },
@@ -683,10 +706,10 @@
         "img": "placeholders/BlackMage.gif"
       },
       {
-        "id": "mysticBasic",
+        "id": "arcaneStudies",
         "type": "skill",
         "color": "blue",
-        "skillName": "Habilidade Básica: Estudioso Arcano",
+        "skillName": "Habilidade Básica: Estudos Arcanos",
         "effects": [
           "Ao receber essa Habilidade, você recebe a Habilidade [[magicAttack:Ataque Mágico ⛤]] e um [[arcane:Arcano]] à sua escolha.",
           "Você tem a opção de adquirir Arcanos em vez de Habilidade.",
@@ -697,7 +720,6 @@
       {
         "id": "magicAttack",
         "type": "skill",
-        "title": "Habilidade Básica",
         "skillName": "Ataque Mágico",
         "color": "blue",
         "icon": "⛤",
@@ -705,6 +727,12 @@
           "O conjurador deve ter ambas as mãos livres ou estar empunhando um Catalisador Mágico e é necessário gastar um número de [[magicCrystal:Cristais Mágicos]] igual ao nível do [[arcane:Arcano]] usado.",
           "[ [[actionTag:Ação]] ] - Role [[wit:Astúcia]] e para cada [[hit:Acerto ✔]] a magia conjurada pode afetar um Inimigo à sua escolha na área. Conjurar normalmente leva tempo, você gasta os recursos imediatamente mas só causa os efeitos da magia ao final da rodada atual. Usar sua [[reaction:Reação]] ou ser atingido interrompe a conjuração e os recursos gastos são perdidos. ",
           " Você pode escolher conjurar a magia imediatamente na sua Ação: fazendo isso, cada [[criticalMiss:Erro Crítico ✘]] na rolagem anula um [[hit:Acerto ✔]] devido à natureza volátil da Magia."
+        ],
+        "plus": [
+          {
+            "id": "arcaneStudies",
+            "extraEffect": "[[arcaneStudies:+]] - Para cada [[criticalHit:Acerto Crítico !]] obtido você multiplica o número total de [[hit:Acertos ✔]] por 2. "
+          }
         ]
       },
       {
@@ -890,7 +918,7 @@
         "img": "placeholders/WhiteMage.gif"
       },
       {
-        "id": "devoutBasic",
+        "id": "divineIntervention",
         "type": "skill",
         "skillName": "Habilidade Básica: Intervenção Divina",
         "color": "magenta",

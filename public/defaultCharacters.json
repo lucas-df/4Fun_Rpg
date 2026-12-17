@@ -3,7 +3,7 @@
     "id": 1,
     "type": "player",
     "name": "Kramas",
-    "species": { "id": "ogre", "type": "reference", "typeOf": "species" },
+    "species": { "id": "ogre", "type": "reference" },
     "function": "Atacante",
     "life": true,
     "agility": 3,
@@ -11,16 +11,16 @@
     "wit": 1,
     "spirit": 1,
     "skills": [
-      { "id": "lethalEff", "type": "reference", "typeOf": "skill" },
-      { "id": "bloodthisrt", "type": "reference", "typeOf": "skill" },
-      { "id": "assaultStance", "type": "reference", "typeOf": "skill" },
-      { "id": "weaponMaster", "type": "reference", "typeOf": "skill" },
-      { "id": "frenzy", "type": "reference", "typeOf": "skill" }
+      { "id": "lethalEff", "type": "reference" },
+      { "id": "bloodthisrt", "type": "reference" },
+      { "id": "assaultStance", "type": "reference" },
+      { "id": "weaponMaster", "type": "reference" },
+      { "id": "frenzy", "type": "reference" }
     ],
     "items": [
-      { "id": "lightArmor", "type": "reference", "typeOf": "item" },
-      { "id": "halberd", "type": "reference", "typeOf": "item" },
-      { "id": "rations", "type": "reference", "typeOf": "item", "quantity": 5 }
+      { "id": "lightArmor", "type": "reference" },
+      { "id": "halberd", "type": "reference" },
+      { "id": "rations", "type": "reference", "quantity": 5 }
     ]
   },
   {
@@ -40,26 +40,30 @@
     "wit": 1,
     "spirit": 2,
     "skills": [
-      { "id": "bodyGuard", "type": "reference", "typeOf": "skill" },
-      { "id": "martialTraining", "type": "reference", "typeOf": "skill" },
-      { "id": "inheritor", "type": "reference", "typeOf": "skill" },
-      { "id": "taunt", "type": "reference", "typeOf": "skill" },
-      { "id": "obstruction", "type": "reference", "typeOf": "skill" }
+      { "id": "bodyGuard", "type": "reference" },
+      { "id": "martialTraining", "type": "reference" },
+      { "id": "inheritor", "type": "reference" },
+      { "id": "taunt", "type": "reference" },
+      { "id": "obstruction", "type": "reference" }
     ],
     "items": [
-      { "id": "mediumArmor", "type": "reference", "typeOf": "item" },
-      { "id": "axe", "type": "reference", "typeOf": "item" },
-      { "id": "greatShield", "type": "reference", "typeOf": "item" },
-      { "id": "miniRepairKit", "type": "reference", "typeOf": "item" },
-      { "id": "largeRepairKit", "type": "reference", "typeOf": "item" },
-      { "id": "rations", "type": "reference", "typeOf": "item" }
+      { "id": "mediumArmor", "type": "reference" },
+      { "id": "axe", "type": "reference" },
+      { "id": "greatShield", "type": "reference" },
+      { "id": "miniRepairKit", "type": "reference" },
+      { "id": "largeRepairKit", "type": "reference" },
+      { "id": "rations", "type": "reference" }
     ]
   },
   {
     "id": 3,
     "type": "player",
     "name": "Dorin Funde-Rocha",
-    "species": { "id": "smallfolk", "type": "reference", "typeOf": "species" },
+    "species": {
+      "id": "smallfolk",
+      "type": "reference",
+      "selection": "crystalomania"
+    },
     "function": "Místico",
     "life": true,
     "agility": 1,
@@ -67,20 +71,19 @@
     "wit": 3,
     "spirit": 1,
     "skills": [
-      { "id": "mysticBasic", "type": "reference", "typeOf": "skill" },
-      { "id": "magicAttack", "type": "reference", "typeOf": "skill" },
-      { "id": "crystalomania", "type": "reference", "typeOf": "skill" },
-      { "id": "pyromancy0", "type": "reference", "typeOf": "skill" },
-      { "id": "pyromancy1", "type": "reference", "typeOf": "skill" },
-      { "id": "geomancy0", "type": "reference", "typeOf": "skill" },
-      { "id": "geomancy1", "type": "reference", "typeOf": "skill" }
+      { "id": "arcaneStudies", "type": "reference" },
+      { "id": "magicAttack", "type": "reference", "plus": ["arcaneStudies"] },
+      { "id": "crystalomania", "type": "reference" },
+      { "id": "pyromancy0", "type": "reference" },
+      { "id": "pyromancy1", "type": "reference" },
+      { "id": "geomancy0", "type": "reference" },
+      { "id": "geomancy1", "type": "reference" }
     ],
     "items": [
-      { "id": "catalizer", "type": "reference", "typeOf": "item" },
+      { "id": "catalizer", "type": "reference" },
       {
         "id": "magicCrystal",
         "type": "reference",
-        "typeOf": "item",
         "quantity": 2
       }
     ]
@@ -89,7 +92,7 @@
     "id": 4,
     "type": "player",
     "name": "Trezza Bellore",
-    "species": { "id": "elf", "type": "reference", "typeOf": "species" },
+    "species": { "id": "elf", "type": "reference" },
     "function": "Devoto",
     "life": true,
     "agility": 2,
@@ -97,18 +100,18 @@
     "wit": 1,
     "spirit": 3,
     "skills": [
-      { "id": "devoutBasic", "type": "reference", "typeOf": "skill" },
-      { "id": "mantra", "type": "reference", "typeOf": "skill" },
-      { "id": "ressuscitate", "type": "reference", "typeOf": "skill" },
-      { "id": "counterspell", "type": "reference", "typeOf": "skill" },
-      { "id": "shieldedFaith", "type": "reference", "typeOf": "skill" }
+      { "id": "divineIntervention", "type": "reference" },
+      { "id": "mantra", "type": "reference" },
+      { "id": "ressuscitate", "type": "reference" },
+      { "id": "counterspell", "type": "reference" },
+      { "id": "shieldedFaith", "type": "reference" }
     ],
     "items": [
-      { "id": "bow", "type": "reference", "typeOf": "item" },
-      { "id": "arrowPack", "type": "reference", "typeOf": "item" },
-      { "id": "rations", "type": "reference", "typeOf": "item", "quantity": 3 },
-      { "id": "lightArmor", "type": "reference", "typeOf": "item" },
-      { "id": "sacredRelic", "type": "reference", "typeOf": "item" }
+      { "id": "bow", "type": "reference" },
+      { "id": "arrowPack", "type": "reference" },
+      { "id": "rations", "type": "reference", "quantity": 3 },
+      { "id": "lightArmor", "type": "reference" },
+      { "id": "sacredRelic", "type": "reference" }
     ]
   }
 ]

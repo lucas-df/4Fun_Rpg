@@ -303,6 +303,12 @@
         "flavor": "A [[action:Ação]] básica de combate.",
         "effects": [
           "[ [[actionTag:Ação]] ] -  Você pode atacar uma criatura dentro do seu [[reach:Alcance ⟷]], e acerta se ele não puder se [[defend:Defender ⛨]]. Ao atacar um alvo que tenta se defender, você rola [[agility:Agilidade]] contra a [[defendse:Defesa]] do alvo. Com sucesso, ele é atingido e recebe dano."
+        ],
+        "plus": [
+          {
+            "id": "lethalEff",
+            "extraEffect": "[[lethalEff:Eficiência Letal]] - Você rola um [[extraDice:Dado Extra 🎲]] para cada [[criticalHit:Acerto Crítico !]]."
+          }
         ]
       },
       {

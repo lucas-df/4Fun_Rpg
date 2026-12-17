@@ -13,7 +13,7 @@
       {
         "id": "pyromancy0",
         "type": "skill",
-        "skillName": "Nível 0: Fogo",
+        "skillName": "Fogo 0",
         "effects": [
           "Você é capaz de manipular chamas e outras fontes de calor que não sejam maiores que seu punho: extinguindo ou controlando sua intensidade e aspectos como tamanho, cor e forma.",
           "[ [[actionTag:Ação]] ] - Você pode criar uma esfera de chamas e usá-la contra um inimigo [[close:Próximo ⟷]] para causar causando dano mágico que não pode ser negado. Alvos com qualquer tipo de resistência mágica não são afetados."
@@ -22,7 +22,7 @@
       {
         "id": "pyromancy1",
         "type": "skill",
-        "skillName": "Nível 1 - Relâmpago",
+        "skillName": "Arcano 1: O Relâmpago",
         "effects": [
           "[ [[plusTag:+]] ] - Você pode manipular chamas que sejam menores que seu corpo. Além de chamas, você também é capaz de manipular eletricidade.",
           "[ [[actionTag:Ação]] ] - Você pode lançar rajadas de fogo ou eletricidade, fazendo um [[magicAttack:Ataque Mágico ⛤]] contra criaturas posicionadas numa mesma linha, causando dano mágico que não pode ser negado."
@@ -31,7 +31,7 @@
       {
         "id": "pyromancy2",
         "type": "skill",
-        "skillName": "Nível 2 - Explosão",
+        "skillName": "Arcano 2: A Explosão",
         "effects": [
           "[ [[plusTag:+]] ] - Você domina todas as formas de energia, sendo capaz de manipular qualquer chama ou fonte de calor que possa ver e pode manipular chamas do tamanho de seu corpo. ",
           "[ [[actionTag:Ação]] ] - Você pode criar uma pequena esfera de energia densa que se expande instantâneamente em uma explosão, fazendo um [[magicAttack:Ataque Mágico ⛤]] contra criaturas posicionadas no mesmo Campo, causando dano mágico que não pode ser negado."

@@ -27,7 +27,7 @@ export const EnemyModule = new SectionPage({
   getSections: () => Compendium.enemySections,
 });
 
-const ref = ({ id }: { id: string }): Reference => ({ id, type: "reference" });
+const ref = (r: Reference): Reference => ({ ...r, type: "reference" });
 
 const toSection = (c: Character): Section => ({
   id: `character-${c.id}-info`,
@@ -51,7 +51,7 @@ const toSection = (c: Character): Section => ({
       type: "list",
       title: "Espécie",
       headers: [],
-      render: ["title", "skillName"],
+      render: ["title", "skillName", "selectionName"],
       list: [ref(c.species)],
     },
     {
@@ -59,7 +59,7 @@ const toSection = (c: Character): Section => ({
       type: "list",
       title: "Habilidades",
       headers: ["Habilidade", "Tags"],
-      render: ["skillName", "tags"],
+      render: ["skillName", "tags", "selectionName"],
       list: c.skills.map(ref),
     },
     {
