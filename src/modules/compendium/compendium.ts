@@ -11,20 +11,35 @@ const formSchema = z.object({
 
 const formRowSchema = z.array(formSchema);
 
-export type Form = Extract<Info, { type: "form" }>;
-const tagSchema = z.enum([
+const tagNameSchema = z.enum([
   "action",
   "reaction",
   "fabrication",
-  "+",
-  "/rest",
+  "plus",
+  "rest",
   "/round",
   "uses",
   "consumable",
   "resource",
   "magic",
   "select",
+  "requirement",
 ]);
+
+const tagSchema = z.union([
+  tagNameSchema,
+  z.object({ tag: tagNameSchema, applyTo: z.number().optional() }),
+]);
+
+const tagLabels: Partial<Record<z.infer<typeof tagNameSchema>, string>> = {
+  action: "[ [[actionTag:Ação]] ]",
+  reaction: "[ [[reactionTag:Reação]] ]",
+  plus: "[ [[plusTag:+]] ]",
+  fabrication: "[ [[fabricationTag:Fabricação]] ]",
+  rest: "[ [[restTag:1/Descanso]] ]",
+};
+
+export type Form = Extract<Info, { type: "form" }>;
 
 const skillOptionSchema = z.object({
   id: z.string(),
@@ -316,6 +331,22 @@ export type Character = z.infer<typeof characterSchema>;
 
 const bullets = (effects: string[]) => "\u25AA " + effects.join("\n\n \u25AA ");
 
+const applyTags = (effects: string[], tags: z.infer<typeof tagSchema>[] = []) =>
+  effects.map((effect, i) => {
+    const labels = tags.flatMap((t) => {
+      if (typeof t === "string" || t.applyTo !== i) return [];
+      return tagLabels[t.tag] ? `${tagLabels[t.tag]} -` : [];
+    });
+    return [...labels, effect].join(" ");
+  });
+
+/** Converte tags com applyTo no sinalizador em texto. Outros valores passam sem alteração. */
+const toTagLabel = (v: unknown) => {
+  const tag = tagSchema.safeParse(v);
+  if (!tag.success || typeof tag.data === "string") return v;
+  return tag.data.applyTo === undefined ? undefined : tagLabels[tag.data.tag];
+};
+
 /** Carrega os JSON, mantém o mapa único id → dica e formata o conteúdo para exibição. */
 export const Compendium = {
   keywords: {} as Keywords,
@@ -448,7 +479,7 @@ export const Compendium = {
       case "guideText":
         return info.text;
       case "skill": {
-        const desc = bullets(info.effects);
+        const desc = bullets(applyTags(info.effects, info.tags));
         return info.flavor ? `*${info.flavor}*\n\n${desc}` : desc;
       }
       case "species":
@@ -529,6 +560,7 @@ export const Compendium = {
       const row = list.render.map((key) =>
         [(info as Record<string, unknown>)[key]]
           .flat()
+          .map(toTagLabel)
           .filter((v) => typeof v === "string" || typeof v === "number")
           .join("\n"),
       );

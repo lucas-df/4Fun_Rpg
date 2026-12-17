@@ -8,7 +8,7 @@
         "id": "basicSkills",
         "type": "guideText",
         "title": "Habilidades Básicas Comuns",
-        "text": "Jogadores estão [[unnarmed:Desarmados ⍉]] enquanto não estiverem empunhando armas. Ataques de Jogadores desarmados não causam dano, apenas deixam o alvo [[stunned:Atordoado ☆]]. Acertar 3 ataques desarmados antes que o alvo possa agir pode deixá-lo [[unconscious:Inconsciente zᶻ]]. \n\n Mesmo se estiver empunhando uma arma, você sempre pode escolher fazer um ataque desarmado, mas não pode aplicar qualquer efeito da arma neste ataque."
+        "text": "Habilidades de combate que todos os Jogadores possuem."
       },
       {
         "id": "attack",
@@ -51,7 +51,7 @@
         "type": "skill",
         "skillName": "Treinamento Marcial",
         "effects": [
-          "Todas as suas habilidades de armaduras e escudos tem um uso adicional antes do item ser danificado.",
+          "Todas as suas habilidades de escudos tem um uso adicional antes do item ser danificado.",
           "Você pode usar [[mediumArmor:Armaduras Médias]], [[heavyArmor:Pesadas]], e [[greatShield:Escudos Grandes]].",
           "Sempre que você usa a habilidade de seu escudo, você pode fazer um [[attack:Ataque ⚔]] contra um inimigo [[close:Próximo ⟷]]."
         ]
@@ -62,45 +62,9 @@
         "skillName": "Sentido do Perigo",
         "effects": [
           "Você sempre pode usar reações contra ataques ou efeitos, mesmo que não possa ver a origem.",
-          "[ [[restTag:1/Descanso]] ] - Quando você ou seu grupo é emboscado, você pode rolar um [[extraDice:Dado Extra 🎲]] na sua ordem de ação e escolher onde vai se posicionar, independente da sua ordem."
-        ]
-      },
-      {
-        "id": "weaponMaster",
-        "type": "skill",
-        "skillName": "Mestre de Armas",
-        "effects": [
-          "Todos os efeitos de armas e armaduras tem um uso adicional antes do item ser danificado, exceto as de arremesso e munição.",
-          "Você pode fazer o dobro do número de ataques com cada pacote de Munição.",
-          "Ao usar o efeito de uma arma, ele se aplica a todos os [[attack:Ataques ⚔]] e [[defend:Defesas ⛨]] com aquela arma até o seu próximo turno. "
-        ]
-      },
-      {
-        "id": "dualWield",
-        "type": "skill",
-        "skillName": "Empunhadura Dupla",
-        "effects": [
-          "Enquanto empunhar um par de armas, você pode fazer uma [[defend:Defesa ⛨]] adicional por rodada, mas rola com [[acc:CA -1]].",
-          "[ [[restTag:1/Descanso]] ] - Quando você faz um [[attack:Ataque ⚔]] enquanto empunha uma arma em cada mão, você pode escolher causar duas ocorrências de dano."
-        ]
-      },
-      {
-        "id": "powerGrip",
-        "type": "skill",
-        "skillName": "Empunhadura Poderosa",
-        "effects": [
-          "Quando você faz um [[attack:Ataque ⚔]] empunhando uma arma com as Duas Mãos você pode escolher rolar com [[acc:CA -1]]. Se acertar, o alvo fica Ferido e tem 50% de chance de ter ordem de ação movida para fim da rodada."
-        ]
-      },
-      {
-        "id": "skulker",
-        "type": "skill",
-        "skillName": "Espreitador",
-        "effects": [
-          "Quando explora um covil, você pode escolher Espreitar de forma independente de seu grupo. Fazer isso não aumenta o tempo gasto na exploração da sala.",
-          "Se você ou seu grupo iniciam um combate emboscando os inimigos, seus inimigos não ficam cientes da sua presença até que você faça uma Ação.",
-          "Quando você ou seu grupo iniciam um combate emboscando os inimigos, você tem um [[extraDice:Dado Extra 🎲]] que pode ser usado em qualquer rolagem durante a primeira rodada."
-        ]
+          "Quando você ou seu grupo é emboscado, você pode rolar um [[extraDice:Dado Extra 🎲]] na sua ordem de ação e escolher onde vai se posicionar, independente da sua ordem."
+        ],
+        "tags": [{ "tag": "rest", "applyTo": 1 }]
       },
       {
         "id": "talented",
@@ -115,16 +79,18 @@
         "type": "skill",
         "skillName": "Frenesi",
         "effects": [
-          "[ [[restTag:1/Descanso]] ] - Até o fim deste combate, você tem [[acc:CA +1]] nas rolagens de [[attack:Ataque ⚔]] e [[acc:CA -1]] nas rolagens de [[defend:Defesa ⛨]]."
-        ]
+          "Até o fim deste combate, você tem [[acc:CA +1]] nas rolagens de [[attack:Ataque ⚔]] e [[acc:CA -1]] nas rolagens de [[defend:Defesa ⛨]]."
+        ],
+        "tags": [{ "tag": "rest", "applyTo": 0 }]
       },
       {
         "id": "gambler",
         "type": "skill",
         "skillName": "Apostador",
         "effects": [
-          "[ [[restTag:1/Descanso]] ] - Antes de fazer uma rolagem, você pode escolher jogar uma moeda e escolher cara ou coroa em vez de rolar dados. Se acertar o resultado, você tem sucesso. "
-        ]
+          "Antes de fazer uma rolagem, você pode escolher jogar uma moeda e escolher cara ou coroa em vez de rolar dados. Se acertar o resultado, você tem sucesso. "
+        ],
+        "tags": [{ "tag": "rest", "applyTo": 0 }]
       },
       {
         "id": "unnarmedCombat",
@@ -133,8 +99,9 @@
         "effects": [
           "Você pode causar dano em vez de [[stunned:Atordoado ☆]] com [[unnarmedAttack:Ataques Desarmados ✋]].",
           "Ao receber essa habilidade, escolha uma habilidade dentre as habilidades de armas de uma mão, exceto as que concedem [[reach:Alcance ⟷]].",
-          "[ [[restTag:1/Descanso]] ] - Você pode usar a habilidade escolhida com seus ataques desarmados uma vez por Descanso."
-        ]
+          "Você pode usar a habilidade escolhida com seus ataques desarmados uma vez por Descanso."
+        ],
+        "tags": [{ "tag": "rest", "applyTo": 2 }]
       },
       {
         "id": "martialArt",
@@ -142,9 +109,13 @@
         "skillName": "Técnica Marcial",
         "effects": [
           "**Requisito:** [[unnarmedCombat:Combate Desarmado]]",
-          "[ [[plusTag:+]] ] - Você agora tem 3 usos por Descanso da habilidade de arma adquirida com [[unnarmedCombat:Combate Desarmado]]",
+          "Você agora tem 3 usos por Descanso da habilidade de arma adquirida com [[unnarmedCombat:Combate Desarmado]]",
           "Ao receber essa habilidade, escolha uma habilidade dentre as habilidades de armas de duas mãos, exceto as que concedem Alcance⌾.",
-          "[ [[restTag:1/Descanso]] ] - Você pode usar a habilidade escolhida com seus ataques desarmados uma vez por Descanso."
+          "Você pode usar a habilidade escolhida com seus ataques desarmados uma vez por Descanso."
+        ],
+        "tags": [
+          { "tag": "plus", "applyTo": 1 },
+          { "tag": "rest", "applyTo": 2 }
         ]
       },
       {
@@ -153,16 +124,21 @@
         "skillName": "Comida de Masmorra",
         "flavor": "Ao longo de suas viagens, você é capaz de preparar refeições nutritivas, seja com ingredientes que você encontra no caminho, ou das criaturas que abate.",
         "effects": [
-          "[ [[fabricateTag:Fabricação]] ] - Ao longo do dia, enquanto estiver em um covil, você é capaz de coletar materiais suficientes para preparar o equivalente a 4 Rações."
-        ]
+          "Ao longo do dia, enquanto estiver em um covil, você é capaz de coletar materiais suficientes para preparar o equivalente a 4 Rações."
+        ],
+        "tags": [{ "tag": "fabrication", "applyTo": 0 }]
       },
       {
         "id": "repairMaster",
         "type": "skill",
         "skillName": "Mestre da Gambiarra",
         "effects": [
-          "[ [[fabricateTag:Fabricação]] ] - Você pode fabricar qualquer kit de reparo convertendo o dobro do seu custo em Tesouro.",
+          "Você pode fabricar qualquer kit de reparo convertendo o dobro do seu custo em Tesouro.",
           "[ [[restTag:1/Descanso]] ] [ [[actionTag:Ação]] ] - Você pode consertar um item durante um combate consumindo um kit de reparo adequado. Ao fim do combate, o item voltará a ficar danificado."
+        ],
+        "tags": [
+          { "tag": "fabrication", "applyTo": 0 },
+          { "tag": "rest", "applyTo": 1 }
         ]
       },
       {
@@ -262,7 +238,7 @@
         "effects": [
           "[ [[restTag:1/Descanso]] ] - Quando você falha em uma rolagem, você pode escolher rolar novamente todos os dados que não obtiveram [[hit:Acertos ✔]] e usar esse novo resultado."
         ],
-        "tags": ["/rest"]
+        "tags": [{ "tag": "rest", "applyTo": 0 }]
       },
       {
         "id": "elf",
@@ -274,7 +250,7 @@
         "effects": [
           "[ [[restTag:1/Descanso]] ] - Antes de fazer uma rolagem, você pode escolher fazer isso com foco absoluto, adicionando +1 a cada resultado. Isso transforma qualquer [[criticalMiss:Erro Crítico ✘]] em um erro comum e resultados 5 se tornam [[criticalHit:Acertos Críticos !]]."
         ],
-        "tags": ["/rest"]
+        "tags": [{ "tag": "rest", "applyTo": 0 }]
       },
       {
         "id": "smallfolk",
@@ -347,7 +323,7 @@
         "effects": [
           "[ [[restTag:1/Descanso]] ] - Imediatamente após receber dano e ficar à [[nearDeath:Beira da Morte ✝]], você pode fazer um [[attack:Ataque ⚔]] contra o Inimigo que o atingiu. Se este ataque matar o Inimigo, você recupera sua [[life:Vida ❤]]."
         ],
-        "tags": ["/rest"]
+        "tags": [{ "tag": "rest", "applyTo": 0 }]
       },
       {
         "id": "subterranean",
@@ -381,9 +357,10 @@
         "skillName": "Habilidade Básica: Eficiência Letal",
         "color": "darkgreen",
         "effects": [
-          "[ [[plusTag:+]] ] - Quando você faz um [[attack:Ataque ⚔]], você rola um [[extraDice:Dado Extra 🎲]] para cada [[criticalHit:Acerto Crítico !]].",
+          "Quando você faz um [[attack:Ataque ⚔]], você rola um [[extraDice:Dado Extra 🎲]] para cada [[criticalHit:Acerto Crítico !]].",
           "Quando o número de [[hit:Acertos ✔]] do seu [[attack:Ataque ⚔]] supera a [[defend:Defesa ⛨]] do oponente, você pode usar o número de [[hit:Acertos ✔]] excedentes para atacar novamente com essa mesma Ação."
-        ]
+        ],
+        "tags": [{ "tag": "plus", "applyTo": 0 }]
       },
       {
         "id": "strikerItems",
@@ -396,6 +373,43 @@
         "type": "subSection",
         "title": "Habilidades de Atacante",
         "list": [
+          {
+            "id": "weaponMaster",
+            "type": "skill",
+            "skillName": "Mestre de Armas",
+            "effects": [
+              "Todos os efeitos de armas tem um uso adicional antes do item ser danificado, exceto as de arremesso e munição.",
+              "Você pode fazer o dobro do número de ataques com cada pacote de Munição.",
+              "Ao usar o efeito de uma arma, ele se aplica a todos os [[attack:Ataques ⚔]] e [[defend:Defesas ⛨]] com aquela arma até o seu próximo turno. "
+            ]
+          },
+          {
+            "id": "dualWield",
+            "type": "skill",
+            "skillName": "Empunhadura Dupla",
+            "effects": [
+              "Enquanto empunhar um par de armas, você pode fazer uma [[defend:Defesa ⛨]] adicional por rodada, mas rola com [[acc:CA -1]].",
+              "[ [[restTag:1/Descanso]] ] - Quando você faz um [[attack:Ataque ⚔]] enquanto empunha uma arma em cada mão, você pode escolher causar duas ocorrências de dano."
+            ]
+          },
+          {
+            "id": "powerGrip",
+            "type": "skill",
+            "skillName": "Empunhadura Poderosa",
+            "effects": [
+              "Quando você faz um [[attack:Ataque ⚔]] empunhando uma arma com as Duas Mãos você pode escolher rolar com [[acc:CA -1]]. Se acertar, o alvo fica Ferido e tem 50% de chance de ter ordem de ação movida para fim da rodada."
+            ]
+          },
+          {
+            "id": "skulker",
+            "type": "skill",
+            "skillName": "Espreitador",
+            "effects": [
+              "Quando explora um covil, você pode escolher Espreitar de forma independente de seu grupo. Fazer isso não aumenta o tempo gasto na exploração da sala.",
+              "Se você ou seu grupo iniciam um combate emboscando os inimigos, seus inimigos não ficam cientes da sua presença até que você faça uma Ação.",
+              "Quando você ou seu grupo iniciam um combate emboscando os inimigos, você tem um [[extraDice:Dado Extra 🎲]] que pode ser usado em qualquer rolagem durante a primeira rodada."
+            ]
+          },
           {
             "id": "bloodthisrt",
             "type": "skill",
@@ -444,10 +458,11 @@
             "type": "skill",
             "skillName": "Postura de Investida",
             "effects": [
-              "[ [[actionTag:Ação]] ] - Você pode adotar uma postura agressiva até o início de seu próximo turno, preparando-se para explorar qualquer brecha de seus inimigos.",
+              "Você pode adotar uma postura agressiva até o início de seu próximo turno, preparando-se para explorar qualquer brecha de seus inimigos.",
               "Enquanto estiver na Postura de Investida, quando um inimigo  dentro do seu [[reach:Alcance ⟷]] se [[move:Move ↪]] ou usa uma [[action:Ação]] com um de seus aliados [[close:Próximos ⟷]] como alvo, você pode fazer um [[attack:Ataque ⚔]] contra esse inimigo.",
               "O número máximo de [[attack:Ataques ⚔]] de qualquer Postura por rodada é igual a sua [[agility:Agilidade]]. Ser atingido interrompe sua postura."
-            ]
+            ],
+            "tags": [{ "tag": "action", "applyTo": 0 }]
           },
           {
             "id": "stanceChange",
@@ -455,8 +470,12 @@
             "skillName": "Troca de Postura",
             "effects": [
               "**Requisito:** [[guardStance:Postura de Guarda]] e [[assaultStance:Postura de Investida]]",
-              "[ [[plusTag:+]] ] - Suas Posturas podem ser mantidas até o fim do combate.",
-              "[ [[reactionTag:Reação]] ] - Você pode alternar entre a Postura de Guarda e Postura de Investida"
+              "Suas Posturas podem ser mantidas até o fim do combate.",
+              "Você pode alternar entre a Postura de Guarda e Postura de Investida"
+            ],
+            "tags": [
+              { "tag": "plus", "applyTo": 1 },
+              { "tag": "reaction", "applyTo": 2 }
             ]
           }
         ]
