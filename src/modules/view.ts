@@ -275,7 +275,8 @@ export const ViewModule = {
           if (info.color && CSS.supports("color", info.color)) {
             span.style.setProperty("--tip-clr", info.color);
           }
-          span.textContent = display.trim();
+
+          span.textContent = display.trim() + " " + info.icon;
           frag.append(span);
         } else {
           frag.append(display.trim());

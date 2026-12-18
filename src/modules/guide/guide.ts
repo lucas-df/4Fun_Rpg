@@ -130,5 +130,8 @@ const addExpand = (box: HTMLElement, section: Section) => {
 export const CharacterModule: SectionPage = new SectionPage({
   partial: `${import.meta.env.BASE_URL}characters.html`,
   getSections: () => Compendium.characters.map(toSection),
-  onRender: (box) => addExpand(box, CharacterModule.selected),
+  onRender: (box) => {
+    box.classList.add("characters");
+    addExpand(box, CharacterModule.selected);
+  },
 });

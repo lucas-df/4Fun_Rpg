@@ -113,10 +113,13 @@ export class SectionPage {
   flatList(): (Info & { subTitle?: string; subText?: string; row?: string })[] {
     const toInfo = (e: Info | Reference | List) =>
       e.type === "list" ? Compendium.toGuideTable(e) : Compendium.resolve(e);
+    const shown = (e: { type: string }) =>
+      !(e.type === "list" && (e as List).hidden);
     return this.selected.list.flatMap((e) => {
       if (Array.isArray(e)) return e.map((f) => ({ ...f, row: e[0]!.id }));
+      if (!shown(e)) return [];
       if (e.type !== "subSection") return [toInfo(e)];
-      return e.list.map((i) => ({
+      return e.list.filter(shown).map((i) => ({
         ...toInfo(i),
         subTitle: e.title,
         ...(e.text ? { subText: e.text } : {}),

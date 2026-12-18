@@ -24,11 +24,21 @@ const findById = (src: Source, id: string): Source[] => {
   return src.list.flatMap((e) => findById(e as Source, id));
 };
 
+type Filter = { key: string; value: unknown };
+
 type ListOpts = Pick<List, "id" | "title" | "headers" | "render"> & {
   type?: Info["type"];
-  idFilter?: string;
-  filter?: { key: string; value: unknown };
+  /** Ids de containers. Com "-" no início, exclui os elementos daquele container. */
+  idFilter?: string | string[];
+  /** Filtros key/value. Com value string iniciada em "-", exclui quem tem aquele valor. */
+  filter?: Filter | Filter[];
 };
+
+/** Separa uma lista de strings em inclusões e exclusões (as que começam com "-"). */
+const splitNeg = (list: string[]) => ({
+  inc: list.filter((s) => !s.startsWith("-")),
+  exc: list.filter((s) => s.startsWith("-")).map((s) => s.slice(1)),
+});
 
 /** Fonte e opções de cada lista padrão, para refazê-la com outro idFilter. */
 const scopes: Record<string, { src: Source; opts: ListOpts }> = {};
@@ -69,19 +79,28 @@ const matches = (e: List["list"][number], key: string, value: unknown) =>
 
 export const buildList = (src: Source, opts: ListOpts): List => {
   const { type, idFilter, filter, ...meta } = opts;
+  const { inc, exc } = splitNeg([idFilter ?? []].flat());
+  const filters = [filter ?? []].flat();
   // Guarda a fonte original (sem idFilter) para o dropdown refazer a lista.
   if (!idFilter) scopes[opts.id] = { src, opts };
-  const scope = idFilter ? findById(src, idFilter) : src;
+
+  const scope = inc.length ? inc.flatMap((id) => findById(src, id)) : src;
+  const excluded = new Set(exc.flatMap((id) => collect(findById(src, id))));
+
+  const passes = (i: Info, f: Filter) => {
+    const v = (i as Record<string, unknown>)[f.key];
+    return typeof f.value === "string" && f.value.startsWith("-")
+      ? String(v) !== f.value.slice(1)
+      : v === f.value;
+  };
+
   return {
     ...meta,
     type: "list",
-    list: collect(scope)
+    list: [...new Set(collect(scope))]
+      .filter((i) => !excluded.has(i))
       .filter((i) => !type || i.type === type)
-      .filter(
-        (i) =>
-          !filter ||
-          (i as Record<string, unknown>)[filter.key] === filter.value,
-      )
+      .filter((i) => filters.every((f) => passes(i, f)))
       .map((i) => ({ id: i.id, type: "reference" as const })),
   };
 };
@@ -407,19 +426,15 @@ const openFiltered = (list: List, render: (visible: List) => Node) => {
 export const getChoices = (
   skill: Skill | Species,
 ): { id: string; label: string }[] => {
-  if (!skill.select) {
-    return (skill.skillOptions ?? []).map((o, i) =>
-      typeof o === "string"
-        ? { id: String(i), label: o }
-        : { id: o.id, label: o.effects.join("\n") },
-    );
-  }
+  if (!skill.select) return [];
 
   const { type, idFilter, filter } = skill.select;
   const sources = {
     skill: Compendium.skillSections,
     item: Compendium.shopSections,
     enemy: Compendium.enemySections,
+    option: Compendium.allSections,
+    guideText: Compendium.allSections,
   };
 
   return buildList(sources[type], {

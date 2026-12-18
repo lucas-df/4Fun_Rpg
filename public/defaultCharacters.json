@@ -12,7 +12,7 @@
     "spirit": 1,
     "skills": [
       { "id": "lethalEff", "type": "reference" },
-      { "id": "bloodthisrt", "type": "reference" },
+      { "id": "bloodthirst", "type": "reference" },
       { "id": "assaultStance", "type": "reference" },
       { "id": "weaponMaster", "type": "reference" },
       { "id": "frenzy", "type": "reference" }

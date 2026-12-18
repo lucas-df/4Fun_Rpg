@@ -897,6 +897,17 @@ main section {
   padding-block: 20px; /* ajuste a altura aqui */
 }
 
+.topic-table td {
+  text-align: left;
+}
+.topic-table td:first-child {
+  text-align: center;
+}
+
+#guide-box.characters .topic-table td {
+  text-align: center;
+}
+
 /* ========== 12. Responsivo e acessibilidade ========== */
 @media (min-width: 1300px) {
   .content {

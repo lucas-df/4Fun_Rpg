@@ -17,7 +17,7 @@ const tagNameSchema = z.enum([
   "fabrication",
   "plus",
   "rest",
-  "/round",
+  "round",
   "uses",
   "consumable",
   "resource",
@@ -28,7 +28,10 @@ const tagNameSchema = z.enum([
 
 const tagSchema = z.union([
   tagNameSchema,
-  z.object({ tag: tagNameSchema, applyTo: z.number().optional() }),
+  z.object({
+    tag: tagNameSchema,
+    applyTo: z.union([z.number(), z.array(z.number())]).optional(),
+  }),
 ]);
 
 const tagLabels: Partial<Record<z.infer<typeof tagNameSchema>, string>> = {
@@ -37,18 +40,21 @@ const tagLabels: Partial<Record<z.infer<typeof tagNameSchema>, string>> = {
   plus: "[ [[plusTag:+]] ]",
   fabrication: "[ [[fabricationTag:Fabricação]] ]",
   rest: "[ [[restTag:1/Descanso]] ]",
+  round: "[ [[roundTag:1/Rodada]] ]",
 };
 
 export type Form = Extract<Info, { type: "form" }>;
 
-const skillOptionSchema = z.object({
+// substitui skillOptionSchema
+const optionSchema = z.object({
   id: z.string(),
+  type: z.literal("option"),
   name: z.string(),
   effects: z.array(z.string()),
 });
 
 const skillSelectSchema = z.object({
-  type: z.enum(["skill", "item", "enemy"]), // o que pode ser escolhido
+  type: z.enum(["skill", "item", "enemy", "option", "guideText"]), // o que pode ser escolhido
   idFilter: z.string().optional(), // section, subSection ou list
   filter: z
     .object({
@@ -62,7 +68,7 @@ const skillSelectSchema = z.object({
 
 const plusSchema = z.object({
   id: z.string(),
-  extraEffect: z.string(),
+  extraEffect: z.array(z.string()),
 });
 
 const skillSchema = z.object({
@@ -71,7 +77,6 @@ const skillSchema = z.object({
   flavor: z.string().optional(),
   skillName: z.string().optional(),
   effects: z.array(z.string()),
-  skillOptions: z.array(z.union([z.string(), skillOptionSchema])).optional(),
   select: skillSelectSchema.optional(),
   selectionName: z.string().optional(), // preenchido pelo applySelection
   plus: z.array(plusSchema).optional(),
@@ -165,6 +170,7 @@ const infoSchema = z.discriminatedUnion("type", [
   itemSchema,
   guideTableSchema,
   formSchema,
+  optionSchema,
 ]);
 
 const referenceSchema = z.object({
@@ -186,6 +192,7 @@ const listSchema = z.object({
   headers: z.array(z.string()),
   render: z.array(z.string()), // keys exibidas, na ordem das colunas
   list: z.array(entrySchema),
+  hidden: z.boolean().optional(), // não exibe a lista no guia
 });
 
 export type List = z.infer<typeof listSchema>;
@@ -307,6 +314,7 @@ export type SubSection = z.infer<typeof subSectionSchema>;
 export interface Keyword {
   text: string;
   color?: string;
+  icon?: string;
 }
 
 export type Keywords = Record<string, Keyword>;
@@ -329,15 +337,24 @@ const characterSchema = z.object({
 
 export type Character = z.infer<typeof characterSchema>;
 
-const bullets = (effects: string[]) => "\u25AA " + effects.join("\n\n \u25AA ");
+const bullets = (effects: string[]) =>
+  effects.length ? "\u25AA " + effects.join("\n\n \u25AA ") : "";
+
+const appliesTo = (applyTo: number | number[], i: number) =>
+  [applyTo].flat().includes(i);
 
 const applyTags = (effects: string[], tags: z.infer<typeof tagSchema>[] = []) =>
   effects.map((effect, i) => {
     const labels = tags.flatMap((t) => {
-      if (typeof t === "string" || t.applyTo !== i) return [];
-      return tagLabels[t.tag] ? `${tagLabels[t.tag]} -` : [];
+      if (
+        typeof t === "string" ||
+        t.applyTo === undefined ||
+        !appliesTo(t.applyTo, i)
+      )
+        return [];
+      return tagLabels[t.tag] ?? [];
     });
-    return [...labels, effect].join(" ");
+    return labels.length ? `${labels.join(" ")} - ${effect}` : effect;
   });
 
 /** Converte tags com applyTo no sinalizador em texto. Outros valores passam sem alteração. */
@@ -454,6 +471,7 @@ export const Compendium = {
     return {
       text: [this.getTitle(info), this.getTooltipText(info)].join("\n\n"),
       color: this.getColor(info),
+      icon: this.getIcon(info),
     };
   },
 
@@ -461,16 +479,18 @@ export const Compendium = {
     switch (info.type) {
       case "guideText":
       case "species":
-        return [info.icon ?? "", info.title].join(" ");
+        return [info.title, info.icon ?? ""].join(" ");
       case "skill":
-        return [info.icon ?? "", info.skillName ?? ""].join(" ");
+        return [info.skillName ?? "", info.icon ?? ""].join(" ");
       case "item":
-        return [info.icon ?? "", info.name ?? ""].join(" ");
+        return [info.name ?? "", info.icon ?? ""].join(" ");
       case "guideTable":
       case "form":
         return info.title;
       case "enemy":
         return `${info.name} - DIF ${info.diff}`;
+      case "option":
+        return info.name;
     }
   },
 
@@ -499,6 +519,8 @@ export const Compendium = {
           desc += `**${skill.skillName}:** ${skill.effects.join("\n")} \n`;
         });
         return desc;
+      case "option":
+        return bullets(info.effects);
     }
   },
 
@@ -507,7 +529,7 @@ export const Compendium = {
       case "guideText":
         return info.text;
       case "skill":
-        return bullets(info.effects);
+        return bullets(applyTags(info.effects, info.tags));
       case "species":
         return `${info.text}\n\n${info.skillName}:\n${bullets(info.effects)}`;
       case "item":
@@ -519,6 +541,8 @@ export const Compendium = {
         return "";
       case "enemy":
         return "";
+      case "option":
+        return bullets(info.effects);
     }
   },
 
@@ -531,6 +555,7 @@ export const Compendium = {
       case "item":
       case "guideTable":
       case "form":
+      case "option":
         return "";
 
       case "enemy":
@@ -546,6 +571,7 @@ export const Compendium = {
       case "species":
       case "enemy":
       case "form":
+      case "option":
         return "";
 
       case "item":
@@ -553,17 +579,34 @@ export const Compendium = {
     }
   },
 
+  getIcon(info: Info): string {
+    switch (info.type) {
+      case "guideText":
+      case "skill":
+      case "species":
+      case "item":
+        return info.icon ?? "";
+      default:
+        return "";
+    }
+  },
+
   /** Converte uma list em guideTable, exibindo apenas as keys listadas em render. */
   toGuideTable(list: List): GuideTable {
     const content = list.list.map((entry) => {
       const info = this.resolve(entry);
-      const row = list.render.map((key) =>
-        [(info as Record<string, unknown>)[key]]
+      const row = list.render.map((key) => {
+        const value = (info as Record<string, unknown>)[key];
+        if (key === "effects" && Array.isArray(value)) {
+          const tags = (info as { tags?: z.infer<typeof tagSchema>[] }).tags;
+          return bullets(applyTags(value as string[], tags));
+        }
+        return [value]
           .flat()
           .map(toTagLabel)
           .filter((v) => typeof v === "string" || typeof v === "number")
-          .join("\n"),
-      );
+          .join("\n");
+      });
       if (row[0]) row[0] = `[[${entry.id}:${row[0]}]]`;
       return row;
     });
@@ -593,39 +636,35 @@ export const Compendium = {
   },
 
   applySelection<T extends Skill | Species>(skill: T, selection: string): T {
-    if (skill.select) {
-      const chosen = this.resolve({
-        id: selection,
-        type: "reference",
-      }) as Record<string, unknown>;
-      const fill = (text: string) =>
-        text.replace(/\{(\w+)\}/g, (match: string, key: string) => {
-          const value = chosen[key];
-          return typeof value === "string" ? value : match;
-        });
+    if (!skill.select) return skill;
+    const chosen = this.resolve({ id: selection, type: "reference" }) as Record<
+      string,
+      unknown
+    >;
+    const fill = (text: string) =>
+      text.replace(/\{(\w+)\}/g, (match: string, key: string) => {
+        const value = chosen[key];
+        return typeof value === "string" ? value : match;
+      });
 
-      return {
-        ...skill,
-        effects: (skill.select.effects ?? skill.effects).map(fill),
-        selectionName: fill(
-          skill.select.name ?? String(chosen.skillName ?? chosen.name ?? ""),
-        ),
-      };
-    }
-
-    const option = skill.skillOptions?.find(
-      (o, i) => (typeof o === "string" ? String(i) : o.id) === selection,
-    );
-    if (!option) return skill;
-    return typeof option === "string"
-      ? { ...skill, effects: [option] }
-      : { ...skill, effects: option.effects, selectionName: option.name };
+    // Sem select.effects, uma option substitui os effects pelos seus
+    const own =
+      chosen.type === "option" && (chosen.effects as string[]).length
+        ? (chosen.effects as string[])
+        : undefined;
+    return {
+      ...skill,
+      effects: (skill.select.effects ?? own ?? skill.effects).map(fill),
+      selectionName: fill(
+        skill.select.name ?? String(chosen.skillName ?? chosen.name ?? ""),
+      ),
+    };
   },
 
   applyPlus<T extends Skill | Species>(skill: T, ids: string[]): T {
     const extras = (skill.plus ?? [])
       .filter((p) => ids.includes(p.id))
-      .map((p) => p.extraEffect);
+      .flatMap((p) => p.extraEffect.map((e) => `[[${p.id}:+]] - ${e}`));
     return { ...skill, effects: [...skill.effects, ...extras] };
   },
 };

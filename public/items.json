@@ -78,7 +78,7 @@
             "name": "Pacote de Flechas",
             "value": 10,
             "effects": [
-              "[ [[consumableTag:Consumível]] ] - Permite fazer 3 [[attack:Ataques ⚔]] com [[bow:Arcos]]."
+              "[ [[consumableTag:Consumível]] ] - Permite fazer 3 [[attack:Ataques]] com [[bow:Arcos]]."
             ]
           },
           {
@@ -87,7 +87,7 @@
             "name": "Pacote de Setas",
             "value": 25,
             "effects": [
-              "[ [[consumableTag:Consumível]] ] - Permite fazer 3 [[attack:Ataques ⚔]] com [[crossbow:Bestas]]."
+              "[ [[consumableTag:Consumível]] ] - Permite fazer 3 [[attack:Ataques]] com [[crossbow:Bestas]]."
             ]
           }
         ]
@@ -106,7 +106,7 @@
         "value": 25,
         "skillName": "Bloquear",
         "effects": [
-          "Enquanto empunhado em uma das mãos, você tem um [[extraDice:Dado Extra 🎲]] nas suas rolagens de [[defend:Defesa ⛨]]",
+          "Enquanto empunhado em uma das mãos, você tem um [[extraDice:Dado Extra]] nas suas rolagens de [[defend:Defesa]]",
           "[ [[useTag:1 Uso]] ] - Quando você falha em uma Defesa, você pode rolar novamente e usar o novo resultado."
         ]
       },
@@ -117,7 +117,7 @@
         "value": 100,
         "skillName": "Cobertura",
         "effects": [
-          "Enquanto empunhado em uma das mãos, você tem um [[extraDice:Dado Extra 🎲]] nas suas rolagens de [[defend:Defesa ⛨]]",
+          "Enquanto empunhado em uma das mãos, você tem um [[extraDice:Dado Extra]] nas suas rolagens de [[defend:Defesa]]",
           "[ [[useTag:1 Uso]] ] - Permite negar uma ocorrência de dano, mesmo que seja mágico.",
           "Requer [[martialTraining:Treinamento Marcial]]"
         ]
@@ -180,7 +180,7 @@
             "value": 10,
             "skillName": "Degolar",
             "effects": [
-              "[ [[useTag:1 Uso]] ] - Ao emboscar um inimigo com um [[attack:Ataque ⚔]] antes que ele note sua presença ou antes que ele tenha uma [[action:Ação]] em combate, você acerta automaticamente."
+              "[ [[useTag:1 Uso]] ] - Ao emboscar um inimigo com um [[attack:Ataque]] antes que ele note sua presença ou antes que ele tenha uma [[action:Ação]] em combate, você acerta automaticamente."
             ]
           },
           {
@@ -190,7 +190,7 @@
             "value": 25,
             "skillName": "Aparar",
             "effects": [
-              "[ [[useTag:1 Uso]] ] - Após uma [[defend:Defesa ⛨]] bem sucedida, você pode desequilibrar o inimigo para um contra-ataque, deixando-o Vulnerável."
+              "[ [[useTag:1 Uso]] ] - Após uma [[defend:Defesa]] bem sucedida, você pode desequilibrar o inimigo para um contra-ataque, deixando-o Vulnerável."
             ]
           },
           {
@@ -200,7 +200,7 @@
             "value": 50,
             "skillName": "Perfurar",
             "effects": [
-              "[ [[useTag:1 Uso]] ] - Você pode atacar inimigos no ponto mais vulnerável, rolando um [[extraDice:Dado Extra 🎲]] para cada [[criticalHit:Acerto Crítico !]]."
+              "[ [[useTag:1 Uso]] ] - Você pode atacar inimigos no ponto mais vulnerável, rolando um [[extraDice:Dado Extra]] para cada [[criticalHit:Acerto Crítico]]."
             ]
           },
           {
@@ -210,7 +210,7 @@
             "value": 50,
             "skillName": "Desviar",
             "effects": [
-              "[ [[useTag:1 Uso]] ] - Você pode rolar [[agility:Agilidade]] em um teste de [[defend:Defesa ⛨]]."
+              "[ [[useTag:1 Uso]] ] - Você pode rolar [[agility:Agilidade]] em um teste de [[defend:Defesa]]."
             ]
           },
           {
@@ -220,7 +220,7 @@
             "value": 15,
             "skillName": "Arremessar",
             "effects": [
-              "[ [[useTag:1 Uso]] ] - Você pode sacar esta arma fazendo um único [[attack:Ataque ⚔]] com [[reach:Alcance ⟷ 2]] para arremessá-la. Acertando ou não, a arma só poderá ser recuperada ao final do combate."
+              "[ [[useTag:1 Uso]] ] - Você pode sacar esta arma fazendo um único [[attack:Ataque]] com [[reach:Alcance 2]] para arremessá-la. Acertando ou não, a arma só poderá ser recuperada ao final do combate."
             ]
           },
           {
@@ -230,7 +230,7 @@
             "value": 25,
             "skillName": "Brutalizar",
             "effects": [
-              "[ [[useTag:1 Uso]] ] - Após uma rolagem de [[attack:Ataque ⚔]] com esta arma, você pode escolher rolar novamente cada [[miss:Erro]]."
+              "[ [[useTag:1 Uso]] ] - Após uma rolagem de [[attack:Ataque]] com esta arma, você pode escolher rolar novamente cada [[miss:Erro]]."
             ]
           },
           {
@@ -240,7 +240,7 @@
             "value": 25,
             "skillName": "Lançar",
             "effects": [
-              "[ [[useTag:1 Uso]] ] - Você pode arremessar essa arma e fazer um único [[attack:Ataque ⚔]] com [[reach:Alcance ⟷ 3]]. Acertando ou não, a arma só poderá ser recuperada ao final do combate."
+              "[ [[useTag:1 Uso]] ] - Você pode arremessar essa arma e fazer um único [[attack:Ataque]] com [[reach:Alcance 3]]. Acertando ou não, a arma só poderá ser recuperada ao final do combate."
             ]
           },
           {
@@ -250,7 +250,7 @@
             "value": 25,
             "skillName": "Rasgar",
             "effects": [
-              "[ [[useTag:1 Uso]] ] - Alvos acertados por seu [[attack:Ataque ⚔]] são incapazes de recuperar [[life:Vida ❤]] ou [[extraLife:Vida Extra ❤]] até o fim da próxima rodada."
+              "[ [[useTag:1 Uso]] ] - Alvos acertados por seu [[attack:Ataque]] são incapazes de recuperar [[life:Vida]] ou [[extraLife:Vida Extra]] até o fim da próxima rodada."
             ]
           },
           {
@@ -260,7 +260,7 @@
             "value": 10,
             "skillName": "Atordoar",
             "effects": [
-              "[ [[useTag:1 Uso]] ] - Alvos acertados por seu [[attack:Ataque ⚔]] ficam [[stunned:Atordoado ☆]]."
+              "[ [[useTag:1 Uso]] ] - Alvos acertados por seu [[attack:Ataque]] ficam [[stunned:Atordoado]]."
             ]
           },
           {
@@ -270,7 +270,7 @@
             "value": 25,
             "skillName": "Impactar",
             "effects": [
-              "[ [[useTag:1 Uso]] ] - Quando um inimigo tenta negar o dano do seu [[attack:Ataque ⚔]], você atinge com impacto suficiente para causar duas ocorrências de dano."
+              "[ [[useTag:1 Uso]] ] - Quando um inimigo tenta negar o dano do seu [[attack:Ataque]], você atinge com impacto suficiente para causar duas ocorrências de dano."
             ]
           }
         ]
@@ -287,7 +287,7 @@
             "value": 25,
             "skillName": "Saltar",
             "effects": [
-              "[ [[useTag:1 Uso]] ] - Após um [[attack:Ataque ⚔]], você pode se Mover."
+              "[ [[useTag:1 Uso]] ] - Após um [[attack:Ataque]], você pode se Mover."
             ]
           },
           {
@@ -297,7 +297,7 @@
             "value": 50,
             "skillName": "Trespassar",
             "effects": [
-              "[ [[useTag:1 Uso]] ] - Ao acertar um inimigo, você pode usar a mesma quantidade de [[hit:Acertos ✔]] para [[attack:Atacar ⚔]] outro Inimigo na mesma linha."
+              "[ [[useTag:1 Uso]] ] - Ao acertar um inimigo, você pode usar a mesma quantidade de [[hit:Acertos]] para [[attack:Atacar]] outro Inimigo na mesma linha."
             ]
           },
           {
@@ -307,7 +307,7 @@
             "value": 75,
             "skillName": "Revidar",
             "effects": [
-              "[ [[useTag:1 Uso]] ] - Após uma [[defend:Defesa ⛨]], você imediatamente pode fazer um [[attack:Ataque ⚔]]."
+              "[ [[useTag:1 Uso]] ] - Após uma [[defend:Defesa]], você imediatamente pode fazer um [[attack:Ataque]]."
             ]
           },
           {
@@ -317,7 +317,7 @@
             "value": 100,
             "skillName": "Retalhar",
             "effects": [
-              "[ [[useTag:1 Uso]] ] - Enquanto estiver afiada, você rola um [[extraDice:Dado Extra 🎲]] para cada [[criticalHit:Acerto Crítico !]] em seus [[attack:Ataques ⚔]]. Esta arma exótica exige técnica e precisão nos cortes: seus [[attack:Ataque ⚔]] tem [[acc:CA -1]] e o fio delicado desta arma é danificado se você errar."
+              "[ [[useTag:1 Uso]] ] - Enquanto estiver afiada, você rola um [[extraDice:Dado Extra]] para cada [[criticalHit:Acerto Crítico]] em seus [[attack:Ataques]]. Esta arma exótica exige técnica e precisão nos cortes: seus [[attack:Ataque]] tem [[acc:CA -1]] e o fio delicado desta arma é danificado se você errar."
             ]
           },
           {
@@ -327,7 +327,7 @@
             "value": 100,
             "skillName": "Empurrar",
             "effects": [
-              "[ [[useTag:1 Uso]] ] - Alvos acertados por seu [[attack:Ataque ⚔]] são empurrados, sendo movidos para a linha de Fundo."
+              "[ [[useTag:1 Uso]] ] - Alvos acertados por seu [[attack:Ataque]] são empurrados, sendo movidos para a linha de Fundo."
             ]
           },
           {
@@ -337,7 +337,7 @@
             "value": 75,
             "skillName": "Penetrar",
             "effects": [
-              "[ [[useTag:1 Uso]] ] - Quando inimigos negam o dano do seu [[attack:Ataque ⚔]], você pode ignorar esse efeito."
+              "[ [[useTag:1 Uso]] ] - Quando inimigos negam o dano do seu [[attack:Ataque]], você pode ignorar esse efeito."
             ]
           },
           {
@@ -347,7 +347,7 @@
             "value": 100,
             "skillName": "Dizimar",
             "effects": [
-              "[ [[useTag:1 Uso]] ] - Você pode atingir todos os inimigos em uma linha ao mesmo tempo. Você faz um único [[attack:Ataque ⚔]] contra o oponente com a maior [[defend:Defesa ⛨]] na linha. Se acertar, todos os outros inimigos na linha também são acertados pelo ataque."
+              "[ [[useTag:1 Uso]] ] - Você pode atingir todos os inimigos em uma linha ao mesmo tempo. Você faz um único [[attack:Ataque]] contra o oponente com a maior [[defend:Defesa]] na linha. Se acertar, todos os outros inimigos na linha também são acertados pelo ataque."
             ]
           },
           {
@@ -357,7 +357,7 @@
             "value": 50,
             "skillName": "Estender",
             "effects": [
-              "[ [[useTag:1 Uso]] ] - Você pode fazer um [[attack:Ataque ⚔]] com [[reach:Alcance ⟷ 3]]."
+              "[ [[useTag:1 Uso]] ] - Você pode fazer um [[attack:Ataque]] com [[reach:Alcance 3]]."
             ]
           },
           {
@@ -367,7 +367,7 @@
             "value": 25,
             "skillName": "Disparar",
             "effects": [
-              "[ [[resourceTag:Recurso]] ] - Você pode fazer [[attack:Ataques ⚔]] com [[reach:Alcance ⟷ 3]] enquanto tiver um pacote de [[arrowPack:Flechas]]. Você não pode alvejar inimigos [[close:Próximos ⟷]] a você. Flechas precisam ser certeiras para infligir golpes letais, por isso, seus ataques tem CA -1."
+              "[ [[resourceTag:Recurso]] ] - Você pode fazer [[attack:Ataques]] com [[reach:Alcance 3]] enquanto tiver um pacote de [[arrowPack:Flechas]]. Você não pode alvejar inimigos [[close:Próximos]] a você. Flechas precisam ser certeiras para infligir golpes letais, por isso, seus ataques tem CA -1."
             ]
           },
           {
@@ -377,7 +377,7 @@
             "value": 50,
             "skillName": "Cravar",
             "effects": [
-              "[ [[resourceTag:Recurso]] ] - Você pode fazer [[attack:Ataques ⚔]] com [[reach:Alcance ⟷ 3]] enquanto tiver um pacote de [[boltPack:Setas]]. Você não pode alvejar inimigos [[close:Próximos ⟷]] a você. Bestas precisam ser recarregadas com uma Reação após cada ataque."
+              "[ [[resourceTag:Recurso]] ] - Você pode fazer [[attack:Ataques]] com [[reach:Alcance 3]] enquanto tiver um pacote de [[boltPack:Setas]]. Você não pode alvejar inimigos [[close:Próximos]] a você. Bestas precisam ser recarregadas com uma Reação após cada ataque."
             ]
           }
         ]
@@ -401,7 +401,7 @@
         "tag": ["Recurso", "2M"],
         "flavor": "Um cajado, varinha, grimório ou outro objeto esotérico que concede ao usuário maior controle sobre a natureza caótica da magia. É frágil demais para ser usado como arma.",
         "effects": [
-          "[ [[resourceTag:Recurso ]] ] - Um [[magicCrystal:Cristal Mágico]] vinculado ao catalisador pode ser usado uma vez adicional. Vincular um cristal com o catalisador requer uma Ação e destrói qualquer outro cristal anteriormente vinculado."
+          "[ [[resourceTag:Recurso]] ] - Um [[magicCrystal:Cristal Mágico]] vinculado ao catalisador pode gerar uma carga adicional. Vincular um cristal com o catalisador requer uma Ação e destrói qualquer outro cristal anteriormente vinculado."
         ]
       },
       {
@@ -409,9 +409,9 @@
         "type": "item",
         "name": "Cristal Mágico",
         "value": 50,
-        "flavor": "Pode ser encontrado encravado em cajados, varinhas e outros adereços de Místicos ou convertido em tinta mágica para Grimórios",
+        "flavor": "Pode ser encontrado encravado em cajados, varinhas e outros adereços de Místicos ou convertido em tinta mágica para Grimórios.",
         "effects": [
-          "[ [[consumableTag:Consumível]] ] - Principal componente dos Arcanos dos Místicos."
+          "[ [[consumableTag:Consumível]] ] - Gera uma carga de energia mágica que pode ser usada para conjurar efeitos de Arcanos em combate. Após gastar todas as suas cargas, é consumido e se desfaz em pó."
         ],
         "tag": "magic"
       },
@@ -447,7 +447,7 @@
             "value": 25,
             "flavor": "Uma runa que permite potencializar a conjuração de magias. Pode ser encontrada entalhada em talismãs, ou em pequenos acessórios, como anéis. Uma vez consumida, a runa desaparece do objeto sem deixar rastros.",
             "effects": [
-              "[ [[consumableTag:Consumível]] ] - Os efeitos de [[criticalMiss:Erros Críticos ✘]] de um Ataque Mágico ⛤ são ignorados e você considera qualquer resultado 5+ como um [[criticalHit:Acerto Crítico !]]."
+              "[ [[consumableTag:Consumível]] ] - Os efeitos de [[criticalMiss:Erros Críticos]] de um Ataque Mágico ⛤ são ignorados e você considera qualquer resultado 5+ como um [[criticalHit:Acerto Crítico]]."
             ]
           },
           {
@@ -457,7 +457,7 @@
             "value": 25,
             "flavor": "Uma runa que permite potencializar a conjuração de magias. Pode ser encontrada entalhada em talismãs, ou em pequenos acessórios, como anéis. Uma vez consumida, a runa desaparece do objeto sem deixar rastros.",
             "effects": [
-              "[ [[consumableTag:Consumível]] ] - Você faz um Ataque Mágico ⛤ com poder além dos seus limites, rolando com CA-1, mas o total de [[hit:Acertos ✔]] é duplicado ao fim das rolagens."
+              "[ [[consumableTag:Consumível]] ] - Você faz um Ataque Mágico ⛤ com poder além dos seus limites, rolando com CA-1, mas o total de [[hit:Acertos]] é duplicado ao fim das rolagens."
             ]
           }
         ]
@@ -469,7 +469,7 @@
         "value": 75,
         "flavor": "Um catalizador de pequenos milagres. Este artefato abriga uma centelha divina e pode ser encontrado nas mais diversas formas.",
         "effects": [
-          "[ [[consumableTag:Consumível]] ] - Um jogador pode consumir a centelha para obter o número máximo de [[hit:Acertos ✔]] em uma rolagem."
+          "[ [[consumableTag:Consumível]] ] - Um jogador pode consumir a centelha para obter o número máximo de [[hit:Acertos]] em uma rolagem. Após gastar a centelha, o objeto se torna um item mundano sem efeito."
         ],
         "tag": "magic"
       },
@@ -481,7 +481,7 @@
         "tag": "Recurso",
         "flavor": "Um acessório com jóias encantadas que protege a mente de seu portador, bastante popular entre aventureiros solitários.",
         "effects": [
-          "Até dois [[magicCrystal:Cristais Mágicos]] podem ser vinculados ao Emblema. Quando o usuário receberia a condição [[unconscious:Inconsciente zᶻ]], [[captivated:Cativado ❤]], [[controlled:Controlado 🕹️]] ou [[pacified:Pacificado ☮]] devido a um efeito inimigo, o emblema consume um dos Cristais para substituir essa condição pela condição [[stunned:Atordoado ☆]]."
+          "Até dois [[magicCrystal:Cristais Mágicos]] podem ser vinculados ao Emblema. Quando o usuário receberia a condição [[unconscious:Inconsciente]], [[captivated:Cativado]], [[controlled:Controlado]] ou [[pacified:Pacificado]] devido a um efeito inimigo, o emblema consume a carga de um dos Cristais para substituir essa condição pela condição [[stunned:Atordoado]]."
         ]
       }
     ]
@@ -502,7 +502,7 @@
         "value": 200,
         "flavor": "Pequeno frasco com um elixir vermelho.",
         "effects": [
-          "[ [[consumableTag:Consumível]] ] - Beber essa poção restaura a [[life:Vida ❤]] de uma criatura. Além disso, um jogador pode usar este elixir imediatamente após um combate para reviver um aliado que esteja à [[nearDEath:Beira da Morte ✝]] sem efeitos negativos"
+          "[ [[consumableTag:Consumível]] ] - Beber essa poção restaura a [[life:Vida]] de uma criatura. Além disso, um jogador pode usar este elixir imediatamente após um combate para reviver um aliado que esteja à [[nearDeath:Beira da Morte]] sem efeitos negativos"
         ]
       },
       {
@@ -512,7 +512,7 @@
         "value": 25,
         "flavor": "Tem gosto de Espinafre",
         "effects": [
-          "[ [[consumableTag:Consumível]] ] - Pode ser usada em combate como parte de sua ação. Concede um [[extraDice:Dado Extra 🎲]] em todas as rolagens de [[attack:Ataque ⚔]], [[defend:Defesa ⛨]] e Corpo por 1 Hora."
+          "[ [[consumableTag:Consumível]] ] - Pode ser usada em combate como parte de sua ação. Concede um [[extraDice:Dado Extra]] em todas as rolagens de [[attack:Ataque]], [[defend:Defesa]] e [[bodyTest:Corpo]] por 1 Hora."
         ]
       },
       {
@@ -522,7 +522,7 @@
         "value": 10,
         "flavor": "Uma especialidade do povo-pequeno. Valorizada por muitos Místicos que dizem que a fumaça soprada é capaz de limpar a mente",
         "effects": [
-          "[ [[consumableTag:Consumível]] ] - Pode ser usada em combate como parte de sua ação. Ao ser consumida, concede um [[extraDice:Dado Extra 🎲]] em todas as rolagens de Ataques Mágicos ⛤ e Mente por 1 Hora."
+          "[ [[consumableTag:Consumível]] ] - Pode ser usada em combate como parte de sua ação. Ao ser consumida, concede um [[extraDice:Dado Extra]] em todas as rolagens de [[magicAttack:Ataques Mágicos]] e [[mindTest:Mente]] por 1 Hora."
         ]
       },
       {
@@ -532,7 +532,7 @@
         "value": 25,
         "flavor": "Pequeno frasco com líquido abençoado, criado para expurgar o mal. O líquido transparente em seu interior é indistinguível de água comum.",
         "effects": [
-          "[ [[consumableTag:Consumível]] ] - Pode ser arremessado com uma ação de [[attack:Ataque ⚔]] com [[reach:Alcance ⟷ 2]], e caso atinja uma criatura com a condição [[undead:Morto-vivo ❤]], o líquido explode em uma nuvem de chamas azuladas que não podem ser apagadas normalmente, [[burning:Incendiando-o 🔥]]."
+          "[ [[consumableTag:Consumível]] ] - Pode ser arremessado com uma ação de [[attack:Ataque]] com [[reach:Alcance 2]], e caso atinja uma criatura com a condição [[undead:Morto-vivo]], o líquido explode em uma nuvem de chamas azuladas que não podem ser apagadas normalmente, [[burning:Incendiando-o]]."
         ]
       },
       {
@@ -541,7 +541,7 @@
         "name": "Bomba de Fumaça",
         "value": 50,
         "effects": [
-          "[ [[consumableTag:Consumível]] ] - Arremessar esta pequena esfera no chão a seus pés cobre sua linha atual com uma fumaça densa por uma rodada. As criaturas nesta linha não podem ver ou ser vistas por criaturas fora da linha. Criaturas dentro da fumaça podem Fugir automaticamente do combate se não estiverem sendo vistas por inimigos, e você pode Fugir como parte desta ação."
+          "[ [[consumableTag:Consumível]] ] - Arremessar esta pequena esfera no chão a seus pés cobre sua linha atual com uma fumaça densa por uma rodada. As criaturas nesta linha não podem ver ou ser vistas por criaturas fora da linha. Criaturas dentro da fumaça podem [[flee;Fugir]] automaticamente do combate se não estiverem sendo vistas por inimigos, e você pode [[flee;Fugir]] como parte desta ação."
         ]
       },
       {
@@ -550,7 +550,7 @@
         "name": "Bomba Incendiária",
         "value": 25,
         "effects": [
-          "[ [[consumableTag:Consumível]] ] - Você pode arremessar a bomba e fazer um [[attack:Ataque ⚔]] com [[reach:Alcance ⟷ 2]], Incendiando 🔥 o alvo se acertar."
+          "[ [[consumableTag:Consumível]] ] - Você pode arremessar a bomba e fazer um [[attack:Ataque]] com [[reach:Alcance 2]], [[burning:Incendiando]] o alvo se acertar."
         ]
       },
       {
@@ -564,7 +564,7 @@
             "name": "Toxina [1]",
             "value": 25,
             "effects": [
-              "[ [[consumableTag:Consumível]] ] - Você pode envenenar sua arma como parte de um [[attack:Ataque ⚔]]. Na primeira vez que acertar um alvo, ele ficará [[intoxicated:Intoxicado ☠]] caso sua Dificuldade seja igual ou inferior à 1. Toda rolagem contra a criatura intoxicada tem [[acc:CA +1]]"
+              "[ [[consumableTag:Consumível]] ] - Você pode envenenar sua arma como parte de um [[attack:Ataque]]. Na primeira vez que acertar um alvo, ele ficará [[intoxicated:Intoxicado]] caso sua Dificuldade seja igual ou inferior à 1. Toda rolagem contra a criatura intoxicada tem [[acc:CA +1]]"
             ]
           },
           {
@@ -573,7 +573,7 @@
             "name": "Toxina [2]",
             "value": 50,
             "effects": [
-              "[ [[consumableTag:Consumível]] ] - Você pode envenenar sua arma como parte de um [[attack:Ataque ⚔]]. Na primeira vez que acertar um alvo, ele ficará [[intoxicated:Intoxicado ☠]] caso sua Dificuldade seja igual ou inferior à 2. Toda rolagem contra a criatura intoxicada tem [[acc:CA +1]]"
+              "[ [[consumableTag:Consumível]] ] - Você pode envenenar sua arma como parte de um [[attack:Ataque]]. Na primeira vez que acertar um alvo, ele ficará [[intoxicated:Intoxicado]] caso sua Dificuldade seja igual ou inferior à 2. Toda rolagem contra a criatura intoxicada tem [[acc:CA +1]]"
             ]
           },
           {
@@ -582,7 +582,7 @@
             "name": "Toxina [3]",
             "value": 150,
             "effects": [
-              "[ [[consumableTag:Consumível]] ] - Você pode envenenar sua arma como parte de um [[attack:Ataque ⚔]]. Na primeira vez que acertar um alvo, ele ficará [[intoxicated:Intoxicado ☠]] caso sua Dificuldade seja igual ou inferior à 3. Toda rolagem contra a criatura intoxicada tem [[acc:CA +1]]"
+              "[ [[consumableTag:Consumível]] ] - Você pode envenenar sua arma como parte de um [[attack:Ataque]]. Na primeira vez que acertar um alvo, ele ficará [[intoxicated:Intoxicado]] caso sua Dificuldade seja igual ou inferior à 3. Toda rolagem contra a criatura intoxicada tem [[acc:CA +1]]"
             ]
           },
           {
@@ -591,7 +591,7 @@
             "name": "Toxina [4]",
             "value": 300,
             "effects": [
-              "[ [[consumableTag:Consumível]] ] - Você pode envenenar sua arma como parte de um [[attack:Ataque ⚔]]. Na primeira vez que acertar um alvo, ele ficará [[intoxicated:Intoxicado ☠]] caso sua Dificuldade seja igual ou inferior à 4. Toda rolagem contra a criatura intoxicada tem [[acc:CA +1]]"
+              "[ [[consumableTag:Consumível]] ] - Você pode envenenar sua arma como parte de um [[attack:Ataque]]. Na primeira vez que acertar um alvo, ele ficará [[intoxicated:Intoxicado]] caso sua Dificuldade seja igual ou inferior à 4. Toda rolagem contra a criatura intoxicada tem [[acc:CA +1]]"
             ]
           },
           {
@@ -600,7 +600,7 @@
             "name": "Toxina [5]",
             "value": 1000,
             "effects": [
-              "[ [[consumableTag:Consumível]] ] - Você pode envenenar sua arma como parte de um [[attack:Ataque ⚔]]. Na primeira vez que acertar um alvo, ele ficará [[intoxicated:Intoxicado ☠]] caso sua Dificuldade seja igual ou inferior à 5. Toda rolagem contra a criatura intoxicada tem [[acc:CA +1]]"
+              "[ [[consumableTag:Consumível]] ] - Você pode envenenar sua arma como parte de um [[attack:Ataque]]. Na primeira vez que acertar um alvo, ele ficará [[intoxicated:Intoxicado]] caso sua Dificuldade seja igual ou inferior à 5. Toda rolagem contra a criatura intoxicada tem [[acc:CA +1]]"
             ]
           }
         ]
@@ -616,7 +616,7 @@
             "name": "Veneno [1]",
             "value": 25,
             "effects": [
-              "[ [[consumableTag:Consumível]] ] - Você pode envenenar sua arma como parte de um [[attack:Ataque ⚔]]. Na primeira vez que acertar um alvo, ele ficará [[poisoned:Envenenado ☠]] caso sua Dificuldade seja igual ou inferior à 1."
+              "[ [[consumableTag:Consumível]] ] - Você pode envenenar sua arma como parte de um [[attack:Ataque]]. Na primeira vez que acertar um alvo, ele ficará [[poisoned:Envenenado]] caso sua Dificuldade seja igual ou inferior à 1."
             ]
           },
           {
@@ -625,7 +625,7 @@
             "name": "Veneno [2]",
             "value": 50,
             "effects": [
-              "[ [[consumableTag:Consumível]] ] - Você pode envenenar sua arma como parte de um [[attack:Ataque ⚔]]. Na primeira vez que acertar um alvo, ele ficará [[poisoned:Envenenado ☠]] caso sua Dificuldade seja igual ou inferior à 2."
+              "[ [[consumableTag:Consumível]] ] - Você pode envenenar sua arma como parte de um [[attack:Ataque]]. Na primeira vez que acertar um alvo, ele ficará [[poisoned:Envenenado]] caso sua Dificuldade seja igual ou inferior à 2."
             ]
           },
           {
@@ -634,7 +634,7 @@
             "name": "Veneno [3]",
             "value": 150,
             "effects": [
-              "[ [[consumableTag:Consumível]] ] - Você pode envenenar sua arma como parte de um [[attack:Ataque ⚔]]. Na primeira vez que acertar um alvo, ele ficará [[poisoned:Envenenado ☠]] caso sua Dificuldade seja igual ou inferior à 3."
+              "[ [[consumableTag:Consumível]] ] - Você pode envenenar sua arma como parte de um [[attack:Ataque]]. Na primeira vez que acertar um alvo, ele ficará [[poisoned:Envenenado]] caso sua Dificuldade seja igual ou inferior à 3."
             ]
           },
           {
@@ -643,7 +643,7 @@
             "name": "Veneno [4]",
             "value": 300,
             "effects": [
-              "[ [[consumableTag:Consumível]] ] - Você pode envenenar sua arma como parte de um [[attack:Ataque ⚔]]. Na primeira vez que acertar um alvo, ele ficará [[poisoned:Envenenado ☠]] caso sua Dificuldade seja igual ou inferior à 4."
+              "[ [[consumableTag:Consumível]] ] - Você pode envenenar sua arma como parte de um [[attack:Ataque]]. Na primeira vez que acertar um alvo, ele ficará [[poisoned:Envenenado]] caso sua Dificuldade seja igual ou inferior à 4."
             ]
           },
           {
@@ -652,7 +652,7 @@
             "name": "Veneno [5]",
             "value": 1000,
             "effects": [
-              "[ [[consumableTag:Consumível]] ] - Você pode envenenar sua arma como parte de um [[attack:Ataque ⚔]]. Na primeira vez que acertar um alvo, ele ficará [[poisoned:Envenenado ☠]] caso sua Dificuldade seja igual ou inferior à 5."
+              "[ [[consumableTag:Consumível]] ] - Você pode envenenar sua arma como parte de um [[attack:Ataque]]. Na primeira vez que acertar um alvo, ele ficará [[poisoned:Envenenado]] caso sua Dificuldade seja igual ou inferior à 5."
             ]
           }
         ]
@@ -690,7 +690,7 @@
             "value": 250,
             "skillName": "Aparar II",
             "effects": [
-              "[ [[useTag:2 Usos]] ] - Após uma [[defend:Defesa ⛨]] bem sucedida, você pode desequilibrar o inimigo para um contra-ataque, deixando-o Vulnerável."
+              "[ [[useTag:2 Usos]] ] - Após uma [[defend:Defesa]] bem sucedida, você pode desequilibrar o inimigo para um contra-ataque, deixando-o Vulnerável."
             ]
           },
           {
@@ -700,7 +700,7 @@
             "value": 500,
             "skillName": "Perfurar II",
             "effects": [
-              "[ [[useTag:2 Usos]] ] - Você pode atacar inimigos no ponto crítico, rolando um [[extraDice:Dado Extra 🎲]] para cada [[criticalHit:Acerto Crítico !]]."
+              "[ [[useTag:2 Usos]] ] - Você pode atacar inimigos no ponto crítico, rolando um [[extraDice:Dado Extra]] para cada [[criticalHit:Acerto Crítico]]."
             ]
           },
           {
@@ -710,7 +710,7 @@
             "value": 500,
             "skillName": "Desviar II",
             "effects": [
-              "[ [[useTag:2 Usos]] ] - Você pode rolar [[agility:Agilidade]] em um teste de [[defend:Defesa ⛨]]"
+              "[ [[useTag:2 Usos]] ] - Você pode rolar [[agility:Agilidade]] em um teste de [[defend:Defesa]]"
             ]
           },
           {
@@ -720,7 +720,7 @@
             "value": 150,
             "skillName": "Arremessar II",
             "effects": [
-              "[ [[useTag:2 Usos]] ] - Você pode sacar esta arma fazendo um único [[attack:Ataque ⚔]] com [[reach:Alcance ⟷ 2]] para arremessá-la.",
+              "[ [[useTag:2 Usos]] ] - Você pode sacar esta arma fazendo um único [[attack:Ataque]] com [[reach:Alcance 2]] para arremessá-la.",
               "Após ser arremessada, essa arma retorna à mão do usuário."
             ]
           },
@@ -731,7 +731,7 @@
             "value": 250,
             "skillName": "Brutalizar II",
             "effects": [
-              "[ [[useTag:2 Usos]] ] - Após uma rolagem de [[attack:Ataque ⚔]] com esta arma, você pode escolher rolar novamente cada [[miss:Erro]]."
+              "[ [[useTag:2 Usos]] ] - Após uma rolagem de [[attack:Ataque]] com esta arma, você pode escolher rolar novamente cada [[miss:Erro]]."
             ]
           },
           {
@@ -741,8 +741,8 @@
             "value": 250,
             "skillName": "Lançar II",
             "effects": [
-              "[ [[useTag:2 Usos]] ] - Você pode arremessar essa arma e fazer um único [[attack:Ataque ⚔]] com [[reach:Alcance ⟷ 3]].",
-              "Após ser arremessada, eessa arma retorna à mão do usuário."
+              "[ [[useTag:2 Usos]] ] - Você pode arremessar essa arma e fazer um único [[attack:Ataque]] com [[reach:Alcance 3]].",
+              "Após ser arremessada, essa arma retorna à mão do usuário."
             ]
           },
           {
@@ -752,7 +752,7 @@
             "value": 250,
             "skillName": "Rasgar II",
             "effects": [
-              "[ [[useTag:2 Usos]] ] - Alvos acertados por seu [[attack:Ataque ⚔]]⚔ são incapazes de recuperar [[life:Vida ❤]] ou [[extraLife:Vida Extra ❤]] até o fim da próxima rodada."
+              "[ [[useTag:2 Usos]] ] - Alvos acertados por seu [[attack:Ataque]] são incapazes de recuperar [[life:Vida]] ou [[extraLife:Vida Extra]] até o fim da próxima rodada."
             ]
           },
           {
@@ -762,7 +762,7 @@
             "value": 100,
             "skillName": "Atordoar II",
             "effects": [
-              "[ [[useTag:2 Usos]] ] - Alvos acertados por seu [[attack:Ataque ⚔]] ficam [[stunned:Atordoado ☆]]."
+              "[ [[useTag:2 Usos]] ] - Alvos acertados por seu [[attack:Ataque]] ficam [[stunned:Atordoados]]."
             ]
           },
           {
@@ -772,7 +772,7 @@
             "value": 250,
             "skillName": "Impactar II",
             "effects": [
-              "[ [[useTag:2 Usos]] ] - Quando um inimigo nega o dano do seu [[attack:Ataque ⚔]], você pode atingir o oponente com maior impacto, causando duas ocorrências de dano."
+              "[ [[useTag:2 Usos]] ] - Quando um inimigo nega o dano do seu [[attack:Ataque]], você pode atingir o oponente com maior impacto, causando duas ocorrências de dano."
             ]
           }
         ]
@@ -789,7 +789,7 @@
             "value": 250,
             "skillName": "Saltar II",
             "effects": [
-              "[ [[useTag:2 Usos]] ] - Após um [[attack:Ataque ⚔]], você pode se Mover."
+              "[ [[useTag:2 Usos]] ] - Após um [[attack:Ataque]], você pode se Mover."
             ]
           },
           {
@@ -799,7 +799,7 @@
             "value": 500,
             "skillName": "Trespassar II",
             "effects": [
-              "[ [[useTag:2 Usos]] ] - Ao acertar um inimigo, você usa a mesma rolagem para [[attack:Ataque ⚔]] outro Inimigo na mesma linha."
+              "[ [[useTag:2 Usos]] ] - Ao acertar um inimigo, você usa a mesma rolagem para [[attack:Ataque]] outro Inimigo na mesma linha."
             ]
           },
           {
@@ -809,7 +809,7 @@
             "value": 750,
             "skillName": "Revidar II",
             "effects": [
-              "[ [[useTag:2 Usos]] ] - Após uma [[defend:Defesa ⛨]], você imediatamente pode fazer um [[attack:Ataque ⚔]]."
+              "[ [[useTag:2 Usos]] ] - Após uma [[defend:Defesa]], você imediatamente pode fazer um [[attack:Ataque]]."
             ]
           },
           {
@@ -819,7 +819,7 @@
             "value": 1000,
             "skillName": "Retalhar",
             "effects": [
-              "Enquanto estiver afiada, você rola dois [[extraDice:Dados Extras 🎲]] para cada [[criticalHit:Acerto Crítico !]] em seus [[attack:Ataques ⚔]]. Esta arma exótica exige técnica e precisão nos cortes: seus [[attack:Ataques ⚔]] tem [[acc:CA -1]] e o fio delicado desta arma é danificado se você errar."
+              "Enquanto estiver afiada, você rola dois [[extraDice:Dados Extras]] para cada [[criticalHit:Acerto Crítico]] em seus [[attack:Ataques]]. Esta arma exótica exige técnica e precisão nos cortes: seus [[attack:Ataques]] tem [[acc:CA -1]] e o fio delicado desta arma é danificado se você errar."
             ]
           },
           {
@@ -829,7 +829,7 @@
             "value": 1000,
             "skillName": "Empurrar II",
             "effects": [
-              "[ [[useTag:2 Usos]] ] - Alvos acertados por seu [[attack:Ataque ⚔]] são empurrados, sendo movidos para uma linha próxima de sua escolha."
+              "[ [[useTag:2 Usos]] ] - Alvos acertados por seu [[attack:Ataque]] são empurrados, sendo movidos para uma linha próxima de sua escolha."
             ]
           },
           {
@@ -839,7 +839,7 @@
             "value": 750,
             "skillName": "Penetrar II",
             "effects": [
-              "[ [[useTag:2 Usos]] ] - Quando inimigos negam o dano do seu [[attack:Ataque ⚔]], você pode ignorar esse efeito."
+              "[ [[useTag:2 Usos]] ] - Quando inimigos negam o dano do seu [[attack:Ataque]], você pode ignorar esse efeito."
             ]
           },
           {
@@ -849,7 +849,7 @@
             "value": 1000,
             "skillName": "Dizimar II",
             "effects": [
-              "[ [[useTag:2 Usos]] ] - Você pode atingir todos os inimigos em uma linha ao mesmo tempo. Você faz um único [[attack:Ataque ⚔]] contra o oponente de maior [[defend:Defesa ⛨]] na linha. Se acertar, todos os outros inimigos na linha também são acertados pelo ataque."
+              "[ [[useTag:2 Usos]] ] - Você pode atingir todos os inimigos em uma linha ao mesmo tempo. Você faz um único [[attack:Ataque]] contra o oponente de maior [[defend:Defesa]] na linha. Se acertar, todos os outros inimigos na linha também são acertados pelo ataque."
             ]
           },
           {
@@ -859,7 +859,7 @@
             "value": 500,
             "skillName": "Estender II",
             "effects": [
-              "[ [[useTag:2 Usos]] ] - Você pode fazer um [[attack:Ataque ⚔]] com [[reach:Alcance ⟷ 3]]."
+              "[ [[useTag:2 Usos]] ] - Você pode fazer um [[attack:Ataque]] com [[reach:Alcance 3]]."
             ]
           },
           {
@@ -870,7 +870,7 @@
             "flavor": "Um arco de madeira encantada, fabricado com precisão por artesãos élficos.",
             "skillName": "Disparar II",
             "effects": [
-              "Você pode fazer [[attack:Ataque ⚔]] com [[reach:Alcance ⟷ 3]] enquanto tiver Flechas. Você não pode alvejar inimigos que estejam Próximos a você.",
+              "Você pode fazer [[attack:Ataques]] com [[reach:Alcance 3]] enquanto tiver Flechas. Você não pode alvejar inimigos que estejam Próximos a você.",
               "Suas flechas são mais potentes. Atacar com essa arma não impõe penalidade de CA de Arcos comuns."
             ]
           },
@@ -882,7 +882,7 @@
             "flavor": "Um instrumento letal, fruto da cruel engenhosidade humana.",
             "skillName": "Cravar II",
             "effects": [
-              "Você pode fazer [[attack:Ataque ⚔]] com [[reach:Alcance ⟷ 3]] enquanto tiver Setas. Você não pode alvejar inimigos que estejam Próximos a você.",
+              "Você pode fazer [[attack:Ataques]] com [[reach:Alcance 3]] enquanto tiver Setas. Você não pode alvejar inimigos que estejam Próximos a você.",
               "Pode disparar um pacote inteiro de Setas antes de precisar recarregar com uma Reação."
             ]
           }
@@ -894,7 +894,7 @@
         "title": "Armaduras Mágicas",
         "list": [
           {
-            "id": "lightArmor",
+            "id": "enchantedLightArmor",
             "type": "item",
             "name": "Armadura Leve Encantada",
             "value": 750,
@@ -904,7 +904,7 @@
             ]
           },
           {
-            "id": "mediumArmor",
+            "id": "enchantedMediumArmor",
             "type": "item",
             "name": "Armadura Média Encantada",
             "value": 1500,
@@ -915,7 +915,7 @@
             ]
           },
           {
-            "id": "heavyArmor",
+            "id": "enchantedHeavyArmor",
             "type": "item",
             "name": "Armadura Pesada Encantada",
             "value": 5000,
