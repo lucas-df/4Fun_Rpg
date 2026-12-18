@@ -4,7 +4,7 @@
     "type": "player",
     "name": "Kramas",
     "species": { "id": "ogre", "type": "reference" },
-    "function": "Atacante",
+    "function": { "id": "striker", "type": "reference" },
     "life": true,
     "agility": 3,
     "resistance": 2,
@@ -33,7 +33,7 @@
       "typeOf": "species",
       "selection": "resistance"
     },
-    "function": "Sentinela",
+    "function": { "id": "sentinel", "type": "reference" },
     "life": true,
     "agility": 1,
     "resistance": 3,
@@ -64,7 +64,7 @@
       "type": "reference",
       "selection": "crystalomania"
     },
-    "function": "Místico",
+    "function": { "id": "mystics", "type": "reference" },
     "life": true,
     "agility": 1,
     "resistance": 2,
@@ -74,10 +74,8 @@
       { "id": "arcaneStudies", "type": "reference" },
       { "id": "magicAttack", "type": "reference", "plus": ["arcaneStudies"] },
       { "id": "crystalomania", "type": "reference" },
-      { "id": "pyromancy0", "type": "reference" },
-      { "id": "pyromancy1", "type": "reference" },
-      { "id": "geomancy0", "type": "reference" },
-      { "id": "geomancy1", "type": "reference" }
+      { "id": "pyromancy", "type": "reference", "level": 1 },
+      { "id": "geomancy", "type": "reference", "level": 1 }
     ],
     "items": [
       { "id": "catalizer", "type": "reference" },
@@ -93,7 +91,7 @@
     "type": "player",
     "name": "Trezza Bellore",
     "species": { "id": "elf", "type": "reference" },
-    "function": "Devoto",
+    "function": { "id": "devout", "type": "reference" },
     "life": true,
     "agility": 2,
     "resistance": 1,

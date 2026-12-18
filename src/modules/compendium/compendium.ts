@@ -51,6 +51,7 @@ const optionSchema = z.object({
   type: z.literal("option"),
   name: z.string(),
   effects: z.array(z.string()),
+  reference: z.string().optional(),
 });
 
 const skillSelectSchema = z.object({
@@ -106,6 +107,18 @@ const simpleSkillSchema = z.object({
   tags: z.array(tagSchema).optional(),
 });
 
+const arcaneLevelSchema = z.object({
+  name: z.string(),
+  effects: z.array(z.string()),
+});
+
+const arcaneSchema = skillSchema.omit({ effects: true }).extend({
+  type: z.literal("arcane"),
+  levels: z.array(arcaneLevelSchema), // levels[0] = nível base
+});
+
+export type Arcane = Extract<Info, { type: "arcane" }>;
+
 const enemySchema = z.object({
   id: z.string(),
   type: z.literal("enemy"),
@@ -119,18 +132,16 @@ const enemySchema = z.object({
   skills: z.array(simpleSkillSchema),
 });
 
-/*
-const functionSchema = z.object({
-  id: z.string(),
+const functionSchema = skillSchema.extend({
   type: z.literal("function"),
   title: z.string(),
   flavor: z.string(),
   text: z.string(),
   skillName: z.string(),
-  effects: z.array(z.string()),
-  tags: z.array(tagSchema).optional(),
-  icon: z.string().optional(),
-}); */
+  img: z.string().optional(),
+});
+
+export type CombatFunction = Extract<Info, { type: "function" }>;
 
 const guideSchema = z.object({
   id: z.string(),
@@ -173,6 +184,8 @@ const infoSchema = z.discriminatedUnion("type", [
   guideTableSchema,
   formSchema,
   optionSchema,
+  arcaneSchema,
+  functionSchema,
 ]);
 
 const referenceSchema = z.object({
@@ -181,6 +194,7 @@ const referenceSchema = z.object({
   quantity: z.number().optional(),
   selection: z.union([z.string(), z.array(z.string())]).optional(),
   plus: z.array(z.string()).optional(), // ids dos plus adquirido
+  level: z.number().optional(), // nível adquirido do arcano
 });
 
 const entrySchema = z.union([infoSchema, referenceSchema]);
@@ -326,7 +340,7 @@ const characterSchema = z.object({
   type: z.literal("player"),
   name: z.string(),
   species: referenceSchema,
-  function: z.enum(["Atacante", "Sentinela", "Místico", "Devoto"]),
+  function: referenceSchema,
   life: z.boolean(),
   agility: z.number(),
   resistance: z.number(),
@@ -341,6 +355,9 @@ export type Character = z.infer<typeof characterSchema>;
 
 const bullets = (effects: string[]) =>
   effects.length ? "\u25AA " + effects.join("\n\n \u25AA ") : "";
+
+const levelText = (levels: { name: string; effects: string[] }[]) =>
+  levels.map((l) => `**${l.name}**\n${bullets(l.effects)}`).join("\n\n");
 
 const appliesTo = (applyTo: number | number[], i: number) =>
   [applyTo].flat().includes(i);
@@ -432,11 +449,18 @@ export const Compendium = {
     const found = this.flatten(this.allSections.flatMap((s) => s.list)).find(
       (i) => i.id === entry.id,
     );
-    if (found?.type === "skill" || found?.type === "species") {
-      const selected = entry.selection
+    if (found?.type === "arcane")
+      return this.applyLevel(found, entry.level ?? 0);
+    if (
+      found?.type === "skill" ||
+      found?.type === "species" ||
+      found?.type === "function"
+    ) {
+      let result = entry.selection
         ? this.applySelection(found, entry.selection)
         : found;
-      return entry.plus ? this.applyPlus(selected, entry.plus) : selected;
+
+      return entry.plus ? this.applyPlus(result, entry.plus) : result;
     }
     return (
       found ?? {
@@ -481,8 +505,10 @@ export const Compendium = {
     switch (info.type) {
       case "guideText":
       case "species":
-        return [info.title, info.icon ?? ""].join(" ");
+      case "function":
+        return [info.icon ?? "", info.title].join(" ");
       case "skill":
+      case "arcane":
         return [info.skillName ?? "", info.icon ?? ""].join(" ");
       case "item":
         return [info.name ?? "", info.icon ?? ""].join(" ");
@@ -504,8 +530,15 @@ export const Compendium = {
         const desc = bullets(applyTags(info.effects, info.tags));
         return info.flavor ? `*${info.flavor}*\n\n${desc}` : desc;
       }
+      case "arcane": {
+        const desc = levelText(info.levels);
+        return info.flavor ? `*${info.flavor}*\n\n${desc}` : desc;
+      }
+
       case "species":
+      case "function":
         return `*${info.flavor}*\n\n${info.text}\n\n**${info.skillName}**:\n${bullets(info.effects)}`;
+
       case "item": {
         const desc = bullets(info.effects);
         return info.skillName
@@ -532,7 +565,10 @@ export const Compendium = {
         return info.text;
       case "skill":
         return bullets(applyTags(info.effects, info.tags));
+      case "arcane":
+        return levelText(info.levels);
       case "species":
+      case "function":
         return `${info.text}\n\n${info.skillName}:\n${bullets(info.effects)}`;
       case "item":
         return info.skillName
@@ -552,6 +588,8 @@ export const Compendium = {
     switch (info.type) {
       case "guideText":
       case "skill":
+      case "arcane":
+      case "function":
         return info.color ?? "";
       case "species":
       case "item":
@@ -570,10 +608,12 @@ export const Compendium = {
       case "guideText":
       case "guideTable":
       case "skill":
+      case "arcane":
       case "species":
       case "enemy":
       case "form":
       case "option":
+      case "function":
         return "";
 
       case "item":
@@ -637,7 +677,7 @@ export const Compendium = {
     }
   },
 
-  applySelection<T extends Skill | Species>(
+  applySelection<T extends Skill | Species | CombatFunction>(
     skill: T,
     selection: string | string[],
   ): T {
@@ -672,13 +712,26 @@ export const Compendium = {
         (own.length ? own : undefined) ??
         skill.effects
       ).map(fill),
+      selectionName: fill(
+        skill.select.name ??
+          chosen
+            .map((c) => String(c.skillName ?? c.name ?? c.title ?? ""))
+            .join(", "),
+      ),
     };
   },
 
-  applyPlus<T extends Skill | Species>(skill: T, ids: string[]): T {
+  applyPlus<T extends Skill | Species | CombatFunction>(
+    skill: T,
+    ids: string[],
+  ): T {
     const extras = (skill.plus ?? [])
       .filter((p) => ids.includes(p.id))
       .flatMap((p) => p.extraEffect.map((e) => `[[${p.id}:+]] - ${e}`));
     return { ...skill, effects: [...skill.effects, ...extras] };
+  },
+
+  applyLevel(arcane: Arcane, level: number): Arcane {
+    return { ...arcane, levels: arcane.levels.slice(0, level + 1) };
   },
 };

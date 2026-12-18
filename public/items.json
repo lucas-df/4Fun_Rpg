@@ -117,9 +117,9 @@
         "value": 100,
         "skillName": "Cobertura",
         "effects": [
+          "Requer [[martialTraining:Treinamento Marcial]]",
           "Enquanto empunhado em uma das mãos, você tem um [[extraDice:Dado Extra]] nas suas rolagens de [[defend:Defesa]]",
-          "[ [[useTag:1 Uso]] ] - Permite negar uma ocorrência de dano, mesmo que seja mágico.",
-          "Requer [[martialTraining:Treinamento Marcial]]"
+          "[ [[useTag:1 Uso]] ] - Permite negar uma ocorrência de dano, mesmo que seja mágico."
         ]
       },
       {
@@ -144,8 +144,8 @@
             "value": 150,
             "skillName": "Proteção Média",
             "effects": [
-              "[ [[useTag:2 Usos]] ] - Permite negar uma ocorrência de dano.",
-              "Requer [[martialTraining:Treinamento Marcial]]"
+              "Requer [[martialTraining:Treinamento Marcial]]",
+              "[ [[useTag:2 Usos]] ] - Permite negar uma ocorrência de dano."
             ]
           },
           {
@@ -155,8 +155,8 @@
             "value": 500,
             "skillName": "Proteção Pesada",
             "effects": [
-              "[ [[useTag:3 Usos]] ] - Permite negar uma ocorrência de dano.",
-              "Requer [[martialTraining:Treinamento Marcial]]"
+              "Requer [[martialTraining:Treinamento Marcial]]",
+              "[ [[useTag:3 Usos]] ] - Permite negar uma ocorrência de dano."
             ]
           }
         ]

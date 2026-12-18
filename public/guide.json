@@ -190,13 +190,33 @@
         "id": "acc",
         "type": "guideText",
         "title": "Chance de Acerto",
-        "text": "Um modificador aplicado ao resultado de cada rolagem em um teste, que é adicionado ou subtraido dos resultados para determinar [[hit:Acertos]]. Não transforma um resultado normal em [[criticalHit:Acerto Crítico]] ou [[criticalMiss:Erro Crítico]]."
+        "text": "Um modificador aplicado a cada resultado de uma rolagem para determinar [[hit:Acertos]]. Não se aplica a [[criticalHit:Acertos Críticos]] ou [[criticalMiss:Erros Críticos]]."
+      },
+      {
+        "id": "accTable",
+        "type": "guideTable",
+        "title": "",
+        "headers": ["CA"],
+        "content": [
+          [
+            "**CA +3**",
+            "O número de [[hit:Acertos]] é a quantidade de dados da rolagem."
+          ],
+          ["**CA +2**", "Resultados 2+ contam como [[hit:Acertos]]"],
+          ["**CA +1**", "Resultados 3+ contam como [[hit:Acertos]]"],
+          ["**CA -1**", "Resultados 5+ contam como [[hit:Acertos]]"],
+          [
+            "**CA -2**",
+            "Apenas [[criticalHit:Acertos Críticos]] contam como [[hit:Acertos]]"
+          ],
+          ["**CA -3**", "**Falha automática.**"]
+        ]
       },
       {
         "id": "challenge",
         "type": "guideText",
         "title": "Desafios",
-        "text": "Qualquer [[test:Teste]] que não envolva alguma das regras de combate pode ser tratado como um desafio. Um desafio é uma oportunidade para os Jogadores resolverem um problema de forma criativa, seja para evitar um obstáculo ou alcançar uma recompensa. \n\n Desafios são mais flexíveis em relação aos atributos usados. Existem apenas dois tipos de testes em desafios: Corpo ou Mente. O Jogador define como seu personagem agirá e cabe ao mestre definir a dificuldade. \n\n Um obstáculo pode ser superado de maneiras diferentes, contanto que a solução faça sentido. Uma porta trancada pode ser arrombada à força ([[bodyTest:Corpo]]) ou destrancada com as ferramentas certas na mão de alguém habilidoso ([[mindTest:Mente]])."
+        "text": "Qualquer [[test:Teste]] que não envolva alguma das regras de combate pode ser tratado como um desafio. Um desafio é uma oportunidade para os Jogadores resolverem um problema de forma criativa, seja para evitar um obstáculo ou alcançar uma recompensa. \n\n Desafios são mais flexíveis em relação aos atributos usados. Existem apenas dois tipos de testes em desafios: [[bodyTest:Corpo]] ou [[mindTest:Mente]]. O Jogador define como seu personagem agirá e cabe ao mestre definir a dificuldade. \n\n Um obstáculo pode ser superado de maneiras diferentes, contanto que a solução faça sentido. Uma porta trancada pode ser arrombada à força ([[bodyTest:Corpo]]) ou destrancada com as ferramentas certas na mão de alguém habilidoso ([[mindTest:Mente]])."
       },
       {
         "id": "bodyTest",
@@ -290,7 +310,7 @@
         "type": "guideText",
         "title": "Alcance",
         "icon": "⟷",
-        "text": "O Alcance ⟷ de uma criatura representa quais [[field:Linhas]] podem ser afetadas por seus [[attack:Ataques]]. (Normalmente criaturas têm Alcance ⟷ 1, então só podem atacar alvos [[close:Próximos]]: que ocupam a mesma Linha ou Linhas adjacentes à sua.)"
+        "text": "O Alcance de uma criatura representa quais [[field:Linhas]] podem ser afetadas por seus [[attack:Ataques]]. (Normalmente criaturas têm Alcance 1, então só podem atacar alvos [[close:Próximos]]: que ocupam a mesma Linha ou Linhas adjacentes à sua.)"
       },
       {
         "id": "attack",
@@ -329,7 +349,7 @@
         "id": "skillsBasics",
         "type": "guideText",
         "title": "Como funcionam Habilidades?",
-        "text": "Cada Habilidade representa algo que o personagem escolhe fazer, causando um efeito no mundo do jogo. Toda Habilidade pode ser distrinchada em Condições de uso, Alvos e Efeitos que estão especificados em sua descrição. \n Por exemplo, a Habilidade mais básica é [[attack:Atacar]]. De acordo com a descrição, a Condição de uso é \"usar a ação\"; O alvo é \"uma criatura dentro do seu [[reach:Alcance ⟷]]\" e o efeito é \"o alvo é atingido e recebe dano\". \n O mestre pode decidir se o uso de uma Habilidade é válido em um cenário fora do uso padrão."
+        "text": "Cada Habilidade representa algo que o personagem escolhe fazer, causando um efeito no mundo do jogo. Toda Habilidade pode ser distrinchada em Condições de uso, Alvos e Efeitos que estão especificados em sua descrição. \n Por exemplo, a Habilidade mais básica é [[attack:Atacar]]. De acordo com a descrição, a Condição de uso é \"usar a ação\"; O alvo é \"uma criatura dentro do seu [[reach:Alcance]]\" e o efeito é \"o alvo é atingido e recebe dano\". \n O mestre pode decidir se o uso de uma Habilidade pode ser válido em qualquer cenário fora do uso padrão."
       },
       {
         "id": "interactions",
@@ -341,13 +361,13 @@
         "id": "target",
         "type": "guideText",
         "title": "Alvejar",
-        "text": "Ser Alvejado significa se tornar alvo de algum efeito: áreas, objetos e criaturas que não estão [[hidden:Ocultas]] podem ser alvos. Intervir com o Alvo pode impedir que o efeito ocorra. (Exemplo: [[defend:Defender]] e [[bodyGuard:Guarda-Costas]] impedem que o alvo sofra qualquer efeito do [[attack:Ataque]])."
+        "text": "Ser Alvejado significa se tornar alvo de algum efeito: áreas, objetos e criaturas que não estão [[hidden:Ocultas]] podem ser alvos. Intervir com o Alvo pode impedir que o efeito ocorra. (Exemplo: [[defend:Defender]] e [[arcaneShield:Escudo Arcano]] impedem que o alvo sofra qualquer efeito do [[attack:Ataque]])."
       },
       {
         "id": "affect",
         "type": "guideText",
         "title": "Afetar",
-        "text": "Ser afetado significa sofrer os efeitos de alguma Habilidade. Alguns efeitos de área podem afetar criaturas sem que elas sejam alvejadas. Intervir sobre um alvo afetado não impede que o efeito ocorra, mas pode sobrepor parte do efeito com outro. (Por exemplo: [[lightArmor:Proteção]] de armaduras ocorre após os efeitos do Ataque e então nega apenas um dos efeitos, o dano causado.)."
+        "text": "Ser afetado significa sofrer os efeitos de alguma Habilidade. Alguns efeitos de área podem afetar criaturas sem que elas sejam alvejadas. Intervir sobre um alvo afetado não impede que o efeito ocorra, mas pode sobrepor parte do efeito com outro. (Por exemplo: [[lightArmor:Proteção]] de armaduras ocorre após ser atingido e sofrer os efeitos, e então nega apenas um dos efeitos que é o dano causado.)."
       }
     ]
   },

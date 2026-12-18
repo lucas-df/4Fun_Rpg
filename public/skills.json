@@ -234,7 +234,7 @@
         "select": {
           "type": "option",
           "idFilter": "arcaneAffinities",
-          "name": "{id}"
+          "name": "{reference}"
         }
       },
       {
@@ -245,53 +245,58 @@
         "render": ["name", "effects"],
         "list": [
           {
-            "id": "pyromancy",
+            "id": "pyromancyAffinity",
             "type": "option",
             "effects": [
               "Você tem a opção de adquirir níveis de Piromancia em vez de habilidades.",
               "Você pode lançar rajadas de fogo ou eletricidade, fazendo um [[magicAttack:Ataque Mágico]] contra criaturas posicionadas numa mesma linha, causando dano mágico que não pode ser negado.",
               "Seu corpo é sobrenaturalmente quente. Você ignora as condições: [[burning:Incendiado]] e [[frozen:Congelado]]. "
             ],
-            "name": "Piromancia"
+            "name": "Piromancia",
+            "reference": "pyromancy"
           },
           {
-            "id": "cryomancy",
+            "id": "cryomancyAffinity",
             "type": "option",
             "effects": [
               "Você tem a opção de adquirir níveis de Criomancia em vez de habilidades.",
               "Você pode lançar uma torrente de estacas de gelo congelantes, fazendo um [[magicAttack:Ataque Mágico]] contra criaturas posicionadas no mesmo Campo, que ficam [[frozen:Congeladas]]. Ao fim do turno da criatura, ela perde essa condição.",
               "Seu corpo é sobrenaturalmente frio. Quando você conjura uma magia, você pode [[frozen:Congelar]] um inimigo [[close:Próximo]] por uma rodada."
             ],
-            "name": "Criomancia"
+            "name": "Criomancia",
+            "reference": "cryomancy"
           },
           {
-            "id": "geomancy",
+            "id": "geomancyAffinity",
             "type": "option",
             "effects": [
               "Você tem a opção de adquirir níveis de Geomancia em vez de habilidades.",
               "Você pode erguer uma muralha de rocha sólida para isolar inimigos, fazendo um Ataque Mágico ⛤ contra inimigos numa mesma linha. Os inimigos afetados ficam [[immobilized:Imobilizado]] e [[isolated:Isolados]] até o fim da próxima rodada enquanto a muralha estiver de pé. Não pode afetar criaturas que estão [[flying:Voando]]. Qualquer criatura pode tentar atacar e destruir a muralha. A muralha tem Defesa ⛨ igual ao número de Acertos ✔ do seu Ataque Mágico ⛤. Você pode desfazer sua muralha livremente a qualquer momento e só pode ter uma muralha ativa por vez. Alternativamente, você pode escolher erguer uma muralha para isolar aliados dispostos ou a si mesmo dessa mesma forma, até um número máximo de criaturas igual a sua [[wit:Astúcia]].",
               "Seu corpo é sobrenaturalmente resistente. Enquanto estiver conjurando uma magia, suas rolagens de [[defend:Defesa]] têm [[acc:CA +1]]."
             ],
-            "name": "Geomancia"
+            "name": "Geomancia",
+            "reference": "geomancy"
           },
           {
-            "id": "necromancy",
+            "id": "necromancyAffinity",
             "type": "option",
             "effects": [
               "Você tem a opção de adquirir níveis de Necromancia em vez de habilidades.",
               "Você pode reerguer o cadáver de uma criatura próxima que não tinha a condição [[undead:Morto-vivo]] e tenha morrido neste combate. A criatura se torna uma imitação de vida: um Servo Morto-Vivo. Para isso, você deve rolar [[wit:Astúcia]] contra a DIF da criatura. Com sucesso, a criatura se torna um aliado com as mesmas habilidades que tinha em vida, mas não tem consciência, e recebe as condições [[undead:Morto-vivo]] e [[controlled:Controlado]] por você. Você só pode erguer e controlar uma criatura por vez e ela não poderá ser reerguida caso morra novamente. A magia se dissipa no fim do combate. Ao fim de um combate você pode usar um [[magicCrystal:Cristal Mágico]] para fazer com que seu Servo Morto-Vivo se torne permanente, habitado por uma imitação semi-consciente de sua alma original. Você pode manter um número máximo de servos igual a sua [[wit:Astúcia]]."
             ],
-            "name": "Necromancia"
+            "name": "Necromancia",
+            "reference": "necromancy"
           },
           {
-            "id": "photomancy",
+            "id": "photomancyAffinity",
             "type": "option",
             "effects": [
               "Você tem a opção de adquirir níveis de Fotomancia em vez de habilidades.",
               "Você possui um Núcleo Arcano dentro de seu corpo que pode ser usado como um Catalisador Mágico permanente.",
               "**Fotomancia**: Seus olhos têm um brilho sobrenatural. Você ignora a condição [[blind:Cego]] e pode enxergar mesmo na escuridão completa."
             ],
-            "name": "Fotomancia"
+            "name": "Fotomancia",
+            "reference": "photomancy"
           }
         ]
       },
@@ -695,17 +700,13 @@
     "list": [
       {
         "id": "striker",
-        "type": "guideText",
+        "type": "function",
         "title": "Atacante",
         "color": "darkgreen",
-        "text": "*Dano. Mobilidade. Ações.*\n Atributo base: [[agility:Agilidade]]",
-        "img": "placeholders/Thief.gif"
-      },
-      {
-        "id": "lethalEff",
-        "type": "skill",
-        "skillName": "Habilidade Básica: Eficiência Letal",
-        "color": "darkgreen",
+        "flavor": "Dano. Mobilidade. Ações.",
+        "text": "Atributo base: [[agility:Agilidade]]",
+        "img": "placeholders/Thief.gif",
+        "skillName": "Eficiência Letal",
         "effects": [
           "Quando você faz um [[attack:Ataque]], você rola um [[extraDice:Dado Extra]] para cada [[criticalHit:Acerto Crítico]].",
           "Quando o número de [[hit:Acertos]] do seu [[attack:Ataque]] supera a [[defend:Defesa]] do oponente, você pode usar o número de [[hit:Acertos]] excedentes para atacar novamente com essa mesma Ação, até um número máximo igual à sua [[agility:Agilidade]]."
@@ -723,14 +724,6 @@
         "type": "subSection",
         "title": "Habilidades de Atacante",
         "list": [
-          {
-            "id": "combo",
-            "type": "skill",
-            "skillName": "Combo",
-            "effects": [
-              "Quando você faz qualquer rolagem, você recebe um [[extraDice:Dado Extra]] se não for a sua primeira rolagem nesse turno."
-            ]
-          },
           {
             "id": "weaponMaster",
             "type": "skill",
@@ -783,6 +776,14 @@
             "skillName": "Mobilidade",
             "effects": [
               "Você pode se Mover ↪ para a linha de Frente como parte de um [[attack:Ataque]] e, caso acerte, pode se Mover ↪ para a linha de Fundo imediatamente depois."
+            ]
+          },
+          {
+            "id": "combo",
+            "type": "skill",
+            "skillName": "Combo",
+            "effects": [
+              "Quando você faz qualquer rolagem, você recebe um [[extraDice:Dado Extra]] se não for a sua primeira rolagem nesse turno."
             ]
           },
           {
@@ -928,17 +929,13 @@
     "list": [
       {
         "id": "sentinel",
-        "type": "guideText",
+        "type": "function",
         "title": "Sentinela",
         "color": "tomato",
-        "text": "*Sobrevivência. Controle. Reações.* \n Atributo base: [[resistance:Resistência]]",
-        "img": "placeholders/Fighter.gif"
-      },
-      {
-        "id": "bodyGuard",
-        "type": "skill",
+        "flavor": "Sobrevivência. Controle. Reações.",
+        "text": "Atributo base: [[resistance:Resistência]]",
+        "img": "placeholders/Fighter.gif",
         "skillName": "Habilidade Básica: Guarda-Costas",
-        "color": "tomato",
         "effects": [
           "Quando você faz uma [[defend:Defesa]], você rola um [[extraDice:Dado Extra]] para cada [[criticalHit:Acerto Crítico]].",
           "Quando você tem sucesso em um teste de [[defend:Defesa]], você recupera a sua [[reaction:Reação]]. Seu número máximo de [[defend:Defesas]] por rodada é igual a sua [[resistance:Resistência]].",
@@ -1125,72 +1122,27 @@
     "list": [
       {
         "id": "mystic",
-        "type": "guideText",
+        "type": "function",
         "title": "Místico",
         "color": "blue",
-        "text": "*Ataques Mágicos. Efeitos de Área. Ações.* \n Atributo base: [[wit:Astúcia]]",
-        "img": "placeholders/BlackMage.gif"
-      },
-      {
-        "id": "arcaneStudies",
-        "type": "skill",
-        "color": "blue",
-        "skillName": "Habilidade Básica: Estudos Arcanos",
+        "flavor": "Ataques Mágicos. Efeitos de Área. Ações.",
+        "text": "Atributo base: [[wit:Astúcia]]",
+        "img": "placeholders/BlackMage.gif",
+        "skillName": "Segredos Arcanos",
         "effects": [
-          "Ao receber essa Habilidade, você recebe a Habilidade [[magicAttack:Ataque Mágico]] e um [[arcane:Arcano]] à sua escolha.",
-          "Você tem a opção de adquirir Arcanos em vez de Habilidade.",
+          "Ao receber essa Habilidade, você recebe a Habilidade [[magicAttack:Ataque Mágico]] e um [[arcanes:Arcano]] à sua escolha.",
+          "Você tem a opção de adquirir [[arcanes:Arcanos]] em vez de Habilidade.",
           "Quando você faz um [[magicAttack:Ataque Mágico]], para cada [[criticalHit:Acerto Crítico]] obtido você multiplica o número total de [[hit:Acertos]] por 2.",
-          "Você pode fabricar [[magicCrystal:Cristais Mágicos]] convertendo Tesouro equivalente ao dobro de seu custo."
+          "Você pode fabricar [[magicCrystal:Cristais Mágicos]] convertendo Tesouro equivalente ao dobro de seu valor."
         ],
         "tags": [
-          { "tag": "plus", "applyTo": 1 },
-          { "tag": "fabrication", "applyTo": 2 }
+          { "tag": "plus", "applyTo": 2 },
+          { "tag": "fabrication", "applyTo": 3 }
         ]
       },
       {
         "id": "magicAttack",
-        "type": "skill",
-        "skillName": "Ataque Mágico",
-        "color": "blue",
-        "icon": "⛤",
-        "effects": [
-          "O conjurador deve ter ambas as mãos livres ou estar empunhando um Catalisador Mágico e é necessário gastar um número de cargas de [[magicCrystal:Cristais Mágicos]] igual ao nível do [[arcane:Arcano]] usado.",
-          "Role [[wit:Astúcia]] e para cada [[hit:Acerto]] a magia conjurada pode afetar um Inimigo à sua escolha na área. Conjurar normalmente leva tempo, você gasta os recursos imediatamente mas só faz a rolagem e causa os efeitos da magia ao final da rodada atual. Usar sua [[reaction:Reação]] ou ser atingido interrompe a conjuração e os recursos gastos são perdidos. ",
-          "Você pode escolher conjurar a magia imediatamente na sua Ação: fazendo isso, cada [[criticalMiss:Erro Crítico]] na rolagem anula um [[hit:Acerto]] devido à natureza volátil da Magia."
-        ],
-        "tags": [{ "tag": "action", "applyTo": 1 }],
-        "plus": [
-          {
-            "id": "arcaneStudies",
-            "extraEffect": [
-              "Para cada [[criticalHit:Acerto Crítico]] obtido você multiplica o número total de [[hit:Acertos]] por 2. "
-            ]
-          },
-          {
-            "id": "crystalomania",
-            "extraEffect": [
-              "Quando você usa cargas de [[magicCrystal:Cristais Mágicos]], se nenhum resultado for um [[criticalMiss:Erro Crítico]], uma dessas cargas será preservada."
-            ]
-          },
-          {
-            "id": "pyromaniac",
-            "extraEffect": [
-              "Ao fazer um [[magicAttack:Ataque Mágico]] de [[pyromancy:Piromancia]], você pode usar um [[hit:Acerto]] adicional para deixar um alvo [[burning:Incendiado]]. Alvos com qualquer tipo de resistência mágica não são afetados."
-            ]
-          },
-          {
-            "id": "absoluteZero",
-            "extraEffect": [
-              "Ao fazer um [[magicAttack:Ataque Mágico]] de [[cryomancy:Criomancia]], você pode usar um [[hit:Acerto]] adicional para causar dano a um alvo ou deixá-lo [[paralyzed:Paralisado]]. Alvos com qualquer tipo de resistência mágica não são afetados."
-            ]
-          },
-          {
-            "id": "bury",
-            "extraEffect": [
-              "Ao fazer um [[magicAttack:Ataque Mágico]] de [[geomancy:Geomancia]], você pode usar um [[hit:Acerto]] adicional para causar dano a um alvo ou estender os efeitos sobre ele por uma rodada adicional."
-            ]
-          }
-        ]
+        "type": "reference"
       },
       {
         "id": "mysticItems",
@@ -1379,17 +1331,13 @@
     "list": [
       {
         "id": "devout",
-        "type": "guideText",
+        "type": "function",
         "title": "Devoto",
         "color": "magenta",
-        "text": "*Assistência. Proteção Mágica. Reações.* \n Atributo base: [[spirit:Espírito]]",
-        "img": "placeholders/WhiteMage.gif"
-      },
-      {
-        "id": "divineIntervention",
-        "type": "skill",
-        "skillName": "Habilidade Básica: Intervenção Divina",
-        "color": "magenta",
+        "flavor": "Proteção Mágica. Assistência. Reações.",
+        "text": "Atributo base: [[spirit:Espírito]]",
+        "img": "placeholders/WhiteMage.gif",
+        "skillName": "Intervenção Divina",
         "effects": [
           "Sempre que você ou um aliado que você pode ver usa uma [[action:Ação]] ou [[reaction:Reação]], você pode conceder um [[extraDice:Dado Extra]] àquela criatura até o seu próximo turno. Você pode conceder um número máximo de dados por rodada igual ao seu [[spirit:Espírito]]. ",
           "Gastando um [[extraDice:Dado Extra]] concedido por você, você e seus aliados podem fazer uma [[defend:Defesa]] sem gastar uma Reação. ",

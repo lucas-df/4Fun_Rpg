@@ -154,7 +154,7 @@ export class SectionPage {
                   Compendium.getFullDescription(info),
                   this.keywords,
                 ),
-        ...(info.type === "guideText" && info.img
+        ...((info.type === "guideText" || info.type === "function") && info.img
           ? {
               img: {
                 src: `${import.meta.env.BASE_URL}assets/images/${info.img}`,
