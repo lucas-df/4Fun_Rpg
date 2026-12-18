@@ -148,7 +148,6 @@
         "id": "diff",
         "type": "guideText",
         "title": "Dificuldade",
-        "icon": "DIF",
         "text": "Todo Inimigo, obstáculo ou tarefa tem um valor de dificuldade, que representa o número mínimo de [[hit:Acertos]] para ter sucesso em um teste contra seus efeitos. \n\n A dificuldade de [[enemy:Inimigos]] é calculada pelo média de seus Valores de Ataque e Defesa, arredondada para cima."
       },
       {
@@ -191,7 +190,6 @@
         "id": "acc",
         "type": "guideText",
         "title": "Chance de Acerto",
-        "icon": "CA",
         "text": "Um modificador aplicado ao resultado de cada rolagem em um teste, que é adicionado ou subtraido dos resultados para determinar [[hit:Acertos]]. Não transforma um resultado normal em [[criticalHit:Acerto Crítico]] ou [[criticalMiss:Erro Crítico]]."
       },
       {

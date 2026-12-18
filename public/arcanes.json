@@ -48,7 +48,7 @@
         "id": "cryomancy",
         "type": "guideText",
         "title": "Criomancia",
-        "text": "O uso de magia para congelar e parar."
+        "text": "O uso de magia para remover calor, congelar e controlar o ar ao seu redor."
       },
       {
         "id": "cryomancy0",
@@ -90,7 +90,7 @@
         "id": "geomancy",
         "type": "guideText",
         "title": "Geomancia",
-        "text": "O uso de magia para alterar, distorcer e manipular a matéria e o espaço."
+        "text": "O uso de magia para alterar, distorcer e manipular a matéria e o próprio espaço."
       },
       {
         "id": "geomancy0",
@@ -183,7 +183,7 @@
         "id": "photomancy",
         "type": "guideText",
         "title": "Fotomancia",
-        "text": "O uso de magia para manipular luz, sombras e imagens."
+        "text": "O uso de magia para manipular sombras, luzes e cores."
       },
       {
         "id": "photomancy0",

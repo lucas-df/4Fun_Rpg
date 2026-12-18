@@ -55,7 +55,9 @@ const optionSchema = z.object({
 
 const skillSelectSchema = z.object({
   type: z.enum(["skill", "item", "enemy", "option", "guideText"]), // o que pode ser escolhido
-  idFilter: z.string().optional(), // section, subSection ou list
+  idFilter: z.union([z.string(), z.array(z.string())]).optional(),
+  min: z.number().optional(),
+  max: z.number().optional(), // section, subSection ou list
   filter: z
     .object({
       key: z.string(),
@@ -177,7 +179,7 @@ const referenceSchema = z.object({
   id: z.string(), // id do objeto referenciado
   type: z.literal("reference"),
   quantity: z.number().optional(),
-  selection: z.string().optional(),
+  selection: z.union([z.string(), z.array(z.string())]).optional(),
   plus: z.array(z.string()).optional(), // ids dos plus adquirido
 });
 
@@ -635,29 +637,41 @@ export const Compendium = {
     }
   },
 
-  applySelection<T extends Skill | Species>(skill: T, selection: string): T {
+  applySelection<T extends Skill | Species>(
+    skill: T,
+    selection: string | string[],
+  ): T {
     if (!skill.select) return skill;
-    const chosen = this.resolve({ id: selection, type: "reference" }) as Record<
-      string,
-      unknown
-    >;
+    const chosen = [selection]
+      .flat()
+      .map(
+        (id) =>
+          this.resolve({ id, type: "reference" }) as Record<string, unknown>,
+      );
     const fill = (text: string) =>
-      text.replace(/\{(\w+)\}/g, (match: string, key: string) => {
-        const value = chosen[key];
-        return typeof value === "string" ? value : match;
-      });
+      text.replace(
+        /\{(?:(\d+)\.)?(\w+)\}/g,
+        (match: string, i: string | undefined, key: string) => {
+          const from = i === undefined ? chosen : [chosen[Number(i)]];
+          const values = from
+            .map((c) => c?.[key])
+            .filter((v) => typeof v === "string");
+          return values.length ? values.join(", ") : match;
+        },
+      );
 
-    // Sem select.effects, uma option substitui os effects pelos seus
-    const own =
-      chosen.type === "option" && (chosen.effects as string[]).length
-        ? (chosen.effects as string[])
-        : undefined;
+    // Sem select.effects, uma option com effects próprios substitui os da habilidade
+    const own = chosen.flatMap((c) =>
+      c.type === "option" ? ((c.effects as string[]) ?? []) : [],
+    );
+
     return {
       ...skill,
-      effects: (skill.select.effects ?? own ?? skill.effects).map(fill),
-      selectionName: fill(
-        skill.select.name ?? String(chosen.skillName ?? chosen.name ?? ""),
-      ),
+      effects: (
+        skill.select.effects ??
+        (own.length ? own : undefined) ??
+        skill.effects
+      ).map(fill),
     };
   },
 

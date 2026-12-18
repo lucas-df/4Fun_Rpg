@@ -425,9 +425,8 @@ const openFiltered = (list: List, render: (visible: List) => Node) => {
 
 export const getChoices = (
   skill: Skill | Species,
-): { id: string; label: string }[] => {
+): { id: string; label: string }[][] => {
   if (!skill.select) return [];
-
   const { type, idFilter, filter } = skill.select;
   const sources = {
     skill: Compendium.skillSections,
@@ -437,18 +436,26 @@ export const getChoices = (
     guideText: Compendium.allSections,
   };
 
-  return buildList(sources[type], {
-    id: `choice-${skill.id}`,
-    title: skill.skillName ?? "",
-    headers: ["Nome"],
-    render: [type === "skill" ? "skillName" : "name"],
-    type,
-    ...(idFilter ? { idFilter } : {}),
-    ...(filter ? { filter } : {}),
-  })
-    .list.filter((e) => e.id !== skill.id)
-    .map((e) => {
-      const info = Compendium.resolve(e);
-      return { id: info.id, label: Compendium.getTitle(info) };
-    });
+  return [idFilter].flat().map((f) =>
+    buildList(sources[type], {
+      id: `choice-${skill.id}`,
+      title: skill.skillName ?? "",
+      headers: ["Nome"],
+      render: [
+        type === "skill"
+          ? "skillName"
+          : type === "guideText"
+            ? "title"
+            : "name",
+      ],
+      type,
+      ...(f ? { idFilter: f } : {}),
+      ...(filter ? { filter } : {}),
+    })
+      .list.filter((e) => e.id !== skill.id)
+      .map((e) => {
+        const info = Compendium.resolve(e);
+        return { id: info.id, label: Compendium.getTitle(info) };
+      }),
+  );
 };

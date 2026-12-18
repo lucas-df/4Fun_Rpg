@@ -228,13 +228,13 @@
         "effects": [
           "Esta Habilidade pode ser adquirida mais de uma vez, escolhendo um Arcano diferente. Ao obter esta Habilidade, escolha um Arcano. Você tem a opção de adquirir níveis desse Arcano em vez de habilidades.",
           "Você pode fazer um [[magicAttack:Ataque Mágico]] com o efeito nível 1 do Arcano escolhido sem precisar ter as mãos livres, empunhar um Catalisador Mágico, ou gastar recursos.",
-          "Sua afinidade tem um efeito permanente em seu corpo a depender do Arcano Escolhido: \n\n"
+          "Sua afinidade tem um efeito permanente em seu corpo a depender do Arcano Escolhido."
         ],
         "tags": [{ "tag": "rest", "applyTo": 1 }],
         "select": {
           "type": "option",
           "idFilter": "arcaneAffinities",
-          "name": "{name}"
+          "name": "{id}"
         }
       },
       {
@@ -245,7 +245,7 @@
         "render": ["name", "effects"],
         "list": [
           {
-            "id": "pyromancyAffinity",
+            "id": "pyromancy",
             "type": "option",
             "effects": [
               "Você tem a opção de adquirir níveis de Piromancia em vez de habilidades.",
@@ -255,7 +255,7 @@
             "name": "Piromancia"
           },
           {
-            "id": "cryomancyAffinity",
+            "id": "cryomancy",
             "type": "option",
             "effects": [
               "Você tem a opção de adquirir níveis de Criomancia em vez de habilidades.",
@@ -265,7 +265,7 @@
             "name": "Criomancia"
           },
           {
-            "id": "geomancyAffinity",
+            "id": "geomancy",
             "type": "option",
             "effects": [
               "Você tem a opção de adquirir níveis de Geomancia em vez de habilidades.",
@@ -275,7 +275,7 @@
             "name": "Geomancia"
           },
           {
-            "id": "necromancyAffinity",
+            "id": "necromancy",
             "type": "option",
             "effects": [
               "Você tem a opção de adquirir níveis de Necromancia em vez de habilidades.",
@@ -284,7 +284,7 @@
             "name": "Necromancia"
           },
           {
-            "id": "photomancyAffinity",
+            "id": "photomancy",
             "type": "option",
             "effects": [
               "Você tem a opção de adquirir níveis de Fotomancia em vez de habilidades.",
@@ -306,84 +306,61 @@
           "Se você agir contra qualquer uma de suas Virtudes, hesitar em defender uma Virtude ou punir um herege de maneira injusta, você imediatamente perde esta habilidade e recebe a habilidade “Juramento Quebrado” em seu lugar. Você sempre é capaz de pressentir se uma ação irá quebrar seu Juramento."
         ],
         "select": {
-          "type": "skill",
+          "type": "option",
+          "idFilter": "virtues",
+          "min": 1,
+          "max": 3,
           "effects": [
-            "**Virtudes:**\n * Caridade \n Honra \n Compaixão",
+            "**Virtudes:**\n * [[{id}:{name}]] *",
             "Qualquer criatura que age ou representa aspectos opostos às Virtudes do seu Juramento é considerado um Herege e, caso não seja possível convencê-lo com palavras, você é compelido a defender suas Virtudes e puni-lo. Esta punição deve ser justa e proporcional às infrações do Herege.",
             "Para cada Virtude que um Herege infringe, você se torna mais implacável, contanto que você esteja ciente dessas transgressões. Você ganha CA +1 para cada Virtude que é infringida, até um máximo de CA +3. ",
             "Se você agir contra qualquer uma de suas Virtudes, hesitar em defender uma Virtude ou punir um herege de maneira injusta, você imediatamente perde esta habilidade e recebe a habilidade “Juramento Quebrado” em seu lugar. Você sempre é capaz de pressentir se uma ação irá quebrar seu Juramento."
           ],
-          "name": ""
+          "name": "{name}"
         }
-      },
-      {
-        "id": "beastAttributes",
-        "type": "list",
-        "title": "",
-        "hidden": true,
-        "headers": [""],
-        "render": ["id"],
-        "list": [
-          {
-            "id": "agility",
-            "type": "reference"
-          },
-          {
-            "id": "resistance",
-            "type": "reference"
-          },
-          {
-            "id": "wit",
-            "type": "reference"
-          },
-          {
-            "id": "spirit",
-            "type": "reference"
-          }
-        ]
       },
       {
         "id": "virtues",
         "type": "list",
-        "title": "Virtudes",
-        "headers": [],
-        "render": ["title"],
+        "title": "",
+        "headers": ["Virtude"],
+        "render": ["name"],
         "list": [
           {
             "id": "charity",
-            "type": "guideText",
-            "title": "Caridade",
-            "text": ""
+            "type": "option",
+            "effects": [],
+            "name": "Caridade"
           },
           {
             "id": "honor",
-            "type": "guideText",
-            "title": "Honra",
-            "text": ""
+            "type": "option",
+            "effects": [],
+            "name": "Honra"
           },
           {
             "id": "compassion",
-            "type": "guideText",
-            "title": "Compaixão",
-            "text": ""
+            "type": "option",
+            "effects": [],
+            "name": "Compaixão"
           },
           {
             "id": "justice",
-            "type": "guideText",
-            "title": "Justiça",
-            "text": ""
+            "type": "option",
+            "effects": [],
+            "name": "Justiça"
           },
           {
             "id": "honesty",
-            "type": "guideText",
-            "title": "Honestidade",
-            "text": ""
+            "type": "option",
+            "effects": [],
+            "name": "Honestidade"
           },
           {
             "id": "courage",
-            "type": "guideText",
-            "title": "Coragem",
-            "text": ""
+            "type": "option",
+            "effects": [],
+            "name": "Coragem"
           }
         ]
       },
@@ -393,56 +370,45 @@
         "skillName": "Canalização Espiritual",
         "flavor": "Através de meditação profunda, você pode sintonizar-se com uma divindade, um aspecto natural ou um espírito ancestral, seja buscando orientação ou como uma representação de sua própria força interior.",
         "effects": [
-          "Ao você receber essa habilidade, você escolhe um tipo de espírito. O tipo de espírito (Divino, Natural ou Ancestral) não pode ser mudado. Porém, sempre que fizer um descanso, você pode fazer uma nova escolha das características do efeito, substituindo o efeito anterior: \n\n **Espírito Divino** - Você escolhe duas das seguintes condições. Cego 👁️, Incendiado 🔥, Congelado ❄, Envenenado ☠, Intoxicado ☠, Amedrontado 👻, Cativado ❤, Pacificado ☮.  Com a benção de um espírito divino, você pode ignorar os efeitos dessas condições. \n\n **Espírito Natural** - Escolha um atributo associado a um animal ou aspecto da natureza com o qual você tenha afinidade. Sempre que rolar este atributo, você rola um [[extraDice:Dado Extra]].  \n\n **Espírito Ancestral** - Escolha uma Habilidade Comum sem Requisitos com um efeito “[ [[restTag:1/Descanso]] ]”, dominada por um de seus ancestrais. Com a orientação dele, você pode usar esse efeito."
+          "Ao você receber essa habilidade, você escolhe um tipo de espírito. O tipo de espírito (Divino, Natural ou Ancestral) não pode ser mudado. Porém, sempre que fizer um descanso, você pode fazer uma nova escolha no efeito, substituindo a anterior."
         ],
         "tags": [{ "tag": "rest", "applyTo": 0 }],
-        "skillOptions": [
+        "select": {
+          "type": "option",
+          "idFilter": "spiritTypes",
+          "name": "{name}"
+        }
+      },
+      {
+        "id": "spiritTypes",
+        "type": "list",
+        "title": "",
+        "headers": ["Tipo de Espírito"],
+        "render": ["name", "effects"],
+        "list": [
           {
-            "id": "divine",
+            "id": "divineSpirit",
+            "type": "option",
             "effects": [
-              "Você escolhe duas das seguintes condições: [[blind:Cego]], [[burning:Incendiado]], [[frozen:Congelado]], [[poisoned:Envenenado]], [[intoxicated:Intoxicado]], [[frightned:Amedrontado]], [[captivated:Cativado]], [[pacified:Pacificado]]. Com a benção de um espírito divino, você pode ignorar os efeitos dessas duas condições. Sempre que fizer um descanso, você pode escolher outras Condições, substituindo o efeito anterior."
+              "Você escolhe duas das seguintes condições: [[blind:Cego]], [[burning:Incendiado]], [[frozen:Congelado]], [[poisoned:Envenenado]], [[intoxicated:Intoxicado]], [[frightened:Amedrontado]], [[captivated:Cativado]], [[pacified:Pacificado]]. Com a benção de um espírito divino, você pode ignorar os efeitos dessas duas condições. Sempre que fizer um descanso, você pode escolher outras Condições, substituindo o efeito anterior."
             ],
             "name": "Espírito Divino"
           },
           {
-            "id": "natural",
+            "id": "naturalSpirit",
+            "type": "option",
             "effects": [
-              "Escolha um atributo associado a um animal ou aspecto da natureza com o qual você tenha afinidade. Quando rolar este atributo, você rola um [[extraDice:Dado Extra]]. Sempre que fizer um descanso, você pode escolher outro Atributo, substituindo o efeito anterior."
+              "Escolha um [[attribute:Atributo]] associado a um animal ou aspecto da natureza com o qual você tenha afinidade. Quando rolar este Atributo, você rola um [[extraDice:Dado Extra]]. Sempre que fizer um descanso, você pode escolher outro Atributo, substituindo o efeito anterior."
             ],
             "name": "Espírito Natural"
           },
           {
-            "id": "ancestral",
+            "id": "ancestralSpirit",
+            "type": "option",
             "effects": [
               "Escolha uma Habilidade Comum sem Requisitos com um efeito “[ [[restTag:1/Descanso]] ]”, dominada por um de seus ancestrais. Com a orientação dele, você pode usar esse efeito. Sempre que fizer um descanso, você pode escolher outra Habilidade, substituindo o efeito anterior."
             ],
             "name": "Espírito Ancestral"
-          }
-        ]
-      },
-      {
-        "id": "beastAttributes",
-        "type": "list",
-        "title": "",
-        "hidden": true,
-        "headers": [""],
-        "render": ["id"],
-        "list": [
-          {
-            "id": "agility",
-            "type": "reference"
-          },
-          {
-            "id": "resistance",
-            "type": "reference"
-          },
-          {
-            "id": "wit",
-            "type": "reference"
-          },
-          {
-            "id": "spirit",
-            "type": "reference"
           }
         ]
       },
@@ -453,56 +419,45 @@
         "flavor": "Sua canalização se manifesta fisicamente: seja materializando uma entidade ou mudando a sua própria aparência e forma.",
         "effects": [
           "**Requisito:** [[spiritChanneling:Canalização Espiritual]]",
-          "Você recebe um efeito pela duração do combate a depender do tipo de espírito da sua Canalização Espiritual: \n\n **Avatar Divino** - Até o fim do combate, se você falhar em uma rolagem, você tem 50% de chance de obter seu número máximo de [[hit:Acertos]]. \n\n **Avatar Natural** - Até o fim do combate, quando você rola o seu atributo escolhido, você rola um [[extraDice:Dado Extra]] para cada [[criticalHit:Acerto Crítico]] obtido.  Além disso, seus [[attack:Ataques]] sempre contam como ataques com arma e você tem um ponto de [[extraLife:Vida Extra]]. \n\n **Avatar Ancestral** - Escolha uma Habilidade Comum sem Requisitos com um efeito “(1/Descanso)”. Até o fim do combate, você recebe todos os efeitos dessa habilidade. Você pode escolher a mesma habilidade que escolheu com [[spiritChanneling:Canalização Espiritual]]."
+          "Você recebe um efeito pela duração do combate a depender do tipo de espírito da sua Canalização Espiritual."
         ],
         "tags": [{ "tag": "rest", "applyTo": 0 }],
-        "skillOptions": [
+        "select": {
+          "type": "option",
+          "idFilter": "avatarTypes",
+          "name": "{name}"
+        }
+      },
+      {
+        "id": "avatarTypes",
+        "type": "list",
+        "title": "",
+        "headers": ["Tipo de Espírito"],
+        "render": ["name", "effects"],
+        "list": [
           {
-            "id": "divine",
+            "id": "divineAvatar",
+            "type": "option",
             "effects": [
               "Até o fim do combate, se você falhar em uma rolagem, você tem 50% de chance de obter seu número máximo de [[hit:Acertos]]."
             ],
             "name": "Avatar Divino"
           },
           {
-            "id": "natural",
+            "id": "naturalAvatar",
+            "type": "option",
             "effects": [
               "Até o fim do combate, você tem um ponto de [[extraLife:Vida Extra]] que regenera no início do seu turno e quando você usa o seu atributo escolhido, você rola um [[extraDice:Dado Extra]] para cada [[criticalHit:Acerto Crítico]]."
             ],
             "name": "Avatar Natural"
           },
           {
-            "id": "ancestral",
+            "id": "ancestralAvatar",
+            "type": "option",
             "effects": [
               "Escolha uma Habilidade Comum sem Requisitos com um efeito “(1/Descanso)”. Até o fim do combate, você recebe todos os efeitos dessa habilidade. Você pode escolher a mesma habilidade que escolheu com [[spiritChanneling:Canalização Espiritual]]."
             ],
             "name": "Avatar Ancestral"
-          }
-        ]
-      },
-      {
-        "id": "beastAttributes",
-        "type": "list",
-        "title": "",
-        "hidden": true,
-        "headers": [""],
-        "render": ["id"],
-        "list": [
-          {
-            "id": "agility",
-            "type": "reference"
-          },
-          {
-            "id": "resistance",
-            "type": "reference"
-          },
-          {
-            "id": "wit",
-            "type": "reference"
-          },
-          {
-            "id": "spirit",
-            "type": "reference"
           }
         ]
       },
@@ -512,35 +467,103 @@
         "skillName": "Ajudante",
         "flavor": "Você tem uma criatura apta ao combate que luta ao seu lado, seja um animal adestrado, um espírito invocado ou até mesmo um leal escudeiro.",
         "effects": [
-          "Em combate, a criatura age na sua iniciativa e segue suas ordens. Ajudantes normalmente não podem usar equipamentos e seus [[attack:Ataques]] sem armas são considerados como [[unarmed:Desarmados]]",
-          "O ajudante possui os seguintes atributos: \n [[attackValue:Valor de Ataque]]: 1 \n [[defenseValue:Valor de Defesa]]: 1",
-          "[ [[optionTag:Opção]] ] - O ajudante tem uma das seguintes habilidades sua escolha:\n\n **Agressivo:**\n ▪ O [[attackValue:Valor de Ataque]] do ajudante aumenta em 1. \n ▪ [ [[actionTag:Ação]] ] - O ajudante alveja um inimigo Próximo a ele. O próximo ataque contra aquele inimigo recebe um número de [[extraDice:Dados Extras]] igual ao [[attackValue:Valor de Ataque]] do ajudante. \n\n  **Defensor:** \n ▪ O [[defenseValue:Valor de Defesa]] do ajudante aumenta em 1. \n ▪ [ [[actionTag:Ação]] ] - O ajudante se [[move:Move]] para a posição de um aliado Próximo para defendê-lo. Enquanto estiverem na mesma posição, esse aliado recebe um número de [[extraDice:Dados Extras]] igual ao [[defenseValue:Valor de Defesa]] do ajudante em todos os seus testes de [[defend:Defesa]].",
-          "O ajudante recebe uma habilidade referente a seu tipo:\n\n **Animal:** \n ▪ Segue as mesmas regras referentes a dano, morte e necessidades de um jogador, como comida e descanso. Porém, necessita apenas de metade da comida. \n ▪ Quando participa na solução de um Desafio, outros jogadores recebem um [[extraDice:Dado Extra]] no teste. \n\n **Construto:** \n ▪ Se for morto, pode ser restaurado consumindo 500 DO de Tesouro e materiais mundanos. \n\n **Espírito:** \n ▪ Se for morto, pode ser restaurado consumindo um ou mais itens mágicos de no mínimo 300 DO. \n\n **Escudeiro:** \n ▪ Segue as mesmas regras referentes a dano, morte e necessidades de um jogador, como comida e descanso. \n ▪ Pode usar itens e equipamentos como escudos, armas e suas habilidades. \n\n **Morto-vivo:** \n ▪ Se for morto, pode ser restaurado consumindo um [[magicCrystal:Cristal Mágico]] e o cadáver de uma criatura orgânica com atributos iguais ou maiores aos do ajudante. \n ▪ Tem a condição [[undead:Morto-vivo]]. \n\n **Diabrete:** \n ▪ Se for morto, pode ser restaurado consumindo um [[magicCrystal:Cristal Mágico]] e sangue do jogador vinculado ao ajudante. O jogador afetado fica anêmico e tem a condição [[exhausted:Exausto]] até o próximo descanso."
+          "Em combate, a criatura age na sua iniciativa e segue suas ordens. Ajudantes normalmente não podem usar equipamentos e seus [[attack:Ataques]] sem arma são considerados como [[unarmed:Desarmados]]",
+          "Quando um ajudante participa na solução de um Desafio, outros jogadores recebem um [[extraDice:Dado Extra]] no teste.",
+          "Você escolhe uma das opções de habilidade de ajudante e tipo do ajudante entre as seguintes opções."
+        ],
+        "select": {
+          "type": "option",
+          "idFilter": ["helperSkills", "helperTypes"]
+        }
+      },
+      {
+        "id": "helperSkills",
+        "type": "list",
+        "title": "",
+        "headers": ["Habilidade de Ajudante"],
+        "render": ["name", "effects"],
+        "list": [
+          {
+            "id": "aggressive",
+            "type": "option",
+            "effects": [
+              "Em combate, a criatura age na sua iniciativa e segue suas ordens. Ajudantes normalmente não podem usar equipamentos e seus [[attack:Ataques]] sem arma são considerados como [[unarmed:Desarmados]]",
+              "Quando um ajudante participa na solução de um Desafio, outros jogadores recebem um [[extraDice:Dado Extra]] no teste.",
+              "O ajudante possui os seguintes atributos: \n [[attackValue:Valor de Ataque]]: 2 \n [[defenseValue:Valor de Defesa]]: 1",
+              " [ [[actionTag:Ação]] ] - O ajudante alveja um inimigo [[close:Próximo]] a ele. O próximo ataque contra aquele inimigo recebe um número de [[extraDice:Dados Extras]] igual ao [[attackValue:Valor de Ataque]] do ajudante."
+            ],
+            "name": "Agressivo"
+          },
+          {
+            "id": "defender",
+            "type": "option",
+            "effects": [
+              "Em combate, a criatura age na sua iniciativa e segue suas ordens. Ajudantes normalmente não podem usar equipamentos e seus [[attack:Ataques]] sem arma são considerados como [[unarmed:Desarmados]]",
+              "Quando um ajudante participa na solução de um Desafio, outros jogadores recebem um [[extraDice:Dado Extra]] no teste.",
+              "O ajudante possui os seguintes atributos: \n [[attackValue:Valor de Ataque]]: 1 \n [[defenseValue:Valor de Defesa]]: 2",
+              " [ [[actionTag:Ação]] ] - O ajudante se [[move:Move]] para a posição de um aliado [[close:Próximo]] para defendê-lo. Enquanto estiverem na mesma posição, esse aliado recebe um número de [[extraDice:Dados Extras]] igual ao [[defenseValue:Valor de Defesa]] do ajudante em todos os seus testes de [[defend:Defesa]]."
+            ],
+            "name": "Defensor"
+          }
         ]
       },
       {
-        "id": "beastAttributes",
+        "id": "helperTypes",
         "type": "list",
         "title": "",
-        "hidden": true,
-        "headers": [""],
-        "render": ["id"],
+        "headers": ["Tipos de Ajudante"],
+        "render": ["name", "effects"],
         "list": [
           {
-            "id": "agility",
-            "type": "reference"
+            "id": "animalHelper",
+            "type": "option",
+            "effects": [
+              "O ajudante segue as mesmas regras referentes a dano, morte e necessidades de um jogador, como comida e descanso. Porém, necessita apenas de metade da comida.",
+              "O ajudante concede a você um [[extraDice:Dado Extra]] em qualquer teste para encontrar criaturas ou objetos escondidos."
+            ],
+            "name": "Animal"
           },
           {
-            "id": "resistance",
-            "type": "reference"
+            "id": "constructHelper",
+            "type": "option",
+            "effects": [
+              "Se o ajudante for morto, pode ser restaurado consumindo 500 DO em materiais ou recursos mundanos para reparos."
+            ],
+            "name": "Construto"
           },
           {
-            "id": "wit",
-            "type": "reference"
+            "id": "spiritHelper",
+            "type": "option",
+            "effects": [
+              "Se o ajudante for morto, pode ser restaurado consumindo um valor total de 300 DO em itens mágicos como oferendas."
+            ],
+            "name": "Espírito"
           },
           {
-            "id": "spirit",
-            "type": "reference"
+            "id": "squireHelper",
+            "type": "option",
+            "effects": [
+              "O ajudante segue as mesmas regras referentes a dano, morte e necessidades de um jogador, como comida e descanso.",
+              "O ajudante pode usar itens e equipamentos como escudos, armas e suas habilidades."
+            ],
+            "name": "Escudeiro"
+          },
+          {
+            "id": "undeadHelper",
+            "type": "option",
+            "effects": [
+              "Se o ajudante for morto, pode ser restaurado consumindo um [[magicCrystal:Cristal Mágico]] e o cadáver de uma criatura orgânica com atributos iguais ou maiores aos do ajudante. ",
+              "O ajudante tem a condição [[undead:Morto-vivo]]."
+            ],
+            "name": "Morto-vivo"
+          },
+          {
+            "id": "impHelper",
+            "type": "option",
+            "effects": [
+              "Se o ajudante for morto, pode ser restaurado consumindo um [[magicCrystal:Cristal Mágico]] e sangue do jogador vinculado ao ajudante. O jogador afetado fica anêmico e tem a condição [[exhausted:Exausto]] até o próximo descanso."
+            ],
+            "name": "Diabrete"
           }
         ]
       }
@@ -556,7 +579,7 @@
         "type": "species",
         "title": "Humano",
         "flavor": "Adaptáveis. Perseverantes. Versáteis.",
-        "text": "Nativos da terra perdida de Huma. Humanos são conhecidos por sua adaptabilidade, encontrando prosperidade mesmo nas situações mais precárias, e frequentemente se encontram convivendo com outras espécies.",
+        "text": "Nativos da terra perdida de Huma. Humanos são conhecidos por sua adaptabilidade, prosperando mesmo nas situações mais precárias, e costumam conviver em harmonia com outras espécies.",
         "skillName": "Espírito Indomável",
         "effects": [
           "[ [[restTag:1/Descanso]] ] - Quando você falha em uma rolagem, você pode escolher rolar novamente todos os dados que não obtiveram [[hit:Acertos]] e usar esse novo resultado."
@@ -599,7 +622,7 @@
         "type": "species",
         "title": "Bestial",
         "flavor": "Leais. Honrados. Tenazes.",
-        "text": "Seres com características de animais, com costumes e origens tão variados quanto sua fisionomia. Apesar da aparência selvagem, sua cultura valoriza a civilidade e diplomacia. Se destacam como comerciantes confiáveis por sua disposição a sempre cumprir com a palavra a todo custo. Como consequência de serem tratados como ingênuos ou bárbaros por outras espécies, costumam ser cautelosos com desconhecidos.",
+        "text": "Seres com características de animais, com origens tão variadas quanto sua fisionomia. Apesar da aparência selvagem, sua cultura valoriza a honestidade, diplomacia e cooperação através de comércio. São frequentemente tratados como ingênuos por outras espécies por sua disposição a sempre cumprir com a palavra a todo custo, mas sua selvageria se mostra alguem tenta descumprir com um de seus acordos.",
         "skillName": "Herança Bestial",
         "effects": [
           "Ao receber essa Habilidade, você escolhe um [[attribute:Atributo]] relacionado aos seus traços animalescos. Em Desafios ou uma vez por rodada em combate, quando você usa o Atributo escolhido, você pode rolar um [[extraDice:Dado Extra]]."
@@ -645,7 +668,7 @@
         "type": "species",
         "title": "Ogro",
         "flavor": "Adaptáveis. Perseverantes. Versáteis.",
-        "text": "Seres corpulentos de pele colorida e apetite voraz. A maioria dos ogros vive como nômade, sempre buscando em lugares com recursos em abundância. São famosos por tomarem o que desejam com sua força descomunal, no entanto, muitos ogros só querem mesmo é ser deixados em paz.",
+        "text": "Seres corpulentos de pele colorida, apetite voraz e aparência intimidadora, em alguns casos tem chifres ou presas afiadas. A maioria dos ogros vive como nômade, sempre buscando em lugares com recursos em abundância. São famosos por tomarem o que desejam usando sua força descomunal, porém, muitos ogros só querem mesmo é ser deixados em paz.",
         "skillName": "Devorador de Almas",
         "effects": [
           "[ [[restTag:1/Descanso]] ] - Imediatamente após receber dano e ficar à [[nearDeath:Beira da Morte]], você pode fazer um [[attack:Ataque]] contra o Inimigo que o atingiu. Se este ataque matar o Inimigo, você recupera sua [[life:Vida]]."
@@ -657,10 +680,10 @@
         "type": "species",
         "title": "Subterrâno",
         "flavor": "Forasteiros. Curiosos. ",
-        "text": "Uma raça insectóide que normalmente habita apenas o subterrâneo. Apesar do contato limitado com outras raças, alguns indivíduos decidem se aventurar, fascinados pelas estranhas luzes da superfície.",
+        "text": "Uma raça insetóide que normalmente habita apenas o subterrâneo. Apesar do contato limitado com outras raças, alguns indivíduos decidem se aventurar, fascinados pelas estranhas luzes da superfície.",
         "skillName": "Hexapoda",
         "effects": [
-          "Você possui um par adicional de braços capaz de empunhar equipamentos e armas. Porém, armaduras comuns são incompatíveis com sua anatomia e precisam ser adaptadas, custando o dobro do preço."
+          "Você possui um par adicional de braços capaz de empunhar equipamentos e armas. Porém, armaduras comuns são incompatíveis com sua anatomia e precisam ser adaptadas por um custo igual ao seu valor."
         ]
       }
     ]
@@ -685,7 +708,7 @@
         "color": "darkgreen",
         "effects": [
           "Quando você faz um [[attack:Ataque]], você rola um [[extraDice:Dado Extra]] para cada [[criticalHit:Acerto Crítico]].",
-          "Quando o número de [[hit:Acertos]] do seu [[attack:Ataque]] supera a [[defend:Defesa]] do oponente, você pode usar o número de [[hit:Acertos]] excedentes para atacar novamente com essa mesma Ação."
+          "Quando o número de [[hit:Acertos]] do seu [[attack:Ataque]] supera a [[defend:Defesa]] do oponente, você pode usar o número de [[hit:Acertos]] excedentes para atacar novamente com essa mesma Ação, até um número máximo igual à sua [[agility:Agilidade]]."
         ],
         "tags": [{ "tag": "plus", "applyTo": 0 }]
       },
@@ -700,6 +723,14 @@
         "type": "subSection",
         "title": "Habilidades de Atacante",
         "list": [
+          {
+            "id": "combo",
+            "type": "skill",
+            "skillName": "Combo",
+            "effects": [
+              "Quando você faz qualquer rolagem, você recebe um [[extraDice:Dado Extra]] se não for a sua primeira rolagem nesse turno."
+            ]
+          },
           {
             "id": "weaponMaster",
             "type": "skill",
