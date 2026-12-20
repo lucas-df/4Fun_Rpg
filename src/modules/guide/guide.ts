@@ -91,6 +91,7 @@ const toSection = (c: Character): Section => {
     ],
   };
 };
+
 /** Janela colapsável com as habilidades básicas, no lugar do TOC. */
 const basicSkillsPanel = (toc: HTMLElement) => {
   const sec = Compendium.skillSections.find((s) => s.id === "basicSkills");
