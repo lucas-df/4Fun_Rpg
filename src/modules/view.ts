@@ -11,8 +11,22 @@ import type { Keywords, Section } from "./compendium/compendium.js";
  */
 
 /**Função para inserir um html parcial no conteúdo da pagina index */
+const PAGE_KEY = "currentPage";
+
+const svg = (d: string) =>
+  `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="${d}"/></svg>`;
+
+/** Ícones de botão, com o mesmo traço. A chave é o texto usado em iconBtn. */
+export const ICONS: Record<string, string> = {
+  "⌕": svg("M7 12A5 5 0 1 0 7 2a5 5 0 0 0 0 10ZM11 11l3.5 3.5"),
+  "✕": svg("M3.5 3.5l9 9M12.5 3.5l-9 9"),
+  "+": svg("M8 3v10M3 8h10"),
+  "✓": svg("M3 8.5l3.5 3.5L13 4.5"),
+  "⤢": svg("M9.5 2.5h4v4M13.5 2.5L9 7M6.5 13.5h-4v-4M2.5 13.5L7 9"),
+};
+
 export const ViewModule = {
-  currentPage: "guide",
+  currentPage: localStorage.getItem(PAGE_KEY) ?? "guide",
   sidebar: document.getElementById("sidebar") as HTMLElement,
   sidebarToggle: document.getElementById("toggle") as HTMLButtonElement,
   /**
@@ -28,6 +42,10 @@ export const ViewModule = {
 
   init(onChange: (page: string) => void) {
     this.sidebarControl(onChange);
+    const saved = document.querySelector<HTMLButtonElement>(
+      `.page-btn[data-page="${this.currentPage}"]:not(.inactive)`,
+    );
+    if (saved) this.activateBtn(this.sidebar, saved);
   },
 
   /**
@@ -68,6 +86,7 @@ export const ViewModule = {
     const page = btn.dataset.page;
     if (!page || page === this.currentPage) return;
     this.currentPage = page;
+    localStorage.setItem(PAGE_KEY, page);
     this.activateBtn(this.sidebar, btn);
     onChange(page);
   },
@@ -145,13 +164,14 @@ export const ViewModule = {
       ?.addEventListener("click", () => onStep(1));
   },
 
-  updateSectionNav(index: number, total: number) {
-    const prev = document.getElementById(
-      "prev-section",
-    ) as HTMLButtonElement | null;
-    const next = document.getElementById(
-      "next-section",
-    ) as HTMLButtonElement | null;
+  updateSectionNav(
+    index: number,
+    total: number,
+    prevId = "prev-section",
+    nextId = "next-section",
+  ) {
+    const prev = document.getElementById(prevId) as HTMLButtonElement | null;
+    const next = document.getElementById(nextId) as HTMLButtonElement | null;
     if (prev) prev.disabled = index <= 0;
     if (next) next.disabled = index >= total - 1;
   },
@@ -201,9 +221,11 @@ export const ViewModule = {
       div.className = "topic";
       div.id = t.id;
 
-      const h2 = document.createElement("h2");
-      h2.textContent = t.title;
-      div.appendChild(h2);
+      if (t.title) {
+        const h2 = document.createElement("h2");
+        h2.textContent = t.title;
+        div.appendChild(h2);
+      }
 
       if (t.img) {
         const img = document.createElement("img");
@@ -215,10 +237,12 @@ export const ViewModule = {
       div.appendChild(t.body);
       (group ?? box).appendChild(div);
 
-      const link = document.createElement("a");
-      link.href = `#${t.id}`;
-      link.textContent = t.title;
-      toc.appendChild(link);
+      if (t.title) {
+        const link = document.createElement("a");
+        link.href = `#${t.id}`;
+        link.textContent = t.title;
+        toc.appendChild(link);
+      }
     }
   },
 
@@ -270,7 +294,8 @@ export const ViewModule = {
           if (info.color && CSS.supports("color", info.color)) {
             span.style.setProperty("--tip-clr", info.color);
           }
-          span.textContent = display.trim();
+
+          span.textContent = display.trim() + " " + info.icon;
           frag.append(span);
         } else {
           frag.append(display.trim());
@@ -307,5 +332,194 @@ export const ViewModule = {
 
     frag.append(text.slice(last));
     return frag;
+  },
+  renderTable(
+    headers: string[],
+    rows: string[][],
+    keywords: Keywords = {},
+  ): HTMLTableElement {
+    const table = document.createElement("table");
+    table.className = "topic-table";
+
+    const head = table.createTHead().insertRow();
+    for (const h of headers) {
+      const th = document.createElement("th");
+      th.append(this.parseText(h, keywords));
+      head.appendChild(th);
+    }
+
+    const body = table.createTBody();
+    for (const row of rows) {
+      const tr = body.insertRow();
+      for (const cell of row) {
+        tr.insertCell().append(this.parseText(cell, keywords));
+      }
+    }
+    return table;
+  },
+
+  renderDungeonMap<
+    T extends {
+      id: number;
+      depth: number;
+      branch: number;
+      exit: boolean;
+      path: { ways: number };
+    },
+  >(box: HTMLElement, map: T[][], onSelect: (area: T) => void) {
+    box.replaceChildren();
+    const wrap = document.createElement("div");
+    wrap.id = "dungeon-map";
+    const tabs = document.createElement("div");
+    tabs.className = "map-tabs";
+    const viewport = document.createElement("div");
+    viewport.className = "map-viewport";
+    const canvas = document.createElement("div");
+    canvas.className = "map-canvas";
+    const nav = document.createElement("div");
+    nav.className = "floor-nav";
+    viewport.append(canvas, nav);
+    wrap.append(tabs, viewport);
+    box.appendChild(wrap);
+
+    let current = 0;
+    const arrow = (id: string, label: string, text: string, delta: number) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.id = id;
+      btn.textContent = text;
+      btn.setAttribute("aria-label", label);
+      btn.addEventListener("click", () => drawLevel(current + delta));
+      return btn;
+    };
+    nav.append(
+      arrow("prev-floor", "Andar anterior", "▲", -1),
+      arrow("next-floor", "Próximo andar", "▼", 1),
+    );
+    this.renderTabs(
+      tabs,
+      map.map((_, i) => `Andar ${i + 1}`),
+      (i) => drawLevel(i),
+    );
+
+    const drawLevel = (i: number) => {
+      if (i < 0 || i >= map.length) return;
+      current = i;
+      canvas.replaceChildren();
+      const level = map[i]!;
+      this.selectTab(tabs, i);
+      this.updateSectionNav(i, map.length, "prev-floor", "next-floor");
+
+      const cols = Math.max(...level.map((a) => a.branch)) + 1;
+      // Linha do grid = posição do id dentro do andar (mesmo id = mesma linha)
+      const depths = [...new Set(level.map((a) => a.depth))].sort(
+        (a, b) => a - b,
+      );
+      const rowOf = (a: { depth: number }) => depths.indexOf(a.depth);
+      const order = [...level].sort(
+        (a, b) => a.branch - b.branch || rowOf(a) - rowOf(b),
+      );
+      const grid = document.createElement("div");
+      grid.className = "map-areas";
+      grid.style.gridTemplateColumns = `repeat(${cols}, auto)`;
+
+      const NS = "http://www.w3.org/2000/svg";
+      const svg = document.createElementNS(NS, "svg");
+      svg.classList.add("map-lines");
+      grid.appendChild(svg);
+
+      const btns: HTMLButtonElement[] = [];
+      level.forEach((area, r) => {
+        const btn = document.createElement("button");
+        btn.className = "area-btn";
+        btn.textContent = `${order.indexOf(area) + 1}`;
+        btn.style.gridColumn = `${area.branch + 1}`;
+        btn.style.gridRow = `${rowOf(area) + 1}`;
+        btn.addEventListener("click", () => {
+          this.activateBtn(grid, btn);
+          onSelect(area);
+        });
+        grid.appendChild(btn);
+        btns.push(btn);
+        btn.classList.toggle("exit", area.exit);
+      });
+
+      canvas.appendChild(grid);
+
+      // Desenha após o layout, quando as posições dos botões já existem
+      requestAnimationFrame(() => {
+        svg.setAttribute("width", `${grid.scrollWidth}`);
+        svg.setAttribute("height", `${grid.scrollHeight}`);
+
+        const link = (a: HTMLButtonElement, b: HTMLButtonElement) => {
+          const x1 = a.offsetLeft + a.offsetWidth / 2;
+          const y1 = a.offsetTop + a.offsetHeight;
+          const x2 = b.offsetLeft + b.offsetWidth / 2;
+          const y2 = b.offsetTop;
+          const midY = (y1 + y2) / 2;
+
+          const path = document.createElementNS(NS, "polyline");
+          path.setAttribute(
+            "points",
+            `${x1},${y1} ${x1},${midY} ${x2},${midY} ${x2},${y2}`,
+          );
+          svg.appendChild(path);
+        };
+
+        // Próxima área (abaixo) de um branch
+        const next = (from: number, branch: number) =>
+          level.findIndex(
+            (a) => a.branch === branch && rowOf(a) > rowOf(level[from]!),
+          );
+
+        level.forEach((area, r) => {
+          const same = next(r, area.branch);
+          if (same >= 0) link(btns[r]!, btns[same]!);
+          if (area.path.ways > 1) {
+            const fork = next(r, area.branch + 1);
+            if (fork >= 0) link(btns[r]!, btns[fork]!);
+          }
+        });
+      });
+    };
+    drawLevel(0);
+  },
+
+  renderCart(
+    box: HTMLElement,
+    items: { id: string; name: string; value: number; qty: number }[],
+    keywords: Keywords,
+    onRemove: (index: number) => void,
+    title = "Lista de Compras",
+  ) {
+    box.replaceChildren();
+    box.hidden = items.length === 0;
+    if (box.hidden) return;
+
+    const h3 = document.createElement("h3");
+    h3.textContent = title;
+    const table = document.createElement("table");
+    let total = 0;
+
+    items.forEach((item, i) => {
+      const subtotal = item.value * item.qty;
+      total += subtotal;
+      const tr = table.insertRow();
+      tr.insertCell().textContent = `${item.qty}x`;
+      tr.insertCell().append(
+        this.parseText(`[[${item.id}:${item.name}]]`, keywords),
+      );
+      tr.insertCell().textContent = `${subtotal} DO`;
+      const rm = document.createElement("button");
+      rm.innerHTML = ICONS["✕"]!;
+      rm.addEventListener("click", () => onRemove(i));
+      tr.insertCell().appendChild(rm);
+    });
+
+    const totalEl = document.createElement("div");
+    totalEl.className = "cart-total";
+    totalEl.innerHTML = "<strong>Total</strong><strong></strong>";
+    totalEl.lastElementChild!.textContent = `${total} DO`;
+    box.append(h3, table, totalEl);
   },
 };

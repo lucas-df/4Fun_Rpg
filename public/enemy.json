@@ -1,0 +1,927 @@
+[
+  {
+    "id": "enemies",
+    "type": "section",
+    "title": "Sobre Imimigos e Perigos",
+    "list": [
+      {
+        "id": "dangers",
+        "type": "guideText",
+        "title": "Perigos",
+        "text": "Perigos são criaturas ou obstáculos com efeitos para atrapalhar o progresso dos jogadores, impôr desvantagens e até ferí-los diretamente. Perigos não são enfrentados em combate e geralmente são superados através de um Desafio. \n *ex: Um grupo de coiotes famintos, Um ninho de vespas, uma estátua encantada para cuspir fogo.*"
+      },
+      {
+        "id": "enemyGuide",
+        "type": "guideText",
+        "title": "Inimigo",
+        "text": "Qualquer criatura hostil que seja capaz de matar os [[players:Jogadores]] é considerada um inimigo (Criaturas capazes de atrapalhar ou apenas ferir os jogadores são tratadas como Perigos). \n Inimigos são criaturas similares aos Jogadores, mas são controlados pelo mestre e não fazem testes ou rolagens. Inimigos possuem apenas 5 características: Valor de [[attackValue:Ataque]], [[defenseValue:Valor de Defesa]], [[diffValue:Valor de Dificuldade]], Habilidades e Estratégia."
+      },
+      {
+        "id": "attackValue",
+        "type": "guideText",
+        "title": "Valor de Ataque",
+        "icon": "⚔",
+        "color": "darkgreen",
+        "text": "É a quantidade padrão de acertos do [[attack:Ataque]] desse inimigo, representando a Dificuldade para se [[defend:Defender]] dele. "
+      },
+      {
+        "id": "defenseValue",
+        "type": "guideText",
+        "title": "Valor de Defesa",
+        "icon": "⛨",
+        "color": "tomato",
+        "text": "É a quantidade padrão de acertos da [[defend:Defesa]] desse inimigo, representando a Dificuldade para acertar o inimigo com um [[attack:Ataque]]."
+      },
+      {
+        "id": "diffValue",
+        "type": "guideText",
+        "title": "Valor de Dificuldade",
+        "text": "O Valor de Dificuldade de uma criatura representa a Dificuldade de testes que não sejam de [[attack:Ataque]] ou [[defend:Defesa]], como habilidades que impõem condições ou efeitos especiais aos jogadores. O Valor de Dificuldade de um inimigo é igual à média de seu [[attackValue:Valor de Ataque]] e [[defenseValue:Valor de Defesa]], arredondada para cima."
+      },
+      {
+        "id": "enemySkills",
+        "type": "guideText",
+        "title": "Habilidades",
+        "text": "Cada inimigo tem de 1 a 3 habilidades, a depender de sua categoria. Lacaios tem 1 Habilidade, Rivais tem 2 Habilidades e Chefes tem 3 Habilidades."
+      },
+      {
+        "id": "enemyStrat",
+        "type": "guideText",
+        "title": "Estratégia",
+        "text": "Uma frase curta que representa como o Inimigo age em combate: A estratégia definine que tipo de alvo ele \"Foca\" com ataques e habilidades, se ele \"Evita\" se posicionar proximo de algum alvo e se ele tenta \"Fugir\" do combate com alguma condição. O objetivo é guiar o Mestre ao controlar cada monstro, e não são regras que precisam ser seguidas à risca."
+      },
+      {
+        "id": "targeting",
+        "type": "guideText",
+        "title": "Escolhendo alvos",
+        "text": "A Estratégia de um Zumbi é \"Foca o alvo mais próximo.\": Isso significa que zumbis não vão fugir de um combate e simplemente atacam alvos [[close:Próximos]].\n\n Quando há mais de um alvo válido, recomenda-se priorizar o alvo que age primeiro na rodada."
+      },
+      {
+        "id": "menace",
+        "type": "guideText",
+        "title": "Ameaça",
+        "text": "Alguns inimigos buscam o alvo mais ameaçador ou o mais vulnerável entre seus alvos válidos. O alvo mais ameaçador será o alvo com mais armadura ou proteção visível, que ainda não foi atacado ou que age primeiro na rodada, nessa ordem de prioridade. Os alvos mais vulneráveis são os menos ameaçadores."
+      },
+      {
+        "id": "enemyRank",
+        "type": "subSection",
+        "title": "Categorias de Inimigos",
+        "list": [
+          {
+            "id": "enemySkills",
+            "type": "guideText",
+            "title": "Lacaios",
+            "text": "É o tipo de inimigo mais comum. Geralmente são mais fracos e encontrados em maior número que os jogadores. Por padrão, são inimigos que possuem apenas uma habilidade. *ex: Goblins, Aprendiz de Feiticeiro, Kobolds, Eis que leto.*"
+          },
+          {
+            "id": "enemySkills",
+            "type": "guideText",
+            "title": "Rival",
+            "text": "Um inimigo com poder para desafiar um Jogador. Podem ser encontrados em grupos ou liderando Capangas. Possuem duas Habilidades. *ex: Orc, Necromante, Leão, Espectro.*"
+          },
+          {
+            "id": "enemySkills",
+            "type": "guideText",
+            "title": "Chefe",
+            "text": "Inimigos mais poderosos e raramente encontrados em grandes números. Possuem três habilidades. *ex: Golem, Troll, Arquimago, Banshee.*"
+          },
+          {
+            "id": "enemySkills",
+            "type": "guideText",
+            "title": "Colosso",
+            "text": "Inimigos épicos, cuja influência se estende além dos covis que habitam. Colossos são inimigos únicos compostos por múltiplas partes com habilidades independentes. *ex: Uma Congregação de Bruxas, Dragões (Cabeça, Corpo, Asas e Cauda), Observadores (Corpo + vários Olhos Extras), Kaijus (Cabeça, Braços e Pernas).*"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "enemySkills",
+    "type": "section",
+    "title": "Habilidades de Inimigos",
+    "list": [
+      {
+        "id": "extraLifeSkills",
+        "type": "subSection",
+        "title": "Vida Extra e Regeneração",
+        "list": [
+          {
+            "id": "robust",
+            "type": "skill",
+            "skillName": "Robusto",
+            "effects": ["A criatura tem 1 [[extraLife:Vida Extra]]."]
+          },
+          {
+            "id": "extraordinaryVigor",
+            "type": "skill",
+            "skillName": "Vigor Extraórdinário",
+            "effects": ["A criatura tem 2 [[extraLife:Vidas Extras]]."]
+          },
+          {
+            "id": "dieHard",
+            "type": "skill",
+            "skillName": "Duro de Matar",
+            "effects": ["A criatura tem 3 [[extraLife:Vidas Extras]]."]
+          },
+          {
+            "id": "tenascious",
+            "type": "skill",
+            "skillName": "Robusto",
+            "effects": [
+              "A criatura tem 1 [[extraLife:Vida Extra]] e a recupera no início do seu turno, a não ser que esteja [[burning:Incendiada]]."
+            ]
+          },
+          {
+            "id": "regenerator",
+            "type": "skill",
+            "skillName": "Vigor Extraórdinário",
+            "effects": [
+              "A criatura tem 2 [[extraLife:Vidas Extras]] e recupera uma no início do seu turno, a não ser que esteja [[burning:Incendiada]]."
+            ]
+          },
+          {
+            "id": "imortal",
+            "type": "skill",
+            "skillName": "Imortal",
+            "effects": [
+              "A criatura tem 3 [[extraLife:Vidas Extras]] e recupera todas no início do seu turno, a não ser que esteja [[burning:Incendiada]]."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "movementSkills",
+        "type": "subSection",
+        "title": "Movimentação e Alcance",
+        "list": [
+          {
+            "id": "longReach",
+            "type": "skill",
+            "skillName": "Alcance Extendido",
+            "effects": [
+              "Os [[attack:Ataques]] da criatura tem [[reach:Alcance]] 2."
+            ]
+          },
+          {
+            "id": "longReach",
+            "type": "skill",
+            "skillName": "Longo Alcance",
+            "effects": [
+              "Os [[attack:Ataques]] da criatura tem [[reach:Alcance]] 3."
+            ]
+          },
+          {
+            "id": "flyer",
+            "type": "skill",
+            "skillName": "Voador",
+            "effects": ["A criatura tem a condição [[flying:Voando]]."]
+          },
+          {
+            "id": "mobility",
+            "type": "skill",
+            "skillName": "Mobilidade",
+            "effects": [
+              "Pode se [[move:Mover]] imediatamente antes de um [[attack:Ataque]] e imediatamente depois, pode se [[move:Mover]] novamente."
+            ]
+          },
+          {
+            "id": "charge",
+            "type": "skill",
+            "skillName": "Investida",
+            "effects": [
+              "Imediatamente antes de atacar, a criatura pode se [[move:Mover]]."
+            ]
+          },
+          {
+            "id": "breach",
+            "type": "skill",
+            "skillName": "Atravessar",
+            "effects": [
+              "Imediatamente antes de atacar, a criatura pode se [[move:Mover]] duas vezes."
+            ]
+          },
+          {
+            "id": "teleport",
+            "type": "skill",
+            "skillName": "Teletransporte",
+            "effects": [
+              "Imediatamente antes de atacar, a criatura pode se posicionar em de qualquer posição."
+            ]
+          },
+          {
+            "id": "unstoppable",
+            "type": "skill",
+            "skillName": "Irrefreável",
+            "effects": [
+              "A criatura não pode ser [[isolated:Isolada]] ou impedida de se [[move:Mover]]."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "counterSkills",
+        "type": "subSection",
+        "title": "Contra-Ataques",
+        "list": [
+          {
+            "id": "bladeBreaker",
+            "type": "skill",
+            "skillName": "Estilhaçador [WIP]",
+            "effects": [
+              "Ao atingir essa criatura com um [[attack:Ataque]] com arma, essa arma fica danificada, perdendo todos os usos da sua Habilidade. Se essa arma já está danificada, ela é quebrada e todos os [[attack:Ataques]] com essa arma tem [[acc:CA -1]] até que seja reparada. Armas que disparam munição não são afetadas, mas não causam dano à criatura e toda munição usada é destruida."
+            ]
+          },
+          {
+            "id": "bladeBreaker",
+            "type": "skill",
+            "skillName": "Quebra-Lâminas",
+            "effects": [
+              "Ao atingir essa criatura com um [[attack:Ataque]] com arma, essa arma fica quebrada, perdendo todos os usos da sua Habilidade e todos os [[attack:Ataques]] com essa arma tem [[acc:CA -1]] até que seja reparada. Se essa arma já está quebrada, ela é destruida. Armas que disparam munição não são afetadas, mas não causam dano à criatura e toda munição usada é destruida."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "defensiveSkills",
+        "type": "subSection",
+        "title": "Defensivas",
+        "list": [
+          {
+            "id": "tough",
+            "type": "skill",
+            "skillName": "Casca-Grossa",
+            "effects": ["A criatura pode negar uma ocorrência de dano."]
+          },
+          {
+            "id": "plated",
+            "type": "skill",
+            "skillName": "Encouraçado",
+            "effects": ["A criatura pode negar 3 ocorrências de dano."]
+          },
+          {
+            "id": "resistant",
+            "type": "skill",
+            "skillName": "Resistente",
+            "effects": [
+              "Rolagens de [[attack:Ataque]] contra a criatura tem [[acc:CA -1]]."
+            ]
+          },
+          {
+            "id": "protected",
+            "type": "skill",
+            "skillName": "Blindado",
+            "effects": [
+              "Rolagens de [[attack:Ataque]] contra a criatura tem [[acc:CA -2]]."
+            ]
+          },
+          {
+            "id": "invulnerable",
+            "type": "skill",
+            "skillName": "Invulnerável",
+            "effects": ["A criatura é imune a [[attack:Ataques]]."]
+          }
+        ]
+      },
+      {
+        "id": "magicResistanceSkills",
+        "type": "subSection",
+        "title": "Resistência Mágica",
+        "list": [
+          {
+            "id": "magicResistance",
+            "type": "skill",
+            "skillName": "Resistência Mágica",
+            "effects": [
+              "[[magicAttack:Ataques Mágicos]] e outros efeitos [[magic:Mágicos]] precisam do dobro de [[hits:Acertos]] para afetar essa criatura."
+            ]
+          },
+          {
+            "id": "magicSuppression",
+            "type": "skill",
+            "skillName": "Supressão Mágica",
+            "effects": [
+              "[[magicAttack:Ataques Mágicos]] e outros efeitos [[magic:Mágicos]] precisam do triplo de [[hits:Acertos]] para afetar essa criatura."
+            ]
+          },
+          {
+            "id": "magicSuppression",
+            "type": "skill",
+            "skillName": "Imunidade Mágica",
+            "effects": [
+              "[[magicAttack:Ataques Mágicos]] e outros efeitos [[magic:Mágicos]] precisam do triplo de [[hits:Acertos]] para afetar essa criatura."
+            ]
+          },
+          {
+            "id": "magicResistanceAura",
+            "type": "skill",
+            "skillName": "Aura de Resistência Mágica",
+            "effects": [
+              "[[magicAttack:Ataques Mágicos]] e outros efeitos [[magic:Mágicos]] precisam do dobro de [[hits:Acertos]] para afetar essa criatura e outras criaturas na mesma linha."
+            ]
+          },
+          {
+            "id": "magicSuppressionAura",
+            "type": "skill",
+            "skillName": "Aura de Supressão Mágica",
+            "effects": [
+              "[[magicAttack:Ataques Mágicos]] e outros efeitos [[magic:Mágicos]] precisam do triplo de [[hits:Acertos]] para afetar essa criatura e outras criaturas na mesma linha."
+            ]
+          },
+          {
+            "id": "magicResistanceField",
+            "type": "skill",
+            "skillName": "Campo de Resistência Mágica",
+            "effects": [
+              "[[magicAttack:Ataques Mágicos]] e outros efeitos [[magic:Mágicos]] precisam do dobro de [[hits:Acertos]] para afetar essa criatura e outras criaturas no mesmo Campo."
+            ]
+          },
+          {
+            "id": "magicSuppressionField",
+            "type": "skill",
+            "skillName": "Campo de Supressão Mágica",
+            "effects": [
+              "[[magicAttack:Ataques Mágicos]] e outros efeitos [[magic:Mágicos]] precisam do triplo de [[hits:Acertos]] para afetar essa criatura e outras criaturas no mesmo Campo."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "attackSkills",
+        "type": "subSection",
+        "title": "Ataques",
+        "list": [
+          {
+            "id": "collateraDamage",
+            "type": "skill",
+            "skillName": "Dano Colateral",
+            "effects": [
+              "Se a criatura acertar um [[attack:Ataques]] contra um alvo, esse mesmo [[attack:Ataques]] pode ser usado contra outro alvo [[close:Próximo]] do alvo acertado."
+            ]
+          },
+          {
+            "id": "doubleStrike",
+            "type": "skill",
+            "skillName": "Ataque Duplo",
+            "effects": ["A criatura pode fazer 2 [[attack:Ataques]]."]
+          },
+          {
+            "id": "tripletrike",
+            "type": "skill",
+            "skillName": "Ataque Triplo",
+            "effects": ["A criatura pode fazer 3 [[attack:Ataques]]."]
+          },
+          {
+            "id": "multiattack",
+            "type": "skill",
+            "skillName": "Multi-Ataque",
+            "effects": ["A criatura pode fazer 3 [[attack:Ataques]]."]
+          },
+          {
+            "id": "devastatingStrike",
+            "type": "skill",
+            "skillName": "Golpe Devastador",
+            "effects": [
+              "A criatura pode fazer um [[attack:Ataque]] contra todos os alvos em uma mesma linha ao mesmo tempo."
+            ]
+          },
+          {
+            "id": "absoluteStrike",
+            "type": "skill",
+            "skillName": "Golpe Absoluto",
+            "effects": [
+              "A criatura pode fazer um [[attacks:Ataque]] contra todos os alvos ao seu [[reach:Alcance]] ao mesmo tempo."
+            ]
+          },
+          {
+            "id": "destructiveStrike",
+            "type": "skill",
+            "skillName": "Golpe Destruidor",
+            "effects": [
+              "[[attack:Ataques]] dessa criatura causam duas ocorrências de dano."
+            ]
+          },
+          {
+            "id": "sureStrike",
+            "type": "skill",
+            "skillName": "Golpe Certeiro",
+            "effects": [
+              "É difícil evitar os golpes dessa criatura, [[defend:Defesas]] contra ela tem [[acc:CA -1]]."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ambusher",
+        "type": "skill",
+        "skillName": "Emboscador",
+        "effects": [
+          "A criatura tem um [[extraDice:Dado Extra]] na rolagem de ordem de turnos. Além disso, ela escolhe qual será a posição inicial de inimigos que agem após ela."
+        ]
+      },
+      {
+        "id": "adaptable",
+        "type": "skill",
+        "skillName": "Adaptável",
+        "effects": [
+          "A criatura não é afetada negativamente por efeitos de Covil, condições extremas ou ambientes inóspitos."
+        ]
+      },
+      {
+        "id": "shortFuse",
+        "type": "skill",
+        "skillName": "Autodestruição",
+        "effects": [
+          "Pode se jogar em direção a uma linha [[close:Próximo]] e se explodir, fazendo um [[attack:Ataque]] simultâneo a todas as criaturas naquela linha. Esta criatura morre imediatamente após a explosão."
+        ],
+        "tags": [{ "tag": "action", "applyTo": 0 }]
+      },
+      {
+        "id": "shortFuse",
+        "type": "skill",
+        "skillName": "Pavio Curto",
+        "effects": [
+          "Ao ser atacado por um inimigo [[close:Próximo]], pode se explodir fazendo um [[attack:Ataque]] contra esse inimigo, causando dano caso acerte. Esta criatura morre imediatamente após a explosão."
+        ],
+        "tags": [{ "tag": "reaction", "applyTo": 0 }]
+      },
+      {
+        "id": "readyForTrouble",
+        "type": "skill",
+        "skillName": "Preparado para Encrenca",
+        "effects": ["A criatura está armada e tem um item de sua lista."],
+        "select": {
+          "type": "parent",
+          "effects": ["A criatura está armada e tem: {name}."]
+        }
+      },
+      {
+        "id": "readyForDoubleTrouble",
+        "type": "skill",
+        "skillName": "Preparado para Encrenca, em Dobro",
+        "effects": ["A criatura está armada e tem dois items de sua lista."],
+        "select": {
+          "type": "parent",
+          "effects": ["A criatura está armada e tem: {name}."],
+          "min": 2,
+          "max": 2
+        }
+      },
+      {
+        "id": "voraciousPredator",
+        "type": "skill",
+        "skillName": "Predador Voraz",
+        "effects": [
+          "Quando a criatura está [[hungry:Faminta]], ela ignora os efeitos negativos e seu [[attackValue:Valor de Ataque]] aumenta em 1."
+        ]
+      },
+      {
+        "id": "fusion",
+        "type": "skill",
+        "skillName": "Fusão",
+        "effects": [
+          "No início do combate, pode se juntar com uma outra criatura do mesmo tipo para formar uma única criatura com as mesmas Habilidades dessa. A nova criatura terá o total combinado do [[attackValue:Valor de Ataque]], [[defenseValue:Valor de Defesa]] e número de [[life:Vidas]] das criaturas"
+        ]
+      },
+      {
+        "id": "amalgam",
+        "type": "skill",
+        "skillName": "Amálgama",
+        "effects": [
+          "No início do combate, pode se juntar com até 4 outras criaturas do mesmo tipo para formar uma única criatura com as mesmas Habilidades dessa. A nova criatura terá o total combinado do [[attackValue:Valor de Ataque]], [[defenseValue:Valor de Defesa]] e número de [[life:Vidas]] das criaturas."
+        ]
+      },
+      {
+        "id": "division",
+        "type": "skill",
+        "skillName": "Divisão",
+        "effects": [
+          "Ao receber dano, essa criatura pode se dividir em duas, cada uma com metade de seus atributos, arredondados para baixo."
+        ]
+      },
+      {
+        "id": "multiplication",
+        "type": "skill",
+        "skillName": "Multiplicação",
+        "effects": [
+          "Se essa criatura se divide, apenas uma pode receber essa habilidade.Ao receber dano, essa criatura tem 50% de chance de criar uma [[slime:Gosma]]."
+        ]
+      },
+      {
+        "id": "fakeDeath",
+        "type": "skill",
+        "skillName": "Morte Falsa.",
+        "effects": [
+          "Quando esta criatura recebe dano, ela tem 50% de chance de ignorar o dano e finge sua morte até o início de seu próximo turno."
+        ]
+      },
+      {
+        "id": "horde",
+        "type": "skill",
+        "skillName": "Horda.",
+        "effects": [
+          "Quando a criatura luta com um aliado [[close:Próximo]], [[attack:Ataques]] contra ela tem [[acc:CA -1]]."
+        ]
+      },
+      {
+        "id": "huntingHowl",
+        "type": "skill",
+        "skillName": "Uivo da Caçada.",
+        "effects": [
+          "Um uivo longo, incitando a matilha a atacar. Até o fim do seu próximo turno, inimigos tem CA -1 nos testes contra essa criatura e Lobos aliados. \n Se houver menos de 4 Lobos no combate, role um d6. Um número de [[direWolf:Lobos Ferozes]] igual ao resultado se junta ao combate no início da próxima rodada."
+        ],
+        "tags": [{ "tag": "action", "applyTo": 0 }]
+      }
+    ]
+  },
+  {
+    "id": "slimes",
+    "type": "section",
+    "title": "Gosmas",
+    "list": [
+      {
+        "id": "smallSlime",
+        "type": "enemy",
+        "name": "Gosma Pequena",
+        "rank": "lackey",
+        "flavor": "Um pequeno monstro amorfo e gosmento.",
+        "attack": 1,
+        "defense": 1,
+        "diff": 1,
+        "strat": "Foca o alvo mais próximo. Foge se não tiver aliados.",
+        "skills": [
+          {
+            "id": "fusion",
+            "type": "reference"
+          }
+        ]
+      },
+      {
+        "id": "slime",
+        "type": "enemy",
+        "name": "Gosma",
+        "rank": "rival",
+        "flavor": "Um monstro amorfo e gosmento.",
+        "attack": 1,
+        "defense": 1,
+        "diff": 1,
+        "strat": "Foca o alvo mais próximo.",
+        "skills": [
+          {
+            "id": "amalgam",
+            "type": "reference"
+          },
+          {
+            "id": "division",
+            "type": "reference"
+          }
+        ]
+      },
+      {
+        "id": "bigSlime",
+        "type": "enemy",
+        "name": "Grande Gosma",
+        "rank": "boss",
+        "flavor": "Um grande monstro amorfo e gosmento.",
+        "attack": 1,
+        "defense": 1,
+        "diff": 1,
+        "strat": "Foca o alvo mais próximo.",
+        "skills": [
+          {
+            "id": "amalgam",
+            "type": "reference"
+          },
+          {
+            "id": "division",
+            "type": "reference"
+          },
+          {
+            "id": "multiplication",
+            "type": "reference"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "undead",
+    "type": "section",
+    "title": "Mortos-vivos",
+    "list": [
+      {
+        "id": "skeleton",
+        "type": "enemy",
+        "name": "Esqueleto",
+        "rank": "lackey",
+        "flavor": "Um camarada sorridente.",
+        "attack": 1,
+        "defense": 1,
+        "diff": 1,
+        "strat": "Foca o alvo mais próximo.",
+        "skills": [
+          {
+            "id": "fakeDeath",
+            "type": "reference"
+          }
+        ]
+      },
+      {
+        "id": "skeleton",
+        "type": "enemy",
+        "name": "Esqueleto Guerreiro",
+        "rank": "rival",
+        "flavor": "Não descansa em paz.",
+        "attack": 1,
+        "defense": 1,
+        "diff": 1,
+        "strat": "Foca o alvo mais próximo.",
+        "skills": [
+          {
+            "id": "fakeDeath",
+            "type": "reference"
+          },
+          {
+            "id": "horde",
+            "type": "reference"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "badGuys",
+    "type": "section",
+    "title": "Criminosos e Mercenários",
+    "list": [
+      {
+        "id": "scoundrel",
+        "type": "enemy",
+        "name": "Patife",
+        "rank": "lackey",
+        "flavor": "Ganha a vida se aproveitando dos mais fracos.",
+        "attack": 2,
+        "defense": 1,
+        "diff": 1,
+        "strat": "Evita inimigos, Foca o alvo mais vulnerável e Foge se estiver em desvantagem.",
+        "skills": [
+          {
+            "id": "readyForTrouble",
+            "type": "reference"
+          }
+        ],
+        "options": [
+          [{ "id": "throwingDagger", "type": "reference", "quantity": 3 }],
+          [{ "id": "lightArmor", "type": "reference" }],
+          [{ "id": "fireBomb", "type": "reference" }],
+          [{ "id": "poison1", "type": "reference" }],
+          [{ "id": "toxin1", "type": "reference" }],
+          [
+            { "id": "crossbow", "type": "reference" },
+            { "id": "boltPack", "type": "reference" }
+          ]
+        ]
+      },
+      {
+        "id": "bountyHunter",
+        "type": "enemy",
+        "name": "Caçador de Recompensas",
+        "rank": "rival",
+        "flavor": "Ganha a vida sujando as mãos.",
+        "attack": 3,
+        "defense": 1,
+        "diff": 2,
+        "strat": "Foca o alvo mais vulnerável e Foge se estiver em desvantagem.",
+        "skills": [
+          {
+            "id": "readyForTrouble",
+            "type": "reference"
+          },
+          {
+            "id": "sureStrike",
+            "type": "reference"
+          }
+        ],
+        "options": [
+          [{ "id": "throwingDagger", "type": "reference", "quantity": 3 }],
+          [{ "id": "lightArmor", "type": "reference" }],
+          [{ "id": "fireBomb", "type": "reference" }],
+          [{ "id": "poison1", "type": "reference" }],
+          [{ "id": "toxin1", "type": "reference" }],
+          [
+            { "id": "crossbow", "type": "reference" },
+            { "id": "boltPack", "type": "reference" }
+          ]
+        ]
+      },
+      {
+        "id": "brawler",
+        "type": "enemy",
+        "name": "Brigão",
+        "rank": "rival",
+        "flavor": "Ganha a vida com os próprios punhos.",
+        "attack": 2,
+        "defense": 2,
+        "diff": 2,
+        "strat": "Foca o alvo mais ameaçador e Foge se estiver em desvantagem.",
+        "skills": [
+          {
+            "id": "readyForTrouble",
+            "type": "reference"
+          },
+          {
+            "id": "robust",
+            "type": "reference"
+          }
+        ],
+        "options": [
+          [{ "id": "lightArmor", "type": "reference" }],
+          [{ "id": "fireBomb", "type": "reference" }],
+          [{ "id": "poison1", "type": "reference" }],
+          [{ "id": "toxin1", "type": "reference" }]
+        ]
+      },
+      {
+        "id": "scoundrel",
+        "type": "enemy",
+        "name": "Matador de Aluguel",
+        "rank": "boss",
+        "flavor": "Ganha a vida tirando a dos outros.",
+        "attack": 4,
+        "defense": 1,
+        "diff": 3,
+        "strat": "Foca o alvo mais vulnerável e Foge se estiver em desvantagem.",
+        "skills": [
+          {
+            "id": "readyForDoubleTrouble",
+            "type": "reference"
+          },
+          {
+            "id": "robust",
+            "type": "reference"
+          },
+          {
+            "id": "ambusher",
+            "type": "reference"
+          }
+        ],
+        "options": [
+          [{ "id": "throwingDagger", "type": "reference", "quantity": 3 }],
+          [{ "id": "lightArmor", "type": "reference" }],
+          [{ "id": "fireBomb", "type": "reference" }],
+          [{ "id": "poison1", "type": "reference" }],
+          [{ "id": "toxin1", "type": "reference" }],
+          [
+            { "id": "crossbow", "type": "reference" },
+            { "id": "boltPack", "type": "reference" }
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "predators",
+    "type": "section",
+    "title": "Predadores",
+    "list": [
+      {
+        "id": "direWolf",
+        "type": "enemy",
+        "name": "Lobo Feroz",
+        "rank": "lackey",
+        "flavor": "Um lobo, só que feroz.",
+        "attack": 1,
+        "defense": 1,
+        "diff": 1,
+        "strat": "Foca primeiro alvos que já foram atacados, depois foca o alvo mais vulnerável.",
+        "skills": [
+          {
+            "id": "voraciousPredator",
+            "type": "reference"
+          }
+        ]
+      },
+      {
+        "id": "direBoar",
+        "type": "enemy",
+        "name": "Javali Feroz",
+        "rank": "lackey",
+        "flavor": "Um javali, só que feroz.",
+        "attack": 1,
+        "defense": 2,
+        "diff": 2,
+        "strat": "Evita inimigos antes de atacar. Foca o alvo mais ameaçador.",
+        "skills": [
+          {
+            "id": "charge",
+            "type": "reference"
+          }
+        ]
+      },
+      {
+        "id": "direCrocodile",
+        "type": "enemy",
+        "name": "Crocodilo Feroz",
+        "rank": "lackey",
+        "flavor": "Um crocodilo, só que feroz.",
+        "attack": 2,
+        "defense": 2,
+        "diff": 2,
+        "strat": "Tenta isolar e focar o alvo mais vulnerável.",
+        "skills": [
+          {
+            "id": "ambusher",
+            "type": "reference"
+          }
+        ]
+      },
+      {
+        "id": "greatDireWolf",
+        "type": "enemy",
+        "name": "Grande Lobo Feroz",
+        "rank": "rival",
+        "flavor": "Um lobo grande, e feroz.",
+        "attack": 2,
+        "defense": 1,
+        "diff": 2,
+        "strat": "Evita o alvo mais ameaçador e Foca o alvo mais vulnerável.",
+        "skills": [
+          {
+            "id": "voraciousPredator",
+            "type": "reference"
+          },
+          {
+            "id": "mobility",
+            "type": "reference"
+          }
+        ]
+      },
+      {
+        "id": "greatDireBoar",
+        "type": "enemy",
+        "name": "Grande Javali Feroz",
+        "rank": "rival",
+        "flavor": "Um javali grande, e feroz.",
+        "attack": 1,
+        "defense": 2,
+        "diff": 2,
+        "strat": "Evita inimigos antes de atacar. Foca o alvo mais ameaçador.",
+        "skills": [
+          {
+            "id": "breach",
+            "type": "reference"
+          },
+          {
+            "id": "resistant",
+            "type": "reference"
+          }
+        ]
+      },
+      {
+        "id": "direBear",
+        "type": "enemy",
+        "name": "Urso Feroz",
+        "rank": "rival",
+        "flavor": "Um urso, só que feroz.",
+        "attack": 2,
+        "defense": 2,
+        "diff": 2,
+        "strat": "Foca o alvo mais ameaçador.",
+        "skills": [
+          {
+            "id": "voraciousPredator",
+            "type": "reference"
+          },
+          {
+            "id": "robust",
+            "type": "reference"
+          }
+        ]
+      },
+      {
+        "id": "packLeaderWolf",
+        "type": "enemy",
+        "name": "Lobo Feroz Alfa",
+        "rank": "rival",
+        "flavor": "Um lobo grande e feroz, e um pouco mais autoritário.",
+        "attack": 3,
+        "defense": 1,
+        "diff": 2,
+        "strat": "Evita inimigos e foca o alvo mais ameaçador.",
+        "skills": [
+          {
+            "id": "voraciousPredator",
+            "type": "reference"
+          },
+          {
+            "id": "mobility",
+            "type": "reference"
+          },
+          {
+            "id": "huntingHowl",
+            "type": "reference"
+          }
+        ]
+      }
+    ]
+  }
+]

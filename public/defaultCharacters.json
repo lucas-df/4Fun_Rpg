@@ -1,0 +1,120 @@
+[
+  {
+    "id": 1,
+    "type": "player",
+    "name": "Kramas",
+    "species": { "id": "ogre", "type": "reference" },
+    "function": { "id": "striker", "type": "reference" },
+    "life": true,
+    "agility": 3,
+    "resistance": 2,
+    "wit": 1,
+    "spirit": 1,
+    "skills": [
+      { "id": "bloodthirst", "type": "reference" },
+      { "id": "assaultStance", "type": "reference" },
+      { "id": "combo", "type": "reference" },
+      { "id": "frenzy", "type": "reference" }
+    ],
+    "items": [
+      { "id": "lightArmor", "type": "reference" },
+      { "id": "halberd", "type": "reference" },
+      { "id": "rations", "type": "reference", "quantity": 5 }
+    ]
+  },
+  {
+    "id": 2,
+    "type": "player",
+    "name": "Minos",
+    "species": {
+      "id": "beastfolk",
+      "type": "reference",
+      "typeOf": "species",
+      "selection": "resistance"
+    },
+    "function": { "id": "sentinel", "type": "reference" },
+    "life": true,
+    "agility": 1,
+    "resistance": 3,
+    "wit": 1,
+    "spirit": 2,
+    "skills": [
+      { "id": "martialTraining", "type": "reference" },
+      { "id": "inheritor", "type": "reference" },
+      { "id": "taunt", "type": "reference" },
+      { "id": "obstruction", "type": "reference" }
+    ],
+    "items": [
+      { "id": "mediumArmor", "type": "reference" },
+      { "id": "axe", "type": "reference" },
+      { "id": "greatShield", "type": "reference" },
+      { "id": "miniRepairKit", "type": "reference" },
+      { "id": "largeRepairKit", "type": "reference" },
+      { "id": "rations", "type": "reference" }
+    ]
+  },
+  {
+    "id": 3,
+    "type": "player",
+    "name": "Dorin",
+    "species": {
+      "id": "smallfolk",
+      "type": "reference",
+      "selection": "crystalomania"
+    },
+    "function": { "id": "mystic", "type": "reference" },
+    "life": true,
+    "agility": 1,
+    "resistance": 2,
+    "wit": 3,
+    "spirit": 1,
+    "skills": [
+      {
+        "id": "magicAttack",
+        "type": "reference",
+        "plus": ["mystic", "crystalomania"]
+      },
+      { "id": "crystalomania", "type": "reference" },
+      {
+        "id": "arcaneAffinity",
+        "type": "reference",
+        "selection": "pyromancyAffinity"
+      },
+      { "id": "pyromancy", "type": "reference", "level": 1 },
+      { "id": "geomancy", "type": "reference", "level": 1 }
+    ],
+    "items": [
+      { "id": "catalizer", "type": "reference" },
+      {
+        "id": "magicCrystal",
+        "type": "reference",
+        "quantity": 2
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "type": "player",
+    "name": "Trezza Bellore",
+    "species": { "id": "elf", "type": "reference" },
+    "function": { "id": "devout", "type": "reference" },
+    "life": true,
+    "agility": 2,
+    "resistance": 1,
+    "wit": 1,
+    "spirit": 3,
+    "skills": [
+      { "id": "mantra", "type": "reference" },
+      { "id": "ressuscitate", "type": "reference" },
+      { "id": "counterspell", "type": "reference" },
+      { "id": "shieldedFaith", "type": "reference" }
+    ],
+    "items": [
+      { "id": "bow", "type": "reference" },
+      { "id": "arrowPack", "type": "reference" },
+      { "id": "rations", "type": "reference", "quantity": 3 },
+      { "id": "lightArmor", "type": "reference" },
+      { "id": "sacredRelic", "type": "reference" }
+    ]
+  }
+]

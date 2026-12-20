@@ -1,0 +1,151 @@
+[
+  {
+    "id": "characterGenerator",
+    "type": "section",
+    "title": "Criar Personagem",
+    "list": [
+      [
+        { "id": "charName", "type": "form", "title": "Nome" },
+
+        {
+          "id": "charSpecies",
+          "type": "form",
+          "title": "Espécie",
+          "input": "select",
+          "source": "speciesList"
+        }
+      ],
+      [
+        {
+          "id": "charAgility",
+          "type": "form",
+          "title": "Agilidade",
+          "input": "number",
+          "min": 1,
+          "max": 3,
+          "default": 1
+        },
+        {
+          "id": "charResistance",
+          "type": "form",
+          "title": "Resistência",
+          "input": "number",
+          "min": 1,
+          "max": 3,
+          "default": 1
+        },
+        {
+          "id": "charWit",
+          "type": "form",
+          "title": "Astúcia",
+          "input": "number",
+          "min": 1,
+          "max": 3,
+          "default": 1
+        },
+        {
+          "id": "charSpirit",
+          "type": "form",
+          "title": "Espírito",
+          "input": "number",
+          "min": 1,
+          "max": 3,
+          "default": 1
+        },
+        {
+          "id": "charFunction",
+          "type": "form",
+          "title": "Função",
+          "input": "select",
+          "source": "functionList"
+        },
+        {
+          "id": "charExpansionList",
+          "type": "form",
+          "title": "Expansão",
+          "input": "select",
+          "source": "expansionList"
+        }
+      ],
+      [
+        {
+          "id": "charSkillList",
+          "type": "form",
+          "title": "Habilidades",
+          "input": "multiselect",
+          "source": "allSkillsList"
+        }
+      ],
+      [
+        {
+          "id": "charItemList",
+          "type": "form",
+          "title": "Itens Iniciais",
+          "input": "multiselect",
+          "source": "allItemsList"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "dungeonGenerator",
+    "type": "section",
+    "title": "Gerador de Covil",
+    "list": [
+      [{ "id": "genName", "type": "form", "title": "Nome" }],
+      [
+        {
+          "id": "genDiff",
+          "type": "form",
+          "title": "Dificuldade",
+          "input": "number"
+        },
+        {
+          "id": "genCiv",
+          "type": "form",
+          "title": "Nível de Civilização",
+          "input": "number"
+        },
+        {
+          "id": "genFloors",
+          "type": "form",
+          "title": "Andares",
+          "input": "number"
+        }
+      ],
+      [
+        { "id": "genEffect1", "type": "form", "title": "Efeito 1" },
+        { "id": "genEffect2", "type": "form", "title": "Efeito 2" },
+        { "id": "genEffect3", "type": "form", "title": "Efeito 3" }
+      ],
+      {
+        "id": "genBoss",
+        "type": "form",
+        "title": "Chefe de Covil",
+        "input": "select",
+        "source": "bossList"
+      },
+      {
+        "id": "genEnemyList",
+        "type": "form",
+        "title": "Lista de Inimigos",
+        "input": "multiselect",
+        "source": "allEnemiesList"
+      },
+      [
+        { "id": "genEncount1", "type": "form", "title": "Encontro 1" },
+        { "id": "genEncount2", "type": "form", "title": "Encontro 2" },
+        { "id": "genEncount3", "type": "form", "title": "Encontro 3" },
+        { "id": "genEncount4", "type": "form", "title": "Encontro 4" }
+      ],
+      { "id": "genSpecialEncount", "type": "form", "title": "Encontro Único" },
+      {
+        "id": "genSpecialResource",
+        "type": "form",
+        "title": "Recurso Único",
+        "input": "select",
+        "source": "allItemsList"
+      }
+    ]
+  }
+]

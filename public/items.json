@@ -1,0 +1,932 @@
+[
+  {
+    "id": "commonSupplies",
+    "type": "section",
+    "title": "Suprimentos Comuns",
+    "list": [
+      {
+        "id": "rations",
+        "type": "item",
+        "name": "Pacote de Rações",
+        "value": 5,
+        "flavor": "Contém todos os nutrientes, vitaminas e minerais essenciais para um aventureiro em fase de crescimento.",
+        "effects": [
+          "[ [[consumableTag:Consumível]] ] - Comida em conserva. Pode ser consumida sem riscos à saude em qualquer situação."
+        ]
+      },
+      {
+        "id": "medicalSupplies",
+        "type": "item",
+        "name": "Suprimentos Médicos",
+        "value": 10,
+        "flavor": "Pomadas, bandagens e remédios diversos",
+        "effects": [
+          "[ [[consumableTag:Consumível]] ] - Usados para recuperar jogadores de algumas condições nocivas fora de combate"
+        ]
+      },
+      {
+        "id": "repairKits",
+        "type": "subSection",
+        "title": "Kits de Reparo",
+        "list": [
+          {
+            "id": "miniRepairKit",
+            "type": "item",
+            "name": "Kit de Reparo [Mini]",
+            "value": 10,
+            "effects": [
+              "[ [[consumableTag:Consumível]] ] - Permite consertar equipamentos mundanos de até 25 DO."
+            ]
+          },
+          {
+            "id": "smallRepairKit",
+            "type": "item",
+            "name": "Kit de Reparo [P]",
+            "value": 25,
+            "effects": [
+              "[ [[consumableTag:Consumível]] ] - Permite consertar equipamentos mundanos de até 50 DO."
+            ]
+          },
+          {
+            "id": "mediumRepairKit",
+            "type": "item",
+            "name": "Kit de Reparo [M]",
+            "value": 50,
+            "effects": [
+              "[ [[consumableTag:Consumível]] ] - Permite consertar equipamentos mundanos de até 100 DO."
+            ]
+          },
+          {
+            "id": "largeRepairKit",
+            "type": "item",
+            "name": "Kit de Reparo [G]",
+            "value": 100,
+            "effects": [
+              "[ [[consumableTag:Consumível]] ] - Permite consertar equipamentos mundanos de qualquer custo."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "projectiles",
+        "type": "subSection",
+        "title": "Munição",
+        "list": [
+          {
+            "id": "arrowPack",
+            "type": "item",
+            "name": "Pacote de Flechas",
+            "value": 10,
+            "effects": [
+              "[ [[consumableTag:Consumível]] ] - Permite fazer 3 [[attack:Ataques]] com [[bow:Arcos]]."
+            ]
+          },
+          {
+            "id": "boltPack",
+            "type": "item",
+            "name": "Pacote de Setas",
+            "value": 25,
+            "effects": [
+              "[ [[consumableTag:Consumível]] ] - Permite fazer 3 [[attack:Ataques]] com [[crossbow:Bestas]]."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "shields",
+    "type": "section",
+    "title": "Escudos e Armaduras",
+    "list": [
+      {
+        "id": "shield",
+        "type": "item",
+        "name": "Escudo",
+        "value": 25,
+        "skillName": "Bloquear",
+        "effects": [
+          "Enquanto empunhado em uma das mãos, você tem um [[extraDice:Dado Extra]] nas suas rolagens de [[defend:Defesa]]",
+          "[ [[useTag:1 Uso]] ] - Quando você falha em uma Defesa, você pode rolar novamente e usar o novo resultado."
+        ]
+      },
+      {
+        "id": "greatShield",
+        "type": "item",
+        "name": "Escudo Grande",
+        "value": 100,
+        "skillName": "Cobertura",
+        "effects": [
+          "Requer [[martialTraining:Treinamento Marcial]]",
+          "Enquanto empunhado em uma das mãos, você tem um [[extraDice:Dado Extra]] nas suas rolagens de [[defend:Defesa]]",
+          "[ [[useTag:1 Uso]] ] - Permite negar uma ocorrência de dano, mesmo que seja mágico."
+        ]
+      },
+      {
+        "id": "armors",
+        "type": "subSection",
+        "title": "Armaduras",
+        "list": [
+          {
+            "id": "lightArmor",
+            "type": "item",
+            "name": "Armadura Leve",
+            "value": 75,
+            "skillName": "Proteção Leve",
+            "effects": [
+              "[ [[useTag:1 Uso]] ] - Enquanto vestida, permite negar uma ocorrência de dano."
+            ]
+          },
+          {
+            "id": "mediumArmor",
+            "type": "item",
+            "name": "Armadura Média",
+            "value": 150,
+            "skillName": "Proteção Média",
+            "effects": [
+              "Requer [[martialTraining:Treinamento Marcial]]",
+              "[ [[useTag:2 Usos]] ] - Permite negar uma ocorrência de dano."
+            ]
+          },
+          {
+            "id": "heavyArmor",
+            "type": "item",
+            "name": "Armadura Pesada",
+            "value": 500,
+            "skillName": "Proteção Pesada",
+            "effects": [
+              "Requer [[martialTraining:Treinamento Marcial]]",
+              "[ [[useTag:3 Usos]] ] - Permite negar uma ocorrência de dano."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "weapons",
+    "type": "section",
+    "title": "Armas",
+    "list": [
+      {
+        "id": "1hWeapons",
+        "type": "subSection",
+        "title": "Armas de uma mão",
+        "list": [
+          {
+            "id": "dagger",
+            "type": "item",
+            "name": "Adaga",
+            "value": 10,
+            "skillName": "Degolar",
+            "effects": [
+              "[ [[useTag:1 Uso]] ] - Ao emboscar um inimigo com um [[attack:Ataque]] antes que ele note sua presença ou antes que ele tenha uma [[action:Ação]] em combate, você acerta automaticamente."
+            ]
+          },
+          {
+            "id": "duelistDagger",
+            "type": "item",
+            "name": "Adaga de Duelista",
+            "value": 25,
+            "skillName": "Aparar",
+            "effects": [
+              "[ [[useTag:1 Uso]] ] - Após uma [[defend:Defesa]] bem sucedida, você pode desequilibrar o inimigo para um contra-ataque, deixando-o Vulnerável."
+            ]
+          },
+          {
+            "id": "rapier",
+            "type": "item",
+            "name": "Rapieira",
+            "value": 50,
+            "skillName": "Perfurar",
+            "effects": [
+              "[ [[useTag:1 Uso]] ] - Você pode atacar inimigos no ponto mais vulnerável, rolando um [[extraDice:Dado Extra]] para cada [[criticalHit:Acerto Crítico]]."
+            ]
+          },
+          {
+            "id": "longSword",
+            "type": "item",
+            "name": "Espada Longa",
+            "value": 50,
+            "skillName": "Desviar",
+            "effects": [
+              "[ [[useTag:1 Uso]] ] - Você pode rolar [[agility:Agilidade]] em um teste de [[defend:Defesa]]."
+            ]
+          },
+          {
+            "id": "throwingDagger",
+            "type": "item",
+            "name": "Adaga de Arremesso",
+            "value": 15,
+            "skillName": "Arremessar",
+            "effects": [
+              "[ [[useTag:1 Uso]] ] - Você pode sacar esta arma fazendo um único [[attack:Ataque]] com [[reach:Alcance 2]] para arremessá-la. Acertando ou não, a arma só poderá ser recuperada ao final do combate."
+            ]
+          },
+          {
+            "id": "axe",
+            "type": "item",
+            "name": "Machado",
+            "value": 25,
+            "skillName": "Brutalizar",
+            "effects": [
+              "[ [[useTag:1 Uso]] ] - Após uma rolagem de [[attack:Ataque]] com esta arma, você pode escolher rolar novamente cada [[miss:Erro]]."
+            ]
+          },
+          {
+            "id": "shortSpear",
+            "type": "item",
+            "name": "Lança Curta",
+            "value": 25,
+            "skillName": "Lançar",
+            "effects": [
+              "[ [[useTag:1 Uso]] ] - Você pode arremessar essa arma e fazer um único [[attack:Ataque]] com [[reach:Alcance 3]]. Acertando ou não, a arma só poderá ser recuperada ao final do combate."
+            ]
+          },
+          {
+            "id": "serratedBlade",
+            "type": "item",
+            "name": "Lâmina Serrada",
+            "value": 25,
+            "skillName": "Rasgar",
+            "effects": [
+              "[ [[useTag:1 Uso]] ] - Alvos acertados por seu [[attack:Ataque]] são incapazes de recuperar [[life:Vida]] ou [[extraLife:Vida Extra]] até o fim da próxima rodada."
+            ]
+          },
+          {
+            "id": "mace",
+            "type": "item",
+            "name": "Porrete",
+            "value": 10,
+            "skillName": "Atordoar",
+            "effects": [
+              "[ [[useTag:1 Uso]] ] - Alvos acertados por seu [[attack:Ataque]] ficam [[stunned:Atordoado]]."
+            ]
+          },
+          {
+            "id": "hammer",
+            "type": "item",
+            "name": "Martelo",
+            "value": 25,
+            "skillName": "Impactar",
+            "effects": [
+              "[ [[useTag:1 Uso]] ] - Quando um inimigo tenta negar o dano do seu [[attack:Ataque]], você atinge com impacto suficiente para causar duas ocorrências de dano."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "2hWeapons",
+        "type": "subSection",
+        "title": "Armas de duas mãos",
+        "list": [
+          {
+            "id": "staff",
+            "type": "item",
+            "name": "Bastão",
+            "value": 25,
+            "skillName": "Saltar",
+            "effects": [
+              "[ [[useTag:1 Uso]] ] - Após um [[attack:Ataque]], você pode se Mover."
+            ]
+          },
+          {
+            "id": "greatAxe",
+            "type": "item",
+            "name": "Machado Grande",
+            "value": 50,
+            "skillName": "Trespassar",
+            "effects": [
+              "[ [[useTag:1 Uso]] ] - Ao acertar um inimigo, você pode usar a mesma quantidade de [[hit:Acertos]] para [[attack:Atacar]] outro Inimigo na mesma linha."
+            ]
+          },
+          {
+            "id": "greatSword",
+            "type": "item",
+            "name": "Espadão",
+            "value": 75,
+            "skillName": "Revidar",
+            "effects": [
+              "[ [[useTag:1 Uso]] ] - Após uma [[defend:Defesa]], você imediatamente pode fazer um [[attack:Ataque]]."
+            ]
+          },
+          {
+            "id": "katana",
+            "type": "item",
+            "name": "Katana",
+            "value": 100,
+            "skillName": "Retalhar",
+            "effects": [
+              "[ [[useTag:1 Uso]] ] - Enquanto estiver afiada, você rola um [[extraDice:Dado Extra]] para cada [[criticalHit:Acerto Crítico]] em seus [[attack:Ataques]]. Esta arma exótica exige técnica e precisão nos cortes: seus [[attack:Ataque]] tem [[acc:CA -1]] e o fio delicado desta arma é danificado se você errar."
+            ]
+          },
+          {
+            "id": "maul",
+            "type": "item",
+            "name": "Malho",
+            "value": 100,
+            "skillName": "Empurrar",
+            "effects": [
+              "[ [[useTag:1 Uso]] ] - Alvos acertados por seu [[attack:Ataque]] são empurrados, sendo movidos para a linha de Fundo."
+            ]
+          },
+          {
+            "id": "warPick",
+            "type": "item",
+            "name": "Picareta de Guerra",
+            "value": 75,
+            "skillName": "Penetrar",
+            "effects": [
+              "[ [[useTag:1 Uso]] ] - Quando inimigos negam o dano do seu [[attack:Ataque]], você pode ignorar esse efeito."
+            ]
+          },
+          {
+            "id": "halberd",
+            "type": "item",
+            "name": "Alabarda",
+            "value": 100,
+            "skillName": "Dizimar",
+            "effects": [
+              "[ [[useTag:1 Uso]] ] - Você pode atingir todos os inimigos em uma linha ao mesmo tempo. Você faz um único [[attack:Ataque]] contra o oponente com a maior [[defend:Defesa]] na linha. Se acertar, todos os outros inimigos na linha também são acertados pelo ataque."
+            ]
+          },
+          {
+            "id": "longSpear",
+            "type": "item",
+            "name": "Lança Longa",
+            "value": 50,
+            "skillName": "Estender",
+            "effects": [
+              "[ [[useTag:1 Uso]] ] - Você pode fazer um [[attack:Ataque]] com [[reach:Alcance 3]]."
+            ]
+          },
+          {
+            "id": "bow",
+            "type": "item",
+            "name": "Arco",
+            "value": 25,
+            "skillName": "Disparar",
+            "effects": [
+              "[ [[resourceTag:Recurso]] ] - Você pode fazer [[attack:Ataques]] com [[reach:Alcance 3]] enquanto tiver um pacote de [[arrowPack:Flechas]]. Você não pode alvejar inimigos [[close:Próximos]] a você. Flechas precisam ser certeiras para infligir golpes letais, por isso, seus ataques tem CA -1."
+            ]
+          },
+          {
+            "id": "crossbow",
+            "type": "item",
+            "name": "Besta",
+            "value": 50,
+            "skillName": "Cravar",
+            "effects": [
+              "[ [[resourceTag:Recurso]] ] - Você pode fazer [[attack:Ataques]] com [[reach:Alcance 3]] enquanto tiver um pacote de [[boltPack:Setas]]. Você não pode alvejar inimigos [[close:Próximos]] a você. Bestas precisam ser recarregadas com uma Reação após cada ataque."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "magic",
+    "type": "section",
+    "title": "Suprimentos Mágicos",
+    "list": [
+      {
+        "id": "buyingSpecial",
+        "type": "reference"
+      },
+      {
+        "id": "catalizer",
+        "type": "item",
+        "name": "Catalizador Mágico",
+        "value": 100,
+        "tag": ["Recurso", "2M"],
+        "flavor": "Um cajado, varinha, grimório ou outro objeto esotérico que concede ao usuário maior controle sobre a natureza caótica da magia. É frágil demais para ser usado como arma.",
+        "effects": [
+          "[ [[resourceTag:Recurso]] ] - Um [[magicCrystal:Cristal Mágico]] vinculado ao catalisador pode gerar uma carga adicional. Vincular um cristal com o catalisador requer uma Ação e destrói qualquer outro cristal anteriormente vinculado."
+        ]
+      },
+      {
+        "id": "magicCrystal",
+        "type": "item",
+        "name": "Cristal Mágico",
+        "value": 50,
+        "flavor": "Pode ser encontrado encravado em cajados, varinhas e outros adereços de Místicos ou convertido em tinta mágica para Grimórios.",
+        "effects": [
+          "[ [[consumableTag:Consumível]] ] - Gera uma carga de energia mágica que pode ser usada para conjurar efeitos de Arcanos em combate. Após gastar todas as suas cargas, é consumido e se desfaz em pó."
+        ],
+        "tag": "magic"
+      },
+      {
+        "id": "runes",
+        "type": "subSection",
+        "title": "Runas Mágicas",
+        "list": [
+          {
+            "id": "powerRune",
+            "type": "item",
+            "name": "Runa do Poder",
+            "value": 25,
+            "flavor": "Uma runa que permite potencializar a conjuração de magias. Pode ser encontrada entalhada em talismãs, ou em pequenos acessórios, como anéis. Uma vez consumida, a runa desaparece do objeto sem deixar rastros.",
+            "effects": [
+              "[ [[consumableTag:Consumível]] ] - Ao fazer um Ataque Mágico ⛤, os efeitos imediatos da magia são duplicados. Se o efeito da magia causa uma condição, ela é prolongada por uma rodada adicional."
+            ]
+          },
+          {
+            "id": "speedRune",
+            "type": "item",
+            "name": "Runa da Agilidade",
+            "value": 25,
+            "flavor": "Uma runa que permite potencializar a conjuração de magias. Pode ser encontrada entalhada em talismãs, ou em pequenos acessórios, como anéis. Uma vez consumida, a runa desaparece do objeto sem deixar rastros.",
+            "effects": [
+              "[ [[consumableTag:Consumível]] ] - Você pode conjurar uma magia usando sua Reação. Fazendo isso, além dos efeitos de conjurar uma magia imediatamente, você se esgota e não pode usar Ataques Mágicos ⛤ na sua próxima Ação."
+            ]
+          },
+          {
+            "id": "focusRune",
+            "type": "item",
+            "name": "Runa do Foco",
+            "value": 25,
+            "flavor": "Uma runa que permite potencializar a conjuração de magias. Pode ser encontrada entalhada em talismãs, ou em pequenos acessórios, como anéis. Uma vez consumida, a runa desaparece do objeto sem deixar rastros.",
+            "effects": [
+              "[ [[consumableTag:Consumível]] ] - Os efeitos de [[criticalMiss:Erros Críticos]] de um Ataque Mágico ⛤ são ignorados e você considera qualquer resultado 5+ como um [[criticalHit:Acerto Crítico]]."
+            ]
+          },
+          {
+            "id": "infiniteRune",
+            "type": "item",
+            "name": "Runa do Infinito",
+            "value": 25,
+            "flavor": "Uma runa que permite potencializar a conjuração de magias. Pode ser encontrada entalhada em talismãs, ou em pequenos acessórios, como anéis. Uma vez consumida, a runa desaparece do objeto sem deixar rastros.",
+            "effects": [
+              "[ [[consumableTag:Consumível]] ] - Você faz um Ataque Mágico ⛤ com poder além dos seus limites, rolando com CA-1, mas o total de [[hit:Acertos]] é duplicado ao fim das rolagens."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "sacredRelic",
+        "type": "item",
+        "name": "Relíquia Sagrada",
+        "value": 75,
+        "flavor": "Um catalizador de pequenos milagres. Este artefato abriga uma centelha divina e pode ser encontrado nas mais diversas formas.",
+        "effects": [
+          "[ [[consumableTag:Consumível]] ] - Um jogador pode consumir a centelha para obter o número máximo de [[hit:Acertos]] em uma rolagem. Após gastar a centelha, o objeto se torna um item mundano sem efeito."
+        ],
+        "tag": "magic"
+      },
+      {
+        "id": "sanityEmblem",
+        "type": "item",
+        "name": "Emblema da Sanidade",
+        "value": 200,
+        "tag": "Recurso",
+        "flavor": "Um acessório com jóias encantadas que protege a mente de seu portador, bastante popular entre aventureiros solitários.",
+        "effects": [
+          "Até dois [[magicCrystal:Cristais Mágicos]] podem ser vinculados ao Emblema. Quando o usuário receberia a condição [[unconscious:Inconsciente]], [[captivated:Cativado]], [[controlled:Controlado]] ou [[pacified:Pacificado]] devido a um efeito inimigo, o emblema consume a carga de um dos Cristais para substituir essa condição pela condição [[stunned:Atordoado]]."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "specialSupplies",
+    "type": "section",
+    "title": "Suprimentos Especiais",
+    "list": [
+      {
+        "id": "buyingSpecial",
+        "type": "reference"
+      },
+      {
+        "id": "lifePotion",
+        "type": "item",
+        "name": "Poção de Vida",
+        "value": 200,
+        "flavor": "Pequeno frasco com um elixir vermelho.",
+        "effects": [
+          "[ [[consumableTag:Consumível]] ] - Beber essa poção restaura a [[life:Vida]] de uma criatura. Além disso, um jogador pode usar este elixir imediatamente após um combate para reviver um aliado que esteja à [[nearDeath:Beira da Morte]] sem efeitos negativos"
+        ]
+      },
+      {
+        "id": "strengthPotion",
+        "type": "item",
+        "name": "Tônico da Força do Marinheiro",
+        "value": 25,
+        "flavor": "Tem gosto de Espinafre",
+        "effects": [
+          "[ [[consumableTag:Consumível]] ] - Pode ser usado em combate. Concede um [[extraDice:Dado Extra]] em todas as rolagens de [[attack:Ataque]], [[defend:Defesa]] e [[bodyTest:Corpo]] por 1 Hora."
+        ]
+      },
+      {
+        "id": "smokeHerb",
+        "type": "item",
+        "name": "Erva-de-fumo dos Pequenos",
+        "value": 10,
+        "flavor": "Uma especialidade do povo-pequeno. Valorizada por muitos Místicos que dizem que a fumaça soprada é capaz de limpar a mente",
+        "effects": [
+          "[ [[consumableTag:Consumível]] ] - Pode ser usada em combate. Ao ser consumida, concede um [[extraDice:Dado Extra]] em todas as rolagens de [[magicAttack:Ataques Mágicos]] e [[mindTest:Mente]] por 1 Hora."
+        ]
+      },
+      {
+        "id": "holyWater",
+        "type": "item",
+        "name": "Água Benta",
+        "value": 25,
+        "flavor": "Pequeno frasco com líquido abençoado, criado para expurgar o mal. O líquido transparente em seu interior é indistinguível de água comum.",
+        "effects": [
+          "[ [[consumableTag:Consumível]] ] - Pode ser arremessado com uma ação de [[attack:Ataque]] com [[reach:Alcance 2]], e caso atinja uma criatura com a condição [[undead:Morto-vivo]], o líquido explode em uma nuvem de chamas azuladas que não podem ser apagadas normalmente, [[burning:Incendiando-o]]."
+        ]
+      },
+      {
+        "id": "smokeBomb",
+        "type": "item",
+        "name": "Bomba de Fumaça",
+        "value": 50,
+        "effects": [
+          "[ [[consumableTag:Consumível]] ] - Arremessar esta pequena esfera no chão a seus pés cobre sua linha atual com uma fumaça densa por uma rodada. As criaturas nesta linha não podem ver ou ser vistas por criaturas fora da linha. Criaturas dentro da fumaça podem [[flee;Fugir]] automaticamente do combate se não estiverem sendo vistas por inimigos, e você pode [[flee;Fugir]] como parte desta ação."
+        ]
+      },
+      {
+        "id": "fireBomb",
+        "type": "item",
+        "name": "Bomba Incendiária",
+        "value": 25,
+        "effects": [
+          "[ [[consumableTag:Consumível]] ] - Você pode arremessar a bomba e fazer um [[attack:Ataque]] com [[reach:Alcance 2]], [[burning:Incendiando]] o alvo se acertar."
+        ]
+      },
+      {
+        "id": "toxins",
+        "type": "subSection",
+        "title": "Toxinas",
+        "list": [
+          {
+            "id": "toxin1",
+            "type": "item",
+            "name": "Toxina [1]",
+            "value": 25,
+            "effects": [
+              "[ [[consumableTag:Consumível]] ] - Você pode envenenar sua arma como parte de um [[attack:Ataque]]. Na primeira vez que acertar um alvo, ele ficará [[intoxicated:Intoxicado]] caso sua Dificuldade seja igual ou inferior à 1. Toda rolagem contra a criatura intoxicada tem [[acc:CA +1]]"
+            ]
+          },
+          {
+            "id": "toxin2",
+            "type": "item",
+            "name": "Toxina [2]",
+            "value": 50,
+            "effects": [
+              "[ [[consumableTag:Consumível]] ] - Você pode envenenar sua arma como parte de um [[attack:Ataque]]. Na primeira vez que acertar um alvo, ele ficará [[intoxicated:Intoxicado]] caso sua Dificuldade seja igual ou inferior à 2. Toda rolagem contra a criatura intoxicada tem [[acc:CA +1]]"
+            ]
+          },
+          {
+            "id": "toxin3",
+            "type": "item",
+            "name": "Toxina [3]",
+            "value": 150,
+            "effects": [
+              "[ [[consumableTag:Consumível]] ] - Você pode envenenar sua arma como parte de um [[attack:Ataque]]. Na primeira vez que acertar um alvo, ele ficará [[intoxicated:Intoxicado]] caso sua Dificuldade seja igual ou inferior à 3. Toda rolagem contra a criatura intoxicada tem [[acc:CA +1]]"
+            ]
+          },
+          {
+            "id": "toxin4",
+            "type": "item",
+            "name": "Toxina [4]",
+            "value": 300,
+            "effects": [
+              "[ [[consumableTag:Consumível]] ] - Você pode envenenar sua arma como parte de um [[attack:Ataque]]. Na primeira vez que acertar um alvo, ele ficará [[intoxicated:Intoxicado]] caso sua Dificuldade seja igual ou inferior à 4. Toda rolagem contra a criatura intoxicada tem [[acc:CA +1]]"
+            ]
+          },
+          {
+            "id": "toxin5",
+            "type": "item",
+            "name": "Toxina [5]",
+            "value": 1000,
+            "effects": [
+              "[ [[consumableTag:Consumível]] ] - Você pode envenenar sua arma como parte de um [[attack:Ataque]]. Na primeira vez que acertar um alvo, ele ficará [[intoxicated:Intoxicado]] caso sua Dificuldade seja igual ou inferior à 5. Toda rolagem contra a criatura intoxicada tem [[acc:CA +1]]"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "poisons",
+        "type": "subSection",
+        "title": "Venenos",
+        "list": [
+          {
+            "id": "poison1",
+            "type": "item",
+            "name": "Veneno [1]",
+            "value": 25,
+            "effects": [
+              "[ [[consumableTag:Consumível]] ] - Você pode envenenar sua arma como parte de um [[attack:Ataque]]. Na primeira vez que acertar um alvo, ele ficará [[poisoned:Envenenado]] caso sua Dificuldade seja igual ou inferior à 1."
+            ]
+          },
+          {
+            "id": "poison2",
+            "type": "item",
+            "name": "Veneno [2]",
+            "value": 50,
+            "effects": [
+              "[ [[consumableTag:Consumível]] ] - Você pode envenenar sua arma como parte de um [[attack:Ataque]]. Na primeira vez que acertar um alvo, ele ficará [[poisoned:Envenenado]] caso sua Dificuldade seja igual ou inferior à 2."
+            ]
+          },
+          {
+            "id": "poison3",
+            "type": "item",
+            "name": "Veneno [3]",
+            "value": 150,
+            "effects": [
+              "[ [[consumableTag:Consumível]] ] - Você pode envenenar sua arma como parte de um [[attack:Ataque]]. Na primeira vez que acertar um alvo, ele ficará [[poisoned:Envenenado]] caso sua Dificuldade seja igual ou inferior à 3."
+            ]
+          },
+          {
+            "id": "poison4",
+            "type": "item",
+            "name": "Veneno [4]",
+            "value": 300,
+            "effects": [
+              "[ [[consumableTag:Consumível]] ] - Você pode envenenar sua arma como parte de um [[attack:Ataque]]. Na primeira vez que acertar um alvo, ele ficará [[poisoned:Envenenado]] caso sua Dificuldade seja igual ou inferior à 4."
+            ]
+          },
+          {
+            "id": "poison5",
+            "type": "item",
+            "name": "Veneno [5]",
+            "value": 1000,
+            "effects": [
+              "[ [[consumableTag:Consumível]] ] - Você pode envenenar sua arma como parte de um [[attack:Ataque]]. Na primeira vez que acertar um alvo, ele ficará [[poisoned:Envenenado]] caso sua Dificuldade seja igual ou inferior à 5."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "rareItens",
+    "type": "section",
+    "title": "Equipamentos Raros",
+    "list": [
+      {
+        "id": "buyingSpecial",
+        "type": "reference"
+      },
+      {
+        "id": "magic1hWeapons",
+        "type": "subSection",
+        "title": "Armas Mágicas de uma mão",
+        "list": [
+          {
+            "id": "magicDagger",
+            "type": "item",
+            "name": "Adaga Encantada",
+            "value": 100,
+            "skillName": "Degolar II",
+            "effects": [
+              "[ [[useTag:2 Usos]] ] - Ao emboscar um inimigo com um ataque antes que ele note sua presença ou antes que ele tenha uma ação em combate, você acerta automaticamente."
+            ]
+          },
+          {
+            "id": "magicDuelistDagger",
+            "type": "item",
+            "name": "Adaga de Duelista Encantada",
+            "value": 250,
+            "skillName": "Aparar II",
+            "effects": [
+              "[ [[useTag:2 Usos]] ] - Após uma [[defend:Defesa]] bem sucedida, você pode desequilibrar o inimigo para um contra-ataque, deixando-o Vulnerável."
+            ]
+          },
+          {
+            "id": "magicRapier",
+            "type": "item",
+            "name": "Rapieira Encantada",
+            "value": 500,
+            "skillName": "Perfurar II",
+            "effects": [
+              "[ [[useTag:2 Usos]] ] - Você pode atacar inimigos no ponto crítico, rolando um [[extraDice:Dado Extra]] para cada [[criticalHit:Acerto Crítico]]."
+            ]
+          },
+          {
+            "id": "magicLongSword",
+            "type": "item",
+            "name": "Espada Longa Encantada",
+            "value": 500,
+            "skillName": "Desviar II",
+            "effects": [
+              "[ [[useTag:2 Usos]] ] - Você pode rolar [[agility:Agilidade]] em um teste de [[defend:Defesa]]"
+            ]
+          },
+          {
+            "id": "magicThrowingDagger",
+            "type": "item",
+            "name": "Adaga de Arremesso do Retorno",
+            "value": 150,
+            "skillName": "Arremessar II",
+            "effects": [
+              "[ [[useTag:2 Usos]] ] - Você pode sacar esta arma fazendo um único [[attack:Ataque]] com [[reach:Alcance 2]] para arremessá-la.",
+              "Após ser arremessada, essa arma retorna à mão do usuário."
+            ]
+          },
+          {
+            "id": "magicAxe",
+            "type": "item",
+            "name": "Machado Encantado",
+            "value": 250,
+            "skillName": "Brutalizar II",
+            "effects": [
+              "[ [[useTag:2 Usos]] ] - Após uma rolagem de [[attack:Ataque]] com esta arma, você pode escolher rolar novamente cada [[miss:Erro]]."
+            ]
+          },
+          {
+            "id": "magicShortSpear",
+            "type": "item",
+            "name": "Lança Curta Encantada",
+            "value": 250,
+            "skillName": "Lançar II",
+            "effects": [
+              "[ [[useTag:2 Usos]] ] - Você pode arremessar essa arma e fazer um único [[attack:Ataque]] com [[reach:Alcance 3]].",
+              "Após ser arremessada, essa arma retorna à mão do usuário."
+            ]
+          },
+          {
+            "id": "magicSerratedBlade",
+            "type": "item",
+            "name": "Lâmina Serrada Encantada",
+            "value": 250,
+            "skillName": "Rasgar II",
+            "effects": [
+              "[ [[useTag:2 Usos]] ] - Alvos acertados por seu [[attack:Ataque]] são incapazes de recuperar [[life:Vida]] ou [[extraLife:Vida Extra]] até o fim da próxima rodada."
+            ]
+          },
+          {
+            "id": "magicMace",
+            "type": "item",
+            "name": "Porrete Encantado",
+            "value": 100,
+            "skillName": "Atordoar II",
+            "effects": [
+              "[ [[useTag:2 Usos]] ] - Alvos acertados por seu [[attack:Ataque]] ficam [[stunned:Atordoados]]."
+            ]
+          },
+          {
+            "id": "magicHammer",
+            "type": "item",
+            "name": "Martelo Encantado",
+            "value": 250,
+            "skillName": "Impactar II",
+            "effects": [
+              "[ [[useTag:2 Usos]] ] - Quando um inimigo nega o dano do seu [[attack:Ataque]], você pode atingir o oponente com maior impacto, causando duas ocorrências de dano."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "magic2hWeapons",
+        "type": "subSection",
+        "title": "Armas Mágicas de duas mãos",
+        "list": [
+          {
+            "id": "magicStaff",
+            "type": "item",
+            "name": "Bastão Encantada",
+            "value": 250,
+            "skillName": "Saltar II",
+            "effects": [
+              "[ [[useTag:2 Usos]] ] - Após um [[attack:Ataque]], você pode se Mover."
+            ]
+          },
+          {
+            "id": "magicGreatAxe",
+            "type": "item",
+            "name": "Machado Grande Encantado",
+            "value": 500,
+            "skillName": "Trespassar II",
+            "effects": [
+              "[ [[useTag:2 Usos]] ] - Ao acertar um inimigo, você usa a mesma rolagem para [[attack:Ataque]] outro Inimigo na mesma linha."
+            ]
+          },
+          {
+            "id": "magicGreatSword",
+            "type": "item",
+            "name": "Espadão Encantado",
+            "value": 750,
+            "skillName": "Revidar II",
+            "effects": [
+              "[ [[useTag:2 Usos]] ] - Após uma [[defend:Defesa]], você imediatamente pode fazer um [[attack:Ataque]]."
+            ]
+          },
+          {
+            "id": "magicKatana",
+            "type": "item",
+            "name": "Katana Encantada",
+            "value": 1000,
+            "skillName": "Retalhar",
+            "effects": [
+              "Enquanto estiver afiada, você rola dois [[extraDice:Dados Extras]] para cada [[criticalHit:Acerto Crítico]] em seus [[attack:Ataques]]. Esta arma exótica exige técnica e precisão nos cortes: seus [[attack:Ataques]] tem [[acc:CA -1]] e o fio delicado desta arma é danificado se você errar."
+            ]
+          },
+          {
+            "id": "magicMaul",
+            "type": "item",
+            "name": "Malho Encantado",
+            "value": 1000,
+            "skillName": "Empurrar II",
+            "effects": [
+              "[ [[useTag:2 Usos]] ] - Alvos acertados por seu [[attack:Ataque]] são empurrados, sendo movidos para uma linha próxima de sua escolha."
+            ]
+          },
+          {
+            "id": "magicWarPick",
+            "type": "item",
+            "name": "Picareta de Guerra Encantada",
+            "value": 750,
+            "skillName": "Penetrar II",
+            "effects": [
+              "[ [[useTag:2 Usos]] ] - Quando inimigos negam o dano do seu [[attack:Ataque]], você pode ignorar esse efeito."
+            ]
+          },
+          {
+            "id": "magicHalberd",
+            "type": "item",
+            "name": "Alabarda Encantada",
+            "value": 1000,
+            "skillName": "Dizimar II",
+            "effects": [
+              "[ [[useTag:2 Usos]] ] - Você pode atingir todos os inimigos em uma linha ao mesmo tempo. Você faz um único [[attack:Ataque]] contra o oponente de maior [[defend:Defesa]] na linha. Se acertar, todos os outros inimigos na linha também são acertados pelo ataque."
+            ]
+          },
+          {
+            "id": "magicLongSpear",
+            "type": "item",
+            "name": "Lança Longa Encantada",
+            "value": 500,
+            "skillName": "Estender II",
+            "effects": [
+              "[ [[useTag:2 Usos]] ] - Você pode fazer um [[attack:Ataque]] com [[reach:Alcance 3]]."
+            ]
+          },
+          {
+            "id": "magicBow",
+            "type": "item",
+            "name": "Arco Encantado",
+            "value": 1000,
+            "flavor": "Um arco de madeira encantada, fabricado com precisão por artesãos élficos.",
+            "skillName": "Disparar II",
+            "effects": [
+              "Você pode fazer [[attack:Ataques]] com [[reach:Alcance 3]] enquanto tiver Flechas. Você não pode alvejar inimigos que estejam Próximos a você.",
+              "Suas flechas são mais potentes. Atacar com essa arma não impõe penalidade de CA de Arcos comuns."
+            ]
+          },
+          {
+            "id": "magicCrossbow",
+            "type": "item",
+            "name": "Besta Encantada",
+            "value": 1000,
+            "flavor": "Um instrumento letal, fruto da cruel engenhosidade humana.",
+            "skillName": "Cravar II",
+            "effects": [
+              "Você pode fazer [[attack:Ataques]] com [[reach:Alcance 3]] enquanto tiver Setas. Você não pode alvejar inimigos que estejam Próximos a você.",
+              "Pode disparar um pacote inteiro de Setas antes de precisar recarregar com uma Reação."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "magicArmors",
+        "type": "subSection",
+        "title": "Armaduras Mágicas",
+        "list": [
+          {
+            "id": "enchantedLightArmor",
+            "type": "item",
+            "name": "Armadura Leve Encantada",
+            "value": 750,
+            "skillName": "Proteção Leve II",
+            "effects": [
+              "[ [[useTag:2 Uso]] ] - Enquanto vestida, permite negar uma ocorrência de dano."
+            ]
+          },
+          {
+            "id": "enchantedMediumArmor",
+            "type": "item",
+            "name": "Armadura Média Encantada",
+            "value": 1500,
+            "skillName": "Proteção Média II",
+            "effects": [
+              "[ [[useTag:4 Usos]] ] - Permite negar uma ocorrência de dano.",
+              "Requer [[martialTraining:Treinamento Marcial]]"
+            ]
+          },
+          {
+            "id": "enchantedHeavyArmor",
+            "type": "item",
+            "name": "Armadura Pesada Encantada",
+            "value": 5000,
+            "skillName": "Proteção Pesada II",
+            "effects": [
+              "[ [[useTag:6 Usos]] ] - Permite negar uma ocorrência de dano.",
+              "Requer [[martialTraining:Treinamento Marcial]]"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]
