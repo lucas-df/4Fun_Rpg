@@ -11,7 +11,7 @@
           "type": "form",
           "title": "Espécie",
           "input": "select",
-          "options": "speciesList"
+          "source": "speciesList"
         },
         {
           "id": "genFunction",
@@ -53,7 +53,7 @@
           "type": "form",
           "title": "Habilidades",
           "input": "multiselect",
-          "options": "allSkillsList"
+          "source": "allSkillsList"
         }
       ],
       [
@@ -62,7 +62,7 @@
           "type": "form",
           "title": "Itens Iniciais",
           "input": "multiselect",
-          "options": "allItemsList"
+          "source": "allItemsList"
         }
       ]
     ]
@@ -103,14 +103,14 @@
         "type": "form",
         "title": "Chefe de Covil",
         "input": "select",
-        "options": "bossList"
+        "source": "bossList"
       },
       {
         "id": "genEnemyList",
         "type": "form",
         "title": "Lista de Inimigos",
         "input": "multiselect",
-        "options": "allEnemiesList"
+        "source": "allEnemiesList"
       },
       [
         { "id": "genEncount1", "type": "form", "title": "Encontro 1" },
@@ -124,7 +124,7 @@
         "type": "form",
         "title": "Recurso Único",
         "input": "select",
-        "options": "allItemsList"
+        "source": "allItemsList"
       }
     ]
   }

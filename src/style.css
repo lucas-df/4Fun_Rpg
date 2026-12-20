@@ -44,6 +44,14 @@ body {
   font-family: var(--font);
   background: var(--bg);
   color: var(--text);
+  text-wrap: pretty;
+}
+
+h1,
+h2,
+h3,
+th {
+  text-wrap: balance;
 }
 
 button {
@@ -844,18 +852,23 @@ main section {
   background: var(--primary-soft);
   border-left: 4px solid var(--accent);
   border-radius: var(--radius);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
 }
 
-.topic[id^="character-"][id*="-Atacante-"] {
+.topic[id^="character-"][id*="-striker-"] {
   border-left-color: green;
 }
-.topic[id^="character-"][id*="-Sentinela-"] {
+.topic[id^="character-"][id*="-sentinel-"] {
   border-left-color: tomato;
 }
-.topic[id^="character-"][id*="-Místico-"] {
+.topic[id^="character-"][id*="-mystic-"] {
   border-left-color: blue;
 }
-.topic[id^="character-"][id*="-Devoto-"] {
+.topic[id^="character-"][id*="-devout-"] {
   border-left-color: magenta;
 }
 
@@ -864,37 +877,63 @@ main section {
   font-size: 1.6rem;
   color: var(--primary);
   text-transform: capitalize;
+  margin: 0;
 }
 .topic[id^="character-"][id$="-info"] .topic-table {
   table-layout: fixed;
   background: var(--surface);
+  flex: 0 1 420px;
+  width: auto;
 }
 .topic[id^="character-"][id$="-info"] th {
-  font-size: var(--fs-sm);
+  background: color-mix(
+    in srgb,
+    var(--surface) 95%,
+    var(--tip-clr, var(--primary))
+  );
 }
+.topic[id^="character-"][id$="-info"] th:nth-child(1) {
+  --tip-clr: darkgreen;
+}
+.topic[id^="character-"][id$="-info"] th:nth-child(2) {
+  --tip-clr: tomato;
+}
+.topic[id^="character-"][id$="-info"] th:nth-child(3) {
+  --tip-clr: blue;
+}
+.topic[id^="character-"][id$="-info"] th:nth-child(4) {
+  --tip-clr: magenta;
+}
+
 .topic[id^="character-"][id$="-info"] td {
   font-size: 1.5rem;
   font-weight: 700;
   color: var(--primary);
 }
-.table-row > #charSpecies {
-  font-size: 1.2rem;
-  flex: 0 1 420px; /* não estica; ajuste a largura aqui */
+
+.table-row > #charSpecies,
+.table-row > #charFunction {
+  font-size: 1.1rem;
+  flex: 1 1 380px;
 }
-/* quebra de linha logo após a Espécie */
 .table-row > #charSpecies {
+  order: -3;
+}
+.table-row > #charFunction {
   order: -2;
 }
 .table-row::before {
   content: "";
   order: -1;
   flex-basis: 100%;
-  margin-top: -16px; /* compensa o gap extra */
+  margin-top: -16px;
 }
 
 #charSpecies .topic-table th,
-#charSpecies .topic-table td {
-  padding-block: 20px; /* ajuste a altura aqui */
+#charSpecies .topic-table td,
+#charFunction .topic-table th,
+#charFunction .topic-table td {
+  padding-block: 20px;
 }
 
 .topic-table td {
@@ -906,6 +945,10 @@ main section {
 
 #guide-box.characters .topic-table td {
   text-align: center;
+}
+.topic-table th,
+.topic-table td {
+  border: 1px solid color-mix(in srgb, var(--primary) 35%, var(--border));
 }
 
 /* ========== 12. Responsivo e acessibilidade ========== */

@@ -81,7 +81,9 @@ export class SectionPage {
     }
 
     view.setupSectionNav((d) => this.selectSection(this.index + d));
-    this.selectSection(0);
+    const total = this.content.length + this.extras.length;
+    const saved = Number(localStorage.getItem(`section:${this.cfg.partial}`));
+    this.selectSection(Number.isInteger(saved) && saved < total ? saved : 0);
     this.cfg.onInit?.();
   }
 
@@ -94,6 +96,7 @@ export class SectionPage {
     if (!tabs || !box || !toc || index < 0 || index >= total) return;
 
     this.index = index;
+    localStorage.setItem(`section:${this.cfg.partial}`, String(index));
     view.selectTab(tabs, index);
 
     const extra = this.extras[index - this.content.length];
@@ -140,7 +143,10 @@ export class SectionPage {
       lastSub = info.subTitle;
       return {
         id: info.id,
-        title: Compendium.getTitle(info),
+        title:
+          info.type === "arcane"
+            ? [info.skillName, info.icon ?? ""].join(" ")
+            : Compendium.getTitle(info),
         ...(info.subTitle ? { subTitle: info.subTitle } : {}),
         ...(isNewSub && info.subText
           ? { subText: view.parseText(info.subText, this.keywords) }

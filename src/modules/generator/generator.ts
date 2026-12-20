@@ -9,6 +9,7 @@ import type {
   Section,
   SubSection,
   Species,
+  CombatFunction,
 } from "../compendium/compendium.js";
 
 /** Busca section, subSection ou list com o id dado, em qualquer profundidade da fonte. */
@@ -170,6 +171,24 @@ const collect = (src: Source): Info[] =>
 /** Valores preenchidos, por id do campo. */
 const values: Record<string, string> = {};
 
+/** Lista pela chave de GeneratorLists ou por "options:<id>" (options de uma skill, item ou inimigo). */
+const sourceList = (source = ""): List | undefined => {
+  if (!source.startsWith("options:"))
+    return (GeneratorLists as Record<string, unknown>)[source] as
+      | List
+      | undefined;
+  const owner = Compendium.resolve({
+    id: source.slice("options:".length),
+    type: "reference",
+  });
+  return Compendium.listFromOptions(owner, {
+    id: source,
+    title: Compendium.getTitle(owner),
+    headers: ["Nome", "Nome", "Nome", "Qtd."],
+    render: ["name", "skillName", "title", "quantity"],
+  });
+};
+
 /** Cria o campo (input ou select) e guarda o valor. Em select, o valor é o id. */
 const renderField = (f: Form): Node => {
   if (f.input === "enum") {
@@ -185,9 +204,7 @@ const renderField = (f: Form): Node => {
   }
 
   if (f.input === "multiselect") {
-    const source = (GeneratorLists as Record<string, unknown>)[
-      f.options ?? ""
-    ] as List | undefined;
+    const source = sourceList(f.source);
     const wrap = document.createElement("div");
     wrap.className = "multi-field";
     const summary = document.createElement("div");
@@ -227,9 +244,7 @@ const renderField = (f: Form): Node => {
   }
 
   if (f.input === "select") {
-    const list = (GeneratorLists as Record<string, unknown>)[
-      f.options ?? ""
-    ] as List | undefined;
+    const list = sourceList(f.source);
     const select = document.createElement("select");
     select.id = `field-${f.id}`;
     select.add(new Option("—", ""));
@@ -424,10 +439,21 @@ const openFiltered = (list: List, render: (visible: List) => Node) => {
 };
 
 export const getChoices = (
-  skill: Skill | Species,
+  skill: Skill | Species | CombatFunction,
+  parent?: Info,
 ): { id: string; label: string }[][] => {
   if (!skill.select) return [];
   const { type, idFilter, filter } = skill.select;
+
+  if (type === "parent" || type === "self")
+    return [
+      Compendium.choicesOf(type === "self" ? skill : parent).map((g) => ({
+        id: g[0]!.id,
+        label: g
+          .map((o) => Compendium.getTitle(Compendium.resolve(o)))
+          .join(" + "),
+      })),
+    ];
   const sources = {
     skill: Compendium.skillSections,
     item: Compendium.shopSections,

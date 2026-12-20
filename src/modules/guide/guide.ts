@@ -29,55 +29,68 @@ export const EnemyModule = new SectionPage({
 
 const ref = (r: Reference): Reference => ({ ...r, type: "reference" });
 
-const toSection = (c: Character): Section => ({
-  id: `character-${c.id}-info`,
-  type: "section",
-  title: c.name,
-  list: [
-    {
-      id: `character-${c.id}-${c.function}-info`,
-      type: "guideTable",
-      title: `${c.name} · ${c.function}`,
-      headers: [
-        "[[agility:Agilidade]]",
-        "[[resistance:Resistência]]",
-        "[[wit:Astúcia]]",
-        "[[spirit:Espírito]]",
-      ],
-      content: [[c.agility, c.resistance, c.wit, c.spirit].map(String)],
-    },
-    {
-      id: "charSpecies",
-      type: "list",
-      title: "Espécie",
-      headers: [],
-      render: ["title", "skillName", "selectionName"],
-      list: [ref(c.species)],
-    },
-    {
-      id: "charSkills",
-      type: "list",
-      title: "Habilidades",
-      headers: ["Habilidade", "Tags"],
-      render: ["skillName", "tags", "selectionName"],
-      list: c.skills.map(ref),
-    },
-    {
-      id: "charItems",
-      type: "list",
-      title: "Itens",
-      headers: ["Item", "Qtd."],
-      render: ["name", "quantity"],
-      list: c.items.map((item) => {
-        const entry = {
-          ...Compendium.resolve(ref(item)),
-          quantity: item.quantity ?? 1,
-        };
-        return entry;
-      }),
-    },
-  ],
-});
+const toSection = (c: Character): Section => {
+  const fn = Compendium.resolve(ref(c.function));
+  const fnTitle = fn.type === "function" ? fn.title : c.function.id;
+
+  return {
+    id: `character-${c.id}-info`,
+    type: "section",
+    title: c.name,
+    list: [
+      {
+        id: `character-${c.id}-${c.function.id}-info`,
+        type: "guideTable",
+        title: `${c.name} · ${fnTitle}`,
+        headers: [
+          "[[agility:Agilidade]]",
+          "[[resistance:Resistência]]",
+          "[[wit:Astúcia]]",
+          "[[spirit:Espírito]]",
+        ],
+        content: [[c.agility, c.resistance, c.wit, c.spirit].map(String)],
+      },
+      {
+        id: "charSpecies",
+        type: "list",
+        title: "Espécie",
+        headers: [],
+        render: ["title", "skillName", "selectionName"],
+        list: [ref(c.species)],
+      },
+      {
+        id: "charFunction",
+        type: "list",
+        title: "Função",
+        headers: [],
+        render: ["title", "skillName"],
+        list: [ref(c.function)],
+      },
+      {
+        id: "charSkills",
+        type: "list",
+        title: "Habilidades",
+        headers: ["Habilidade", "Tags"],
+        render: ["skillName", "tags", "selectionName"],
+        list: c.skills.map(ref),
+      },
+      {
+        id: "charItems",
+        type: "list",
+        title: "Itens",
+        headers: ["Item", "Qtd."],
+        render: ["name", "quantity"],
+        list: c.items.map((item) => {
+          const entry = {
+            ...Compendium.resolve(ref(item)),
+            quantity: item.quantity ?? 1,
+          };
+          return entry;
+        }),
+      },
+    ],
+  };
+};
 
 /** Adiciona às tabelas um botão que alterna para a descrição completa. */
 const addExpand = (box: HTMLElement, section: Section) => {

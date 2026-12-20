@@ -11,8 +11,10 @@ import type { Keywords, Section } from "./compendium/compendium.js";
  */
 
 /**Função para inserir um html parcial no conteúdo da pagina index */
+const PAGE_KEY = "currentPage";
+
 export const ViewModule = {
-  currentPage: "guide",
+  currentPage: localStorage.getItem(PAGE_KEY) ?? "guide",
   sidebar: document.getElementById("sidebar") as HTMLElement,
   sidebarToggle: document.getElementById("toggle") as HTMLButtonElement,
   /**
@@ -28,6 +30,10 @@ export const ViewModule = {
 
   init(onChange: (page: string) => void) {
     this.sidebarControl(onChange);
+    const saved = document.querySelector<HTMLButtonElement>(
+      `.page-btn[data-page="${this.currentPage}"]:not(.inactive)`,
+    );
+    if (saved) this.activateBtn(this.sidebar, saved);
   },
 
   /**
@@ -68,6 +74,7 @@ export const ViewModule = {
     const page = btn.dataset.page;
     if (!page || page === this.currentPage) return;
     this.currentPage = page;
+    localStorage.setItem(PAGE_KEY, page);
     this.activateBtn(this.sidebar, btn);
     onChange(page);
   },
