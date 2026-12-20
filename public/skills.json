@@ -1182,7 +1182,7 @@
           "Gastando um [[extraDice:Dado Extra]] concedido por você, você e seus aliados podem fazer uma [[defend:Defesa]] sem gastar uma Reação. ",
           "Quando você ou um aliado que você pode ver falha em um [[attack:Ataque]], [[defend:Defesa]], ou qualquer teste contra um efeito durante o combate, você pode intervir no resultado com seus poderes divinos. Você rola [[spirit:Espírito]] e soma seu número de [[hit:Acertos]] aos já obtidos no teste. Para cada [[criticalHit:Acerto Crítico]], você também concede ao alvo um [[extraDice:Dado Extra]]."
         ],
-        "tags": [{ "tag": "reeaction", "applyTo": 2 }]
+        "tags": [{ "tag": "reaction", "applyTo": 2 }]
       },
       {
         "id": "devoutItems",
