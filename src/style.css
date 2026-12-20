@@ -72,8 +72,20 @@ button {
   padding: 12px 8px;
   background: var(--primary);
   color: var(--text-inverse);
-  overflow: hidden;
   z-index: 10;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--inactive) transparent;
+}
+
+.sidebar::-webkit-scrollbar {
+  width: 6px;
+}
+.sidebar::-webkit-scrollbar-thumb {
+  background: var(--inactive);
+  border-radius: 3px;
 }
 
 .sidebar.closed {
@@ -86,7 +98,26 @@ button {
   display: none;
 }
 
+/* Toggle e título fixos no topo da sidebar */
+.sidebar .toggle {
+  position: sticky;
+  top: 12px; /* mesma posição de repouso, por causa do padding da sidebar */
+  z-index: 2;
+  justify-content: center;
+  height: 44px;
+  padding: 0;
+  font-size: 30px;
+  background: var(--primary);
+  box-shadow: 0 -12px 0 var(--primary); /* cobre o padding acima do botão */
+}
+
 .sidebar h1 {
+  position: sticky;
+  top: 56px; /* 12px do padding + 44px do botão */
+  z-index: 1;
+  margin: 0;
+  padding: 12px 0;
+  background: var(--primary);
   text-align: center;
 }
 
@@ -115,14 +146,6 @@ button {
   color: var(--inactive-text);
 }
 
-.sidebar .toggle {
-  justify-content: center;
-  height: 44px;
-  margin-bottom: 12px;
-  padding: 0;
-  font-size: 30px;
-}
-
 .sidebar .page-btn {
   gap: 16px;
   height: 44px;
@@ -143,11 +166,6 @@ main {
 
 main section {
   min-height: 80vh;
-}
-
-.module-header .content {
-  max-width: 1100px;
-  margin-inline: auto;
 }
 
 .module-header {
@@ -272,7 +290,7 @@ main section {
 .topic-table th,
 .topic-table td {
   padding: 6px 10px;
-  border: 1px solid var(--border);
+  border: 1px solid color-mix(in srgb, var(--primary) 35%, var(--border));
   text-align: center;
   vertical-align: middle;
   white-space: pre-line;
@@ -281,6 +299,17 @@ main section {
 .topic-table th {
   background: var(--primary-soft);
   color: var(--primary);
+}
+
+.topic-table td {
+  text-align: left;
+}
+.topic-table td:first-child {
+  text-align: center;
+}
+
+#guide-box.characters .topic-table td {
+  text-align: center;
 }
 
 .sub-group {
@@ -430,7 +459,7 @@ main section {
 }
 
 /* Tooltips que abrem para baixo (carrinho e tabelas do painel) */
-#cart .tooltip::after,
+:is(#cart, .cart) .tooltip::after,
 #toc .topic-table .tooltip::after {
   bottom: auto;
   top: 125%;
@@ -441,18 +470,47 @@ main section {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 28px;
+  min-width: 28px;
   height: 28px;
-  padding: 0;
+  padding: 0 8px;
   border-radius: var(--radius);
   background: var(--primary-soft);
   color: var(--primary);
-  font-size: 1.1rem;
+  font-family: var(--font);
+  font-size: 1rem;
+  font-weight: 600;
   line-height: 1;
+  white-space: nowrap;
 }
 
 .add-btn:hover {
   background: var(--primary-soft-hover);
+}
+
+/* Botão ao lado de select/input: mesma altura do campo */
+.select-field .add-btn {
+  height: 36px;
+  min-width: 36px;
+}
+
+/* Ícones SVG dos botões */
+.add-btn svg,
+:is(#cart, .cart) td button svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.add-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+:is(#cart, .cart) td button svg {
+  width: 12px;
+  height: 12px;
 }
 
 .topic h2.has-add {
@@ -478,54 +536,58 @@ main section {
   overflow: visible;
 }
 
-#cart {
+:is(#cart, .cart) {
   padding: 12px;
   background: var(--surface);
   border-radius: 8px;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-  font-size: var(--fs-sm);
+  font-size: 1rem;
 }
 
-#cart h3 {
+:is(#cart, .cart) h3 {
   margin: 0 0 8px;
   font-size: var(--fs-md);
   color: var(--primary);
 }
 
-#cart table {
+:is(#cart, .cart) table {
   width: 100%;
   border-collapse: collapse;
 }
 
-#cart td {
+:is(#cart, .cart) td {
   padding: 4px 0;
 }
 
-#cart td:first-child {
+:is(#cart, .cart) td:first-child {
   width: 2.5em;
 }
 
-#cart td:nth-child(3) {
+:is(#cart, .cart) td:nth-child(2) {
+  padding-inline: 12px;
+}
+
+:is(#cart, .cart) td:nth-child(3) {
+  padding-left: 16px;
   text-align: right;
   white-space: nowrap;
 }
 
-#cart td:last-child {
+:is(#cart, .cart) td:last-child {
   width: 1.5em;
   text-align: right;
 }
 
-#cart td button {
+:is(#cart, .cart) td button {
   margin-left: 3px;
   width: 22px;
   height: 22px;
   background: none;
   color: #b00020;
-  font-weight: 800;
   opacity: 0.8;
 }
 
-#cart td button:hover {
+:is(#cart, .cart) td button:hover {
   opacity: 1;
 }
 
@@ -759,8 +821,6 @@ main section {
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
   font-size: var(--fs-md);
   line-height: 1.4;
-  opacity: 1;
-  max-height: none;
   overflow: visible;
   min-height: 80vh;
 }
@@ -781,6 +841,107 @@ main section {
 #toc select {
   margin-bottom: 20px;
   margin-right: 8px;
+}
+
+/* Gerador de personagem: 2 colunas compartilhadas pelas duas linhas de grupos */
+#guide-box:has(#charName) {
+  --attr-col: 5rem;
+  display: grid;
+  grid-template-columns:
+    minmax(20rem, 33rem)
+    calc(4 * var(--attr-col) + 3 * 20px + 34px);
+  justify-content: space-between;
+  align-content: start;
+  gap: 16px;
+}
+
+#charName,
+#charAgility,
+#charSkillList,
+#charItemList {
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+/* Grupo 1: nome e espécie empilhados */
+#charName .form-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+#charName .form-row > label {
+  min-width: 0;
+}
+
+#charName .select-field {
+  gap: 8px;
+}
+
+#charName .select-field select {
+  flex: 1;
+}
+
+/* Espaço reservado para a seleção da espécie */
+#charName .select-slot {
+  min-width: 14.5rem;
+}
+
+/* Grupo 2: atributos lado a lado e compactos */
+#charAgility .form-row {
+  display: grid;
+  grid-template-columns: repeat(4, var(--attr-col));
+  gap: 12px 20px;
+}
+
+#charAgility .form-row > label span {
+  white-space: nowrap;
+}
+
+#charAgility input[type="number"] {
+  width: 100%;
+  padding: 0 6px;
+  text-align: center;
+}
+
+#charAgility .form-row > label:nth-child(-n + 4) {
+  align-items: center;
+}
+
+/* Função e Expansão: 2 colunas cada, na linha seguinte */
+#charAgility .form-row > label:nth-child(n + 5) {
+  grid-column: span 2;
+  min-width: 0;
+}
+
+#charAgility .form-row > label:nth-child(n + 5) .select-field {
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+}
+
+#charAgility .form-row > label:nth-child(n + 5) select {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Grupos 3 e 4: campos multiselect ocupam a largura do quadro */
+#charSkillList .form-row > label,
+#charItemList .form-row > label {
+  flex: 1 1 100%;
+  min-width: 0;
+}
+
+.form-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 8px;
+}
+
+.form-actions .add-btn:first-child {
+  background-color: var(--accent);
 }
 
 .form-row {
@@ -807,14 +968,35 @@ main section {
   flex-direction: column;
   align-items: flex-start;
   gap: 8px;
+  width: 100%;
+}
+
+.multi-field > div {
+  width: 100%; /* o summary ocupa a largura do quadro */
 }
 
 .multi-field .add-btn {
   margin-top: 8px;
 }
 
-.select-field input,
-.select-field select,
+/* Carrinho dentro do gerador: sem cartão próprio, mesma escala do formulário */
+.multi-field :is(#cart, .cart) {
+  padding: 0;
+  background: none;
+  box-shadow: none;
+  line-height: 1.4;
+}
+
+.multi-field :is(#cart, .cart) h3 {
+  margin: 0 0 6px;
+  font-size: var(--fs-lg);
+}
+
+.multi-field :is(#cart, .cart) td {
+  padding-block: 6px;
+  border-bottom: 1px solid var(--border-soft);
+}
+
 #guide-box input[type="text"],
 #guide-box input[type="number"],
 #guide-box select,
@@ -826,6 +1008,7 @@ main section {
   border-radius: var(--radius);
 }
 
+/* ----- Personagens (ficha) ----- */
 .table-row {
   display: flex;
   flex-wrap: wrap;
@@ -873,11 +1056,10 @@ main section {
 }
 
 .topic[id^="character-"][id$="-info"] h2 {
-  margin-bottom: 12px;
+  margin: 0;
   font-size: 1.6rem;
   color: var(--primary);
   text-transform: capitalize;
-  margin: 0;
 }
 .topic[id^="character-"][id$="-info"] .topic-table {
   table-layout: fixed;
@@ -922,6 +1104,7 @@ main section {
 .table-row > #charFunction {
   order: -2;
 }
+/* quebra de linha logo após Espécie e Função */
 .table-row::before {
   content: "";
   order: -1;
@@ -936,21 +1119,38 @@ main section {
   padding-block: 20px;
 }
 
-.topic-table td {
+#toc.side-panel {
+  display: block;
+  padding: 16px;
+  background: var(--surface);
+  border-left: none;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  font-size: var(--fs-md);
+  overflow: visible; /* tooltips podem sair do painel sem gerar rolagem */
+}
+
+#toc.side-panel::before {
+  content: none;
+}
+
+#toc.side-panel h2 {
+  margin: 0 0 6px;
+  font-size: var(--fs-lg);
+}
+
+/* Tabela compacta: a coluna de tags ocupa só o necessário */
+#toc.side-panel .topic-table th,
+#toc.side-panel .topic-table td {
+  padding: 4px 6px;
   text-align: left;
 }
-.topic-table td:first-child {
-  text-align: center;
-}
 
-#guide-box.characters .topic-table td {
-  text-align: center;
+#toc.side-panel .topic-table th:last-child,
+#toc.side-panel .topic-table td:last-child {
+  width: 1%;
+  white-space: nowrap;
 }
-.topic-table th,
-.topic-table td {
-  border: 1px solid color-mix(in srgb, var(--primary) 35%, var(--border));
-}
-
 /* ========== 12. Responsivo e acessibilidade ========== */
 @media (min-width: 1300px) {
   .content {
@@ -967,7 +1167,8 @@ main section {
     display: none;
   }
   /* painel de lista abaixo do conteúdo, na mesma coluna do #guide-box */
-  #toc.list-panel {
+  #toc.list-panel,
+  #toc.side-panel {
     grid-column: 2;
   }
 }

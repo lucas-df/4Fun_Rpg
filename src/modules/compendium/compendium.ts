@@ -7,6 +7,9 @@ const formSchema = z.object({
   input: z.enum(["text", "number", "select", "multiselect", "enum"]).optional(),
   choices: z.array(z.string()).optional(), // opções do input "enum"
   source: z.string().optional(), // chave de GeneratorLists
+  min: z.number().optional(),
+  max: z.number().optional(),
+  default: z.number().optional(), // valor inicial de inputs numéricos
 });
 
 const formRowSchema = z.array(formSchema);
@@ -96,6 +99,7 @@ const simpleSkillSchema = z.object({
 const arcaneLevelSchema = z.object({
   name: z.string(),
   effects: z.array(z.string()),
+  plus: plusSchema.optional(),
 });
 
 const guideSchema = z.object({
@@ -362,6 +366,7 @@ const characterSchema = z.object({
   name: z.string(),
   species: referenceSchema,
   function: referenceSchema,
+  expansion: referenceSchema.optional(),
   life: z.boolean(),
   agility: z.number(),
   resistance: z.number(),
@@ -373,6 +378,8 @@ const characterSchema = z.object({
 });
 
 export type Character = z.infer<typeof characterSchema>;
+
+const SAVED_KEY = "character.json";
 
 const bullets = (effects: string[]) =>
   effects.length ? "\u25AA " + effects.join("\n\n \u25AA ") : "";
@@ -429,6 +436,7 @@ export const Compendium = {
   generatorSrc: `${import.meta.env.BASE_URL}generator.json`,
   characters: [] as Character[],
   charactersSrc: `${import.meta.env.BASE_URL}defaultCharacters.json`,
+  defaultCount: 0,
 
   /** Carrega e valida guide.json. Em caso de erro, loga e retorna lista vazia. */
   async load(source: string): Promise<Section[]> {
@@ -538,7 +546,36 @@ export const Compendium = {
     ];
     this.register(this.allSections.flatMap((s) => this.flatten(s.list)));
     this.dungeons = await this.loadJson(this.dungeonsSrc, dungeonSchema);
-    this.characters = await this.loadJson(this.charactersSrc, characterSchema);
+    const defaults = await this.loadJson(this.charactersSrc, characterSchema);
+    this.defaultCount = defaults.length;
+    this.characters = [...defaults, ...this.loadSaved()];
+  },
+
+  /** Personagens salvos no navegador (chave character.json). */
+  loadSaved(): Character[] {
+    try {
+      return z
+        .array(characterSchema)
+        .parse(JSON.parse(localStorage.getItem(SAVED_KEY) ?? "[]"));
+    } catch {
+      return [];
+    }
+  },
+
+  /** Adiciona o personagem à lista salva e à lista em memória. */
+  saveCharacter(c: Character) {
+    localStorage.setItem(SAVED_KEY, JSON.stringify([...this.loadSaved(), c]));
+    this.characters.push(c);
+  },
+
+  /** Remove um personagem salvo (os padrão não são afetados). */
+  deleteCharacter(id: number) {
+    const saved = this.loadSaved().filter((c) => c.id !== id);
+    localStorage.setItem(SAVED_KEY, JSON.stringify(saved));
+    this.characters = [
+      ...this.characters.slice(0, this.defaultCount),
+      ...saved,
+    ];
   },
 
   getKeyword(info: Info): Keyword {
@@ -592,7 +629,7 @@ export const Compendium = {
 
       case "species":
       case "function":
-        return `${info.text}\n\n **${info.skillName}:**\n${bullets(applyTags(info.effects, info.tags))}`;
+        return `${info.flavor ? "*" + info.flavor + "* \n\n" : ""} ${info.text}\n\n **${info.skillName}:**\n${bullets(applyTags(info.effects, info.tags))}`;
 
       case "item": {
         const desc = bullets(info.effects);

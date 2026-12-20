@@ -508,11 +508,11 @@
       {
         "id": "strengthPotion",
         "type": "item",
-        "name": "Poção da Força do Marinheiro",
+        "name": "Tônico da Força do Marinheiro",
         "value": 25,
         "flavor": "Tem gosto de Espinafre",
         "effects": [
-          "[ [[consumableTag:Consumível]] ] - Pode ser usada em combate como parte de sua ação. Concede um [[extraDice:Dado Extra]] em todas as rolagens de [[attack:Ataque]], [[defend:Defesa]] e [[bodyTest:Corpo]] por 1 Hora."
+          "[ [[consumableTag:Consumível]] ] - Pode ser usado em combate. Concede um [[extraDice:Dado Extra]] em todas as rolagens de [[attack:Ataque]], [[defend:Defesa]] e [[bodyTest:Corpo]] por 1 Hora."
         ]
       },
       {
@@ -522,7 +522,7 @@
         "value": 10,
         "flavor": "Uma especialidade do povo-pequeno. Valorizada por muitos Místicos que dizem que a fumaça soprada é capaz de limpar a mente",
         "effects": [
-          "[ [[consumableTag:Consumível]] ] - Pode ser usada em combate como parte de sua ação. Ao ser consumida, concede um [[extraDice:Dado Extra]] em todas as rolagens de [[magicAttack:Ataques Mágicos]] e [[mindTest:Mente]] por 1 Hora."
+          "[ [[consumableTag:Consumível]] ] - Pode ser usada em combate. Ao ser consumida, concede um [[extraDice:Dado Extra]] em todas as rolagens de [[magicAttack:Ataques Mágicos]] e [[mindTest:Mente]] por 1 Hora."
         ]
       },
       {

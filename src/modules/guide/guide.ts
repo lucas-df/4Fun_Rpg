@@ -4,9 +4,9 @@ import type {
   Character,
   Reference,
   Section,
+  List,
 } from "../compendium/compendium.js";
-import { ViewModule as view } from "../view.js";
-
+import { ViewModule as view, ICONS } from "../view.js";
 export const GuideModule = new SectionPage({
   partial: `${import.meta.env.BASE_URL}guide.html`,
   getSections: () => Compendium.guideSections,
@@ -91,7 +91,62 @@ const toSection = (c: Character): Section => {
     ],
   };
 };
+/** Janela colapsável com as habilidades básicas, no lugar do TOC. */
+const basicSkillsPanel = (toc: HTMLElement) => {
+  const sec = Compendium.skillSections.find((s) => s.id === "basicSkills");
+  if (!sec) return;
+  const list: List = {
+    id: "basicSkillsPanel",
+    type: "list",
+    title: "Habilidades Básicas",
+    headers: ["Habilidade", "Tags"],
+    render: ["skillName", "tags"],
+    list: Compendium.flatten(sec.list).map((i) => ({
+      id: i.id,
+      type: "reference" as const,
+    })),
+  };
 
+  const t = Compendium.toGuideTable(list);
+  const table = view.renderTable(t.headers, t.content, Compendium.keywords);
+
+  const full = document.createElement("div");
+  full.hidden = true;
+  for (const entry of list.list) {
+    const info = Compendium.resolve(entry);
+    const topic = document.createElement("div");
+    topic.className = "topic";
+    const title = document.createElement("h2");
+    title.textContent = Compendium.getTitle(info);
+    topic.append(
+      title,
+      view.parseText(Compendium.getFullDescription(info), Compendium.keywords),
+    );
+    full.append(topic);
+  }
+
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "add-btn";
+  btn.innerHTML = ICONS["⤢"]!;
+  btn.setAttribute("aria-label", "Expandir habilidades básicas");
+  btn.addEventListener("click", () => {
+    full.hidden = !full.hidden;
+    table.hidden = !full.hidden;
+  });
+
+  const title = document.createElement("h2");
+  title.textContent = list.title;
+  title.classList.add("has-add");
+  title.append(btn);
+
+  const wrap = document.createElement("div");
+  wrap.className = "topic";
+  wrap.append(title, table, full);
+
+  toc.classList.add("side-panel");
+  toc.replaceChildren(wrap);
+};
 /** Adiciona às tabelas um botão que alterna para a descrição completa. */
 const addExpand = (box: HTMLElement, section: Section) => {
   const row = document.createElement("div");
@@ -124,7 +179,7 @@ const addExpand = (box: HTMLElement, section: Section) => {
 
     const btn = document.createElement("button");
     btn.className = "add-btn";
-    btn.textContent = "⤢";
+    btn.innerHTML = ICONS["⤢"]!;
     btn.setAttribute("aria-label", `Expandir ${list.title}`);
     btn.addEventListener("click", () => {
       full.hidden = !full.hidden;
@@ -146,5 +201,23 @@ export const CharacterModule: SectionPage = new SectionPage({
   onRender: (box) => {
     box.classList.add("characters");
     addExpand(box, CharacterModule.selected);
+
+    const toc = document.getElementById("toc");
+    if (toc) basicSkillsPanel(toc);
+
+    const c = Compendium.characters.find(
+      (x) => `character-${x.id}-info` === CharacterModule.selected.id,
+    );
+    if (!c || !Compendium.loadSaved().some((s) => s.id === c.id)) return;
+
+    const del = document.createElement("button");
+    del.type = "button";
+    del.className = "add-btn";
+    del.textContent = "Apagar personagem";
+    del.addEventListener("click", () => {
+      Compendium.deleteCharacter(c.id);
+      CharacterModule.init();
+    });
+    box.append(del);
   },
 });

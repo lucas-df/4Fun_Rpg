@@ -13,7 +13,7 @@
     "skills": [
       { "id": "bloodthirst", "type": "reference" },
       { "id": "assaultStance", "type": "reference" },
-      { "id": "weaponMaster", "type": "reference" },
+      { "id": "combo", "type": "reference" },
       { "id": "frenzy", "type": "reference" }
     ],
     "items": [
@@ -56,7 +56,7 @@
   {
     "id": 3,
     "type": "player",
-    "name": "Dorin Funde-Rocha",
+    "name": "Dorin",
     "species": {
       "id": "smallfolk",
       "type": "reference",

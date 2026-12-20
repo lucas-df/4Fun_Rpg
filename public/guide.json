@@ -8,31 +8,31 @@
         "id": "system1",
         "type": "guideText",
         "title": "Que tipo de jogo é esse?",
-        "text": "Um sistema de RPG de mesa com mecânicas simples e combate rápido. O foco não é realismo, e sim jogadas momento a momento, um jogo casual que destaca os pontos fortes e fracos de cada personagem através da cooperação entre Jogadores."
+        "text": "Um sistema de RPG de mesa com mecânicas simples e combate rápido. O foco não é em jogadas momento a momento, destacando os pontos fortes e fracos de cada personagem com a cooperação entre os jogadores."
       },
       {
         "id": "system15",
         "type": "guideText",
         "title": "Como se joga?",
-        "text": "O mestre descreve uma história cena a cena com obstáculos e desafios e combates que os jogadores enfrentam. Os Jogadores escolhem as ações de seus personagens e rolam dados para ver se tem sucesso ou falham. O único dado usado é um dado de 6 lados (d6). Qualquer resultado 4 ou mais (4+) é um [[hit:Acerto]]. Se conseguir mais acertos que a [[diff:Dificuldade]] da ação, o personagem tem sucesso."
+        "text": "O mestre descreve uma história cena a cena com obstáculos, desafios e combates que os jogadores enfrentam da maneira que quiserem. Os Jogadores escolhem as ações de seus personagens e rolam dados para saber se tem sucesso ou falham. O único dado usado é um dado de 6 lados (d6). Qualquer resultado 4 ou mais (4+) é um [[hit:Acerto]]. Se conseguir mais acertos que a [[diff:Dificuldade]] da ação, o personagem tem sucesso, se não, ele falha."
       },
       {
         "id": "system2",
         "type": "guideText",
         "title": "Combate e Exploração",
-        "text": "[[player:Jogadores]] são aventureiros que exploram locais perigosos em busca de tesouros e recompensas. O combate em turnos é o ponto central do jogo, com confrontos curtos e rápidos (1 ou 2 turnos em média), sem grid e com o mínimo de gestão de recursos. Chegar ao fim do Covil (ou Dungeon) e derrotar o seu habitante mais poderoso (o [[boss:Chefe de Covil]]) é o objetivo."
+        "text": "[[player:Jogadores]] são aventureiros que exploram locais perigosos em busca de tesouros e recompensas. O combate em turnos é o ponto central do jogo, com confrontos curtos e rápidos (1 a 2 turnos em média), sem grid e com o mínimo de gestão de recursos. Chegar ao fim do Covil (ou Dungeon) e derrotar o seu habitante mais poderoso (o [[boss:Chefe de Covil]]) é o objetivo."
       },
       {
         "id": "system3",
         "type": "guideText",
         "title": "Mortalidade",
-        "text": "Todo combate tem alta mortalidade. Tanto [[player:Jogadores]] como [[enemy:Inimigos]] tem apenas um \"ponto de vida\" ou [[life:Vida]]. Acertar um ataque e causar dano geralmente significa uma morte. Apenas os Jogadores rolam dados, Inimigos usam valores fixos de [[attackValue:Ataque]] e [[defenseValue:Defesa]] e sempre tem sucesso a não ser que sejam impedidas pelos Jogadores. Gastar recursos e usar [[skills:Habilidades]] ativamente é o único jeito de evitar mortes."
+        "text": "Todo combate tem alta mortalidade. Tanto [[player:Jogadores]] como [[enemy:Inimigos]] tem apenas um \"ponto de vida\" ou [[life:Vida]]. Acertar um ataque e causar dano geralmente significa uma morte. Apenas os Jogadores rolam dados, Inimigos usam valores fixos de [[attackValue:Ataque]] e [[defenseValue:Defesa]], e sempre tem sucesso a não ser que sejam impedidos pelos Jogadores. Gastar recursos e usar [[skills:Habilidades]] ativamente é o único jeito de evitar mortes."
       },
       {
         "id": "system4",
         "type": "guideText",
         "title": "Ações e Reações",
-        "text": "O combate é centrado em [[action:Ações]] e [[reaction:Reações]] impactantes, e a cada rodada as criaturas podem usar uma de cada. A dinâmica do jogo se baseia nos Jogadores escolhendo os momentos para [[attack:Atacar]] e [[defend:Defender]] usando seus recursos. "
+        "text": "O combate é centrado em [[action:Ações]] e [[reaction:Reações]] impactantes, e a cada rodada as criaturas podem usar uma de cada. A dinâmica do jogo se baseia nos Jogadores escolhendo os momentos para [[attack:Atacar]] e [[defend:Defender]] usando seus recursos."
       },
       {
         "id": "system5",
@@ -56,7 +56,7 @@
         "id": "system8",
         "type": "guideText",
         "title": "Itens",
-        "text": "A maioria das Habilidades de personagens não se esgotam e são utilizadas turno a turno ou, no caso de habilidades mais impactantes, uma única vez no combate. Equipamentos e outros itens encontrados na aventura podem oferecer vantagens ainda maiores que as habilidades, mas são recursos finitos com uso e durabilidade limitada e com custos de fabricação, aquisição ou reparo."
+        "text": "A maioria das Habilidades de personagens não se esgotam e podem ser utilizadas turno a turno ou, no caso de habilidades mais impactantes, uma única vez naquele combate. Equipamentos e outros itens encontrados na aventura podem oferecer vantagens ainda maiores que as habilidades, mas são recursos finitos com uso e durabilidade limitada e com custos de fabricação, aquisição ou reparo."
       }
     ]
   },
@@ -68,14 +68,14 @@
       {
         "id": "characterElements",
         "type": "guideText",
-        "title": "Elementos do Personagem",
+        "title": "Componentes do Personagem",
         "text": "Todo personagem é composto por: [[attributes:Atributos]], [[species:Espécie]], [[function:Função]], [[skills:Habilidades]] e [[feats:Feitos]]"
       },
       {
         "id": "attributes",
         "type": "subSection",
         "title": "Atributos",
-        "text": "Os atributos definem a quantidade de dados rolados pelo Jogador para ao fazer tarefas específicas.",
+        "text": "Os atributos definem a quantidade de dados rolados pelo Jogador para fazer cada tarefa específica.",
         "list": [
           {
             "id": "agility",
@@ -111,7 +111,7 @@
         "id": "species",
         "type": "guideText",
         "title": "Espécie",
-        "text": "Define as características físicas e ancestralidade cultural do personagem. Cada Espécie concede uma habilidade única. As opções de espécies disponíveis para os Jogadores são: [[human:Humano]], [[smallfolk:Povo-pequeno]], [[elf:Elfo]], [[beastfolk:Bestial]], [[ogre:Ogro]] e ([[subterranean:Subterrâneo]])."
+        "text": "Define as características físicas e ancestralidade cultural do personagem. Cada Espécie concede uma habilidade única. As opções de espécies disponíveis para os Jogadores são: [[human:Humano]], [[smallfolk:Povo-pequeno]], [[elf:Elfo]], [[beastfolk:Bestial]], [[ogre:Ogro]] e ([[subterranean:Subterrâno]])."
       },
       {
         "id": "function",
@@ -142,13 +142,13 @@
         "id": "test",
         "type": "guideText",
         "title": "Testes",
-        "text": "Sempre que há incerteza se um Jogador conseguirá fazer algo, ele deve fazer uma rolagem para determinar se ele terá sucesso ou não. Todo Teste é feito usando um [[attribute:Atributo]] e contra uma [[diff:Dificuldade]], descrito de forma simples como \"Rolar (Atributo) contra (Dificuldade)\" \n\n Normalmente o Jogador rola um número de dados igual ao atributo do teste e conta o número de [[hit:Acertos]], que são os resultados 4 ou mais (4+). Se esse número for igual ou maior que a Dificuldade, ele tem sucesso no teste. \n\n Apenas [[player:Jogadores]] fazem Testes. Se não houver possibilidade de falha ou (de sucesso) para uma ação, não é necessário fazer um teste."
+        "text": "Sempre que há alguma incerteza se um Jogador conseguirá fazer algo, ele deve fazer uma rolagem para determinar se ele terá sucesso ou não. Todo teste é feito usando um [[attribute:Atributo]] e contra uma [[diff:Dificuldade]], simplesmente descrito como \"Role (Atributo) contra (Dificuldade)\" \n\n O Jogador rola um número de dados igual ao valor do atributo do teste e conta o número de [[hit:Acertos]], que são os resultados 4 ou mais. Se esse número for igual ou maior que a [[diff:Dificuldade]], ele tem sucesso no teste. \n\n Se não houver possibilidade de falha ou (de sucesso) para uma ação, não é necessário fazer um teste e apenas [[player:Jogadores]] fazem testes: Inimigos e criaturas controladas pelo mestre usam um valor padrão como número de [[hit:Acertos]]."
       },
       {
         "id": "diff",
         "type": "guideText",
         "title": "Dificuldade",
-        "text": "Todo Inimigo, obstáculo ou tarefa tem um valor de dificuldade, que representa o número mínimo de [[hit:Acertos]] para ter sucesso em um teste contra seus efeitos. \n\n A dificuldade de [[enemy:Inimigos]] é calculada pelo média de seus Valores de Ataque e Defesa, arredondada para cima."
+        "text": "Todo Inimigo, obstáculo ou tarefa tem um valor de dificuldade, que representa o número mínimo de [[hit:Acertos]] para ter sucesso em um teste contra seus efeitos. \n\n A dificuldade de [[enemy:Inimigos]] é calculada pelo média de seu [[attackValue:Valores de Ataque]] e [[defenseValue:Valor de Defesa]], arredondada para cima."
       },
       {
         "id": "hit",
@@ -168,7 +168,7 @@
       {
         "id": "miss",
         "type": "guideText",
-        "title": "Falha",
+        "title": "Erro",
         "text": "O oposto de um [[hit:Acerto]]. Um dado rolado que obteve resultado menor que 4."
       },
       {
@@ -177,14 +177,14 @@
         "title": "Erro Crítico",
         "icon": "✘",
         "color": "red",
-        "text": "Um resultado 1 obtido no dado que sempre representa uma [[miss:Falha]]. Algumas habilidades causam efeitos especiais para estes resultados."
+        "text": "Um resultado 1 obtido no dado que sempre representa um [[miss:Erro]]. Algumas habilidades causam efeitos especiais para estes resultados."
       },
       {
         "id": "extraDice",
         "type": "guideText",
         "title": "Dado Extra",
         "icon": "🎲",
-        "text": "Um dado adicional no teste, que pode contribuir com um [[hit:Acerto]] adicional!"
+        "text": "Um dado adicional rolado no teste, que pode contribuir com um [[hit:Acerto]] adicional. Você pode escolher rolar o dado extra depois de ver o resultado dos dados normais."
       },
       {
         "id": "acc",
@@ -216,18 +216,18 @@
         "id": "challenge",
         "type": "guideText",
         "title": "Desafios",
-        "text": "Qualquer [[test:Teste]] que não envolva alguma das regras de combate pode ser tratado como um desafio. Um desafio é uma oportunidade para os Jogadores resolverem um problema de forma criativa, seja para evitar um obstáculo ou alcançar uma recompensa. \n\n Desafios são mais flexíveis em relação aos atributos usados. Existem apenas dois tipos de testes em desafios: [[bodyTest:Corpo]] ou [[mindTest:Mente]]. O Jogador define como seu personagem agirá e cabe ao mestre definir a dificuldade. \n\n Um obstáculo pode ser superado de maneiras diferentes, contanto que a solução faça sentido. Uma porta trancada pode ser arrombada à força ([[bodyTest:Corpo]]) ou destrancada com as ferramentas certas na mão de alguém habilidoso ([[mindTest:Mente]])."
+        "text": "Qualquer [[test:Teste]] que não envolva alguma regra específica ou mecânica de combate pode ser tratado como um desafio. Um desafio é uma oportunidade para os Jogadores resolverem um problema de forma criativa, seja para evitar um obstáculo ou alcançar uma recompensa. \n\n Desafios são mais flexíveis em relação aos atributos usados. Existem apenas dois tipos de desafios: [[bodyTest:Corpo]] ou [[mindTest:Mente]]. O Jogador define como seu personagem agirá e cabe ao mestre definir a dificuldade. \n\n Um obstáculo pode ser superado de maneiras diferentes, contanto que a solução faça sentido. Uma porta trancada pode ser arrombada à força ([[bodyTest:Corpo]]) ou destrancada com ferramentas improvisadas por alguém habilidoso ([[mindTest:Mente]])."
       },
       {
         "id": "bodyTest",
         "type": "guideText",
-        "title": "Testes de Corpo",
+        "title": "Desafios de Corpo",
         "text": "Em um teste de Corpo, o Jogador faz um [[test:Teste]] usando o maior atributo entre [[agility:Agilidade]] e [[resistance:Resistência]]. Exemplos: Quebrar uma parede. Atravessar um Pântano. Se esconder da guarda da cidade. Correr de um dinossauro faminto."
       },
       {
         "id": "mindTest",
         "type": "guideText",
-        "title": "Testes de Mente",
+        "title": "Desafios de Mente",
         "text": "Em um teste de Mente, o Jogador faz um [[test:Teste]] usando o maior atributo entre [[wit:Astúcia]] e [[spirit:Espírito]]. Exemplos: Decifrar uma história retratada em um mural antigo. Avistar rastros de criaturas em um pântano. Subornar o chefe da guarda da cidade. Convencer um dinossauro que seu aliado é mais saboroso do que você."
       },
       {
@@ -240,7 +240,7 @@
         "id": "resistedTest",
         "type": "guideText",
         "title": "Teste Resistido",
-        "text": "Quando o um [[player:Jogador]] faz um teste contra o teste de outro Jogador, a [[diff:DIF]] será o número de [[hit:Acertos]] que o outro Jogador obteve."
+        "text": "Quando o um [[player:Jogador]] faz um teste contra o teste de outra criatura, a [[diff:DIF]] será o número de [[hit:Acertos]] que o outro obteve. Por exemplo, [[defend:Defender]] é um teste resistido contra um [[attack:Ataque]]. No caso de Inimigos, que são controlados pelo mestre e não rolam dados, a [[diff:DIF]] é o [[attackValue:Valor de Ataque]] do inimigo."
       },
       {
         "id": "contestedTest",
@@ -258,7 +258,7 @@
         "id": "fiftyFifty",
         "type": "guideText",
         "title": "50% de Chance",
-        "text": "Quando alguma habilidade ou efeito tem 50% de chance de ocorrer, role um [[d6:d6]] sem aplicar nenhum efeito adicional. Com um [[hit:Acerto]], o efeito ocorre. Alternativamente, à preferência dos Jogadores, vocês podem escolher entre um resultado par ou ímpar, ou jogar uma moeda e escolher cara ou coroa."
+        "text": "Quando alguma habilidade ou efeito tem 50% de chance de ocorrer, role um [[d6:d6]] sem aplicar nenhum efeito adicional. Com um [[hit:Acerto]], o efeito ocorre. Alternativamente, se os Jogadores preferem, podem escolher entre um resultado par ou ímpar, ou jogar uma moeda e escolher cara ou coroa."
       }
     ]
   },

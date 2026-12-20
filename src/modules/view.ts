@@ -13,6 +13,18 @@ import type { Keywords, Section } from "./compendium/compendium.js";
 /**Função para inserir um html parcial no conteúdo da pagina index */
 const PAGE_KEY = "currentPage";
 
+const svg = (d: string) =>
+  `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="${d}"/></svg>`;
+
+/** Ícones de botão, com o mesmo traço. A chave é o texto usado em iconBtn. */
+export const ICONS: Record<string, string> = {
+  "⌕": svg("M7 12A5 5 0 1 0 7 2a5 5 0 0 0 0 10ZM11 11l3.5 3.5"),
+  "✕": svg("M3.5 3.5l9 9M12.5 3.5l-9 9"),
+  "+": svg("M8 3v10M3 8h10"),
+  "✓": svg("M3 8.5l3.5 3.5L13 4.5"),
+  "⤢": svg("M9.5 2.5h4v4M13.5 2.5L9 7M6.5 13.5h-4v-4M2.5 13.5L7 9"),
+};
+
 export const ViewModule = {
   currentPage: localStorage.getItem(PAGE_KEY) ?? "guide",
   sidebar: document.getElementById("sidebar") as HTMLElement,
@@ -471,5 +483,43 @@ export const ViewModule = {
       });
     };
     drawLevel(0);
+  },
+
+  renderCart(
+    box: HTMLElement,
+    items: { id: string; name: string; value: number; qty: number }[],
+    keywords: Keywords,
+    onRemove: (index: number) => void,
+    title = "Lista de Compras",
+  ) {
+    box.replaceChildren();
+    box.hidden = items.length === 0;
+    if (box.hidden) return;
+
+    const h3 = document.createElement("h3");
+    h3.textContent = title;
+    const table = document.createElement("table");
+    let total = 0;
+
+    items.forEach((item, i) => {
+      const subtotal = item.value * item.qty;
+      total += subtotal;
+      const tr = table.insertRow();
+      tr.insertCell().textContent = `${item.qty}x`;
+      tr.insertCell().append(
+        this.parseText(`[[${item.id}:${item.name}]]`, keywords),
+      );
+      tr.insertCell().textContent = `${subtotal} DO`;
+      const rm = document.createElement("button");
+      rm.innerHTML = ICONS["✕"]!;
+      rm.addEventListener("click", () => onRemove(i));
+      tr.insertCell().appendChild(rm);
+    });
+
+    const totalEl = document.createElement("div");
+    totalEl.className = "cart-total";
+    totalEl.innerHTML = "<strong>Total</strong><strong></strong>";
+    totalEl.lastElementChild!.textContent = `${total} DO`;
+    box.append(h3, table, totalEl);
   },
 };

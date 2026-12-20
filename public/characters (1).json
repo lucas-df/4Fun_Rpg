@@ -1,0 +1,22 @@
+[
+  {
+    "id": 6,
+    "type": "player",
+    "name": "",
+    "species": {
+      "id": "smallfolk",
+      "type": "reference"
+    },
+    "function": {
+      "id": "sentinel",
+      "type": "reference"
+    },
+    "life": true,
+    "agility": 1,
+    "resistance": 1,
+    "wit": 1,
+    "spirit": 1,
+    "skills": [],
+    "items": []
+  }
+]

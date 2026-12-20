@@ -1,0 +1,49 @@
+[
+  {
+    "id": 5,
+    "type": "player",
+    "name": "",
+    "species": {
+      "id": "human",
+      "type": "reference"
+    },
+    "function": {
+      "id": "striker",
+      "type": "reference"
+    },
+    "life": true,
+    "agility": 1,
+    "resistance": 1,
+    "wit": 1,
+    "spirit": 1,
+    "skills": [
+      {
+        "id": "attack",
+        "type": "reference"
+      },
+      {
+        "id": "defend",
+        "type": "reference"
+      },
+      {
+        "id": "move",
+        "type": "reference"
+      },
+      {
+        "id": "changeWeapon",
+        "type": "reference"
+      }
+    ],
+    "items": [
+      {
+        "id": "dagger",
+        "type": "reference",
+        "quantity": 2
+      },
+      {
+        "id": "longSword",
+        "type": "reference"
+      }
+    ]
+  }
+]

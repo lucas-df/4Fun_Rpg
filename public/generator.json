@@ -1,55 +1,75 @@
 [
   {
-    "id": "dungeonGenerator",
+    "id": "characterGenerator",
     "type": "section",
     "title": "Criar Personagem",
     "list": [
-      [{ "id": "genName", "type": "form", "title": "Nome" }],
       [
+        { "id": "charName", "type": "form", "title": "Nome" },
+
         {
-          "id": "genSpecies",
+          "id": "charSpecies",
           "type": "form",
           "title": "Espécie",
           "input": "select",
           "source": "speciesList"
-        },
-        {
-          "id": "genFunction",
-          "type": "form",
-          "title": "Função",
-          "input": "enum",
-          "choices": ["Atacante", "Sentinela", "Místico", "Devoto"]
         }
       ],
       [
         {
-          "id": "genAgility",
+          "id": "charAgility",
           "type": "form",
           "title": "Agilidade",
-          "input": "number"
+          "input": "number",
+          "min": 1,
+          "max": 3,
+          "default": 1
         },
         {
-          "id": "genResistance",
+          "id": "charResistance",
           "type": "form",
           "title": "Resistência",
-          "input": "number"
+          "input": "number",
+          "min": 1,
+          "max": 3,
+          "default": 1
         },
         {
-          "id": "genWit",
+          "id": "charWit",
           "type": "form",
           "title": "Astúcia",
-          "input": "number"
+          "input": "number",
+          "min": 1,
+          "max": 3,
+          "default": 1
         },
         {
-          "id": "genSpirit",
+          "id": "charSpirit",
           "type": "form",
           "title": "Espírito",
-          "input": "number"
+          "input": "number",
+          "min": 1,
+          "max": 3,
+          "default": 1
+        },
+        {
+          "id": "charFunction",
+          "type": "form",
+          "title": "Função",
+          "input": "select",
+          "source": "functionList"
+        },
+        {
+          "id": "charExpansionList",
+          "type": "form",
+          "title": "Expansão",
+          "input": "select",
+          "source": "expansionList"
         }
       ],
       [
         {
-          "id": "genSkillList",
+          "id": "charSkillList",
           "type": "form",
           "title": "Habilidades",
           "input": "multiselect",
@@ -58,7 +78,7 @@
       ],
       [
         {
-          "id": "genItemList",
+          "id": "charItemList",
           "type": "form",
           "title": "Itens Iniciais",
           "input": "multiselect",

@@ -253,6 +253,14 @@
               "[ [[actionTag:Ação]] ] - Você pode conjurar ilusões para confundir seus inimigos. Fazendo um [[magicAttack:Ataque Mágico]], para cada Acerto você cria uma imagem sua ou de um aliado à sua escolha. Sempre que um inimigo alveja uma criatura que tem imagens ilusórias, há 50% de chance dele alvejar uma imagem. Se isso ocorrer, a imagem é afetada em vez da criatura e se dissipa. As imagens duram até o fim do combate."
             ]
           }
+        ],
+        "plus": [
+          {
+            "id": "illusionist",
+            "extraEffect": [
+              "Você pode usar magia para conjurar sons em conjunto com suas imagens ilusórias. Os sons podem ecoar sem origem específica ou ter origem em qualquer ponto que você possa ver, mas seu volume não pode ser significantemente mais alto que um grito."
+            ]
+          }
         ]
       }
     ]
