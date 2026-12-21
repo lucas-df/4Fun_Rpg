@@ -45,53 +45,61 @@
         "text": "Cada inimigo tem de 1 a 3 habilidades, a depender de sua categoria. Lacaios tem 1 Habilidade, Rivais tem 2 Habilidades e Chefes tem 3 Habilidades."
       },
       {
-        "id": "enemyStrat",
-        "type": "guideText",
-        "title": "Estratégia",
-        "text": "Uma frase curta que representa como o Inimigo age em combate: A estratégia definine que tipo de alvo ele \"Foca\" com ataques e habilidades, se ele \"Evita\" se posicionar proximo de algum alvo e se ele tenta \"Fugir\" do combate com alguma condição. O objetivo é guiar o Mestre ao controlar cada monstro, e não são regras que precisam ser seguidas à risca."
-      },
-      {
-        "id": "targeting",
-        "type": "guideText",
-        "title": "Escolhendo alvos",
-        "text": "A Estratégia de um Zumbi é \"Foca o alvo mais próximo.\": Isso significa que zumbis não vão fugir de um combate e simplemente atacam alvos [[close:Próximos]].\n\n Quando há mais de um alvo válido, recomenda-se priorizar o alvo que age primeiro na rodada."
-      },
-      {
-        "id": "menace",
-        "type": "guideText",
-        "title": "Ameaça",
-        "text": "Alguns inimigos buscam o alvo mais ameaçador ou o mais vulnerável entre seus alvos válidos. O alvo mais ameaçador será o alvo com mais armadura ou proteção visível, que ainda não foi atacado ou que age primeiro na rodada, nessa ordem de prioridade. Os alvos mais vulneráveis são os menos ameaçadores."
-      },
-      {
         "id": "enemyRank",
         "type": "subSection",
         "title": "Categorias de Inimigos",
         "list": [
           {
-            "id": "enemySkills",
+            "id": "lackey",
             "type": "guideText",
             "title": "Lacaios",
             "text": "É o tipo de inimigo mais comum. Geralmente são mais fracos e encontrados em maior número que os jogadores. Por padrão, são inimigos que possuem apenas uma habilidade. *ex: Goblins, Aprendiz de Feiticeiro, Kobolds, Eis que leto.*"
           },
           {
-            "id": "enemySkills",
+            "id": "rival",
             "type": "guideText",
             "title": "Rival",
             "text": "Um inimigo com poder para desafiar um Jogador. Podem ser encontrados em grupos ou liderando Capangas. Possuem duas Habilidades. *ex: Orc, Necromante, Leão, Espectro.*"
           },
           {
-            "id": "enemySkills",
+            "id": "boss",
             "type": "guideText",
             "title": "Chefe",
             "text": "Inimigos mais poderosos e raramente encontrados em grandes números. Possuem três habilidades. *ex: Golem, Troll, Arquimago, Banshee.*"
           },
           {
-            "id": "enemySkills",
+            "id": "colossus",
             "type": "guideText",
             "title": "Colosso",
             "text": "Inimigos épicos, cuja influência se estende além dos covis que habitam. Colossos são inimigos únicos compostos por múltiplas partes com habilidades independentes. *ex: Uma Congregação de Bruxas, Dragões (Cabeça, Corpo, Asas e Cauda), Observadores (Corpo + vários Olhos Extras), Kaijus (Cabeça, Braços e Pernas).*"
           }
         ]
+      },
+      {
+        "id": "strat",
+        "type": "subSection",
+        "title": "Estratégia",
+        "text": "Uma frase curta que representa como o Inimigo age em combate: A estratégia definine que tipo de alvo ele \"Foca\" com ataques e habilidades, se ele \"Evita\" se posicionar proximo de algum alvo e se ele tenta \"Fugir\" do combate com alguma condição. O objetivo é guiar o Mestre ao controlar cada monstro, e não são regras que precisam ser seguidas à risca.",
+        "list": [
+          {
+            "id": "targeting",
+            "type": "guideText",
+            "title": "Escolhendo alvos",
+            "text": "A Estratégia de um Zumbi é \"Foca o alvo mais próximo.\": Isso significa que zumbis não vão fugir de um combate e simplemente atacam alvos [[close:Próximos]].\n\n Quando há mais de um alvo válido, recomenda-se priorizar o alvo que age primeiro na rodada."
+          },
+          {
+            "id": "menace",
+            "type": "guideText",
+            "title": "Ameaça",
+            "text": "Alguns inimigos buscam o alvo mais ameaçador ou o mais vulnerável entre seus alvos válidos. O alvo mais ameaçador será o alvo com mais armadura ou proteção visível, que ainda não foi atacado ou que age primeiro na rodada, nessa ordem de prioridade. Os alvos mais vulneráveis são os menos ameaçadores."
+          }
+        ]
+      },
+      {
+        "id": "enemyWeapons",
+        "type": "guideText",
+        "title": "Armas e itens de inimigos",
+        "text": "Pode-se assumir que inimigos humanoides sempre estão armados, mas só podem usar habilidades de itens quando uma habilidade permitir. Os Achados do combate, como armas e armaduras, podem estar sendo usados ou carregados pelos Inimigos durante o combate, sem nenhum efeito adicional. Se uma habilidade concede um item ao inimigo, esse item poderá ser encontrado pelos jogadores após o combate. Caso contrario, considera-se que qualquer outra arma ou item que os inimigos tinham foram destruidos durante o combate."
       }
     ]
   },
@@ -445,23 +453,49 @@
         "tags": [{ "tag": "reaction", "applyTo": 0 }]
       },
       {
+        "id": "armed",
+        "type": "skill",
+        "skillName": "Armado",
+        "effects": ["A criatura tem uma arma e pode usar sua habilidade."],
+        "select": {
+          "type": "parent",
+          "effects": ["A criatura tem um {name} e pode usar sua habilidade."]
+        }
+      },
+      {
+        "id": "readyForTrouble",
+        "type": "skill",
+        "skillName": "Armado e Preparado",
+        "effects": [
+          "A criatura tem uma arma, uma armadura, e pode usar suas habilidades."
+        ],
+        "select": {
+          "type": "parent",
+          "effects": ["A criatura tem: {name}, e pode usar suas habilidades."]
+        }
+      },
+      {
         "id": "readyForTrouble",
         "type": "skill",
         "skillName": "Preparado para Encrenca",
-        "effects": ["A criatura está armada e tem um item de sua lista."],
+        "effects": [
+          "A criatura tem uma opção de itens de sua lista e pode usar suas habilidades."
+        ],
         "select": {
           "type": "parent",
-          "effects": ["A criatura está armada e tem: {name}."]
+          "effects": ["A criatura tem: {name}, e pode usar suas habilidades."]
         }
       },
       {
         "id": "readyForDoubleTrouble",
         "type": "skill",
         "skillName": "Preparado para Encrenca, em Dobro",
-        "effects": ["A criatura está armada e tem dois items de sua lista."],
+        "effects": [
+          "A criatura tem duas opções de itens de sua lista e pode usar suas habilidades."
+        ],
         "select": {
           "type": "parent",
-          "effects": ["A criatura está armada e tem: {name}."],
+          "effects": ["A criatura tem: {name}, e pode usar suas habilidades."],
           "min": 2,
           "max": 2
         }
@@ -503,7 +537,7 @@
         "type": "skill",
         "skillName": "Multiplicação",
         "effects": [
-          "Se essa criatura se divide, apenas uma pode receber essa habilidade.Ao receber dano, essa criatura tem 50% de chance de criar uma [[slime:Gosma]]."
+          "Se essa criatura se divide, apenas uma pode receber essa habilidade. Ao receber dano, essa criatura tem 50% de chance de criar uma [[slime:Gosma]]."
         ]
       },
       {
@@ -512,6 +546,22 @@
         "skillName": "Morte Falsa.",
         "effects": [
           "Quando esta criatura recebe dano, ela tem 50% de chance de ignorar o dano e finge sua morte até o início de seu próximo turno."
+        ]
+      },
+      {
+        "id": "stopThief",
+        "type": "skill",
+        "skillName": "\"Pega Ladrão!\"",
+        "effects": [
+          "Se estiver em uma cidade, no role um d6 no início do combate. Um número de [[cityGuard:Guardas da Cidade]] igual ao resultado se junta ao combate no início da próxima rodada. Essa habilidade só pode ser usada uma única vez por combate, mesmo que múltiplas criaturas a possuam."
+        ]
+      },
+      {
+        "id": "authority",
+        "type": "skill",
+        "skillName": "Autoridade",
+        "effects": [
+          "Ao início de seu turno, a criatura pode comandar um número de aliados igual à sua DIF até o início do seu próximo turno. Os aliados comandados tem seus turnos imediatamente após o turno dessa criatura, e podem agir mesmo que já tenham agido nessa rodada."
         ]
       },
       {
@@ -770,6 +820,95 @@
           [{ "id": "fireBomb", "type": "reference" }],
           [{ "id": "poison1", "type": "reference" }],
           [{ "id": "toxin1", "type": "reference" }],
+          [
+            { "id": "crossbow", "type": "reference" },
+            { "id": "boltPack", "type": "reference" }
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "guards",
+    "type": "section",
+    "title": "Soldados e Guardas",
+    "list": [
+      {
+        "id": "cityRecruit",
+        "type": "enemy",
+        "name": "Recruta da Guarda",
+        "rank": "lackey",
+        "flavor": "...",
+        "attack": 1,
+        "defense": 2,
+        "diff": 2,
+        "strat": "Foca o alvo mais ameaçador.",
+        "skills": [
+          {
+            "id": "stopThief",
+            "type": "reference"
+          }
+        ]
+      },
+      {
+        "id": "cityGuard",
+        "type": "enemy",
+        "name": "Guarda da Cidade",
+        "rank": "lackey",
+        "flavor": "...",
+        "attack": 2,
+        "defense": 2,
+        "diff": 2,
+        "strat": "Foca o alvo mais ameaçador.",
+        "skills": [
+          {
+            "id": "stopThief",
+            "type": "reference"
+          },
+          {
+            "id": "readyForTrouble",
+            "type": "reference"
+          }
+        ],
+        "options": [
+          [{ "id": "lightArmor", "type": "reference" }],
+          [{ "id": "club", "type": "reference" }],
+          [{ "id": "longSword", "type": "reference" }],
+          [
+            { "id": "crossbow", "type": "reference" },
+            { "id": "boltPack", "type": "reference" }
+          ]
+        ]
+      },
+      {
+        "id": "cityChief",
+        "type": "enemy",
+        "name": "Chefe da Guarda da Cidade",
+        "rank": "lackey",
+        "flavor": "...",
+        "attack": 2,
+        "defense": 2,
+        "diff": 2,
+        "strat": "Foca o alvo mais ameaçador.",
+        "skills": [
+          {
+            "id": "stopThief",
+            "type": "reference"
+          },
+          {
+            "id": "readyForDoubleTrouble",
+            "type": "reference"
+          },
+          {
+            "id": "authority",
+            "type": "reference"
+          }
+        ],
+        "options": [
+          [{ "id": "mediumArmor", "type": "reference" }],
+          [{ "id": "club", "type": "reference" }],
+          [{ "id": "longSword", "type": "reference" }],
+          [{ "id": "shield", "type": "reference" }],
           [
             { "id": "crossbow", "type": "reference" },
             { "id": "boltPack", "type": "reference" }

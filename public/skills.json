@@ -61,7 +61,7 @@
         "skillName": "Trocar de Arma",
         "icon": "⇄",
         "effects": [
-          "Você pode guardar o que estiver segurando e equipar uma nova arma, escudo ou equipamento em cada mão"
+          "Você pode guardar o que estiver segurando e empunhar uma nova arma, escudo ou outro tipo de item. Você pode empunhar itens guardados com você, ou itens [[close:Próximos]] que não estejam guardados ou empunhados por outras criaturas. Você pode empunhar um item para cada uma de suas mãos. Você sempre pode largar itens no chão livremente."
         ],
         "tags": [{ "tag": "action", "applyTo": 0 }]
       },
@@ -725,7 +725,7 @@
             "type": "skill",
             "skillName": "Empunhadura Dupla",
             "effects": [
-              "Enquanto empunhar um par de armas, você pode fazer uma [[defend:Defesa]] adicional por rodada, mas rola com [[acc:CA -1]].",
+              "Enquanto empunhar um par de armas, você pode fazer uma [[defend:Defesa]] adicional por rodada.",
               "Quando você faz um [[attack:Ataque]] enquanto empunha uma arma em cada mão, você pode escolher causar duas ocorrências de dano."
             ],
             "tags": [{ "tag": "rest", "applyTo": 1 }]
@@ -1121,7 +1121,8 @@
             "skillName": "Piromaníaco",
             "effects": [
               "*Requisito:* Arcano: [[pyromancy:Piromancia]] Nível 1",
-              "Ao fazer um [[magicAttack:Ataque Mágico]] de [[pyromancy:Piromancia]], você pode usar um [[hit:Acerto]] adicional para deixar um alvo [[burning:Incendiado]]. Alvos com qualquer tipo de resistência mágica não são afetados."
+              "Ao fazer um [[magicAttack:Ataque Mágico]] de [[pyromancy:Piromancia]], você pode gastar um [[hit:Acerto]] adicional para deixar um alvo [[burning:Incendiado]]. Alvos com qualquer tipo de resistência mágica não são afetados.",
+              "Quando uma criaturas são mortas pelo seu [[magicAttack:Ataque Mágico]] de [[pyromancy:Piromancia]], você pode gastar uma carga de [[magicCrystal:Cristal Mágico]] para fazer seus corpos explodirem, [[burning:Incendiando]] todos os alvos na mesma linha. Alvos com qualquer tipo de resistência mágica não são afetados."
             ],
             "tags": [{ "tag": "plus", "applyTo": 1 }]
           },
@@ -1148,7 +1149,7 @@
           {
             "id": "illusionist",
             "type": "skill",
-            "skillName": "Ilusionista",
+            "skillName": "Ilusionista [WIP]",
             "effects": [
               "*Requisito:* Arcano: [[photomancy:Fotomancia]] Nível 1",
               "Você pode usar magia para conjurar sons em conjunto com suas imagens ilusórias. Os sons podem ecoar sem origem específica ou ter origem em qualquer ponto que você possa ver, mas seu volume não pode ser significantemente mais alto que um grito.",

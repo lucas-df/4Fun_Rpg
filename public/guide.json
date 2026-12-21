@@ -14,7 +14,7 @@
         "id": "system15",
         "type": "guideText",
         "title": "Como se joga?",
-        "text": "O mestre descreve uma história cena a cena com obstáculos, desafios e combates que os jogadores enfrentam da maneira que quiserem. Os Jogadores escolhem as ações de seus personagens e rolam dados para saber se tem sucesso ou falham. O único dado usado é um dado de 6 lados (d6). Qualquer resultado 4 ou mais (4+) é um [[hit:Acerto]]. Se conseguir mais acertos que a [[diff:Dificuldade]] da ação, o personagem tem sucesso, se não, ele falha."
+        "text": "O mestre descreve uma história cena a cena com obstáculos, desafios e combates que os jogadores enfrentam da maneira que quiserem. Os Jogadores escolhem as ações de seus personagens e rolam dados para saber se tem sucesso ou falham. O único dado usado é um dado de 6 lados (d6). Qualquer resultado 4 ou mais (4+) é um [[hit:Acerto]]. Se conseguir mais acertos que a [[diff:Dificuldade]] da ação, o personagem tem sucesso."
       },
       {
         "id": "system2",
@@ -691,6 +691,15 @@
                 ]
               },
               {
+                "id": "adamantSteel",
+                "type": "item",
+                "name": "Adamante",
+                "value": 1000,
+                "effects": [
+                  "Valor dobrado ao ser usado para fabricação de equipamentos."
+                ]
+              },
+              {
                 "id": "mithril",
                 "type": "item",
                 "name": "Mithril",
@@ -735,7 +744,7 @@
               {
                 "id": "stormBottle",
                 "type": "item",
-                "name": "Tempesatade Engarrafada",
+                "name": "Tempestade Engarrafada",
                 "value": 100,
                 "effects": [
                   "Valor dobrado ao ser usado para fabricação de itens mágicos."
@@ -1324,30 +1333,6 @@
         "type": "guideText",
         "title": "Armadilha",
         "text": "Obstáculos para atrapalhar o progresso dos jogadores, impôr desvantagens e até ferí-los diretamente. \n ex: Uma matilha de lobos comuns, Um ninho de vespas, uma estátua encantada para cuspir fogo."
-      },
-      {
-        "id": "lackey",
-        "type": "guideText",
-        "title": "Lacaio",
-        "text": " É o tipo de Inimigo mais comum. Geralmente são mais fracos e encontrados em maior número que os jogadores. Por padrão, são Inimigos que possuem apenas uma habilidade. \n ex: Goblins, Aprendiz de Feiticeiro, Kobolds, Eis que leto."
-      },
-      {
-        "id": "rival",
-        "type": "guideText",
-        "title": "Rival",
-        "text": "Um Inimigo com poder para desafiar um Jogador. Podem ser encontrados em grupos ou liderando Capangas. Possuem duas Habilidades. \n ex: Orc, Necromante, Leão, Espectro."
-      },
-      {
-        "id": "boss",
-        "type": "guideText",
-        "title": "Chefe",
-        "text": "Inimigos mais poderosos e raramente encontrados em grupo. Possuem três habilidades. Chefes geralmente são o desafio final de um Covil. \n ex: Golem, Troll, Arquimago, Banshee."
-      },
-      {
-        "id": "colossus",
-        "type": "guideText",
-        "title": "Colosso",
-        "text": "Inimigos épicos, cuja influência se estende além do covil que habitam. Colossos são Inimigos únicos compostos por múltiplas partes com habilidades independentes. \n ex: Uma Congregação de Bruxas, Dragões (Cabeça, Corpo, Asas e Cauda), Observadores (Corpo + vários Olhos Extras), Kaijus (Cabeça, Braços e Pernas)."
       },
       {
         "id": "front",

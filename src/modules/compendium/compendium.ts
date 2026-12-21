@@ -680,7 +680,7 @@ export const Compendium = {
               desc +=
                 `  *Escolha ${range}:*\n` +
                 names.map((n) => `  \u25AA ${n}`).join("\n") +
-                "\n";
+                "\n\n";
           }
         });
         return desc;

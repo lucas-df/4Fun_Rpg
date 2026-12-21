@@ -107,7 +107,7 @@
         "skillName": "Bloquear",
         "effects": [
           "Enquanto empunhado em uma das mãos, você tem um [[extraDice:Dado Extra]] nas suas rolagens de [[defend:Defesa]]",
-          "[ [[useTag:1 Uso]] ] - Quando você falha em uma Defesa, você pode rolar novamente e usar o novo resultado."
+          "[ [[useTag:1 Uso]] ] - Quando você falha em uma [[defend:Defesa]], você pode rolar novamente e usar o novo resultado."
         ]
       },
       {
@@ -254,7 +254,7 @@
             ]
           },
           {
-            "id": "mace",
+            "id": "club",
             "type": "item",
             "name": "Porrete",
             "value": 10,
