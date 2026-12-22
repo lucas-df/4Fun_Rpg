@@ -1088,7 +1088,7 @@
         "type": "guideText",
         "title": "Morto-vivo",
         "icon": "❤",
-        "text": "Você voltou à vida de forma incompleta. Ignora qualquer efeito de recuperação de [[life:Vida]] e qualquer Habilidade que conceda [[extraLife:Vida Extra]]."
+        "text": "Você voltou à vida de forma incompleta e ignora qualquer efeito de recuperação de [[life:Vida]] e qualquer Habilidade que conceda [[extraLife:Vida Extra]]. Você é ignora os efeitos das condições [[bleeding:Sangrando]], [[poisoned:Envenenado]] e [[intoxicated:Intoxicado]]"
       },
       {
         "id": "unarmed",

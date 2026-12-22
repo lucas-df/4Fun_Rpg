@@ -107,7 +107,7 @@
         "skillName": "Bloquear",
         "effects": [
           "Enquanto empunhado em uma das mãos, você tem um [[extraDice:Dado Extra]] nas suas rolagens de [[defend:Defesa]]",
-          "[ [[useTag:1 Uso]] ] - Quando você falha em uma [[defend:Defesa]], você pode rolar novamente e usar o novo resultado."
+          "[ [[useTag:1 Uso]] ] - Quando você falha em uma [[defend:Defesa]], você pode refazer a rolagem e usar o novo resultado."
         ]
       },
       {
@@ -230,7 +230,7 @@
             "value": 25,
             "skillName": "Brutalizar",
             "effects": [
-              "[ [[useTag:1 Uso]] ] - Após uma rolagem de [[attack:Ataque]] com esta arma, você pode escolher rolar novamente cada [[miss:Erro]]."
+              "[ [[useTag:1 Uso]] ] - Você pode ignorar os modificadores de [[acc:CA]] do seu [[attack:Ataque]] ou da [[defend:Defesa]] do seu alvo."
             ]
           },
           {
@@ -411,7 +411,29 @@
         "value": 50,
         "flavor": "Pode ser encontrado encravado em cajados, varinhas e outros adereços de Místicos ou convertido em tinta mágica para Grimórios.",
         "effects": [
-          "[ [[consumableTag:Consumível]] ] - Gera uma carga de energia mágica que pode ser usada para conjurar efeitos de Arcanos em combate. Após gastar todas as suas cargas, é consumido e se desfaz em pó."
+          "[ [[consumableTag:Consumível]] ] - Gera 1 carga de energia mágica que pode ser usada para conjurar efeitos de Arcanos em combate. Após gastar todas as suas cargas, é consumido e se desfaz em pó."
+        ],
+        "tag": "magic"
+      },
+      {
+        "id": "magicCrystal",
+        "type": "item",
+        "name": "Cristal Mágico Maior",
+        "value": 150,
+        "flavor": "Pode ser encontrado encravado em cajados, varinhas e outros adereços de Místicos ou convertido em tinta mágica para Grimórios.",
+        "effects": [
+          "[ [[consumableTag:Consumível]] ] - Gera 2 cargas de energia mágica que pode ser usada para conjurar efeitos de Arcanos em combate. Após gastar todas as suas cargas, é consumido e se desfaz em pó."
+        ],
+        "tag": "magic"
+      },
+      {
+        "id": "magicCrystal",
+        "type": "item",
+        "name": "Cristal Mágico Supremo",
+        "value": 500,
+        "flavor": "Pode ser encontrado encravado em cajados, varinhas e outros adereços de Místicos ou convertido em tinta mágica para Grimórios.",
+        "effects": [
+          "[ [[consumableTag:Consumível]] ] - Gera 4 cargas de energia mágica que pode ser usada para conjurar efeitos de Arcanos em combate. Após gastar todas as suas cargas, é consumido e se desfaz em pó."
         ],
         "tag": "magic"
       },

@@ -99,7 +99,7 @@
         "id": "enemyWeapons",
         "type": "guideText",
         "title": "Armas e itens de inimigos",
-        "text": "Pode-se assumir que inimigos humanoides sempre estão armados, mas só podem usar habilidades de itens quando uma habilidade permitir. Os Achados do combate, como armas e armaduras, podem estar sendo usados ou carregados pelos Inimigos durante o combate, sem nenhum efeito adicional. Se uma habilidade concede um item ao inimigo, esse item poderá ser encontrado pelos jogadores após o combate. Caso contrario, considera-se que qualquer outra arma ou item que os inimigos tinham foram destruidos durante o combate."
+        "text": "Pode-se assumir que inimigos humanoides sempre estão armados, mas só podem usar habilidades de itens quando uma habilidade permitir. Os Achados do combate, como armas e quipamentos, podem estar sendo carregados pelos Inimigos durante o combate, mas não concedem nenhum efeito adicional a eles. Se uma habilidade concede um item ao inimigo, esse item poderá ser encontrado pelos jogadores após o combate. Caso contrario, considera-se que qualquer outra arma ou item que os inimigos tinham foram destruidos durante o combate."
       }
     ]
   },
@@ -134,7 +134,7 @@
           {
             "id": "tenascious",
             "type": "skill",
-            "skillName": "Robusto",
+            "skillName": "Tenaz",
             "effects": [
               "A criatura tem 1 [[extraLife:Vida Extra]] e a recupera no início do seu turno, a não ser que esteja [[burning:Incendiada]]."
             ]
@@ -163,7 +163,7 @@
         "title": "Movimentação e Alcance",
         "list": [
           {
-            "id": "longReach",
+            "id": "extendedReach",
             "type": "skill",
             "skillName": "Alcance Extendido",
             "effects": [
@@ -312,7 +312,7 @@
             ]
           },
           {
-            "id": "magicSuppression",
+            "id": "magicImunnity",
             "type": "skill",
             "skillName": "Imunidade Mágica",
             "effects": [
@@ -427,14 +427,6 @@
         ]
       },
       {
-        "id": "adaptable",
-        "type": "skill",
-        "skillName": "Adaptável",
-        "effects": [
-          "A criatura não é afetada negativamente por efeitos de Covil, condições extremas ou ambientes inóspitos."
-        ]
-      },
-      {
         "id": "shortFuse",
         "type": "skill",
         "skillName": "Autodestruição",
@@ -451,28 +443,6 @@
           "Ao ser atacado por um inimigo [[close:Próximo]], pode se explodir fazendo um [[attack:Ataque]] contra esse inimigo, causando dano caso acerte. Esta criatura morre imediatamente após a explosão."
         ],
         "tags": [{ "tag": "reaction", "applyTo": 0 }]
-      },
-      {
-        "id": "armed",
-        "type": "skill",
-        "skillName": "Armado",
-        "effects": ["A criatura tem uma arma e pode usar sua habilidade."],
-        "select": {
-          "type": "parent",
-          "effects": ["A criatura tem um {name} e pode usar sua habilidade."]
-        }
-      },
-      {
-        "id": "readyForTrouble",
-        "type": "skill",
-        "skillName": "Armado e Preparado",
-        "effects": [
-          "A criatura tem uma arma, uma armadura, e pode usar suas habilidades."
-        ],
-        "select": {
-          "type": "parent",
-          "effects": ["A criatura tem: {name}, e pode usar suas habilidades."]
-        }
       },
       {
         "id": "readyForTrouble",
@@ -541,17 +511,55 @@
         ]
       },
       {
+        "id": "mutant",
+        "type": "skill",
+        "skillName": "Mutante",
+        "effects": ["Não é afetado pelos efeitos negativos do Covil."]
+      },
+      {
+        "id": "flameThrower",
+        "type": "skill",
+        "skillName": "Lança-chamas",
+        "effects": [
+          "Lança uma rajada de chamas nas criaturas que estejam em uma linha adjacente. Alvos devem rolar [[agility:Agilidade]] com sucesso ou ficam [[burning:Incendiados]]."
+        ]
+      },
+      {
+        "id": "poisonous",
+        "type": "skill",
+        "skillName": "Venenoso",
+        "effects": [
+          "Quando essa criatura acerta um [[attack:Ataque]], o alvo acertado deve rolar [[resistance:Resistência]] com DIF igual ao valor do [[attack:Ataque]] dessa criatura, e fica [[poisoned:Envenenado]] se falhar."
+        ]
+      },
+      {
+        "id": "constrictor",
+        "type": "skill",
+        "skillName": "Constritor",
+        "effects": [
+          "Quando esta criatura acerta um ataque, até o final do seu próximo turno, seu alvo fica [[immobilized:Imobilizado]], [[vulnerable:Vulnerável]] e [[suffocated:Sufocado]]. Essas condições se encerram se essa criatura atacar outro alvo ou morrer."
+        ]
+      },
+      {
+        "id": "jumper",
+        "type": "skill",
+        "skillName": "Saltador",
+        "effects": [
+          "A criatura ignora efeitos do terreno e pode se [[move:Mover]] imediatamente antes de um [[attack:Ataque]]. Caso acerte, pode se [[move:Mover]] novamente."
+        ]
+      },
+      {
         "id": "fakeDeath",
         "type": "skill",
         "skillName": "Morte Falsa.",
         "effects": [
-          "Quando esta criatura recebe dano, ela tem 50% de chance de ignorar o dano e finge sua morte até o início de seu próximo turno."
+          "Essa criatura tem a condição [[undead:Morto-vivo]] e é indistinguível de um cadáver comum enquanto estiver imóvel. Ao receber dano, essa criatura tem 50% de chance de ignorar o dano e fingir sua morte até o início de seu próximo turno."
         ]
       },
       {
-        "id": "stopThief",
+        "id": "guardReinforcements",
         "type": "skill",
-        "skillName": "\"Pega Ladrão!\"",
+        "skillName": "Reforços de Guarda.",
         "effects": [
           "Se estiver em uma cidade, no role um d6 no início do combate. Um número de [[cityGuard:Guardas da Cidade]] igual ao resultado se junta ao combate no início da próxima rodada. Essa habilidade só pode ser usada uma única vez por combate, mesmo que múltiplas criaturas a possuam."
         ]
@@ -561,15 +569,49 @@
         "type": "skill",
         "skillName": "Autoridade",
         "effects": [
-          "Ao início de seu turno, a criatura pode comandar um número de aliados igual à sua DIF até o início do seu próximo turno. Os aliados comandados tem seus turnos imediatamente após o turno dessa criatura, e podem agir mesmo que já tenham agido nessa rodada."
+          "Ao início de seu turno, a criatura pode comandar um número de aliados igual à sua DIF até o início do seu próximo turno. Os aliados comandados tem seus turnos imediatamente após o turno dessa criatura, e podem agir mesmo que já tenham agido nessa rodada.",
+          "A criatura pode repetir esse efeito usando sua [[action:Ação]]."
         ]
       },
       {
-        "id": "horde",
+        "id": "packTactics",
         "type": "skill",
-        "skillName": "Horda.",
+        "skillName": "Táticas de Matilha.",
         "effects": [
-          "Quando a criatura luta com um aliado [[close:Próximo]], [[attack:Ataques]] contra ela tem [[acc:CA -1]]."
+          "Quando a criatura tem um aliado na mesma linha, seus inimigos tem [[acc:CA -1]] em testes contra contra ela."
+        ]
+      },
+      {
+        "id": "numericAdvantage",
+        "type": "skill",
+        "skillName": "Vantagem Numérica.",
+        "effects": [
+          "Enquanto a criatura tiver mais aliados do que inimigos, seus inimigos tem [[acc:CA -1]] em testes contra contra ela."
+        ]
+      },
+      {
+        "id": "readyAim",
+        "type": "skill",
+        "skillName": "\"Preparar, Apontar ...\"",
+        "effects": [
+          "A criatura se prepara para fazer um [[attack:Ataque]] contra um alvo no final da rodada. O [[attack:Ataque]] tem um [[hit:Acerto]] adicional para cada outra criatura que usar essa mesma habilidade contra um alvo na mesma linha. Usar qualquer [[reaction:Reação]] interrompe esse efeito."
+        ],
+        "tags": [{ "tag": "action", "applyTo": 0 }]
+      },
+      {
+        "id": "invigoratingPresence",
+        "type": "skill",
+        "skillName": "Presença Invigorante.",
+        "effects": [
+          "Enquanto essa criatura estiver na linha de Frente, aliados posicionados na linha de Frente tem uma [[extraLife:Vida Extra]]."
+        ]
+      },
+      {
+        "id": "inspiringPresence",
+        "type": "skill",
+        "skillName": "Presença Inspiradora.",
+        "effects": [
+          "Enquanto essa criatura estiver na linha de Frente, seus inimigos tem [[acc:CA -1]] em testes contra aliados posicionados na linha de Frente."
         ]
       },
       {
@@ -691,7 +733,7 @@
             "type": "reference"
           },
           {
-            "id": "horde",
+            "id": "packTactics",
             "type": "reference"
           }
         ]
@@ -829,90 +871,262 @@
     ]
   },
   {
-    "id": "guards",
+    "id": "warriors",
     "type": "section",
-    "title": "Soldados e Guardas",
+    "title": "Guardas e Soldados",
     "list": [
       {
-        "id": "cityRecruit",
-        "type": "enemy",
-        "name": "Recruta da Guarda",
-        "rank": "lackey",
-        "flavor": "...",
-        "attack": 1,
-        "defense": 2,
-        "diff": 2,
-        "strat": "Foca o alvo mais ameaçador.",
-        "skills": [
+        "id": "guards",
+        "type": "subSection",
+        "title": "Guardas da Cidade",
+        "list": [
           {
-            "id": "stopThief",
-            "type": "reference"
+            "id": "cityRecruit",
+            "type": "enemy",
+            "name": "Recruta da Guarda",
+            "rank": "lackey",
+            "flavor": "...",
+            "attack": 1,
+            "defense": 2,
+            "diff": 2,
+            "strat": "Foca o alvo mais ameaçador.",
+            "skills": [
+              {
+                "id": "guardReinforcements",
+                "type": "reference"
+              }
+            ]
+          },
+          {
+            "id": "cityGuard",
+            "type": "enemy",
+            "name": "Guarda da Cidade",
+            "rank": "rival",
+            "flavor": "...",
+            "attack": 2,
+            "defense": 2,
+            "diff": 2,
+            "strat": "Foca o alvo mais ameaçador.",
+            "skills": [
+              {
+                "id": "guardReinforcements",
+                "type": "reference"
+              },
+              {
+                "id": "readyForTrouble",
+                "type": "reference"
+              }
+            ],
+            "options": [
+              [{ "id": "lightArmor", "type": "reference" }],
+              [{ "id": "club", "type": "reference" }],
+              [{ "id": "longSword", "type": "reference" }],
+              [
+                { "id": "crossbow", "type": "reference" },
+                { "id": "boltPack", "type": "reference" }
+              ]
+            ]
+          },
+          {
+            "id": "cityChief",
+            "type": "enemy",
+            "name": "Chefe da Guarda da Cidade",
+            "rank": "boss",
+            "flavor": "...",
+            "attack": 2,
+            "defense": 2,
+            "diff": 2,
+            "strat": "Evita Inimigos. Foca o alvo mais ameaçador.",
+            "skills": [
+              {
+                "id": "guardReinforcements",
+                "type": "reference"
+              },
+              {
+                "id": "readyForTrouble",
+                "type": "reference"
+              },
+              {
+                "id": "authority",
+                "type": "reference"
+              }
+            ],
+            "options": [
+              [
+                { "id": "club", "type": "reference" },
+                { "id": "shield", "type": "reference" },
+                { "id": "mediumArmor", "type": "reference" }
+              ],
+              [
+                { "id": "longSword", "type": "reference" },
+                { "id": "shield", "type": "reference" },
+                { "id": "mediumArmor", "type": "reference" }
+              ],
+              [
+                { "id": "longSpear", "type": "reference" },
+                { "id": "mediumArmor", "type": "reference" }
+              ],
+              [
+                { "id": "crossbow", "type": "reference" },
+                { "id": "boltPack", "type": "reference" },
+                { "id": "mediumArmor", "type": "reference" }
+              ]
+            ]
           }
         ]
       },
       {
-        "id": "cityGuard",
-        "type": "enemy",
-        "name": "Guarda da Cidade",
-        "rank": "lackey",
-        "flavor": "...",
-        "attack": 2,
-        "defense": 2,
-        "diff": 2,
-        "strat": "Foca o alvo mais ameaçador.",
-        "skills": [
+        "id": "soldiers",
+        "type": "subSection",
+        "title": "Soldados",
+        "list": [
           {
-            "id": "stopThief",
-            "type": "reference"
+            "id": "recruit",
+            "type": "enemy",
+            "name": "Peão",
+            "rank": "lackey",
+            "flavor": "...",
+            "attack": 2,
+            "defense": 1,
+            "diff": 2,
+            "strat": "Foca o alvo mais ameaçador.",
+            "skills": [
+              {
+                "id": "readyForTrouble",
+                "type": "reference"
+              }
+            ],
+            "options": [
+              [
+                { "id": "axe", "type": "reference" },
+                { "id": "shield", "type": "reference" },
+                { "id": "lightArmor", "type": "reference" }
+              ],
+              [
+                { "id": "longSpear", "type": "reference" },
+                { "id": "lightArmor", "type": "reference" }
+              ]
+            ]
           },
           {
-            "id": "readyForTrouble",
-            "type": "reference"
+            "id": "recruit",
+            "type": "enemy",
+            "name": "Soldado",
+            "rank": "rival",
+            "flavor": "...",
+            "attack": 2,
+            "defense": 1,
+            "diff": 2,
+            "strat": "Foca o alvo mais ameaçador.",
+            "skills": [
+              {
+                "id": "readyForTrouble",
+                "type": "reference"
+              },
+              {
+                "id": "tacticalFormation",
+                "type": "reference"
+              }
+            ],
+            "options": [
+              [
+                { "id": "shortSpear", "type": "reference" },
+                { "id": "shield", "type": "reference" },
+                { "id": "lightArmor", "type": "reference" }
+              ],
+              [
+                { "id": "axe", "type": "reference" },
+                { "id": "shield", "type": "reference" },
+                { "id": "lightArmor", "type": "reference" }
+              ],
+              [
+                { "id": "longSword", "type": "reference" },
+                { "id": "shield", "type": "reference" },
+                { "id": "lightArmor", "type": "reference" }
+              ],
+              [
+                { "id": "longSpear", "type": "reference" },
+                { "id": "lightArmor", "type": "reference" }
+              ],
+              [
+                { "id": "crossbow", "type": "reference" },
+                { "id": "boltPack", "type": "reference" },
+                { "id": "lightArmor", "type": "reference" }
+              ]
+            ]
+          },
+          {
+            "id": "recruit",
+            "type": "enemy",
+            "name": "Soldado Arqueiro",
+            "rank": "rival",
+            "flavor": "...",
+            "attack": 2,
+            "defense": 1,
+            "diff": 2,
+            "strat": "Foca o alvo mais ameaçador.",
+            "skills": [
+              {
+                "id": "longReach",
+                "type": "reference"
+              },
+              {
+                "id": "readyAim",
+                "type": "reference"
+              }
+            ]
+          },
+          {
+            "id": "recruit",
+            "type": "enemy",
+            "name": "Comandante",
+            "rank": "boss",
+            "flavor": "...",
+            "attack": 2,
+            "defense": 2,
+            "diff": 2,
+            "strat": "Foca o alvo mais ameaçador.",
+            "skills": [
+              {
+                "id": "readyForTrouble",
+                "type": "reference"
+              },
+              {
+                "id": "tacticalFormation",
+                "type": "reference"
+              },
+              {
+                "id": "inspiringPresence",
+                "type": "reference"
+              }
+            ],
+            "options": [
+              [
+                { "id": "shortSpear", "type": "reference" },
+                { "id": "shield", "type": "reference" },
+                { "id": "mediumArmor", "type": "reference" }
+              ],
+              [
+                { "id": "axe", "type": "reference" },
+                { "id": "shield", "type": "reference" },
+                { "id": "mediumArmor", "type": "reference" }
+              ],
+              [
+                { "id": "longSword", "type": "reference" },
+                { "id": "shield", "type": "reference" },
+                { "id": "mediumArmor", "type": "reference" }
+              ],
+              [
+                { "id": "longSpear", "type": "reference" },
+                { "id": "mediumArmor", "type": "reference" }
+              ],
+              [
+                { "id": "crossbow", "type": "reference" },
+                { "id": "boltPack", "type": "reference" },
+                { "id": "mediumArmor", "type": "reference" }
+              ]
+            ]
           }
-        ],
-        "options": [
-          [{ "id": "lightArmor", "type": "reference" }],
-          [{ "id": "club", "type": "reference" }],
-          [{ "id": "longSword", "type": "reference" }],
-          [
-            { "id": "crossbow", "type": "reference" },
-            { "id": "boltPack", "type": "reference" }
-          ]
-        ]
-      },
-      {
-        "id": "cityChief",
-        "type": "enemy",
-        "name": "Chefe da Guarda da Cidade",
-        "rank": "lackey",
-        "flavor": "...",
-        "attack": 2,
-        "defense": 2,
-        "diff": 2,
-        "strat": "Foca o alvo mais ameaçador.",
-        "skills": [
-          {
-            "id": "stopThief",
-            "type": "reference"
-          },
-          {
-            "id": "readyForDoubleTrouble",
-            "type": "reference"
-          },
-          {
-            "id": "authority",
-            "type": "reference"
-          }
-        ],
-        "options": [
-          [{ "id": "mediumArmor", "type": "reference" }],
-          [{ "id": "club", "type": "reference" }],
-          [{ "id": "longSword", "type": "reference" }],
-          [{ "id": "shield", "type": "reference" }],
-          [
-            { "id": "crossbow", "type": "reference" },
-            { "id": "boltPack", "type": "reference" }
-          ]
         ]
       }
     ]
@@ -989,7 +1203,7 @@
             "type": "reference"
           },
           {
-            "id": "mobility",
+            "id": "packTactics",
             "type": "reference"
           }
         ]
@@ -1052,7 +1266,7 @@
             "type": "reference"
           },
           {
-            "id": "mobility",
+            "id": "packTactics",
             "type": "reference"
           },
           {
