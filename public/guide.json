@@ -1081,14 +1081,14 @@
         "type": "guideText",
         "title": "Morto",
         "icon": "💀",
-        "text": "Você está morto."
+        "text": "Seu corpo se tornou um cadáver e você está morto."
       },
       {
         "id": "undead",
         "type": "guideText",
         "title": "Morto-vivo",
         "icon": "❤",
-        "text": "Você voltou à vida de forma incompleta e ignora qualquer efeito de recuperação de [[life:Vida]] e qualquer Habilidade que conceda [[extraLife:Vida Extra]]. Você é ignora os efeitos das condições [[bleeding:Sangrando]], [[poisoned:Envenenado]] e [[intoxicated:Intoxicado]]"
+        "text": "Você voltou à vida de forma incompleta e ignora qualquer efeito de recuperação de [[life:Vida]] e qualquer Habilidade que conceda [[extraLife:Vida Extra]]. Você ignora os efeitos das condições [[bleeding:Sangrando]], [[poisoned:Envenenado]] e [[intoxicated:Intoxicado]]. Ao morrer, você não deixa cadáver e se desfaz em pó."
       },
       {
         "id": "unarmed",

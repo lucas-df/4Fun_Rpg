@@ -695,7 +695,7 @@
         "skillName": "Eficiência Letal",
         "effects": [
           "Quando você faz um [[attack:Ataque]], você rola um [[extraDice:Dado Extra]] para cada [[criticalHit:Acerto Crítico]].",
-          "Quando o número de [[hit:Acertos]] do seu [[attack:Ataque]] supera a [[defend:Defesa]] do oponente, você pode usar o número de [[hit:Acertos]] excedentes para atacar novamente com essa mesma Ação, até um número máximo igual à sua [[agility:Agilidade]]."
+          "Quando o número de [[hit:Acertos]] do seu [[attack:Ataque]] supera a [[defend:Defesa]] do oponente, você pode usar o número excedente para em outro ataque sem rolagem, até um número máximo igual à sua [[agility:Agilidade]] por turno."
         ],
         "tags": [{ "tag": "plus", "applyTo": 0 }]
       },

@@ -132,17 +132,17 @@
             "effects": ["A criatura tem 3 [[extraLife:Vidas Extras]]."]
           },
           {
-            "id": "tenascious",
+            "id": "regeneration",
             "type": "skill",
-            "skillName": "Tenaz",
+            "skillName": "Regeneração",
             "effects": [
               "A criatura tem 1 [[extraLife:Vida Extra]] e a recupera no início do seu turno, a não ser que esteja [[burning:Incendiada]]."
             ]
           },
           {
-            "id": "regenerator",
+            "id": "persistant",
             "type": "skill",
-            "skillName": "Vigor Extraórdinário",
+            "skillName": "Persistente",
             "effects": [
               "A criatura tem 2 [[extraLife:Vidas Extras]] e recupera uma no início do seu turno, a não ser que esteja [[burning:Incendiada]]."
             ]
@@ -427,7 +427,7 @@
         ]
       },
       {
-        "id": "shortFuse",
+        "id": "selfDestruction",
         "type": "skill",
         "skillName": "Autodestruição",
         "effects": [
@@ -479,6 +479,31 @@
         ]
       },
       {
+        "id": "restlessSpirit",
+        "type": "skill",
+        "skillName": "Espírito Perturbado",
+        "effects": [
+          "Essa criatura não deixa um cadáver ao morrer e tem as condições [[incorporeal:Incorpóreo]] e [[undead:Morto-vivo]]."
+        ]
+      },
+      {
+        "id": "zombieNation",
+        "type": "skill",
+        "skillName": "Nação Zumbi",
+        "effects": [
+          "Quando essa criatura acerta um [[attack:Ataque]], o alvo acertado deve rolar [[resistance:Resistência]] com contra o valor do [[attack:Ataque]] dessa criatura, e recebe a condição [[undead:Morto-vivo]] se falhar. Se o alvo morrer enquanto tem essa condição, em vez de virar pó, ele se torna um [[zombie:Zumbi]]."
+        ]
+      },
+      {
+        "id": "devourCorpse",
+        "type": "skill",
+        "skillName": "Devorar Cadáver",
+        "effects": [
+          "Essa criatura pode devorar o cadáver de uma criatura [[close:Próxima]] que tenha morrido neste combate, recebendo duas [[extraLife:Vidas Extras]]."
+        ],
+        "tags": [{ "tag": "action", "applyTo": 0 }]
+      },
+      {
         "id": "fusion",
         "type": "skill",
         "skillName": "Fusão",
@@ -525,7 +550,7 @@
         ]
       },
       {
-        "id": "poisonous",
+        "id": "venomous",
         "type": "skill",
         "skillName": "Venenoso",
         "effects": [
@@ -533,11 +558,11 @@
         ]
       },
       {
-        "id": "constrictor",
+        "id": "strangler",
         "type": "skill",
-        "skillName": "Constritor",
+        "skillName": "Estrangulador",
         "effects": [
-          "Quando esta criatura acerta um ataque, até o final do seu próximo turno, seu alvo fica [[immobilized:Imobilizado]], [[vulnerable:Vulnerável]] e [[suffocated:Sufocado]]. Essas condições se encerram se essa criatura atacar outro alvo ou morrer."
+          "Quando esta criatura acerta um ataque, o alvo fica [[immobilized:Imobilizado]], [[vulnerable:Vulnerável]] e [[suffocated:Sufocado]] até o final do seu próximo turno. Essas condições se encerram se essa criatura atacar outro alvo ou morrer."
         ]
       },
       {
@@ -554,6 +579,14 @@
         "skillName": "Morte Falsa.",
         "effects": [
           "Essa criatura tem a condição [[undead:Morto-vivo]] e é indistinguível de um cadáver comum enquanto estiver imóvel. Ao receber dano, essa criatura tem 50% de chance de ignorar o dano e fingir sua morte até o início de seu próximo turno."
+        ]
+      },
+      {
+        "id": "goblinSpores",
+        "type": "skill",
+        "skillName": "Goblin Spores.",
+        "effects": [
+          "A criatura espalha Esporos de Goblin ao seu redor, que germinam no final da próxima rodada. Role um d6 para determinar a quantidade de esporos espalhados e pelo menos metade deles germinarão em [[commonGoblin:Goblins Comuns]]. Os Esporos podem ser atacados e destruídos antes que germinem."
         ]
       },
       {
@@ -579,6 +612,14 @@
         "skillName": "Táticas de Matilha.",
         "effects": [
           "Quando a criatura tem um aliado na mesma linha, seus inimigos tem [[acc:CA -1]] em testes contra contra ela."
+        ]
+      },
+      {
+        "id": "vigilance",
+        "type": "skill",
+        "skillName": "Vigilante.",
+        "effects": [
+          "Essa criatura sempre escolhe onde vai se posicionar no início do combate, mesmo ao ser emboscada."
         ]
       },
       {
@@ -696,10 +737,320 @@
     ]
   },
   {
+    "id": "goblins",
+    "type": "section",
+    "title": "Goblins",
+    "list": [
+      {
+        "id": "goblin",
+        "type": "enemy",
+        "name": "Goblin",
+        "rank": "lackey",
+        "flavor": "Armas vivas criadas pelo Coração das Trevas a partir de Hobgoblins. São criaturas semi-humanóides que se adaptam a qualquer ambiente através de mutações constantes e se reproduzem como pragas.",
+        "attack": 1,
+        "defense": 1,
+        "diff": 1,
+        "strat": "Foca o alvo mais próximo.",
+        "skills": [
+          {
+            "id": "mutant",
+            "type": "reference"
+          }
+        ]
+      },
+      {
+        "id": "incendiaryGoblin",
+        "type": "enemy",
+        "name": "Goblin Incendiário",
+        "rank": "rival",
+        "flavor": "Goblins que evoluíram para expelir uma substância altamente inflamável e explosiva.",
+        "attack": 1,
+        "defense": 1,
+        "diff": 1,
+        "strat": "Foca o alvo mais próximo.",
+        "skills": [
+          {
+            "id": "mutant",
+            "type": "reference"
+          },
+          {
+            "id": "flameThrower",
+            "type": "reference"
+          }
+        ]
+      },
+      {
+        "id": "venomousGoblin",
+        "type": "enemy",
+        "name": "Goblin Peçonhento",
+        "rank": "rival",
+        "flavor": "Goblins que evoluíram para secretar um veneno potente de seu corpo.",
+        "attack": 1,
+        "defense": 1,
+        "diff": 1,
+        "strat": "Foca o alvo mais próximo.",
+        "skills": [
+          {
+            "id": "mutant",
+            "type": "reference"
+          },
+          {
+            "id": "venomous",
+            "type": "reference"
+          }
+        ]
+      },
+      {
+        "id": "deformedGoblin",
+        "type": "enemy",
+        "name": "Goblin Disforme",
+        "rank": "rival",
+        "flavor": "Goblins disformes com membros alongados e desproporcionais.",
+        "attack": 1,
+        "defense": 1,
+        "diff": 1,
+        "strat": "Foca o alvo mais próximo.",
+        "skills": [
+          {
+            "id": "mutant",
+            "type": "reference"
+          },
+          {
+            "id": "extendedReach",
+            "type": "reference"
+          }
+        ]
+      },
+      {
+        "id": "camouflagedGoblin",
+        "type": "enemy",
+        "name": "Goblin Camuflado",
+        "rank": "rival",
+        "flavor": "Goblins que desenvolveram uma aparência camuflada adaptada ao ambiente que habitam.",
+        "attack": 1,
+        "defense": 1,
+        "diff": 1,
+        "strat": "Foca o alvo mais próximo.",
+        "skills": [
+          {
+            "id": "mutant",
+            "type": "reference"
+          },
+          {
+            "id": "ambusher",
+            "type": "reference"
+          }
+        ]
+      },
+      {
+        "id": "stranglerGoblin",
+        "type": "enemy",
+        "name": "Goblin Estrangulador",
+        "rank": "rival",
+        "flavor": "Goblins que evoluíram com membros, línguas ou caudas longas, capazes de prender inimigos.",
+        "attack": 1,
+        "defense": 1,
+        "diff": 1,
+        "strat": "Foca o alvo mais próximo.",
+        "skills": [
+          {
+            "id": "mutant",
+            "type": "reference"
+          },
+          {
+            "id": "strangler",
+            "type": "reference"
+          }
+        ]
+      },
+      {
+        "id": "jumpingGoblin",
+        "type": "enemy",
+        "name": "Goblin Saltador",
+        "rank": "rival",
+        "flavor": "Goblins que evoluíram com asas disformes ou grandes pernas para saltar grandes distâncias.",
+        "attack": 1,
+        "defense": 1,
+        "diff": 1,
+        "strat": "Foca o alvo mais próximo.",
+        "skills": [
+          {
+            "id": "mutant",
+            "type": "reference"
+          },
+          {
+            "id": "jumper",
+            "type": "reference"
+          }
+        ]
+      },
+      {
+        "id": "explodingGoblin",
+        "type": "enemy",
+        "name": "Goblin Explosivo",
+        "rank": "rival",
+        "flavor": "Um goblin grotesco e inchado que produz uma substância altamente explosiva.",
+        "attack": 1,
+        "defense": 1,
+        "diff": 1,
+        "strat": "Foca o alvo mais próximo.",
+        "skills": [
+          {
+            "id": "mutant",
+            "type": "reference"
+          },
+          {
+            "id": "selfDestruction",
+            "type": "reference"
+          }
+        ]
+      },
+      {
+        "id": "sporingGoblin",
+        "type": "enemy",
+        "name": "Goblin Esporulador",
+        "rank": "boss",
+        "flavor": "São os disseminadores da infestação. Se reproduz espalhando esporos que germinam rapidamente em novos goblins. Quando isolado, qualquer goblin pode evoluir para um Esporulante, o que os torna praticamente impossíveis de exterminar.",
+        "attack": 1,
+        "defense": 1,
+        "diff": 1,
+        "strat": "Foca o alvo mais próximo.",
+        "skills": [
+          {
+            "id": "mutant",
+            "type": "reference"
+          },
+          {
+            "id": "regeneration",
+            "type": "reference"
+          },
+          {
+            "id": "goblinSpores",
+            "type": "reference"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "undead",
     "type": "section",
     "title": "Mortos-vivos",
     "list": [
+      {
+        "id": "zombie",
+        "type": "enemy",
+        "name": "Zumbi Decrépito",
+        "rank": "lackey",
+        "flavor": "...",
+        "attack": 1,
+        "defense": 1,
+        "diff": 1,
+        "strat": "Foca o alvo mais próximo.",
+        "skills": [
+          {
+            "id": "zombieNation",
+            "type": "reference"
+          }
+        ]
+      },
+      {
+        "id": "zombie",
+        "type": "enemy",
+        "name": "Zumbi",
+        "rank": "rival",
+        "flavor": "...",
+        "attack": 1,
+        "defense": 1,
+        "diff": 1,
+        "strat": "Foca em devorar cadáveres e depois no alvo mais próximo.",
+        "skills": [
+          {
+            "id": "zombieNation",
+            "type": "reference"
+          },
+          {
+            "id": "devourCorpse",
+            "type": "reference"
+          }
+        ]
+      },
+      {
+        "id": "robustZombie",
+        "type": "enemy",
+        "name": "Zumbi Robusto",
+        "rank": "boss",
+        "flavor": "...",
+        "attack": 2,
+        "defense": 2,
+        "diff": 2,
+        "strat": "Foca em devorar cadáveres e depois no alvo mais próximo.",
+        "skills": [
+          {
+            "id": "zombieNation",
+            "type": "reference"
+          },
+          {
+            "id": "devourCorpse",
+            "type": "reference"
+          },
+          {
+            "id": "regenerator",
+            "type": "reference"
+          }
+        ]
+      },
+      {
+        "id": "apparition",
+        "type": "enemy",
+        "name": "Aparição",
+        "rank": "lackey",
+        "flavor": "...",
+        "attack": 2,
+        "defense": 0,
+        "diff": 1,
+        "strat": "Foca o alvo mais próximo.",
+        "skills": [
+          {
+            "id": "spirit",
+            "type": "reference"
+          }
+        ]
+      },
+      {
+        "id": "ghost",
+        "type": "enemy",
+        "name": "Fantasma",
+        "rank": "rival",
+        "flavor": "...",
+        "attack": 2,
+        "defense": 0,
+        "diff": 1,
+        "strat": "Foca o alvo mais próximo.",
+        "skills": [
+          {
+            "id": "spirit",
+            "type": "reference"
+          }
+        ]
+      },
+      {
+        "id": "haunting",
+        "type": "enemy",
+        "name": "Assombração",
+        "rank": "boss",
+        "flavor": "...",
+        "attack": 2,
+        "defense": 0,
+        "diff": 1,
+        "strat": "Foca o alvo mais próximo.",
+        "skills": [
+          {
+            "id": "spirit",
+            "type": "reference"
+          }
+        ]
+      },
       {
         "id": "skeleton",
         "type": "enemy",
@@ -718,7 +1069,7 @@
         ]
       },
       {
-        "id": "skeleton",
+        "id": "skeletonWarrior",
         "type": "enemy",
         "name": "Esqueleto Guerreiro",
         "rank": "rival",
