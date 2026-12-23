@@ -2,7 +2,7 @@
   {
     "id": "basicSkills",
     "type": "section",
-    "title": "Habilidades Básicas Comuns",
+    "name": "Habilidades Básicas Comuns",
     "list": [
       {
         "id": "attack",
@@ -80,7 +80,7 @@
   {
     "id": "commonSkills",
     "type": "section",
-    "title": "Habilidades Comuns",
+    "name": "Habilidades Comuns",
     "list": [
       {
         "id": "inheritor",
@@ -332,7 +332,7 @@
       {
         "id": "virtues",
         "type": "list",
-        "title": "",
+        "name": "",
         "headers": ["Virtude"],
         "render": ["name"],
         "list": [
@@ -392,7 +392,7 @@
       {
         "id": "spiritTypes",
         "type": "list",
-        "title": "",
+        "name": "",
         "headers": ["Tipo de Espírito"],
         "render": ["name", "effects"],
         "list": [
@@ -441,7 +441,7 @@
       {
         "id": "avatarTypes",
         "type": "list",
-        "title": "",
+        "name": "",
         "headers": ["Tipo de Espírito"],
         "render": ["name", "effects"],
         "list": [
@@ -490,7 +490,7 @@
       {
         "id": "helperSkills",
         "type": "list",
-        "title": "",
+        "name": "",
         "headers": ["Habilidade de Ajudante"],
         "render": ["name", "effects"],
         "list": [
@@ -521,7 +521,7 @@
       {
         "id": "helperTypes",
         "type": "list",
-        "title": "",
+        "name": "",
         "headers": ["Tipos de Ajudante"],
         "render": ["name", "effects"],
         "list": [
@@ -583,12 +583,12 @@
   {
     "id": "species",
     "type": "section",
-    "title": "Espécies",
+    "name": "Espécies",
     "list": [
       {
         "id": "human",
         "type": "species",
-        "title": "Humano",
+        "name": "Humano",
         "flavor": "Adaptáveis. Perseverantes. Versáteis.",
         "text": "Nativos da terra perdida de Huma. Humanos são conhecidos por sua adaptabilidade, prosperando mesmo nas situações mais precárias, e costumam conviver em harmonia com outras espécies.",
         "skillName": "Espírito Indomável",
@@ -599,7 +599,7 @@
       },
       {
         "id": "elf",
-        "title": "Elfo",
+        "name": "Elfo",
         "type": "species",
         "flavor": "Exóticos. Independentes. Focados.",
         "text": "Seres misteriosos, nativos de outro mundo. Elfos vivem vidas muito longas em relação às outras espécies. Por isso, costumam viver em comunidades pequenas e reservadas, protegendo seus costumes e artes secretas de olhos alheios.",
@@ -612,7 +612,7 @@
       {
         "id": "smallfolk",
         "type": "species",
-        "title": "Povo-pequeno",
+        "name": "Povo-pequeno",
         "flavor": "Solidários. Inventivos. Prestativos.",
         "text": "Nome dado aos povos de tamanho diminuto que se abrigam nas profundezas das florestas e no subsolo.  Apesar da desconfiança com os gigantes forasteiros, sua sociedade acredita que cooperação é a chave para a sobrevivência, valorizando a dedicação a artes e ofícios.",
         "skillName": "Dedicado",
@@ -632,7 +632,7 @@
       {
         "id": "beastfolk",
         "type": "species",
-        "title": "Bestial",
+        "name": "Bestial",
         "flavor": "Leais. Honrados. Tenazes.",
         "text": "Seres com características de animais, com origens tão variadas quanto sua fisionomia. Apesar da aparência selvagem, sua cultura valoriza a honestidade, diplomacia e cooperação através de comércio. São frequentemente tratados como ingênuos por outras espécies por sua disposição a sempre cumprir com a palavra a todo custo, mas sua selvageria se mostra alguem tenta descumprir com um de seus acordos.",
         "skillName": "Herança Bestial",
@@ -657,7 +657,7 @@
       {
         "id": "ogre",
         "type": "species",
-        "title": "Ogro",
+        "name": "Ogro",
         "flavor": "Adaptáveis. Perseverantes. Versáteis.",
         "text": "Seres corpulentos de pele colorida, apetite voraz e aparência intimidadora, em alguns casos tem chifres ou presas afiadas. A maioria dos ogros vive como nômade, sempre buscando em lugares com recursos em abundância. São famosos por tomarem o que desejam usando sua força descomunal, porém, muitos ogros só querem mesmo é ser deixados em paz.",
         "skillName": "Devorador de Almas",
@@ -669,7 +669,7 @@
       {
         "id": "subterranean",
         "type": "species",
-        "title": "Subterrâno",
+        "name": "Subterrâno",
         "flavor": "Forasteiros. Curiosos. ",
         "text": "Uma raça insetóide que normalmente habita apenas o subterrâneo. Apesar do contato limitado com outras raças, alguns indivíduos decidem se aventurar, fascinados pelas estranhas luzes da superfície.",
         "skillName": "Hexapoda",
@@ -682,12 +682,12 @@
   {
     "id": "strikerFunction",
     "type": "section",
-    "title": "Função: Atacante",
+    "name": "Função: Atacante",
     "list": [
       {
         "id": "striker",
         "type": "function",
-        "title": "Atacante",
+        "name": "Atacante",
         "color": "darkgreen",
         "flavor": "Dano. Mobilidade. Ações.",
         "text": "Atributo base: [[agility:Agilidade]]",
@@ -702,13 +702,13 @@
       {
         "id": "strikerItems",
         "type": "guideText",
-        "title": "Itens Iniciais Recomendados",
+        "name": "Itens Iniciais Recomendados",
         "text": "▪ Qualquer arma de Duas Mãos \n ▪ [[lightArmor:Armadura Leve]] \n ▪ Kits de Reparo para seus Equipamentos"
       },
       {
         "id": "strikerSkills",
         "type": "subSection",
-        "title": "Habilidades de Atacante",
+        "name": "Habilidades de Atacante",
         "list": [
           {
             "id": "weaponMaster",
@@ -849,12 +849,12 @@
   {
     "id": "sentinelFunction",
     "type": "section",
-    "title": "Função: Sentinela",
+    "name": "Função: Sentinela",
     "list": [
       {
         "id": "sentinel",
         "type": "function",
-        "title": "Sentinela",
+        "name": "Sentinela",
         "color": "tomato",
         "flavor": "Sobrevivência. Controle. Reações.",
         "text": "Atributo base: [[resistance:Resistência]]",
@@ -873,13 +873,13 @@
       {
         "id": "sentinelItems",
         "type": "guideText",
-        "title": "Itens Iniciais Recomendados",
+        "name": "Itens Iniciais Recomendados",
         "text": "▪ Qualquer arma de Uma Mão \n ▪ [[shield:Escudo]] \n ▪ [[lightArmor:Armadura Leve]] \n ▪ Kits de Reparo para seus Equipamentos"
       },
       {
         "id": "sentinelSkills",
         "type": "subSection",
-        "title": "Habilidades de Sentinela",
+        "name": "Habilidades de Sentinela",
         "list": [
           {
             "id": "counterattack",
@@ -1001,12 +1001,12 @@
   {
     "id": "mysticFunction",
     "type": "section",
-    "title": "Função: Místico",
+    "name": "Função: Místico",
     "list": [
       {
         "id": "mystic",
         "type": "function",
-        "title": "Místico",
+        "name": "Místico",
         "color": "blue",
         "flavor": "Ataques Mágicos. Efeitos de Área. Ações.",
         "text": "Atributo base: [[wit:Astúcia]]",
@@ -1030,14 +1030,14 @@
       {
         "id": "mysticItems",
         "type": "guideText",
-        "title": "Itens Iniciais Recomendados",
+        "name": "Itens Iniciais Recomendados",
         "text": "▪ [[catalizer:Catalisador Arcano]] \n ▪ 2x [[magicCrystal:Cristais Mágicos]]"
       },
 
       {
         "id": "mysticSkills",
         "type": "subSection",
-        "title": "Habilidades de Místico",
+        "name": "Habilidades de Místico",
         "list": [
           {
             "id": "alchemicalTransmutation",
@@ -1167,12 +1167,12 @@
   {
     "id": "devoutFunction",
     "type": "section",
-    "title": "Função: Devoto",
+    "name": "Função: Devoto",
     "list": [
       {
         "id": "devout",
         "type": "function",
-        "title": "Devoto",
+        "name": "Devoto",
         "color": "magenta",
         "flavor": "Proteção Mágica. Assistência. Reações.",
         "text": "Atributo base: [[spirit:Espírito]]",
@@ -1188,13 +1188,13 @@
       {
         "id": "devoutItems",
         "type": "guideText",
-        "title": "Itens Iniciais Recomendados",
+        "name": "Itens Iniciais Recomendados",
         "text": "▪ [[sacredRelic:Relíquia Sagrada]] \n ▪ Qualquer Arma com [[reach:Alcance]] \n ▪ [[lightArmor:Armadura Leve]]"
       },
       {
         "id": "devoutSkills",
         "type": "subSection",
-        "title": "Habilidades de Devoto",
+        "name": "Habilidades de Devoto",
         "list": [
           {
             "id": "blessedBody",
@@ -1359,17 +1359,17 @@
   {
     "id": "expansions",
     "type": "section",
-    "title": "Expansões",
+    "name": "Expansões",
     "list": [
       {
         "id": "strikerExpansions",
         "type": "subSection",
-        "title": "Expansões de Atacante",
+        "name": "Expansões de Atacante",
         "list": [
           {
             "id": "artist",
             "type": "function",
-            "title": "Artista",
+            "name": "Artista",
             "flavor": "Qualquer um pode matar alguém. O difícil é fazer isso com estilo.",
             "text": " [[striker:Atacante]] + [[devout:Devoto]]",
             "color": "magenta",
@@ -1383,7 +1383,7 @@
           {
             "id": "hunter",
             "type": "function",
-            "title": "Caçador",
+            "name": "Caçador",
             "skillName": "Antecipação",
             "flavor": "Sempre preparado para o inesperado.",
             "text": "[[striker:Atacante]] + [[sentinel:Sentinela]]",
@@ -1400,7 +1400,7 @@
           {
             "id": "master",
             "type": "function",
-            "title": "Mestre",
+            "name": "Mestre",
             "text": "[[striker:Atacante]] + [[mystic:Místico]]",
 
             "flavor": "Enquanto alguns estudam a imensidão do cosmos e os segredos da magia, outros conquistam o potencial que existe dentro de si.",
@@ -1418,12 +1418,12 @@
       {
         "id": "sentinelExpansions",
         "type": "subSection",
-        "title": "Expansões de Sentinela",
+        "name": "Expansões de Sentinela",
         "list": [
           {
             "id": "savage",
             "type": "function",
-            "title": "Selvagem",
+            "name": "Selvagem",
             "text": "[[sentinel:Sentinela]] + [[striker:Atacante]] ",
             "flavor": "A única lei de verdade é a lei do mais forte",
             "skillName": "Rancor",
@@ -1437,7 +1437,7 @@
           {
             "id": "shaman",
             "type": "function",
-            "title": "Xamã",
+            "name": "Xamã",
             "text": "[[sentinel:Sentinela]] + [[devout:Devoto]]",
             "flavor": "",
             "skillName": "Guardião Espiritual",
@@ -1453,12 +1453,12 @@
       {
         "id": "mysticExpansions",
         "type": "subSection",
-        "title": "Expansões de Místico",
+        "name": "Expansões de Místico",
         "list": [
           {
             "id": "abjurer",
             "type": "function",
-            "title": "Abjurador",
+            "name": "Abjurador",
             "text": "[[mystic:Místico]] + [[sentinel:Sentinela]] ",
             "skillName": "Autopreservação",
             "flavor": "Segurança em primeiro lugar.",
@@ -1474,7 +1474,7 @@
           {
             "id": "occultist",
             "type": "function",
-            "title": "Ocultista [WIP]",
+            "name": "Ocultista [WIP]",
             "text": "[[mystic:Místico]] + [[devout:Devoto]]",
             "skillName": "Influência Oculta",
             "color": "magenta",
@@ -1492,12 +1492,12 @@
       {
         "id": "devoutExpansions",
         "type": "subSection",
-        "title": "Expansões de Devoto",
+        "name": "Expansões de Devoto",
         "list": [
           {
             "id": "fanatic",
             "type": "function",
-            "title": "Fanático [WIP]",
+            "name": "Fanático [WIP]",
             "text": "[[devout:Devoto]] + [[striker:Atacante]]",
             "flavor": "A justiça é cega, mas a lâmina dos justos não é.",
             "skillName": "Guerra Santa",

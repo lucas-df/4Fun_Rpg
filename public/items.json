@@ -2,32 +2,58 @@
   {
     "id": "commonSupplies",
     "type": "section",
-    "title": "Suprimentos Comuns",
+    "name": "Suprimentos Comuns",
     "list": [
       {
-        "id": "rations",
-        "type": "item",
-        "name": "Pacote de Rações",
-        "value": 5,
-        "flavor": "Contém todos os nutrientes, vitaminas e minerais essenciais para um aventureiro em fase de crescimento.",
-        "effects": [
-          "[ [[consumableTag:Consumível]] ] - Comida em conserva. Pode ser consumida sem riscos à saude em qualquer situação."
+        "id": "provisions",
+        "type": "subSection",
+        "name": "Mantimentos",
+        "list": [
+          {
+            "id": "rations",
+            "type": "item",
+            "name": "Pacote de Rações",
+            "value": 5,
+            "flavor": "Contém todos os nutrientes, vitaminas e minerais essenciais para um aventureiro em fase de crescimento.",
+            "effects": [
+              "[ [[consumableTag:Consumível]] ] - Comida em conserva. Pode ser consumida sem riscos à saude em qualquer situação."
+            ]
+          },
+          {
+            "id": "bottledWater",
+            "type": "item",
+            "name": "Garrafa de Água",
+            "value": 5,
+            "flavor": "Não se nega a ninguém.",
+            "effects": [
+              "[ [[consumableTag:Consumível]] ] - Agua potável. Pode ser consumida sem riscos à saude em qualquer situação.",
+              "[ [[consumableTag:Consumível]] ] [ [[actionTag:Ação]] ] - Pode ser usada para remover a condição [[burning:Incendiado]] de um aliado próximo."
+            ]
+          }
         ]
       },
       {
         "id": "medicalSupplies",
-        "type": "item",
+        "type": "subSection",
         "name": "Suprimentos Médicos",
-        "value": 10,
-        "flavor": "Pomadas, bandagens e remédios diversos",
-        "effects": [
-          "[ [[consumableTag:Consumível]] ] - Usados para recuperar jogadores de algumas condições nocivas fora de combate"
+        "list": [
+          {
+            "id": "medKit",
+            "type": "item",
+            "name": "Kit Médico",
+            "value": 10,
+            "flavor": "Pomadas, bandagens e remédios diversos",
+            "effects": [
+              "[ [[consumableTag:Consumível]] ] [ [[actionTag:Ação]] ] - Usado para recuperar um aliado próximo das condições [[poisoned:Envenenado]], [[intoxicated:Intoxicado]], [[wounded:Ferido]] ou [[bleeding:Sangrando]]."
+            ]
+          }
         ]
       },
+
       {
         "id": "repairKits",
         "type": "subSection",
-        "title": "Kits de Reparo",
+        "name": "Kits de Reparo",
         "list": [
           {
             "id": "miniRepairKit",
@@ -70,7 +96,7 @@
       {
         "id": "projectiles",
         "type": "subSection",
-        "title": "Munição",
+        "name": "Munição",
         "list": [
           {
             "id": "arrowPack",
@@ -97,35 +123,43 @@
   {
     "id": "shields",
     "type": "section",
-    "title": "Escudos e Armaduras",
+    "name": "Escudos e Armaduras",
     "list": [
       {
-        "id": "shield",
-        "type": "item",
-        "name": "Escudo",
-        "value": 25,
-        "skillName": "Bloquear",
-        "effects": [
-          "Enquanto empunhado em uma das mãos, você tem um [[extraDice:Dado Extra]] nas suas rolagens de [[defend:Defesa]]",
-          "[ [[useTag:1 Uso]] ] - Quando você falha em uma [[defend:Defesa]], você pode refazer a rolagem e usar o novo resultado."
+        "id": "shields",
+        "type": "subSection",
+        "name": "Escudos e Armaduras",
+        "list": [
+          {
+            "id": "shield",
+            "type": "item",
+            "name": "Escudo",
+            "value": 25,
+            "skillName": "Bloquear",
+            "effects": [
+              "Enquanto empunhado em uma das mãos, você tem um [[extraDice:Dado Extra]] nas suas rolagens de [[defend:Defesa]]",
+              "[ [[useTag:1 Uso]] ] - Quando você falha em uma [[defend:Defesa]], você pode refazer a rolagem e usar o novo resultado."
+            ]
+          },
+          {
+            "id": "greatShield",
+            "type": "item",
+            "name": "Escudo Grande",
+            "value": 100,
+            "skillName": "Cobertura",
+            "effects": [
+              "Requer [[martialTraining:Treinamento Marcial]]",
+              "Enquanto empunhado em uma das mãos, você tem um [[extraDice:Dado Extra]] nas suas rolagens de [[defend:Defesa]]",
+              "[ [[useTag:1 Uso]] ] - Permite negar uma ocorrência de dano, mesmo que seja mágico."
+            ]
+          }
         ]
       },
-      {
-        "id": "greatShield",
-        "type": "item",
-        "name": "Escudo Grande",
-        "value": 100,
-        "skillName": "Cobertura",
-        "effects": [
-          "Requer [[martialTraining:Treinamento Marcial]]",
-          "Enquanto empunhado em uma das mãos, você tem um [[extraDice:Dado Extra]] nas suas rolagens de [[defend:Defesa]]",
-          "[ [[useTag:1 Uso]] ] - Permite negar uma ocorrência de dano, mesmo que seja mágico."
-        ]
-      },
+
       {
         "id": "armors",
         "type": "subSection",
-        "title": "Armaduras",
+        "name": "Armaduras",
         "list": [
           {
             "id": "lightArmor",
@@ -166,12 +200,12 @@
   {
     "id": "weapons",
     "type": "section",
-    "title": "Armas",
+    "name": "Armas",
     "list": [
       {
         "id": "1hWeapons",
         "type": "subSection",
-        "title": "Armas de uma mão",
+        "name": "Armas de uma mão",
         "list": [
           {
             "id": "dagger",
@@ -234,6 +268,16 @@
             ]
           },
           {
+            "id": "throwingAxe",
+            "type": "item",
+            "name": "Machado de Arremesso",
+            "value": 25,
+            "skillName": "Mutilar",
+            "effects": [
+              "[ [[useTag:1 Uso]] ] - Você pode arremessar essa arma e fazer um único [[attack:Ataque]] com [[reach:Alcance 2]]. O alvo atingido fica [[wounded:Ferido]]. Acertando ou não, a arma só poderá ser recuperada ao final do combate."
+            ]
+          },
+          {
             "id": "shortSpear",
             "type": "item",
             "name": "Lança Curta",
@@ -278,7 +322,7 @@
       {
         "id": "2hWeapons",
         "type": "subSection",
-        "title": "Armas de duas mãos",
+        "name": "Armas de duas mãos",
         "list": [
           {
             "id": "staff",
@@ -387,7 +431,7 @@
   {
     "id": "magic",
     "type": "section",
-    "title": "Suprimentos Mágicos",
+    "name": "Suprimentos Mágicos",
     "list": [
       {
         "id": "buyingSpecial",
@@ -416,7 +460,7 @@
         "tag": "magic"
       },
       {
-        "id": "magicCrystal",
+        "id": "greaterMagicCrystal",
         "type": "item",
         "name": "Cristal Mágico Maior",
         "value": 150,
@@ -427,7 +471,7 @@
         "tag": "magic"
       },
       {
-        "id": "magicCrystal",
+        "id": "supremeMagicCrystal",
         "type": "item",
         "name": "Cristal Mágico Supremo",
         "value": 500,
@@ -438,9 +482,9 @@
         "tag": "magic"
       },
       {
-        "id": "runes",
+        "id": "magicRunes",
         "type": "subSection",
-        "title": "Runas Mágicas",
+        "name": "Runas Mágicas",
         "list": [
           {
             "id": "powerRune",
@@ -511,7 +555,7 @@
   {
     "id": "specialSupplies",
     "type": "section",
-    "title": "Suprimentos Especiais",
+    "name": "Suprimentos Especiais",
     "list": [
       {
         "id": "buyingSpecial",
@@ -528,7 +572,7 @@
         ]
       },
       {
-        "id": "strengthPotion",
+        "id": "strengthTonic",
         "type": "item",
         "name": "Tônico da Força do Marinheiro",
         "value": 25,
@@ -578,7 +622,7 @@
       {
         "id": "toxins",
         "type": "subSection",
-        "title": "Toxinas",
+        "name": "Toxinas",
         "list": [
           {
             "id": "toxin1",
@@ -630,7 +674,7 @@
       {
         "id": "poisons",
         "type": "subSection",
-        "title": "Venenos",
+        "name": "Venenos",
         "list": [
           {
             "id": "poison1",
@@ -684,7 +728,7 @@
   {
     "id": "rareItens",
     "type": "section",
-    "title": "Equipamentos Raros",
+    "name": "Equipamentos Raros",
     "list": [
       {
         "id": "buyingSpecial",
@@ -693,7 +737,7 @@
       {
         "id": "magic1hWeapons",
         "type": "subSection",
-        "title": "Armas Mágicas de uma mão",
+        "name": "Armas Mágicas de uma mão",
         "list": [
           {
             "id": "magicDagger",
@@ -802,7 +846,7 @@
       {
         "id": "magic2hWeapons",
         "type": "subSection",
-        "title": "Armas Mágicas de duas mãos",
+        "name": "Armas Mágicas de duas mãos",
         "list": [
           {
             "id": "magicStaff",
@@ -913,7 +957,7 @@
       {
         "id": "magicArmors",
         "type": "subSection",
-        "title": "Armaduras Mágicas",
+        "name": "Armaduras Mágicas",
         "list": [
           {
             "id": "enchantedLightArmor",

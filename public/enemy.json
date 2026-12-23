@@ -2,18 +2,18 @@
   {
     "id": "enemies",
     "type": "section",
-    "title": "Sobre Imimigos e Perigos",
+    "name": "Sobre Imimigos e Perigos",
     "list": [
       {
         "id": "enemy",
         "type": "guideText",
-        "title": "Inimigo",
+        "name": "Inimigo",
         "text": "Qualquer criatura hostil que seja capaz de matar os [[players:Jogadores]] é considerada um inimigo (Criaturas capazes de atrapalhar ou apenas ferir os jogadores são tratadas como Perigos). \n Inimigos são criaturas similares aos Jogadores, mas são controlados pelo mestre e não fazem testes ou rolagens. Inimigos possuem apenas 5 características: Valor de [[attackValue:Ataque]], [[defenseValue:Valor de Defesa]], [[diffValue:Valor de Dificuldade]], Habilidades e Estratégia."
       },
       {
         "id": "attackValue",
         "type": "guideText",
-        "title": "Valor de Ataque",
+        "name": "Valor de Ataque",
         "icon": "⚔",
         "color": "darkgreen",
         "text": "É a quantidade padrão de acertos do [[attack:Ataque]] desse inimigo, representando a Dificuldade para se [[defend:Defender]] dele. "
@@ -21,7 +21,7 @@
       {
         "id": "defenseValue",
         "type": "guideText",
-        "title": "Valor de Defesa",
+        "name": "Valor de Defesa",
         "icon": "⛨",
         "color": "tomato",
         "text": "É a quantidade padrão de acertos da [[defend:Defesa]] desse inimigo, representando a Dificuldade para acertar o inimigo com um [[attack:Ataque]]."
@@ -29,48 +29,48 @@
       {
         "id": "diffValue",
         "type": "guideText",
-        "title": "Valor de Dificuldade",
+        "name": "Valor de Dificuldade",
         "text": "O Valor de Dificuldade de uma criatura representa a Dificuldade de testes que não sejam de [[attack:Ataque]] ou [[defend:Defesa]], como habilidades que impõem condições ou efeitos especiais aos jogadores. O Valor de Dificuldade de um inimigo é igual à média de seu [[attackValue:Valor de Ataque]] e [[defenseValue:Valor de Defesa]], arredondada para cima."
       },
       {
         "id": "enemySkills",
         "type": "guideText",
-        "title": "Habilidades",
+        "name": "Habilidades",
         "text": "Cada inimigo tem de 1 a 3 habilidades, a depender de sua categoria. Lacaios tem 1 Habilidade, Rivais tem 2 Habilidades e Chefes tem 3 Habilidades."
       },
       {
         "id": "enemyRank",
         "type": "subSection",
-        "title": "Categorias de Inimigos",
+        "name": "Categorias de Inimigos",
         "list": [
           {
             "id": "dangers",
             "type": "guideText",
-            "title": "Perigos",
+            "name": "Perigos",
             "text": "Perigos são inimigos ou obstáculos com efeitos para atrapalhar o progresso dos jogadores, impôr desvantagens e até ferí-los diretamente. Perigos geralmente não são enfrentados em combate, muitas vezes são superados apenas através de um Desafio, mas podem oferecer um desafio em combate quando juntos de outros Inimigos. \n *ex: Um grupo de coiotes famintos, Um ninho de vespas, uma estátua encantada para cuspir fogo.*"
           },
           {
             "id": "lackey",
             "type": "guideText",
-            "title": "Lacaios",
+            "name": "Lacaios",
             "text": "É o tipo de inimigo mais comum. Geralmente são mais fracos e encontrados em maior número que os jogadores. Por padrão, são inimigos que possuem apenas uma habilidade. *ex: Goblins, Aprendiz de Feiticeiro, Kobolds, Eis que leto.*"
           },
           {
             "id": "rival",
             "type": "guideText",
-            "title": "Rival",
+            "name": "Rival",
             "text": "Um inimigo com poder para desafiar um Jogador. Podem ser encontrados em grupos ou liderando Capangas. Possuem duas Habilidades. *ex: Orc, Necromante, Leão, Espectro.*"
           },
           {
             "id": "boss",
             "type": "guideText",
-            "title": "Chefe",
+            "name": "Chefe",
             "text": "Inimigos mais poderosos e raramente encontrados em grandes números. Possuem três habilidades. *ex: Golem, Troll, Arquimago, Banshee.*"
           },
           {
             "id": "colossus",
             "type": "guideText",
-            "title": "Colosso",
+            "name": "Colosso",
             "text": "Inimigos épicos, cuja influência se estende além dos covis que habitam. Colossos são inimigos únicos compostos por múltiplas partes com habilidades independentes. *ex: Uma Congregação de Bruxas, Dragões (Cabeça, Corpo, Asas e Cauda), Observadores (Corpo + vários Olhos Extras), Kaijus (Cabeça, Braços e Pernas).*"
           }
         ]
@@ -78,19 +78,19 @@
       {
         "id": "strat",
         "type": "subSection",
-        "title": "Estratégia",
+        "name": "Estratégia",
         "text": "Uma frase curta que representa como o Inimigo age em combate: A estratégia definine que tipo de alvo ele \"Foca\" com ataques e habilidades, se ele \"Evita\" se posicionar proximo de algum alvo e se ele tenta \"Fugir\" do combate com alguma condição. O objetivo é guiar o Mestre ao controlar cada monstro, e não são regras que precisam ser seguidas à risca.",
         "list": [
           {
             "id": "targeting",
             "type": "guideText",
-            "title": "Escolhendo alvos",
+            "name": "Escolhendo alvos",
             "text": "A Estratégia de um Zumbi é \"Foca o alvo mais próximo.\": Isso significa que zumbis não vão fugir de um combate e simplemente atacam alvos [[close:Próximos]].\n\n Quando há mais de um alvo válido, recomenda-se priorizar o alvo que age primeiro na rodada."
           },
           {
             "id": "menace",
             "type": "guideText",
-            "title": "Ameaça",
+            "name": "Ameaça",
             "text": "Alguns inimigos buscam o alvo mais ameaçador ou o mais vulnerável entre seus alvos válidos. O alvo mais ameaçador será o alvo com mais armadura ou proteção visível, que ainda não foi atacado ou que age primeiro na rodada, nessa ordem de prioridade. Os alvos mais vulneráveis são os menos ameaçadores."
           }
         ]
@@ -98,7 +98,7 @@
       {
         "id": "enemyWeapons",
         "type": "guideText",
-        "title": "Armas e itens de inimigos",
+        "name": "Armas e itens de inimigos",
         "text": "Pode-se assumir que inimigos humanoides sempre estão armados, mas só podem usar habilidades de itens quando uma habilidade permitir. Os Achados do combate, como armas e quipamentos, podem estar sendo carregados pelos Inimigos durante o combate, mas não concedem nenhum efeito adicional a eles. Se uma habilidade concede um item ao inimigo, esse item poderá ser encontrado pelos jogadores após o combate. Caso contrario, considera-se que qualquer outra arma ou item que os inimigos tinham foram destruidos durante o combate."
       }
     ]
@@ -106,12 +106,12 @@
   {
     "id": "enemySkills",
     "type": "section",
-    "title": "Habilidades de Inimigos",
+    "name": "Habilidades de Inimigos",
     "list": [
       {
         "id": "extraLifeSkills",
         "type": "subSection",
-        "title": "Vida Extra e Regeneração",
+        "name": "Vida Extra e Regeneração",
         "list": [
           {
             "id": "robust",
@@ -160,7 +160,7 @@
       {
         "id": "movementSkills",
         "type": "subSection",
-        "title": "Movimentação e Alcance",
+        "name": "Movimentação e Alcance",
         "list": [
           {
             "id": "extendedReach",
@@ -229,7 +229,7 @@
       {
         "id": "counterSkills",
         "type": "subSection",
-        "title": "Contra-Ataques",
+        "name": "Contra-Ataques",
         "list": [
           {
             "id": "bladeBreaker",
@@ -252,7 +252,7 @@
       {
         "id": "defensiveSkills",
         "type": "subSection",
-        "title": "Defensivas",
+        "name": "Defensivas",
         "list": [
           {
             "id": "tough",
@@ -293,7 +293,7 @@
       {
         "id": "magicResistanceSkills",
         "type": "subSection",
-        "title": "Resistência Mágica",
+        "name": "Resistência Mágica",
         "list": [
           {
             "id": "magicResistance",
@@ -356,7 +356,7 @@
       {
         "id": "attackSkills",
         "type": "subSection",
-        "title": "Ataques",
+        "name": "Ataques",
         "list": [
           {
             "id": "collateraDamage",
@@ -750,7 +750,7 @@
   {
     "id": "slimes",
     "type": "section",
-    "title": "Gosmas",
+    "name": "Gosmas",
     "list": [
       {
         "id": "smallSlime",
@@ -820,7 +820,7 @@
   {
     "id": "goblins",
     "type": "section",
-    "title": "Goblins",
+    "name": "Goblins",
     "list": [
       {
         "id": "goblin",
@@ -1016,7 +1016,7 @@
   {
     "id": "orcs",
     "type": "section",
-    "title": "Orcs",
+    "name": "Orcs",
     "list": [
       {
         "id": "orc",
@@ -1040,7 +1040,7 @@
   {
     "id": "conjurers",
     "type": "section",
-    "title": "Conjuradores e Ocultistas",
+    "name": "Conjuradores e Ocultistas",
     "list": [
       {
         "id": "initiate",
@@ -1143,7 +1143,7 @@
   {
     "id": "undead",
     "type": "section",
-    "title": "Mortos-vivos",
+    "name": "Mortos-vivos",
     "list": [
       {
         "id": "decrepitZombie",
@@ -1302,7 +1302,7 @@
   {
     "id": "badGuys",
     "type": "section",
-    "title": "Criminosos e Mercenários",
+    "name": "Criminosos e Mercenários",
     "list": [
       {
         "id": "scoundrel",
@@ -1432,12 +1432,12 @@
   {
     "id": "warriors",
     "type": "section",
-    "title": "Guardas e Soldados",
+    "name": "Guardas e Soldados",
     "list": [
       {
         "id": "guards",
         "type": "subSection",
-        "title": "Guardas da Cidade",
+        "name": "Guardas da Cidade",
         "list": [
           {
             "id": "cityRecruit",
@@ -1537,7 +1537,7 @@
       {
         "id": "soldiers",
         "type": "subSection",
-        "title": "Soldados",
+        "name": "Soldados",
         "list": [
           {
             "id": "peon",
@@ -1583,7 +1583,7 @@
                 "type": "reference"
               },
               {
-                "id": "tacticalFormation",
+                "id": "packTactics",
                 "type": "reference"
               }
             ],
@@ -1651,7 +1651,7 @@
                 "type": "reference"
               },
               {
-                "id": "tacticalFormation",
+                "id": "packTactics",
                 "type": "reference"
               },
               {
@@ -1744,12 +1744,12 @@
   {
     "id": "predators",
     "type": "section",
-    "title": "Predadores",
+    "name": "Predadores",
     "list": [
       {
         "id": "wolves",
         "type": "subSection",
-        "title": "Lobos",
+        "name": "Lobos",
         "list": [
           {
             "id": "direWolf",
@@ -1819,7 +1819,7 @@
       {
         "id": "boars",
         "type": "subSection",
-        "title": "Javalis",
+        "name": "Javalis",
         "list": [
           {
             "id": "direBoar",
@@ -1865,7 +1865,7 @@
       {
         "id": "snakes",
         "type": "subSection",
-        "title": "Cobras",
+        "name": "Cobras",
         "list": [
           {
             "id": "direSnake",
@@ -1910,7 +1910,7 @@
       {
         "id": "bears",
         "type": "subSection",
-        "title": "Ursos",
+        "name": "Ursos",
         "list": [
           {
             "id": "direBearCub",

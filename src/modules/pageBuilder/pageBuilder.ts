@@ -12,12 +12,12 @@ import type {
 const defaultContent: Section = {
   id: "default",
   type: "section",
-  title: "Título genérico",
+  name: "Título genérico",
   list: [
     {
       id: "defaultContent",
       type: "guideText",
-      title: "Conteudo genérico",
+      name: "Conteudo genérico",
       text: "Texto genérico de exemplo para testar a exibição do conteúdo que falhou em carregar.",
     },
   ],
@@ -68,7 +68,7 @@ export class SectionPage {
     const tabs = document.getElementById("tabs");
     if (tabs) {
       const titles = [
-        ...this.content.map((s) => s.title),
+        ...this.content.map((s) => s.name),
         ...this.extras.map((e) => e.title),
       ];
       titles.forEach((title, index) => {
@@ -124,7 +124,7 @@ export class SectionPage {
       if (e.type !== "subSection") return [toInfo(e)];
       return e.list.filter(shown).map((i) => ({
         ...toInfo(i),
-        subTitle: e.title,
+        subTitle: e.name,
         ...(e.text ? { subText: e.text } : {}),
       }));
     });
@@ -164,7 +164,7 @@ export class SectionPage {
           ? {
               img: {
                 src: `${import.meta.env.BASE_URL}assets/images/${info.img}`,
-                alt: info.title,
+                alt: info.name,
               },
             }
           : {}),
@@ -196,7 +196,7 @@ export class SectionPage {
     row.className = "form-row";
     const label = document.createElement("label");
     const span = document.createElement("span");
-    span.textContent = info.title;
+    span.textContent = info.name;
     label.append(span, field);
     row.appendChild(label);
     return row;

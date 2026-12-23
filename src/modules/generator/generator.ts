@@ -71,7 +71,7 @@ const findById = (src: Source, id: string): Source[] => {
 
 type Filter = { key: string; value: unknown };
 
-type ListOpts = Pick<List, "id" | "title" | "headers" | "render"> & {
+type ListOpts = Pick<List, "id" | "name" | "headers" | "render"> & {
   type?: Info["type"];
   /** Ids de containers. Com "-" no início, exclui os elementos daquele container. */
   idFilter?: string | string[];
@@ -91,12 +91,12 @@ const scopes: Record<string, { src: Source; opts: ListOpts }> = {};
 /** Id, título e tipo de todo section, subSection e list dentro da fonte. */
 const containers = (
   src: Source,
-): { id: string; title: string; type: string }[] =>
+): { id: string; name: string; type: string }[] =>
   Array.isArray(src)
     ? src.flatMap(containers)
     : src.type === "section" || src.type === "subSection" || src.type === "list"
       ? [
-          { id: src.id, title: src.title, type: src.type },
+          { id: src.id, name: src.name, type: src.type },
           ...src.list.flatMap((e) => containers(e as Source)),
         ]
       : [];
@@ -158,7 +158,7 @@ const qtyOf = (e: List["list"][number]) =>
 const listDefs: Record<string, ListOpts & { src: () => Source }> = {
   allEnemiesList: {
     id: "allEnemiesList",
-    title: "Inimigos",
+    name: "Inimigos",
     headers: ["Nome", "DIF", "⚔", "⛨"],
     render: ["name", "diff", "attack", "defense"],
     type: "enemy",
@@ -166,7 +166,7 @@ const listDefs: Record<string, ListOpts & { src: () => Source }> = {
   },
   allSkillsList: {
     id: "allSkillsList",
-    title: "Habilidades",
+    name: "Habilidades",
     headers: ["Nome"],
     render: ["skillName"],
     type: "skill",
@@ -175,7 +175,7 @@ const listDefs: Record<string, ListOpts & { src: () => Source }> = {
   },
   allItemsList: {
     id: "allItemsList",
-    title: "Itens",
+    name: "Itens",
     headers: ["Nome", "Valor"],
     render: ["name", "value"],
     type: "item",
@@ -183,7 +183,7 @@ const listDefs: Record<string, ListOpts & { src: () => Source }> = {
   },
   bossList: {
     id: "bossList",
-    title: "Chefes",
+    name: "Chefes",
     headers: ["Nome", "DIF"],
     render: ["name", "diff"],
     type: "enemy",
@@ -192,26 +192,26 @@ const listDefs: Record<string, ListOpts & { src: () => Source }> = {
   },
   speciesList: {
     id: "speciesList",
-    title: "Espécies",
+    name: "Espécies",
     headers: ["Espécie", "Habilidade"],
-    render: ["title", "skillName"],
+    render: ["name", "skillName"],
     type: "species",
     src: () => Compendium.skillSections,
   },
   functionList: {
     id: "functionList",
-    title: "Funções",
+    name: "Funções",
     headers: ["Função"],
-    render: ["title"],
+    render: ["name"],
     type: "function",
     idFilter: "-expansions",
     src: () => Compendium.skillSections,
   },
   expansionList: {
     id: "expansionList",
-    title: "Funções",
+    name: "Funções",
     headers: ["Função"],
-    render: ["title"],
+    render: ["name"],
     type: "function",
     idFilter: "expansions",
     src: () => Compendium.skillSections,
@@ -251,7 +251,7 @@ const sourceList = (source = ""): List | undefined => {
   });
   return Compendium.listFromOptions(owner, {
     id: source,
-    title: Compendium.getTitle(owner),
+    name: Compendium.getTitle(owner),
     headers: ["Nome", "Nome", "Nome", "Qtd."],
     render: ["name", "skillName", "title", "quantity"],
   });
@@ -585,7 +585,7 @@ const openFiltered = (list: List, render: (visible: List) => Node) => {
     sel.add(new Option("Todos", ""));
     options.forEach((c) =>
       sel.add(
-        new Option((containerMark[c.type] ?? "") + (c.title || c.id), c.id),
+        new Option((containerMark[c.type] ?? "") + (c.name || c.id), c.id),
       ),
     );
     sel.addEventListener("change", () => {
@@ -613,7 +613,7 @@ const openFiltered = (list: List, render: (visible: List) => Node) => {
 
   body.append(content);
   show();
-  openPanel(list.id, list.title, body);
+  openPanel(list.id, list.name, body);
 };
 
 /** Controle de seleção de uma habilidade escolhida: dropdown (escolha única) ou botão que abre as opções no painel (múltipla). */
@@ -711,7 +711,7 @@ export const getChoices = (
   return [idFilter].flat().map((f) =>
     buildList(sources[type], {
       id: `choice-${skill.id}`,
-      title: skill.skillName ?? "",
+      name: skill.skillName ?? "",
       headers: ["Nome"],
       render: [
         type === "skill"

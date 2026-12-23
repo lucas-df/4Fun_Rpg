@@ -73,7 +73,7 @@ const dungeonTopics = (d: Dungeon) => [
   toTopic({
     id: `${d.id}-info`,
     type: "guideText",
-    title: d.name,
+    name: d.name,
     text: `${d.flavor ? `*${d.flavor}*\n\n` : ""}**Dificuldade:** ${d.diff}\n**Nível de Civilização:** ${d.civ}`,
   }),
   ...d.effects.map((e, i) =>

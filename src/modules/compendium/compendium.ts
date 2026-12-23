@@ -3,7 +3,7 @@ import { z } from "zod";
 const formSchema = z.object({
   id: z.string(),
   type: z.literal("form"),
-  title: z.string(),
+  name: z.string(),
   input: z.enum(["text", "number", "select", "multiselect", "enum"]).optional(),
   choices: z.array(z.string()).optional(), // opções do input "enum"
   source: z.string().optional(), // chave de GeneratorLists
@@ -105,7 +105,7 @@ const arcaneLevelSchema = z.object({
 const guideSchema = z.object({
   id: z.string(),
   type: z.literal("guideText"),
-  title: z.string(),
+  name: z.string(),
   text: z.string(),
   icon: z.string().optional(),
   color: z.string().optional(),
@@ -115,7 +115,8 @@ const guideSchema = z.object({
 const guideTableSchema = z.object({
   id: z.string(),
   type: z.literal("guideTable"),
-  title: z.string(),
+  name: z.string(),
+  text: z.string().optional(),
   headers: z.array(z.string()),
   content: z.array(z.array(z.string())),
 });
@@ -126,9 +127,12 @@ const referenceSchema = z.object({
   id: z.string(), // id do objeto referenciado
   type: z.literal("reference"),
   quantity: z.number().optional(),
-  selection: z.union([z.string(), z.array(z.string())]).optional(),
+  quantityType: z.string().optional(),
+  selectionType: z.string().optional(),
+  selection: z.union([z.string(), z.array(z.string())]).optional(), // qual opção foi selecionada
   plus: z.array(z.string()).optional(), // ids dos plus adquirido
   level: z.number().optional(), // nível adquirido do arcano
+  weight: z.number().optional(), // se estiver numa lista, indica o peso da rolagem
 });
 
 const optionEntry = z.union([optionSchema, referenceSchema]);
@@ -191,7 +195,7 @@ export type Arcane = Extract<Info, { type: "arcane" }>;
 
 const functionSchema = skillSchema.extend({
   type: z.literal("function"),
-  title: z.string(),
+  name: z.string(),
   flavor: z.string(),
   text: z.string(),
   skillName: z.string(),
@@ -202,7 +206,7 @@ export type CombatFunction = Extract<Info, { type: "function" }>;
 
 const speciesSchema = skillSchema.extend({
   type: z.literal("species"),
-  title: z.string(),
+  name: z.string(),
   flavor: z.string(),
   text: z.string(),
   skillName: z.string(),
@@ -228,11 +232,14 @@ export type Reference = z.infer<typeof referenceSchema>;
 const listSchema = z.object({
   id: z.string(),
   type: z.literal("list"),
-  title: z.string(),
+  name: z.string(),
+  text: z.string().optional(),
   headers: z.array(z.string()),
   render: z.array(z.string()), // keys exibidas, na ordem das colunas
   list: z.array(entrySchema).default([]), // pode ficar vazio com optionsOf
   optionsOf: z.string().optional(), // id do objeto cujas options populam a lista
+  quantity: z.enum(["d6", "d6 Explosivo"]).optional(),
+  //roll: z.enum(["random", "weighted", "diff"]).optional(), //se tiver uma rolagem ou escolha, indica o tipo
   hidden: z.boolean().optional(), // não exibe a lista no guia
 });
 
@@ -334,7 +341,7 @@ export type Dungeon = z.infer<typeof dungeonSchema>;
 const subSectionSchema = z.object({
   id: z.string(),
   type: z.literal("subSection"),
-  title: z.string(),
+  name: z.string(),
   text: z.string().optional(),
   list: z.array(z.union([entrySchema, listSchema])),
 });
@@ -342,7 +349,7 @@ const subSectionSchema = z.object({
 const sectionSchema = z.object({
   id: z.string(),
   type: z.literal("section"),
-  title: z.string(),
+  name: z.string(),
   list: z.array(
     z.union([entrySchema, subSectionSchema, listSchema, formRowSchema]),
   ),
@@ -466,7 +473,7 @@ export const Compendium = {
   /** Monta uma List com as options do objeto (grupos são achatados). */
   listFromOptions(
     owner: Info,
-    meta: Pick<List, "id" | "title" | "headers" | "render">,
+    meta: Pick<List, "id" | "name" | "headers" | "render">,
   ): List {
     const tags = "tags" in owner ? owner.tags : undefined;
     return {
@@ -491,12 +498,21 @@ export const Compendium = {
               {
                 id: e.id,
                 type: "guideText" as const,
-                title: e.title,
+                name: e.name,
                 text: e.text ?? "",
               },
             ]
           : [],
       );
+  },
+  /** Listas declaradas em seções ou subSections. */
+  lists(): List[] {
+    return this.allSections
+      .flatMap((s) => s.list)
+      .flatMap((e) =>
+        !Array.isArray(e) && e.type === "subSection" ? e.list : [e],
+      )
+      .flatMap((e) => (!Array.isArray(e) && e.type === "list" ? [e] : []));
   },
   /** Gera keywords a partir de uma lista de itens. Ids repetidos sobrescrevem os anteriores. */
   register(infos: Info[]): void {
@@ -534,12 +550,16 @@ export const Compendium = {
 
       return entry.plus ? this.applyPlus(result, entry.plus) : result;
     }
+    if (!found) {
+      const list = this.lists().find((l) => l.id === entry.id);
+      if (list) return this.toGuideTable(list);
+    }
     return (
       found ??
       this.subSections().find((s) => s.id === entry.id) ?? {
         id: entry.id,
         type: "guideText",
-        title: "Referência não encontrada",
+        name: "Referência não encontrada",
         text: entry.id,
       }
     );
@@ -563,6 +583,16 @@ export const Compendium = {
     ];
     this.register(this.subSections());
     this.register(this.allSections.flatMap((s) => this.flatten(s.list)));
+    for (const list of this.lists()) {
+      if (this.keywords[list.id]) continue; // itens têm prioridade
+      const body =
+        list.text ??
+        bullets(this.toGuideTable(list).content.map((r) => r.join(": ")));
+      this.keywords[list.id] = {
+        text: [list.name, body].filter(Boolean).join("\n\n"),
+        icon: "",
+      };
+    }
     this.dungeons = await this.loadJson(this.dungeonsSrc, dungeonSchema);
     const defaults = await this.loadJson(this.charactersSrc, characterSchema);
     this.defaultCount = defaults.length;
@@ -609,7 +639,7 @@ export const Compendium = {
       case "guideText":
       case "species":
       case "function":
-        return [info.icon ?? "", info.title].join(" ");
+        return [info.icon ?? "", info.name].join(" ");
       case "skill":
         return [info.skillName ?? "", info.icon ?? ""].join(" ");
       case "arcane":
@@ -624,7 +654,7 @@ export const Compendium = {
         return [info.name ?? "", info.icon ?? ""].join(" ");
       case "guideTable":
       case "form":
-        return info.title;
+        return info.name;
       case "enemy":
         return `${info.name} - DIF ${info.diff}`;
       case "option":
@@ -790,7 +820,18 @@ export const Compendium = {
       : list.list;
 
     const content = entries.map((entry) => {
-      const info = this.resolve(entry);
+      const info = {
+        ...this.resolve(entry),
+        ...(entry.type === "reference" && entry.quantity
+          ? { quantity: entry.quantity }
+          : {}),
+        ...(entry.type === "reference" && entry.quantityType
+          ? { quantityType: entry.quantityType }
+          : {}),
+        ...(entry.type === "reference" && entry.selectionType
+          ? { selectionType: entry.selectionType }
+          : {}),
+      } as Info;
       const row = list.render.map((key) => {
         const value = (info as Record<string, unknown>)[key];
         if (key === "skillName" && info.type === "arcane")
@@ -816,7 +857,8 @@ export const Compendium = {
     return {
       id: list.id,
       type: "guideTable",
-      title: list.title,
+      name: list.name,
+      ...(list.text ? { text: list.text } : {}),
       headers: list.headers.filter(used),
       content: content.map((row) => row.filter(used)),
     };

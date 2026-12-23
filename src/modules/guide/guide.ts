@@ -111,17 +111,17 @@ const ref = (r: Reference): Reference => ({ ...r, type: "reference" });
 
 const toSection = (c: Character): Section => {
   const fn = Compendium.resolve(ref(c.function));
-  const fnTitle = fn.type === "function" ? fn.title : c.function.id;
+  const fnTitle = fn.type === "function" ? fn.name : c.function.id;
 
   return {
     id: `character-${c.id}-info`,
     type: "section",
-    title: c.name,
+    name: c.name,
     list: [
       {
         id: `character-${c.id}-${c.function.id}-info`,
         type: "guideTable",
-        title: `${c.name} · ${fnTitle}`,
+        name: `${c.name} · ${fnTitle}`,
         headers: [
           "[[agility:Agilidade]]",
           "[[resistance:Resistência]]",
@@ -133,23 +133,23 @@ const toSection = (c: Character): Section => {
       {
         id: "charSpecies",
         type: "list",
-        title: "Espécie",
+        name: "Espécie",
         headers: [],
-        render: ["title", "skillName", "selectionName"],
+        render: ["name", "skillName", "selectionName"],
         list: [ref(c.species)],
       },
       {
         id: "charFunction",
         type: "list",
-        title: "Função",
+        name: "Função",
         headers: [],
-        render: ["title", "skillName"],
+        render: ["name", "skillName"],
         list: [ref(c.function)],
       },
       {
         id: "charSkills",
         type: "list",
-        title: "Habilidades",
+        name: "Habilidades",
         headers: ["Habilidade", "Tags"],
         render: ["skillName", "tags", "selectionName"],
         list: c.skills.map(ref),
@@ -157,7 +157,7 @@ const toSection = (c: Character): Section => {
       {
         id: "charItems",
         type: "list",
-        title: "Itens",
+        name: "Itens",
         headers: ["Item", "Qtd."],
         render: ["name", "quantity"],
         list: c.items.map((item) => {
@@ -179,7 +179,7 @@ const basicSkillsPanel = (toc: HTMLElement) => {
   const list: List = {
     id: "basicSkillsPanel",
     type: "list",
-    title: "Habilidades Básicas",
+    name: "Habilidades Básicas",
     headers: ["Habilidade", "Tags"],
     render: ["skillName", "tags"],
     list: Compendium.flatten(sec.list).map((i) => ({
@@ -217,7 +217,7 @@ const basicSkillsPanel = (toc: HTMLElement) => {
   });
 
   const title = document.createElement("h2");
-  title.textContent = list.title;
+  title.textContent = list.name;
   title.classList.add("has-add");
   title.append(btn);
 
@@ -261,7 +261,7 @@ const addExpand = (box: HTMLElement, section: Section) => {
     const btn = document.createElement("button");
     btn.className = "add-btn";
     btn.innerHTML = ICONS["⤢"]!;
-    btn.setAttribute("aria-label", `Expandir ${list.title}`);
+    btn.setAttribute("aria-label", `Expandir ${list.name}`);
     btn.addEventListener("click", () => {
       full.hidden = !full.hidden;
       table.hidden = !full.hidden;

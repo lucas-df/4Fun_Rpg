@@ -2,15 +2,15 @@
   {
     "id": "characterGenerator",
     "type": "section",
-    "title": "Criar Personagem",
+    "name": "Criar Personagem",
     "list": [
       [
-        { "id": "charName", "type": "form", "title": "Nome" },
+        { "id": "charName", "type": "form", "name": "Nome" },
 
         {
           "id": "charSpecies",
           "type": "form",
-          "title": "Espécie",
+          "name": "Espécie",
           "input": "select",
           "source": "speciesList"
         }
@@ -19,7 +19,7 @@
         {
           "id": "charAgility",
           "type": "form",
-          "title": "Agilidade",
+          "name": "Agilidade",
           "input": "number",
           "min": 1,
           "max": 3,
@@ -28,7 +28,7 @@
         {
           "id": "charResistance",
           "type": "form",
-          "title": "Resistência",
+          "name": "Resistência",
           "input": "number",
           "min": 1,
           "max": 3,
@@ -37,7 +37,7 @@
         {
           "id": "charWit",
           "type": "form",
-          "title": "Astúcia",
+          "name": "Astúcia",
           "input": "number",
           "min": 1,
           "max": 3,
@@ -46,7 +46,7 @@
         {
           "id": "charSpirit",
           "type": "form",
-          "title": "Espírito",
+          "name": "Espírito",
           "input": "number",
           "min": 1,
           "max": 3,
@@ -55,14 +55,14 @@
         {
           "id": "charFunction",
           "type": "form",
-          "title": "Função",
+          "name": "Função",
           "input": "select",
           "source": "functionList"
         },
         {
           "id": "charExpansionList",
           "type": "form",
-          "title": "Expansão",
+          "name": "Expansão",
           "input": "select",
           "source": "expansionList"
         }
@@ -71,7 +71,7 @@
         {
           "id": "charSkillList",
           "type": "form",
-          "title": "Habilidades",
+          "name": "Habilidades",
           "input": "multiselect",
           "source": "allSkillsList"
         }
@@ -80,7 +80,7 @@
         {
           "id": "charItemList",
           "type": "form",
-          "title": "Itens Iniciais",
+          "name": "Itens Iniciais",
           "input": "multiselect",
           "source": "allItemsList"
         }
@@ -90,59 +90,59 @@
   {
     "id": "dungeonGenerator",
     "type": "section",
-    "title": "Gerador de Covil",
+    "name": "Gerador de Covil",
     "list": [
-      [{ "id": "genName", "type": "form", "title": "Nome" }],
+      [{ "id": "genName", "type": "form", "name": "Nome" }],
       [
         {
           "id": "genDiff",
           "type": "form",
-          "title": "Dificuldade",
+          "name": "Dificuldade",
           "input": "number"
         },
         {
           "id": "genCiv",
           "type": "form",
-          "title": "Nível de Civilização",
+          "name": "Nível de Civilização",
           "input": "number"
         },
         {
           "id": "genFloors",
           "type": "form",
-          "title": "Andares",
+          "name": "Andares",
           "input": "number"
         }
       ],
       [
-        { "id": "genEffect1", "type": "form", "title": "Efeito 1" },
-        { "id": "genEffect2", "type": "form", "title": "Efeito 2" },
-        { "id": "genEffect3", "type": "form", "title": "Efeito 3" }
+        { "id": "genEffect1", "type": "form", "name": "Efeito 1" },
+        { "id": "genEffect2", "type": "form", "name": "Efeito 2" },
+        { "id": "genEffect3", "type": "form", "name": "Efeito 3" }
       ],
       {
         "id": "genBoss",
         "type": "form",
-        "title": "Chefe de Covil",
+        "name": "Chefe de Covil",
         "input": "select",
         "source": "bossList"
       },
       {
         "id": "genEnemyList",
         "type": "form",
-        "title": "Lista de Inimigos",
+        "name": "Lista de Inimigos",
         "input": "multiselect",
         "source": "allEnemiesList"
       },
       [
-        { "id": "genEncount1", "type": "form", "title": "Encontro 1" },
-        { "id": "genEncount2", "type": "form", "title": "Encontro 2" },
-        { "id": "genEncount3", "type": "form", "title": "Encontro 3" },
-        { "id": "genEncount4", "type": "form", "title": "Encontro 4" }
+        { "id": "genEncount1", "type": "form", "name": "Encontro 1" },
+        { "id": "genEncount2", "type": "form", "name": "Encontro 2" },
+        { "id": "genEncount3", "type": "form", "name": "Encontro 3" },
+        { "id": "genEncount4", "type": "form", "name": "Encontro 4" }
       ],
-      { "id": "genSpecialEncount", "type": "form", "title": "Encontro Único" },
+      { "id": "genSpecialEncount", "type": "form", "name": "Encontro Único" },
       {
         "id": "genSpecialResource",
         "type": "form",
-        "title": "Recurso Único",
+        "name": "Recurso Único",
         "input": "select",
         "source": "allItemsList"
       }

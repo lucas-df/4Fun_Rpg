@@ -2,18 +2,18 @@
   {
     "id": "arcanesGuide",
     "type": "section",
-    "title": "Sobre Arcanos",
+    "name": "Sobre Arcanos",
     "list": [
       {
         "id": "arcanes",
         "type": "guideText",
-        "title": "O que são Arcanos?",
+        "name": "O que são Arcanos?",
         "text": "Representam a maestria mágica de uma criatura na manipulação de certos aspectos da realidade, sendo habilidades especiais que podem ser adquiridas mais de uma vez, aumentando seu nível."
       },
       {
         "id": "arcanes",
         "type": "guideText",
-        "title": "Como usar Arcanos?",
+        "name": "Como usar Arcanos?",
         "text": "Os efeitos normais dos Arcanos podem ser conjurados a qualquer momento fora de combates como parte da interpretação ou como meio para superação de Desafios. Efeitos que usam Ações ou Reações só podem ser usados em combate, geralmente afetando inimigos através de um [[magicAttack:Ataque Mágico]]."
       },
       {
@@ -66,7 +66,7 @@
   {
     "id": "pyromancyGuide",
     "type": "section",
-    "title": "Piromancia",
+    "name": "Piromancia",
     "list": [
       {
         "id": "pyromancy",
@@ -102,7 +102,7 @@
   {
     "id": "cryomancyGuide",
     "type": "section",
-    "title": "Criomancia",
+    "name": "Criomancia",
     "list": [
       {
         "id": "cryomancy",
@@ -140,7 +140,7 @@
   {
     "id": "geomancyGuide",
     "type": "section",
-    "title": "Geomancia",
+    "name": "Geomancia",
     "list": [
       {
         "id": "geomancy",
@@ -181,7 +181,7 @@
   {
     "id": "necromancyGuide",
     "type": "section",
-    "title": "Necromancia",
+    "name": "Necromancia",
     "list": [
       {
         "id": "necromancy",
@@ -219,7 +219,7 @@
   {
     "id": "photomancyGuide",
     "type": "section",
-    "title": "Fotomancia",
+    "name": "Fotomancia",
     "list": [
       {
         "id": "photomancy",
