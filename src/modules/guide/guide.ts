@@ -25,6 +25,86 @@ export const ArcaneModule = new SectionPage({
 export const EnemyModule = new SectionPage({
   partial: `${import.meta.env.BASE_URL}enemy.html`,
   getSections: () => Compendium.enemySections,
+  onRender: (box, list) => {
+    // usa o índice, pois há ids de inimigos repetidos
+    box.querySelectorAll<HTMLElement>(".topic").forEach((div, i) => {
+      const info = list[i];
+      if (info?.type !== "enemy") return;
+
+      const block = (text: string) => {
+        const el = document.createElement("div");
+        el.append(view.parseText(text, Compendium.keywords));
+        return el;
+      };
+
+      const stats = view.renderTable(
+        ["[[attackValue:Ataque]]", "[[defenseValue:Defesa]]"],
+        [[info.attack, info.defense].map(String)],
+        Compendium.keywords,
+      );
+      stats.classList.add("enemy-stats");
+
+      // reaproveita o texto das habilidades (inclui as opções de escolha)
+      const rows = (
+        Compendium.getFullDescription(info).split("**Habilidades:** \n")[1] ??
+        ""
+      )
+        .split(/\n\s*(?=\*\*[^*\n]+:\*\*)/)
+        .flatMap((s) => {
+          const m = s.match(/^\s*\*\*(.+?):\*\*([\s\S]*)$/);
+          return m ? [[m[1]!, m[2]!.trim()]] : [];
+        });
+      const skills = view.renderTable(
+        ["Habilidade", "Efeito"],
+        rows,
+        Compendium.keywords,
+      );
+      skills.classList.add("enemy-skills");
+
+      skills.tBodies[0]?.querySelectorAll("tr").forEach((tr, i) => {
+        const [text, range, options] = rows[i]![1]!.split(
+          /\s*\*Escolha (.+?):\*\n/,
+        );
+        if (!options) return;
+
+        const table = view.renderTable(
+          [`Escolha ${range}:`],
+          options
+            .split("▪")
+            .map((o) => [o.trim()])
+            .filter(([o]) => o),
+          Compendium.keywords,
+        );
+        table.classList.add("enemy-options");
+        tr.cells[1]!.replaceChildren(
+          view.parseText(text!, Compendium.keywords),
+          table,
+        );
+      });
+
+      const header = document.createElement("div");
+      header.className = "enemy-header";
+      const title = div.querySelector("h2")!;
+      const rank = document.createElement("small");
+      rank.className = "enemy-rank";
+      rank.textContent = {
+        trap: "Perigo",
+        lackey: "Lacaio",
+        rival: "Rival",
+        boss: "Chefe",
+        colossus: "Colosso",
+      }[info.rank];
+
+      title.append(rank);
+      header.append(title, stats);
+
+      const strategy = block(`**Estratégia:** ${info.strat}`);
+      strategy.className = "enemy-strategy";
+
+      div.classList.add("enemy-card", info.rank);
+      div.replaceChildren(header, block(`*${info.flavor}*`), skills, strategy);
+    });
+  },
 });
 
 const ref = (r: Reference): Reference => ({ ...r, type: "reference" });

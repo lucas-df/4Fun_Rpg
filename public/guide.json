@@ -1323,18 +1323,6 @@
         "text": "Criaturas amigáveis que voluntariamente fazem parte do mesmo grupo são consideradas aliadas."
       },
       {
-        "id": "enemy",
-        "type": "guideText",
-        "title": "Inimigo",
-        "text": "Qualquer criatura hostil aos jogadores e capaz de matá-los."
-      },
-      {
-        "id": "trap",
-        "type": "guideText",
-        "title": "Armadilha",
-        "text": "Obstáculos para atrapalhar o progresso dos jogadores, impôr desvantagens e até ferí-los diretamente. \n ex: Uma matilha de lobos comuns, Um ninho de vespas, uma estátua encantada para cuspir fogo."
-      },
-      {
         "id": "front",
         "type": "guideText",
         "title": "Linha de Frente",

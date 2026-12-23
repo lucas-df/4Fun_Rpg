@@ -5,13 +5,7 @@
     "title": "Sobre Imimigos e Perigos",
     "list": [
       {
-        "id": "dangers",
-        "type": "guideText",
-        "title": "Perigos",
-        "text": "Perigos são criaturas ou obstáculos com efeitos para atrapalhar o progresso dos jogadores, impôr desvantagens e até ferí-los diretamente. Perigos não são enfrentados em combate e geralmente são superados através de um Desafio. \n *ex: Um grupo de coiotes famintos, Um ninho de vespas, uma estátua encantada para cuspir fogo.*"
-      },
-      {
-        "id": "enemyGuide",
+        "id": "enemy",
         "type": "guideText",
         "title": "Inimigo",
         "text": "Qualquer criatura hostil que seja capaz de matar os [[players:Jogadores]] é considerada um inimigo (Criaturas capazes de atrapalhar ou apenas ferir os jogadores são tratadas como Perigos). \n Inimigos são criaturas similares aos Jogadores, mas são controlados pelo mestre e não fazem testes ou rolagens. Inimigos possuem apenas 5 características: Valor de [[attackValue:Ataque]], [[defenseValue:Valor de Defesa]], [[diffValue:Valor de Dificuldade]], Habilidades e Estratégia."
@@ -49,6 +43,12 @@
         "type": "subSection",
         "title": "Categorias de Inimigos",
         "list": [
+          {
+            "id": "dangers",
+            "type": "guideText",
+            "title": "Perigos",
+            "text": "Perigos são inimigos ou obstáculos com efeitos para atrapalhar o progresso dos jogadores, impôr desvantagens e até ferí-los diretamente. Perigos geralmente não são enfrentados em combate, muitas vezes são superados apenas através de um Desafio, mas podem oferecer um desafio em combate quando juntos de outros Inimigos. \n *ex: Um grupo de coiotes famintos, Um ninho de vespas, uma estátua encantada para cuspir fogo.*"
+          },
           {
             "id": "lackey",
             "type": "guideText",
@@ -479,6 +479,38 @@
         ]
       },
       {
+        "id": "callMommy",
+        "type": "skill",
+        "skillName": "Chamar a Mamãe",
+        "effects": [
+          "No início do seu turno, a criatura faz um pedido de ajuda e outra criatura do mesmo tipo de categoria superior se junta ao combate no início da próxima rodada. Essa habilidade só pode ser usada uma única vez por combate, mesmo que múltiplas criaturas a possuam."
+        ]
+      },
+      {
+        "id": "protector",
+        "type": "skill",
+        "skillName": "Protetor",
+        "effects": [
+          "Quando um aliado [[close:Próximo]] com [[defenseValue:Valor de Defesa]] menor é alvejado por um [[attack:Ataque]], essa criatura pode se interpor ao ataque, se tornando o novo alvo."
+        ]
+      },
+      {
+        "id": "fury",
+        "type": "skill",
+        "skillName": "Fúria",
+        "effects": [
+          "No início de seu turno, a criatura pode escolher lutar com toda sua fúria. Até o fim deste combate, inimigos tem [[acc:CA +1]] nas rolagens de [[attack:Ataque]] e [[acc:CA -1]] nas rolagens de [[defend:Defesa]] contra essa criatura."
+        ]
+      },
+      {
+        "id": "blindFury",
+        "type": "skill",
+        "skillName": "Fúria Cega",
+        "effects": [
+          "No início de seu turno, a criatura pode escolher lutar com toda sua fúria, sem se importar com as consequências. Até o fim deste combate, essa criatura recebe a condição [[confused:Confusa]] e inimigos tem [[acc:CA +2]] nas rolagens de [[attack:Ataque]] e [[acc:CA -2]] nas rolagens de [[defend:Defesa]] contra essa criatura."
+        ]
+      },
+      {
         "id": "restlessSpirit",
         "type": "skill",
         "skillName": "Espírito Perturbado",
@@ -493,6 +525,55 @@
         "effects": [
           "Quando essa criatura acerta um [[attack:Ataque]], o alvo acertado deve rolar [[resistance:Resistência]] com contra o valor do [[attack:Ataque]] dessa criatura, e recebe a condição [[undead:Morto-vivo]] se falhar. Se o alvo morrer enquanto tem essa condição, em vez de virar pó, ele se torna um [[zombie:Zumbi]]."
         ]
+      },
+      {
+        "id": "protectiveBlessing",
+        "type": "skill",
+        "skillName": "Benção Protetora",
+        "effects": ["Tem 50% de chance de dobrar seu valor de Defesa."]
+      },
+      {
+        "id": "bloodOffering",
+        "type": "skill",
+        "skillName": "Oferenda de Sangue",
+        "effects": [
+          "Ao fazer um [[attack:Ataque]], essa criatura pode oferecer o próprio sangue em um ritual profano, recebendo a condição [[bleeding:Sangrando]]. Em troca, ela tem 50% de chance de dobrar o valor desse [[attack:Ataque]]. Caso acerte, o alvo não recebe dano, mas recebe a condição [[bleeding:Sangrando]] e essa criatura perde essa condição."
+        ]
+      },
+      {
+        "id": "sacrificeRitual",
+        "type": "skill",
+        "skillName": "Ritual de Sacrifício",
+        "effects": [
+          "Ao matar um alvo ou deixá-lo à [[nearDeath:Beira da morte]], essa criatura pode oferecer aquela alma como sacrificio em um ritual profano. Se o alvo sacrificado era um aliado dessa criatura, ela e todos os seus aliados tem 50% de chance de dobrar seu valor de [[defend:Defesa]] até o fim do seu próximo turno. Se o alvo sacrificado não era um aliado dessa criatura, ela e todos os seus aliados tem 50% de chance de dobrar seu valor de [[attack:Ataque]]"
+        ]
+      },
+      {
+        "id": "hereWeGo",
+        "type": "skill",
+        "skillName": "\"E lá vamos nós...\"",
+        "effects": [
+          "Ao ser alvejada, essa criatura decola em sua vassoura voadora e  recebe a condição [[flying:Voando]] até o início de se próximo turno."
+        ],
+        "tags": [{ "tag": "reaction", "applyTo": 0 }]
+      },
+      {
+        "id": "curse",
+        "type": "skill",
+        "skillName": "Amaldiçoar",
+        "effects": [
+          "A criatura amaldiçoa um alvo, que rola [[spirit:Espírito]] contra sua DIF. Se falhar, o alvo recebe uma condição escolhida por essa criatura dentre as opções."
+        ],
+        "tags": [{ "tag": "action", "applyTo": 0 }]
+      },
+      {
+        "id": "tacticalMovement",
+        "type": "skill",
+        "skillName": "Movimentação Tática",
+        "effects": [
+          "Quando essa criatura ou um inimigo se [[move:Move]], essa criatura pode [[move:Mover]] a si mesmo e um número total de aliados igual a sua DIF."
+        ],
+        "tags": [{ "tag": "reaction", "applyTo": 0 }]
       },
       {
         "id": "devourCorpse",
@@ -746,7 +827,7 @@
         "type": "enemy",
         "name": "Goblin",
         "rank": "lackey",
-        "flavor": "Armas vivas criadas pelo Coração das Trevas a partir de Hobgoblins. São criaturas semi-humanóides que se adaptam a qualquer ambiente através de mutações constantes e se reproduzem como pragas.",
+        "flavor": "Armas vivas criadas pelo Coração das Trevas. São criaturas semi-humanóides que se adaptam a qualquer ambiente através de mutações constantes e se reproduzem como pragas.",
         "attack": 1,
         "defense": 1,
         "diff": 1,
@@ -868,7 +949,7 @@
         "type": "enemy",
         "name": "Goblin Saltador",
         "rank": "rival",
-        "flavor": "Goblins que evoluíram com asas disformes ou grandes pernas para saltar grandes distâncias.",
+        "flavor": "Goblins que evoluíram com asas disformes ou grandes pernas para saltar longas distâncias.",
         "attack": 1,
         "defense": 1,
         "diff": 1,
@@ -889,7 +970,7 @@
         "type": "enemy",
         "name": "Goblin Explosivo",
         "rank": "rival",
-        "flavor": "Um goblin grotesco e inchado que produz uma substância altamente explosiva.",
+        "flavor": "Goblin grotescos e inchados que produzem uma substância altamente explosiva.",
         "attack": 1,
         "defense": 1,
         "diff": 1,
@@ -933,12 +1014,139 @@
     ]
   },
   {
+    "id": "orcs",
+    "type": "section",
+    "title": "Orcs",
+    "list": [
+      {
+        "id": "orc",
+        "type": "enemy",
+        "name": "Orc",
+        "rank": "lackey",
+        "flavor": "Criações imperfeitas do Coração das Trevas numa tentativa de reproduzir o poder e ferocidade dos Ogros. São criaturas interessadas apenas em violência e destruição, cuja fúria não pode ser contida.",
+        "attack": 3,
+        "defense": 3,
+        "diff": 3,
+        "strat": "Foca o alvo mais próximo.",
+        "skills": [
+          {
+            "id": "fury",
+            "type": "reference"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "conjurers",
+    "type": "section",
+    "title": "Conjuradores e Ocultistas",
+    "list": [
+      {
+        "id": "initiate",
+        "type": "enemy",
+        "name": "Iniciado",
+        "rank": "lackey",
+        "flavor": "Shubaridu... bop",
+        "attack": 2,
+        "defense": 2,
+        "diff": 2,
+        "strat": "Foca o alvo mais vulnerável.",
+        "skills": [
+          {
+            "id": "bloodOffering",
+            "type": "reference"
+          }
+        ]
+      },
+      {
+        "id": "cultist",
+        "type": "enemy",
+        "name": "Cultista",
+        "rank": "rival",
+        "flavor": "Shubaridu du du du du... bop",
+        "attack": 2,
+        "defense": 2,
+        "diff": 2,
+        "strat": "Foca o alvo mais vulnerável.",
+        "skills": [
+          {
+            "id": "bloodOffering",
+            "type": "reference"
+          },
+          {
+            "id": "sacrificeRitual",
+            "type": "reference"
+          }
+        ]
+      },
+      {
+        "id": "sectLeader",
+        "type": "enemy",
+        "name": "Lider de Seita",
+        "rank": "rival",
+        "flavor": "Shubaridu du bari du bari du... bop",
+        "attack": 2,
+        "defense": 2,
+        "diff": 2,
+        "strat": "Foca o alvo mais vulnerável.",
+        "skills": [
+          {
+            "id": "bloodOffering",
+            "type": "reference"
+          },
+          {
+            "id": "sacrificeRitual",
+            "type": "reference"
+          },
+          {
+            "id": "authority",
+            "type": "reference"
+          }
+        ]
+      },
+      {
+        "id": "witch",
+        "type": "enemy",
+        "name": "Bruxa",
+        "rank": "boss",
+        "flavor": "Pesa o mesmo que um pato.",
+        "attack": 3,
+        "defense": 2,
+        "diff": 3,
+        "strat": "Foca o alvo mais ameaçador. Se estiver fora do seu lar, vai fugir.",
+        "skills": [
+          {
+            "id": "hereWeGo",
+            "type": "reference"
+          },
+          {
+            "id": "magicResistance",
+            "type": "reference"
+          },
+          {
+            "id": "curse",
+            "type": "reference"
+          }
+        ],
+        "options": [
+          [{ "id": "frightened", "type": "reference", "quantity": 3 }],
+          [{ "id": "blind", "type": "reference" }],
+          [{ "id": "transformed", "type": "reference" }],
+          [{ "id": "pacified", "type": "reference" }],
+          [{ "id": "confused", "type": "reference" }],
+          [{ "id": "captivated", "type": "reference" }]
+        ]
+      }
+    ]
+  },
+  {
     "id": "undead",
     "type": "section",
     "title": "Mortos-vivos",
     "list": [
       {
-        "id": "zombie",
+        "id": "decrepitZombie",
         "type": "enemy",
         "name": "Zumbi Decrépito",
         "rank": "lackey",
@@ -1184,7 +1392,7 @@
         ]
       },
       {
-        "id": "scoundrel",
+        "id": "hiredKiller",
         "type": "enemy",
         "name": "Matador de Aluguel",
         "rank": "boss",
@@ -1332,7 +1540,7 @@
         "title": "Soldados",
         "list": [
           {
-            "id": "recruit",
+            "id": "peon",
             "type": "enemy",
             "name": "Peão",
             "rank": "lackey",
@@ -1360,7 +1568,7 @@
             ]
           },
           {
-            "id": "recruit",
+            "id": "soldier",
             "type": "enemy",
             "name": "Soldado",
             "rank": "rival",
@@ -1407,7 +1615,7 @@
             ]
           },
           {
-            "id": "recruit",
+            "id": "archerSoldier",
             "type": "enemy",
             "name": "Soldado Arqueiro",
             "rank": "rival",
@@ -1428,9 +1636,9 @@
             ]
           },
           {
-            "id": "recruit",
+            "id": "troupLeader",
             "type": "enemy",
-            "name": "Comandante",
+            "name": "Líder de Tropa",
             "rank": "boss",
             "flavor": "...",
             "attack": 2,
@@ -1477,6 +1685,57 @@
                 { "id": "mediumArmor", "type": "reference" }
               ]
             ]
+          },
+          {
+            "id": "commander",
+            "type": "enemy",
+            "name": "Comandante",
+            "rank": "boss",
+            "flavor": "...",
+            "attack": 2,
+            "defense": 3,
+            "diff": 3,
+            "strat": "Evita inimigos e Foca o alvo mais ameaçador.",
+            "skills": [
+              {
+                "id": "readyForTrouble",
+                "type": "reference"
+              },
+              {
+                "id": "authority",
+                "type": "reference"
+              },
+              {
+                "id": "tacticalMovement",
+                "type": "reference"
+              }
+            ],
+            "options": [
+              [
+                { "id": "shortSpear", "type": "reference" },
+                { "id": "shield", "type": "reference" },
+                { "id": "mediumArmor", "type": "reference" }
+              ],
+              [
+                { "id": "axe", "type": "reference" },
+                { "id": "shield", "type": "reference" },
+                { "id": "mediumArmor", "type": "reference" }
+              ],
+              [
+                { "id": "longSword", "type": "reference" },
+                { "id": "shield", "type": "reference" },
+                { "id": "mediumArmor", "type": "reference" }
+              ],
+              [
+                { "id": "longSpear", "type": "reference" },
+                { "id": "mediumArmor", "type": "reference" }
+              ],
+              [
+                { "id": "crossbow", "type": "reference" },
+                { "id": "boltPack", "type": "reference" },
+                { "id": "mediumArmor", "type": "reference" }
+              ]
+            ]
           }
         ]
       }
@@ -1488,36 +1747,216 @@
     "title": "Predadores",
     "list": [
       {
-        "id": "direWolf",
-        "type": "enemy",
-        "name": "Lobo Feroz",
-        "rank": "lackey",
-        "flavor": "Um lobo, só que feroz.",
-        "attack": 1,
-        "defense": 1,
-        "diff": 1,
-        "strat": "Foca primeiro alvos que já foram atacados, depois foca o alvo mais vulnerável.",
-        "skills": [
+        "id": "wolves",
+        "type": "subSection",
+        "title": "Lobos",
+        "list": [
           {
-            "id": "voraciousPredator",
-            "type": "reference"
+            "id": "direWolf",
+            "type": "enemy",
+            "name": "Lobo Feroz",
+            "rank": "lackey",
+            "flavor": "Um lobo, só que feroz.",
+            "attack": 1,
+            "defense": 1,
+            "diff": 1,
+            "strat": "Foca primeiro alvos que já foram atacados, depois foca o alvo mais vulnerável.",
+            "skills": [
+              {
+                "id": "voraciousPredator",
+                "type": "reference"
+              }
+            ]
+          },
+          {
+            "id": "giantDireWolf",
+            "type": "enemy",
+            "name": "Lobo Feroz Gigante",
+            "rank": "rival",
+            "flavor": "Um lobo, só que feroz e grande.",
+            "attack": 2,
+            "defense": 1,
+            "diff": 2,
+            "strat": "Evita o alvo mais ameaçador e Foca o alvo mais vulnerável.",
+            "skills": [
+              {
+                "id": "voraciousPredator",
+                "type": "reference"
+              },
+              {
+                "id": "packTactics",
+                "type": "reference"
+              }
+            ]
+          },
+          {
+            "id": "packLeaderWolf",
+            "type": "enemy",
+            "name": "Lobo Feroz Alfa",
+            "rank": "rival",
+            "flavor": "Um lobo, só que feroz, grande, e um pouco mais autoritário.",
+            "attack": 3,
+            "defense": 1,
+            "diff": 2,
+            "strat": "Evita inimigos e foca o alvo mais ameaçador.",
+            "skills": [
+              {
+                "id": "voraciousPredator",
+                "type": "reference"
+              },
+              {
+                "id": "packTactics",
+                "type": "reference"
+              },
+              {
+                "id": "huntingHowl",
+                "type": "reference"
+              }
+            ]
           }
         ]
       },
       {
-        "id": "direBoar",
-        "type": "enemy",
-        "name": "Javali Feroz",
-        "rank": "lackey",
-        "flavor": "Um javali, só que feroz.",
-        "attack": 1,
-        "defense": 2,
-        "diff": 2,
-        "strat": "Evita inimigos antes de atacar. Foca o alvo mais ameaçador.",
-        "skills": [
+        "id": "boars",
+        "type": "subSection",
+        "title": "Javalis",
+        "list": [
           {
-            "id": "charge",
-            "type": "reference"
+            "id": "direBoar",
+            "type": "enemy",
+            "name": "Javali Feroz",
+            "rank": "lackey",
+            "flavor": "Um javali, só que feroz.",
+            "attack": 1,
+            "defense": 2,
+            "diff": 2,
+            "strat": "Evita inimigos antes de atacar. Foca o alvo mais ameaçador.",
+            "skills": [
+              {
+                "id": "charge",
+                "type": "reference"
+              }
+            ]
+          },
+          {
+            "id": "giantDireBoar",
+            "type": "enemy",
+            "name": "Javali Feroz Gigante",
+            "rank": "rival",
+            "flavor": "Um javali, só que feroz e grande.",
+            "attack": 1,
+            "defense": 2,
+            "diff": 2,
+            "strat": "Evita inimigos antes de atacar. Foca o alvo mais ameaçador.",
+            "skills": [
+              {
+                "id": "breach",
+                "type": "reference"
+              },
+              {
+                "id": "resistant",
+                "type": "reference"
+              }
+            ]
+          }
+        ]
+      },
+
+      {
+        "id": "snakes",
+        "type": "subSection",
+        "title": "Cobras",
+        "list": [
+          {
+            "id": "direSnake",
+            "type": "enemy",
+            "name": "Cobra Feroz",
+            "rank": "lackey",
+            "flavor": "Uma cobra, só que feroz.",
+            "attack": 2,
+            "defense": 2,
+            "diff": 2,
+            "strat": "Foca o alvo mais vulnerável.",
+            "skills": [
+              {
+                "id": "venomous",
+                "type": "reference"
+              }
+            ]
+          },
+          {
+            "id": "giantDireSnake",
+            "type": "enemy",
+            "name": "Cobra Feroz Gigante",
+            "rank": "lackey",
+            "flavor": "Uma cobra, só que feroz e grande.",
+            "attack": 2,
+            "defense": 2,
+            "diff": 2,
+            "strat": "Foca o alvo mais vulnerável.",
+            "skills": [
+              {
+                "id": "venomous",
+                "type": "reference"
+              },
+              {
+                "id": "strangler",
+                "type": "reference"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "bears",
+        "type": "subSection",
+        "title": "Ursos",
+        "list": [
+          {
+            "id": "direBearCub",
+            "type": "enemy",
+            "name": "Filhote de Urso Feroz",
+            "rank": "rival",
+            "flavor": "Um filhote de urso, só que feroz.",
+            "attack": 2,
+            "defense": 2,
+            "diff": 2,
+            "strat": "Foca o alvo mais ameaçador.",
+            "skills": [
+              {
+                "id": "robust",
+                "type": "reference"
+              },
+              {
+                "id": "callMommy",
+                "type": "reference"
+              }
+            ]
+          },
+          {
+            "id": "direBear",
+            "type": "enemy",
+            "name": "Urso Feroz",
+            "rank": "boss",
+            "flavor": "Um urso, só que feroz.",
+            "attack": 3,
+            "defense": 3,
+            "diff": 3,
+            "strat": "Foca o alvo mais ameaçador. Entra em Fúria se um filhote morrer.",
+            "skills": [
+              {
+                "id": "protector",
+                "type": "reference"
+              },
+              {
+                "id": "robust",
+                "type": "reference"
+              },
+              {
+                "id": "fury",
+                "type": "reference"
+              }
+            ]
           }
         ]
       },
@@ -1534,94 +1973,6 @@
         "skills": [
           {
             "id": "ambusher",
-            "type": "reference"
-          }
-        ]
-      },
-      {
-        "id": "greatDireWolf",
-        "type": "enemy",
-        "name": "Grande Lobo Feroz",
-        "rank": "rival",
-        "flavor": "Um lobo grande, e feroz.",
-        "attack": 2,
-        "defense": 1,
-        "diff": 2,
-        "strat": "Evita o alvo mais ameaçador e Foca o alvo mais vulnerável.",
-        "skills": [
-          {
-            "id": "voraciousPredator",
-            "type": "reference"
-          },
-          {
-            "id": "packTactics",
-            "type": "reference"
-          }
-        ]
-      },
-      {
-        "id": "greatDireBoar",
-        "type": "enemy",
-        "name": "Grande Javali Feroz",
-        "rank": "rival",
-        "flavor": "Um javali grande, e feroz.",
-        "attack": 1,
-        "defense": 2,
-        "diff": 2,
-        "strat": "Evita inimigos antes de atacar. Foca o alvo mais ameaçador.",
-        "skills": [
-          {
-            "id": "breach",
-            "type": "reference"
-          },
-          {
-            "id": "resistant",
-            "type": "reference"
-          }
-        ]
-      },
-      {
-        "id": "direBear",
-        "type": "enemy",
-        "name": "Urso Feroz",
-        "rank": "rival",
-        "flavor": "Um urso, só que feroz.",
-        "attack": 2,
-        "defense": 2,
-        "diff": 2,
-        "strat": "Foca o alvo mais ameaçador.",
-        "skills": [
-          {
-            "id": "voraciousPredator",
-            "type": "reference"
-          },
-          {
-            "id": "robust",
-            "type": "reference"
-          }
-        ]
-      },
-      {
-        "id": "packLeaderWolf",
-        "type": "enemy",
-        "name": "Lobo Feroz Alfa",
-        "rank": "rival",
-        "flavor": "Um lobo grande e feroz, e um pouco mais autoritário.",
-        "attack": 3,
-        "defense": 1,
-        "diff": 2,
-        "strat": "Evita inimigos e foca o alvo mais ameaçador.",
-        "skills": [
-          {
-            "id": "voraciousPredator",
-            "type": "reference"
-          },
-          {
-            "id": "packTactics",
-            "type": "reference"
-          },
-          {
-            "id": "huntingHowl",
             "type": "reference"
           }
         ]

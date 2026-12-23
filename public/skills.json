@@ -120,9 +120,9 @@
         ]
       },
       {
-        "id": "frenzy",
+        "id": "battleFrenzy",
         "type": "skill",
-        "skillName": "Frenesi",
+        "skillName": "Frenesi de Batalha",
         "effects": [
           "Até o fim deste combate, você tem [[acc:CA +1]] nas rolagens de [[attack:Ataque]] e [[acc:CA -1]] nas rolagens de [[defend:Defesa]]."
         ],
@@ -210,7 +210,7 @@
         "type": "skill",
         "skillName": "Estrategista",
         "effects": [
-          "Quando um inimigo que você pode ver se Move ↪, você pode Mover  ↪ a si mesmo ou um de seus aliados.",
+          "Quando um inimigo se [[move:Move]], você pode [[move:Mover]] a si mesmo ou um de seus aliados.",
           "Você e seus aliados podem tentar uma retirada tática, fazendo um teste coletivo de Corpo para Fugir do combate em conjunto.",
           "No início de um combate, você pode rolar Mente. Para cada [[hit:Acerto]], você descobre a Estratégia de um inimigo à sua escolha."
         ],
@@ -863,7 +863,7 @@
         "effects": [
           "Quando você faz uma [[defend:Defesa]], você rola um [[extraDice:Dado Extra]] para cada [[criticalHit:Acerto Crítico]].",
           "Quando você tem sucesso em um teste de [[defend:Defesa]], você recupera a sua [[reaction:Reação]]. Seu número máximo de [[defend:Defesas]] por rodada é igual a sua [[resistance:Resistência]].",
-          "Quando um aliado [[close:Próximo]] é alvejado por um [[attack:Ataque]] ou faz uma reação de [[defend:Defesa]], você pode se interpor ao ataque, se tornando o novo alvo. Faça uma reação de [[defend:Defesa]] no lugar do aliado ou, se ele já fez uma rolagem, adicione o número de [[hit:Acertos]] dele à sua rolagem. Com sucesso, ambos evitam o dano. Caso contrário, você é acertado no lugar do aliado."
+          "Quando um aliado [[close:Próximo]] é alvejado por um [[attack:Ataque]] ou faz uma reação de [[defend:Defesa]], você pode se interpor ao ataque, se tornando o novo alvo. Faça uma [[defend:Defesa]] no lugar do aliado ou, se ele já fez uma rolagem, adicione o número de [[hit:Acertos]] dele à sua rolagem. Com sucesso, ambos evitam o dano. Caso contrário, você é acertado no lugar do aliado."
         ],
         "tags": [
           { "tag": "plus", "applyTo": 0 },

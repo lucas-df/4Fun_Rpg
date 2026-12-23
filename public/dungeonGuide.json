@@ -52,7 +52,7 @@
         "id": "dungeonMapping",
         "type": "subSection",
         "title": "Mapeando o Covil",
-        "text": "O conteúdo de um covil pode ser preparado pelo mestre com antecedência ou em tempo real, à medida que os jogadores exploram cada Nível. \n Para cada Nível, role um d6 por DIF do Covil. Esse é o número de áreas que os jogadores têm que percorrer para chegar ao próximo nível.",
+        "text": "O conteúdo de um covil pode ser preparado pelo mestre com antecedência ou em tempo real, à medida que os jogadores exploram cada Nível. Para cada Nível, role um d6 por DIF do Covil. Esse é o número de áreas que os jogadores têm que percorrer para chegar ao próximo nível.",
         "list": [
           {
             "id": "dungeonMapping",
@@ -62,16 +62,47 @@
           },
           {
             "id": "mappingTable",
-            "type": "guideTable",
+            "type": "list",
             "title": "",
-            "headers": ["Resultado", "Caminhos"],
-            "content": [
-              ["1", "Sem Saída"],
-              ["2", "Bifurcação (2 Caminhos)"],
-              ["3", "Encruzilhada (3 Caminhos) "],
-              ["4", "Área Normal (Média)"],
-              ["5", "Área Normal (Grande)"],
-              ["6", "Área Especial"]
+            "headers": ["Caminhos"],
+            "render": ["name"],
+            "list": [
+              {
+                "id": "path1",
+                "type": "option",
+                "name": "Sem Saída",
+                "effects": []
+              },
+              {
+                "id": "path2",
+                "type": "option",
+                "name": "Bifurcação (2 Caminhos)",
+                "effects": []
+              },
+              {
+                "id": "path3",
+                "type": "option",
+                "name": "Encruzilhada (3 Caminhos) ",
+                "effects": []
+              },
+              {
+                "id": "path4",
+                "type": "option",
+                "name": "Área Normal (Média)",
+                "effects": []
+              },
+              {
+                "id": "path5",
+                "type": "option",
+                "name": "Área Normal (Grande)",
+                "effects": []
+              },
+              {
+                "id": "path6",
+                "type": "option",
+                "name": "Área Especial",
+                "effects": []
+              }
             ]
           },
           {
@@ -90,49 +121,43 @@
             "id": "wildAreas",
             "type": "list",
             "title": "",
-            "headers": ["Resultado", "Área Selvagem", ""],
-            "render": ["icon", "title", "text"],
+            "headers": ["Área Selvagem", "Conteúdo Escondido"],
+            "render": ["title", "text"],
             "list": [
               {
                 "id": "secretPassage",
                 "type": "guideText",
                 "title": "Passagem Secreta",
-                "text": "A área se conecta a outra área aleatória.",
-                "icon": "1"
+                "text": "A área se conecta a outra área aleatória."
               },
               {
                 "id": "naturalShelter",
                 "type": "guideText",
                 "title": "Abrigo Natural",
-                "icon": "2",
                 "text": "O grupo pode descansar sem precisar se Esconder."
               },
               {
                 "id": "secretPassage",
                 "type": "guideText",
                 "title": "Fonte de água e comida",
-                "icon": "3",
                 "text": "O grupo encontra água e comida equivalente a d6 Rações."
               },
               {
                 "id": "secretPassage",
                 "type": "guideText",
                 "title": "Recursos Naturais x3",
-                "icon": "4",
                 "text": "A quantidade de Recursos Naturais da área é multiplicada por 3."
               },
               {
                 "id": "secretPassage",
                 "type": "guideText",
                 "title": "Abrigo Natural com Encontro amigável",
-                "icon": "5",
                 "text": "O grupo pode descansar sem precisar se Esconder. No Abrigo há uma criatura amigável."
               },
               {
                 "id": "monsterHouse",
                 "type": "guideText",
                 "title": "MONSTER HOUSE",
-                "icon": "6",
                 "text": "Se houver um combate na área, multiplique o número de Inimigos por 3."
               }
             ]
@@ -141,8 +166,8 @@
             "id": "exploredAreas",
             "type": "list",
             "title": "",
-            "headers": ["Resultado", "Área Selvagem", ""],
-            "render": ["icon", "title", "text"],
+            "headers": ["Área Selvagem", "Conteúdo Escondido"],
+            "render": ["title", "text"],
             "list": [
               {
                 "id": "secretPassage",
@@ -152,28 +177,24 @@
                 "id": "naturalShelter",
                 "type": "guideText",
                 "title": "Abrigo",
-                "icon": "2",
                 "text": "O grupo pode descansar sem precisar se Esconder."
               },
               {
                 "id": "secretPassage",
                 "type": "guideText",
                 "title": "Suprimentos",
-                "icon": "3",
                 "text": "O grupo encontra água e comida preservada equivalente a d6 Rações."
               },
               {
                 "id": "secretPassage",
                 "type": "guideText",
                 "title": "Tesouro Escondido",
-                "icon": "4",
                 "text": "Role Achados mesmo se não houver Combate."
               },
               {
                 "id": "secretPassage",
                 "type": "guideText",
                 "title": "Abrigo com Mercador",
-                "icon": "5",
                 "text": "O grupo pode descansar sem precisar se Esconder. No Abrigo há um mercador: Role um d6 para determinar seu tipo na tabela de Lojas."
               },
               {
@@ -192,17 +213,16 @@
             "id": "mappingTable",
             "type": "guideTable",
             "title": "",
-            "headers": ["Resultado", "Conteúdo", "Encontros"],
+            "headers": ["Conteúdo", "Encontros"],
             "content": [
-              ["1", "**Vazio**", "Especial do covil"],
-              ["2", "**Vazio**", "Criatura Agressiva"],
-              ["3", "**Encontro**", "Perigo da Vegetação ou Terreno"],
-              ["4", "**Encontro**", "Passagem Impedida"],
-              ["5", "**Inimigos**", "Armadilha ou Emboscada"],
+              ["**Vazio**", "Especial do covil"],
+              ["**Vazio**", "Criatura Agressiva"],
+              ["**Encontro**", "Perigo da Vegetação ou Terreno"],
+              ["**Encontro**", "Passagem Impedida"],
+              ["**Inimigos**", "Armadilha ou Emboscada"],
               [
-                "6",
                 "**Inimigos (Emboscada)**",
-                "**Encontro e Inimigos**\n *Role Novamente \n para determinar o Encontro*"
+                "**Encontro + Inimigos**\n *Role Novamente \n para determinar o Encontro*"
               ]
             ]
           },
@@ -216,14 +236,14 @@
             "id": "enemyTable",
             "type": "guideTable",
             "title": "",
-            "headers": ["Resultado", "Inimigos"],
+            "headers": ["Inimigos"],
             "content": [
-              ["1", "1x Lacaio"],
-              ["2", "2x Lacaios"],
-              ["3", "3x Lacaios"],
-              ["4", "1x Rival"],
-              ["5", "2x Rivais"],
-              ["6", "1x Chefe"]
+              ["1x Lacaio"],
+              ["2x Lacaios"],
+              ["3x Lacaios"],
+              ["1x Rival"],
+              ["2x Rivais"],
+              ["1x Chefe"]
             ]
           }
         ]
@@ -244,14 +264,14 @@
             "id": "findingResources",
             "type": "guideTable",
             "title": "",
-            "headers": ["Resultado", "Recurso", "Quantidade"],
+            "headers": ["Recurso", "Quantidade"],
             "content": [
-              ["1", "Recurso Medicinal", "d6 Explosivo"],
-              ["2", "Iguaria Comestível", "d6 Explosivo"],
-              ["3", "Material Mágico", "d6 Explosivo"],
-              ["4", "Minério Mítico", "d6 Explosivo"],
-              ["5", "Achados em Baú ou Cadáver", "d6"],
-              ["6", "Recurso Único do Covil", "d6"]
+              ["Recurso Medicinal", "d6 Explosivo"],
+              ["Iguaria Comestível", "d6 Explosivo"],
+              ["Material Mágico", "d6 Explosivo"],
+              ["Minério Mítico", "d6 Explosivo"],
+              ["Achados em Baú ou Cadáver", "d6"],
+              ["Recurso Único do Covil", "d6"]
             ]
           },
           {
@@ -264,14 +284,30 @@
             "id": "lootTable",
             "type": "guideTable",
             "title": "",
-            "headers": ["Resultado", "Achado"],
+            "headers": ["Achado"],
             "content": [
-              ["1", "Tesouro: D'ouro (1d6)"],
-              ["2", "Tesouro: Obras de Arte(1d6)"],
-              ["3", "Suprimentos(1d6)"],
-              ["4", "Equipamentos Quebrados"],
-              ["5", "Recurso Natural"],
-              ["6", "Item Especial"]
+              ["Tesouro: D'ouro (1d6)"],
+              ["Tesouro: Obras de Arte(1d6)"],
+              ["Suprimentos(1d6)"],
+              ["Equipamento Quebrado"],
+              ["Recurso Natural"],
+              ["Item Especial"]
+            ]
+          },
+          {
+            "id": "mappingTable2",
+            "type": "list",
+            "title": "",
+            "headers": ["Caminhos"],
+            "render": ["name"],
+            "list": [
+              {
+                "id": "path6",
+                "type": "option",
+                "name": "Área Especial",
+                "effects": []
+              },
+              { "id": "dagger", "type": "reference" }
             ]
           },
           {
@@ -279,7 +315,6 @@
             "type": "guideTable",
             "title": "",
             "headers": [
-              "",
               "Suprimentos",
               "Consumíveis",
               "Suprimentos Mágicos",
@@ -287,42 +322,36 @@
             ],
             "content": [
               [
-                "1",
                 "Ração",
                 "Poção da Força do Marinheiro",
                 "Cristal Mágico",
                 "Escudo"
               ],
               [
-                "2",
                 "Kit de Reparo",
                 "Erva-de-fumo dos Pequenos",
                 "Cristal Mágico",
                 "Armadura"
               ],
               [
-                "3",
                 "Consumível",
                 "Bomba de Fumaça",
                 "Cristal Mágico",
                 "Arma de 1 Mão"
               ],
               [
-                "4",
                 "Flechas/Setas",
                 "Bomba Incendiária",
                 "Cristal Mágico",
                 "Arma de 1 Mão"
               ],
               [
-                "5",
                 "Suprimentos Médicos",
                 "Toxina",
                 "Runa Mágica",
                 "Arma de 2 Mãos"
               ],
               [
-                "6",
                 "Suprimentos Mágicos",
                 "Veneno",
                 "Relíquia Sagrada",
@@ -334,14 +363,14 @@
             "id": "lootTable",
             "type": "guideTable",
             "title": "",
-            "headers": ["Resultado", "Itens Especiais"],
+            "headers": ["Itens Especiais"],
             "content": [
-              ["1", "Catalisador Mágico"],
-              ["2", "Emblema da Sanidade"],
-              ["3", "Equipamento Encantado"],
-              ["4", "Poção de Vida"],
-              ["5", "Equipamento Mágico"],
-              ["6", "Item Lendário"]
+              ["Catalisador Mágico"],
+              ["Emblema da Sanidade"],
+              ["Equipamento Encantado"],
+              ["Poção de Vida"],
+              ["Equipamento Mágico"],
+              ["Item Lendário"]
             ]
           }
         ]

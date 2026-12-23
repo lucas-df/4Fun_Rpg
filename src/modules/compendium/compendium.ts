@@ -171,7 +171,7 @@ const enemySchema = z.object({
   id: z.string(),
   type: z.literal("enemy"),
   name: z.string(),
-  rank: z.enum(["lackey", "rival", "boss"]),
+  rank: z.enum(["trap", "lackey", "rival", "boss", "colossus"]),
   flavor: z.string(),
   attack: z.number(),
   defense: z.number(),
@@ -481,7 +481,23 @@ export const Compendium = {
         ),
     };
   },
-
+  /** SubSections como guideText, para tooltip e referência. */
+  subSections(): Info[] {
+    return this.allSections
+      .flatMap((s) => s.list)
+      .flatMap((e) =>
+        !Array.isArray(e) && e.type === "subSection"
+          ? [
+              {
+                id: e.id,
+                type: "guideText" as const,
+                title: e.title,
+                text: e.text ?? "",
+              },
+            ]
+          : [],
+      );
+  },
   /** Gera keywords a partir de uma lista de itens. Ids repetidos sobrescrevem os anteriores. */
   register(infos: Info[]): void {
     for (const info of infos) {
@@ -519,7 +535,8 @@ export const Compendium = {
       return entry.plus ? this.applyPlus(result, entry.plus) : result;
     }
     return (
-      found ?? {
+      found ??
+      this.subSections().find((s) => s.id === entry.id) ?? {
         id: entry.id,
         type: "guideText",
         title: "Referência não encontrada",
@@ -544,6 +561,7 @@ export const Compendium = {
       ...this.enemySections,
       ...this.dungeonSections,
     ];
+    this.register(this.subSections());
     this.register(this.allSections.flatMap((s) => this.flatten(s.list)));
     this.dungeons = await this.loadJson(this.dungeonsSrc, dungeonSchema);
     const defaults = await this.loadJson(this.charactersSrc, characterSchema);
@@ -610,7 +628,7 @@ export const Compendium = {
       case "enemy":
         return `${info.name} - DIF ${info.diff}`;
       case "option":
-        return info.name;
+        return info.name ? info.name : "";
     }
   },
 
@@ -645,8 +663,7 @@ export const Compendium = {
         info.skills.forEach((ref) => {
           const skill = this.resolve(ref, info);
           if (skill.type !== "skill") return;
-          desc += `**${skill.skillName}:** ${skill.effects.join("\n")} \n\n`;
-
+          desc += `**${skill.skillName}:** ${applyTags(skill.effects, skill.tags).join("\n")} \n\n`;
           // Sem selection, ilustra as opções do pai logo abaixo da habilidade
           const t = skill.select?.type;
           const select = skill.select;
@@ -685,7 +702,7 @@ export const Compendium = {
         });
         return desc;
       case "option":
-        return bullets(info.effects);
+        return info.effects ? bullets(info.effects) : "";
     }
   },
 
@@ -710,7 +727,7 @@ export const Compendium = {
       case "enemy":
         return `${info.flavor ? "*" + info.flavor + "* \n\n" : ""}`;
       case "option":
-        return bullets(info.effects);
+        return info.effects ? bullets(info.effects) : "";
     }
   },
 

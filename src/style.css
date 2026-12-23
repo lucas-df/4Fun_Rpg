@@ -1151,6 +1151,118 @@ main section {
   width: 1%;
   white-space: nowrap;
 }
+/* Inimigos: destaque apenas no cabeçalho */
+.topic.enemy-card {
+  padding: 16px 0;
+}
+.enemy-card .enemy-header {
+  padding: 12px 16px;
+  background: color-mix(
+    in srgb,
+    var(--primary-soft) 80%,
+    var(--tip-clr, lightsalmon)
+  );
+  border-left: 4px solid lightsalmon;
+  border-radius: var(--radius);
+}
+.enemy-card.lackey .enemy-header {
+  border-left-color: lightgreen;
+  background: color-mix(
+    in srgb,
+    var(--primary-soft) 80%,
+    var(--tip-clr, lightgreen)
+  );
+}
+.enemy-card.boss .enemy-header {
+  border-left-color: lightcoral;
+  background: color-mix(
+    in srgb,
+    var(--primary-soft) 80%,
+    var(--tip-clr, lightcoral)
+  );
+}
+.enemy-rank {
+  display: block;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  opacity: 0.75;
+}
+.enemy-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+#guide-box .enemy-card h2 {
+  margin: 0;
+  font-size: 1.6rem;
+  color: var(--primary);
+}
+.enemy-card .topic-table {
+  margin: 10px 0;
+  background: var(--surface);
+}
+.enemy-card .enemy-stats {
+  table-layout: fixed;
+  flex: 0 1 300px;
+  width: auto;
+  margin: 0;
+  line-height: 1.25;
+}
+.enemy-card .enemy-stats th,
+.enemy-card .enemy-stats td {
+  padding: 3px 6px;
+  text-align: center;
+}
+.enemy-card .enemy-stats th {
+  background: color-mix(
+    in srgb,
+    var(--surface) 95%,
+    var(--tip-clr, var(--primary))
+  );
+  font-size: var(--fs-sm);
+}
+.enemy-stats th:nth-child(1) {
+  --tip-clr: darkgreen;
+}
+.enemy-stats th:nth-child(2) {
+  --tip-clr: tomato;
+}
+.enemy-card .enemy-stats td {
+  font-size: var(--fs-lg);
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.enemy-strategy {
+  margin: 10px 0;
+  padding: 10px 14px;
+  background: var(--surface);
+  border: 1px solid var(--primary);
+  border-radius: var(--radius);
+}
+.enemy-card .enemy-skills td:first-child {
+  width: 25%;
+  font-weight: 600;
+  color: var(--primary);
+}
+
+.enemy-card .enemy-options {
+  width: auto;
+  min-width: 30%;
+  margin: 8px 0 0;
+  font-size: var(--fs-sm);
+}
+.enemy-card .enemy-skills .enemy-options td {
+  width: auto;
+  padding: 3px 8px;
+  text-align: left;
+  font-weight: 400;
+  color: var(--text);
+}
 /* ========== 12. Responsivo e acessibilidade ========== */
 @media (min-width: 1300px) {
   .content {
