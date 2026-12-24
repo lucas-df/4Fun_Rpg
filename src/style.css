@@ -1263,6 +1263,16 @@ main section {
   font-weight: 400;
   color: var(--text);
 }
+.side-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 16px;
+}
+.side-row > .topic {
+  flex: 1 1 280px;
+  min-width: 0;
+}
 /* ========== 12. Responsivo e acessibilidade ========== */
 @media (min-width: 1300px) {
   .content {

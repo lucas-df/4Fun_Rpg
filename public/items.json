@@ -58,7 +58,7 @@
           {
             "id": "miniRepairKit",
             "type": "item",
-            "name": "Kit de Reparo [Mini]",
+            "name": "Kit de Reparo - Mini",
             "value": 10,
             "effects": [
               "[ [[consumableTag:Consumível]] ] - Permite consertar equipamentos mundanos de até 25 DO."
@@ -67,7 +67,7 @@
           {
             "id": "smallRepairKit",
             "type": "item",
-            "name": "Kit de Reparo [P]",
+            "name": "Kit de Reparo - P",
             "value": 25,
             "effects": [
               "[ [[consumableTag:Consumível]] ] - Permite consertar equipamentos mundanos de até 50 DO."
@@ -76,7 +76,7 @@
           {
             "id": "mediumRepairKit",
             "type": "item",
-            "name": "Kit de Reparo [M]",
+            "name": "Kit de Reparo - M",
             "value": 50,
             "effects": [
               "[ [[consumableTag:Consumível]] ] - Permite consertar equipamentos mundanos de até 100 DO."
@@ -85,7 +85,7 @@
           {
             "id": "largeRepairKit",
             "type": "item",
-            "name": "Kit de Reparo [G]",
+            "name": "Kit de Reparo - G",
             "value": 100,
             "effects": [
               "[ [[consumableTag:Consumível]] ] - Permite consertar equipamentos mundanos de qualquer custo."
@@ -121,14 +121,14 @@
     ]
   },
   {
-    "id": "shields",
+    "id": "shieldArmors",
     "type": "section",
     "name": "Escudos e Armaduras",
     "list": [
       {
         "id": "shields",
         "type": "subSection",
-        "name": "Escudos e Armaduras",
+        "name": "Escudos",
         "list": [
           {
             "id": "shield",
@@ -438,14 +438,14 @@
         "type": "reference"
       },
       {
-        "id": "catalizer",
+        "id": "catalyzer",
         "type": "item",
         "name": "Catalizador Mágico",
         "value": 100,
         "tag": ["Recurso", "2M"],
         "flavor": "Um cajado, varinha, grimório ou outro objeto esotérico que concede ao usuário maior controle sobre a natureza caótica da magia. É frágil demais para ser usado como arma.",
         "effects": [
-          "[ [[resourceTag:Recurso]] ] - Um [[magicCrystal:Cristal Mágico]] vinculado ao catalisador pode gerar uma carga adicional. Vincular um cristal com o catalisador requer uma Ação e destrói qualquer outro cristal anteriormente vinculado."
+          "[ [[resourceTag:Recurso]] ] - Cristais vinculados ao catalisador podem gerar uma carga de energia mágica adicional. Vincular um cristal ao catalisador requer uma Ação e destrói qualquer outro cristal anteriormente vinculado."
         ]
       },
       {
@@ -460,24 +460,13 @@
         "tag": "magic"
       },
       {
-        "id": "greaterMagicCrystal",
+        "id": "refinedMagicCrystal",
         "type": "item",
-        "name": "Cristal Mágico Maior",
+        "name": "Cristal Mágico Refinado",
         "value": 150,
         "flavor": "Pode ser encontrado encravado em cajados, varinhas e outros adereços de Místicos ou convertido em tinta mágica para Grimórios.",
         "effects": [
           "[ [[consumableTag:Consumível]] ] - Gera 2 cargas de energia mágica que pode ser usada para conjurar efeitos de Arcanos em combate. Após gastar todas as suas cargas, é consumido e se desfaz em pó."
-        ],
-        "tag": "magic"
-      },
-      {
-        "id": "supremeMagicCrystal",
-        "type": "item",
-        "name": "Cristal Mágico Supremo",
-        "value": 500,
-        "flavor": "Pode ser encontrado encravado em cajados, varinhas e outros adereços de Místicos ou convertido em tinta mágica para Grimórios.",
-        "effects": [
-          "[ [[consumableTag:Consumível]] ] - Gera 4 cargas de energia mágica que pode ser usada para conjurar efeitos de Arcanos em combate. Após gastar todas as suas cargas, é consumido e se desfaz em pó."
         ],
         "tag": "magic"
       },
@@ -549,6 +538,16 @@
         "effects": [
           "Até dois [[magicCrystal:Cristais Mágicos]] podem ser vinculados ao Emblema. Quando o usuário receberia a condição [[unconscious:Inconsciente]], [[captivated:Cativado]], [[controlled:Controlado]] ou [[pacified:Pacificado]] devido a um efeito inimigo, o emblema consume a carga de um dos Cristais para substituir essa condição pela condição [[stunned:Atordoado]]."
         ]
+      },
+      {
+        "id": "lifePotion",
+        "type": "item",
+        "name": "Poção de Vida",
+        "value": 200,
+        "flavor": "Pequeno frasco com um elixir vermelho.",
+        "effects": [
+          "[ [[consumableTag:Consumível]] ] - Beber essa poção restaura a [[life:Vida]] de uma criatura. Além disso, um jogador pode usar este elixir imediatamente após um combate para reviver um aliado que esteja à [[nearDeath:Beira da Morte]] sem efeitos negativos"
+        ]
       }
     ]
   },
@@ -560,16 +559,6 @@
       {
         "id": "buyingSpecial",
         "type": "reference"
-      },
-      {
-        "id": "lifePotion",
-        "type": "item",
-        "name": "Poção de Vida",
-        "value": 200,
-        "flavor": "Pequeno frasco com um elixir vermelho.",
-        "effects": [
-          "[ [[consumableTag:Consumível]] ] - Beber essa poção restaura a [[life:Vida]] de uma criatura. Além disso, um jogador pode usar este elixir imediatamente após um combate para reviver um aliado que esteja à [[nearDeath:Beira da Morte]] sem efeitos negativos"
-        ]
       },
       {
         "id": "strengthTonic",
@@ -620,9 +609,9 @@
         ]
       },
       {
-        "id": "toxins",
+        "id": "poisonsToxins",
         "type": "subSection",
-        "name": "Toxinas",
+        "name": "Toxinas e Venenos",
         "list": [
           {
             "id": "toxin1",
@@ -668,14 +657,7 @@
             "effects": [
               "[ [[consumableTag:Consumível]] ] - Você pode envenenar sua arma como parte de um [[attack:Ataque]]. Na primeira vez que acertar um alvo, ele ficará [[intoxicated:Intoxicado]] caso sua Dificuldade seja igual ou inferior à 5. Toda rolagem contra a criatura intoxicada tem [[acc:CA +1]]"
             ]
-          }
-        ]
-      },
-      {
-        "id": "poisons",
-        "type": "subSection",
-        "name": "Venenos",
-        "list": [
+          },
           {
             "id": "poison1",
             "type": "item",
@@ -990,6 +972,47 @@
               "[ [[useTag:6 Usos]] ] - Permite negar uma ocorrência de dano.",
               "Requer [[martialTraining:Treinamento Marcial]]"
             ]
+          }
+        ]
+      },
+      {
+        "id": "rareMagicSupplies",
+        "type": "subSection",
+        "name": "Suprimentos Mágicos Raros",
+        "list": [
+          {
+            "id": "supremeMagicCrystal",
+            "type": "item",
+            "name": "Cristal Mágico Supremo",
+            "value": 500,
+            "flavor": "Pode ser encontrado encravado em cajados, varinhas e outros adereços de Místicos ou convertido em tinta mágica para Grimórios.",
+            "effects": [
+              "[ [[consumableTag:Consumível]] ] - Gera 4 cargas de energia mágica que pode ser usada para conjurar efeitos de Arcanos em combate. Após gastar todas as suas cargas, é consumido e se desfaz em pó."
+            ],
+            "tag": "magic"
+          },
+          {
+            "id": "oblivionCatalyzer",
+            "type": "item",
+            "name": "Catalizador do Oblívio",
+            "value": 1000,
+            "flavor": "O catalizador de um Místico especializado em infiltração.",
+            "effects": [
+              "[ [[resourceTag:Recurso]] ] - Cristais vinculados ao catalisador podem gerar uma carga de energia mágica adicional. Vincular um cristal ao catalisador requer uma Ação e destrói qualquer outro cristal anteriormente vinculado.",
+              "[ [[resourceTag:Recurso]] ] - O usuário pode consumir uma carga de energia de um cristal vinculado para ocultar mágicamente sua presença e de seus aliados para Espreitar sem precisar de um teste."
+            ],
+            "tag": "magic"
+          },
+          {
+            "id": "thousandEyesTome",
+            "type": "item",
+            "name": "Tomo dos Mil Olhos",
+            "value": 1000,
+            "flavor": "Um poderoso tomo encantado contendo o conhecimento acumulado de incontáveis Místicos ao longo das eras.",
+            "effects": [
+              "[ [[consumableTag:Consumível]] ] - Ao estudar este livro por 24 horas ininterruptas, seus segredos são revelados ao usuário e ele recebe uma Arcano de sua escolha para cada ponto de [[wit:Astúcia]] que possui. Após isso, o usuário faz um teste de Mente DIF 3 sem nenhum modificador ou dado extra adicional. Se falhar, sua [[wit:Astúcia]] e [[spirit:Espírito]] são reduzidos em 1 permanentemente. Após o uso, o tomo se torna inativo pelos próximos d6 séculos."
+            ],
+            "tag": "magic"
           }
         ]
       }

@@ -115,7 +115,7 @@
             "id": "specialAreas",
             "type": "guideText",
             "name": "Áreas Especiais",
-            "text": "Áreas Especiais tem um conteúdo especial, além do conteúdo comum, que pode ser encontrado pelos jogadores com um Desafio de Mente contra a DIF do Covil + 1. Role um d6 para determinar o tipo de conteúdo de acordo com a tabela para uma área selvagem ou Civilizada."
+            "text": "Além do seu conteúdo comum, áreas Especiais tem um conteúdo especial, que pode ser encontrado pelos jogadores com um Desafio de Mente contra a DIF do Covil + 1. Role um d6 para determinar o tipo de conteúdo de acordo com a tabela para o tipo de área."
           },
           {
             "id": "wildAreas",
@@ -123,6 +123,7 @@
             "name": "",
             "headers": ["Área Selvagem", "Conteúdo Escondido"],
             "render": ["name", "text"],
+            "inline": true,
             "list": [
               {
                 "id": "secretPassage",
@@ -166,8 +167,9 @@
             "id": "exploredAreas",
             "type": "list",
             "name": "",
-            "headers": ["Área Selvagem", "Conteúdo Escondido"],
+            "headers": ["Área Explorada", "Conteúdo Escondido"],
             "render": ["name", "text"],
+            "inline": true,
             "list": [
               {
                 "id": "secretPassage",
@@ -195,7 +197,7 @@
                 "id": "shopShelter",
                 "type": "guideText",
                 "name": "Abrigo com Mercador",
-                "text": "O grupo pode descansar sem precisar se Esconder. No Abrigo há um mercador: Role um d6 para determinar seu tipo na tabela de Lojas."
+                "text": "O grupo pode descansar sem precisar se Esconder. No Abrigo há um mercador."
               },
               {
                 "id": "monsterHouse",
@@ -207,13 +209,14 @@
             "id": "areaContent",
             "type": "guideText",
             "name": "Conteúdo da Área",
-            "text": "Em cada área, role um d6 para determinar o tipo de conteúdo de acordo com a Tabela. \n Para o resultado \"Encontro\", role na coluna seguinte para determinar o tipo. Cada covil uma lista com Encontros para cada tipo. \n"
+            "text": "Em cada área, role um d6 para determinar o tipo de conteúdo. \n Para o resultado \"Encontro\", role na coluna seguinte para determinar o tipo. Cada covil uma lista com Encontros para cada tipo. \n"
           },
           {
-            "id": "mappingTable",
+            "id": "contentTable",
             "type": "guideTable",
             "name": "",
             "headers": ["Conteúdo", "Encontros"],
+            "inline": true,
             "content": [
               ["**Vazio**", "Especial do covil"],
               ["**Vazio**", "Criatura Agressiva"],
@@ -228,15 +231,11 @@
           },
           {
             "id": "areaEnemies",
-            "type": "guideText",
-            "name": "Inimigos na Área",
-            "text": "Quando houver Inimigos em uma área, role um d6 para cada Jogador para determinar o tipo e quantidade de Inimigos de acordo com a Tabela. Escolha os Inimigos de cada tipo a partir da Lista de Inimigos do Covil."
-          },
-          {
-            "id": "enemyTable",
             "type": "guideTable",
-            "name": "",
+            "name": "Inimigos na Área",
+            "text": "Quando houver Inimigos em uma área, role um d6 para cada Jogador para determinar o tipo e quantidade de Inimigos de acordo com a Tabela. Escolha os Inimigos de cada tipo a partir da Lista de Inimigos do Covil.",
             "headers": ["Inimigos"],
+            "inline": true,
             "content": [
               ["1x Lacaio"],
               ["2x Lacaios"],
@@ -258,10 +257,10 @@
             "id": "loot",
             "type": "guideText",
             "name": "Achados",
-            "text": "Após um combate em uma área Civilizada, o grupo encontra itens com as criaturas que acabaram de derrotar, em acampamentos ou baús próximos, ou até em cadáveres de vitimas recentes. Para determinar o valor (em DO) desses Achados, role um d6 x DIF do Covil x 50. \n\n A cada 100 DO em achados, parte do valor vem na forma de um Item Mundano. Role na tabela para determinar o item.  \n\n A cada 1000 PO de tesouro, adicione parte do valor total na forma de um Item Especial. \n\n No caso de Equipamentos, use a ordem da rolagem para determinar seu valor na sequência: 10-25-75-200-500."
+            "text": "Após um combate em uma área que não é selvagem, o grupo pode encontrar itens com as criaturas derrotadas, em baús ou acampamentos próximos, ou em cadáveres de vitimas recentes. \n\n Para determinar o valor (em DO) desses Achados, role um d6 x DIF do Covil x 50. \n\n Role uma vez na tabela para cada 100 DO do valor total para determinar os itens encontrados e subtraia o valor dos itens desse total. O valor restante é encontrado na forma de moedas."
           },
           {
-            "id": "civLootTable",
+            "id": "LootTable",
             "type": "list",
             "name": "Lista de Achados",
             "headers": ["Achado", "Quantidade"],
@@ -282,6 +281,7 @@
               {
                 "id": "suppliesTable",
                 "type": "reference",
+                "selectionType": "multiroll",
                 "quantityType": "d6"
               },
               {
@@ -290,13 +290,13 @@
               },
               {
                 "id": "naturalResources",
-                "type": "reference",
-
-                "quantityType": "d6 Explosivo"
+                "type": "reference"
               },
               {
-                "id": "specialLoot",
-                "type": "reference"
+                "id": "empty",
+                "type": "guideText",
+                "name": "Nada.",
+                "text": ""
               }
             ]
           },
@@ -304,38 +304,45 @@
             "id": "suppliesTable",
             "type": "list",
             "name": "Suprimentos",
-            "headers": ["Suprimento"],
+            "headers": [],
             "render": ["name"],
+            "inline": true,
             "list": [
-              { "id": "provisions", "type": "reference" },
+              { "id": "rations", "type": "reference" },
+              { "id": "bottledWater", "type": "reference" },
               { "id": "repairKits", "type": "reference" },
               { "id": "specialSupplies", "type": "reference" },
               { "id": "projectiles", "type": "reference" },
-              { "id": "medicalSupplies", "type": "reference" },
-              { "id": "magicSupplies", "type": "reference" }
+              { "id": "medicalSupplies", "type": "reference" }
             ]
           },
           {
             "id": "specialSupplies",
             "type": "list",
             "name": "Suprimentos Especiais",
-            "headers": ["Suprimento"],
+            "headers": [],
             "render": ["name"],
+            "inline": true,
             "list": [
               { "id": "strengthTonic", "type": "reference" },
               { "id": "smokeHerb", "type": "reference" },
               { "id": "smokeBomb", "type": "reference" },
               { "id": "fireBomb", "type": "reference" },
-              { "id": "toxins", "type": "reference", "selectionType": "diff" },
-              { "id": "poisons", "type": "reference", "selectionType": "diff" }
+              {
+                "id": "poisonsToxins",
+                "type": "reference",
+                "selectionType": "value"
+              },
+              { "id": "magicSupplies", "type": "reference" }
             ]
           },
           {
             "id": "magicSupplies",
             "type": "list",
-            "name": "Suprimentos Especiais",
-            "headers": ["Suprimento"],
+            "name": "Suprimentos Mágicos",
+            "headers": [],
             "render": ["name"],
+            "inline": true,
             "list": [
               { "id": "magicCrystal", "type": "reference" },
               { "id": "magicCrystal", "type": "reference" },
@@ -346,7 +353,7 @@
                 "type": "reference"
               },
               {
-                "id": "catalyser",
+                "id": "refinedMagicCrystal",
                 "type": "reference"
               }
             ]
@@ -355,14 +362,31 @@
             "id": "brokenEquipment",
             "type": "list",
             "name": "Equipamentos Quebrados",
-            "headers": ["Equipamento"],
+            "headers": [],
             "render": ["name"],
+            "inline": true,
             "list": [
-              { "id": "shields", "type": "reference" },
-              { "id": "armors", "type": "reference" },
-              { "id": "1hWeapons", "type": "reference" },
-              { "id": "1hWeapons", "type": "reference" },
-              { "id": "2hWeapons", "type": "reference" },
+              {
+                "id": "shields",
+                "type": "reference",
+                "selectionType": "value"
+              },
+              { "id": "armors", "type": "reference", "selectionType": "value" },
+              {
+                "id": "1hWeapons",
+                "type": "reference",
+                "selectionType": "value"
+              },
+              {
+                "id": "1hWeapons",
+                "type": "reference",
+                "selectionType": "value"
+              },
+              {
+                "id": "2hWeapons",
+                "type": "reference",
+                "selectionType": "value"
+              },
               {
                 "id": "intactEquipment",
                 "type": "reference"
@@ -372,15 +396,32 @@
           {
             "id": "intactEquipment",
             "type": "list",
-            "name": "Equipamentos Quebrados",
-            "headers": ["Equipamento"],
+            "name": "Equipamentos Intactos",
+            "headers": [],
             "render": ["name"],
+            "inline": true,
             "list": [
-              { "id": "shields", "type": "reference" },
-              { "id": "armors", "type": "reference" },
-              { "id": "1hWeapons", "type": "reference" },
-              { "id": "2hWeapons", "type": "reference" },
-              { "id": "magicItems", "type": "reference" },
+              {
+                "id": "shields",
+                "type": "reference",
+                "selectionType": "value"
+              },
+              { "id": "armors", "type": "reference", "selectionType": "value" },
+              {
+                "id": "1hWeapons",
+                "type": "reference",
+                "selectionType": "value"
+              },
+              {
+                "id": "1hWeapons",
+                "type": "reference",
+                "selectionType": "value"
+              },
+              {
+                "id": "2hWeapons",
+                "type": "reference",
+                "selectionType": "value"
+              },
               {
                 "id": "magicEquipment",
                 "type": "reference"
@@ -391,101 +432,42 @@
             "id": "magicEquipment",
             "type": "list",
             "name": "Equipamentos Mágicos",
-            "headers": ["Equipamento"],
+            "headers": [],
             "render": ["name"],
+            "inline": true,
             "list": [
               { "id": "shields", "type": "reference" },
-              { "id": "armors", "type": "reference" },
-              { "id": "1hWeapons", "type": "reference" },
-              { "id": "2hWeapons", "type": "reference" },
+              { "id": "magicArmors", "type": "reference" },
+              { "id": "magic1hWeapons", "type": "reference" },
+              { "id": "magic2hWeapons", "type": "reference" },
+              {
+                "id": "rareMagicList",
+                "type": "reference"
+              },
               {
                 "id": "legendaryEquipment",
-                "type": "reference"
+                "type": "guideText",
+                "name": "Equipamento Lendário",
+                "text": "WIP"
               }
             ]
           },
           {
-            "id": "magicItems",
+            "id": "rareMagicList",
             "type": "list",
-            "name": "Items Mágicos",
-            "headers": ["Equipamento"],
+            "name": "Suprimentos Mágicos Raros",
+            "headers": [],
             "render": ["name"],
+            "inline": true,
             "list": [
-              { "id": "catalyser", "type": "reference" },
-              { "id": "armors", "type": "reference" },
-              { "id": "1hWeapons", "type": "reference" },
-              { "id": "2hWeapons", "type": "reference" },
-              { "id": "magicItems", "type": "reference" },
-              {
-                "id": "legendaryEquipment",
-                "type": "reference"
-              }
+              { "id": "oblivionCatalyzer", "type": "reference" },
+              { "id": "sanityEmblem", "type": "reference" },
+              { "id": "lifePotion", "type": "reference" },
+              { "id": "supremeMagicCrystal", "type": "reference" },
+              { "id": "thousandEyesTome", "type": "reference" },
+              { "id": "lifePotion", "type": "reference" }
             ]
           },
-          {
-            "id": "lootTable",
-            "type": "guideTable",
-            "name": "",
-            "headers": [
-              "Suprimentos",
-              "Consumíveis",
-              "Suprimentos Mágicos",
-              "Equipamentos Quebrados"
-            ],
-            "content": [
-              [
-                "Ração",
-                "Poção da Força do Marinheiro",
-                "Cristal Mágico",
-                "Escudo"
-              ],
-              [
-                "Kit de Reparo",
-                "Erva-de-fumo dos Pequenos",
-                "Cristal Mágico",
-                "Armadura"
-              ],
-              [
-                "Consumível",
-                "Bomba de Fumaça",
-                "Cristal Mágico",
-                "Arma de 1 Mão"
-              ],
-              [
-                "Flechas/Setas",
-                "Bomba Incendiária",
-                "Cristal Mágico",
-                "Arma de 1 Mão"
-              ],
-              [
-                "Suprimentos Médicos",
-                "Toxina",
-                "Runa Mágica",
-                "Arma de 2 Mãos"
-              ],
-              [
-                "Suprimentos Mágicos",
-                "Veneno",
-                "Relíquia Sagrada",
-                "Equipamento Intacto"
-              ]
-            ]
-          },
-          {
-            "id": "lootTable",
-            "type": "guideTable",
-            "name": "",
-            "headers": ["Itens Especiais"],
-            "content": [
-              ["Catalisador Mágico"],
-              ["Emblema da Sanidade"],
-              ["Equipamento Encantado"],
-              ["Poção de Vida"],
-              ["Equipamento Mágico"],
-              ["Item Lendário"]
-            ]
-          },
-
           {
             "id": "naturalResources",
             "type": "list",
@@ -497,39 +479,43 @@
               {
                 "id": "medicinalResource",
                 "type": "reference",
-                "quantityType": "d6 Explosivo"
+                "quantityType": "d6 Explosivo",
+                "selectionType": "diff"
               },
 
               {
                 "id": "foodResource",
                 "type": "reference",
-                "quantityType": "d6 Explosivo"
+                "quantityType": "d6 Explosivo",
+                "selectionType": "diff"
               },
 
               {
                 "id": "magicResource",
                 "type": "reference",
-                "quantityType": "d6 Explosivo"
+                "quantityType": "d6 Explosivo",
+                "selectionType": "diff"
               },
 
               {
                 "id": "mineralResource",
                 "type": "reference",
-                "quantityType": "d6 Explosivo"
+                "quantityType": "d6 Explosivo",
+                "selectionType": "diff"
               },
               {
                 "id": "wildLoot",
                 "type": "option",
+                "reference": "LootTable",
                 "name": "Achados em Baú ou Cadáver",
-                "effects": ["Role normalmente na tabela de Achados d6 vezes"],
-                "quantityType": "d6 Explosivo"
+                "effects": ["Role normalmente na tabela de Achados"]
               },
               {
                 "id": "uniqueResource",
                 "type": "option",
                 "name": "Recurso Único do Covil",
                 "effects": ["d6 Recursos Únicos do Covil"],
-                "quantityType": "d6 Explosivo"
+                "quantityType": "d6"
               }
             ]
           }

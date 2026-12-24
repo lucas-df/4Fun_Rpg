@@ -56,6 +56,8 @@ const optionSchema = z.object({
   effects: z.array(z.string()),
   reference: z.string().optional(),
   quantity: z.number().optional(),
+  quantityType: z.string().optional(),
+  selectionType: z.string().optional(),
 });
 
 const skillSelectSchema = z.object({
@@ -119,6 +121,7 @@ const guideTableSchema = z.object({
   text: z.string().optional(),
   headers: z.array(z.string()),
   content: z.array(z.array(z.string())),
+  inline: z.boolean().optional(),
 });
 
 export type GuideTable = Extract<Info, { type: "guideTable" }>;
@@ -241,6 +244,7 @@ const listSchema = z.object({
   quantity: z.enum(["d6", "d6 Explosivo"]).optional(),
   //roll: z.enum(["random", "weighted", "diff"]).optional(), //se tiver uma rolagem ou escolha, indica o tipo
   hidden: z.boolean().optional(), // não exibe a lista no guia
+  inline: z.boolean().optional(), // visualização lado a lado
 });
 
 export type List = z.infer<typeof listSchema>;
@@ -859,6 +863,7 @@ export const Compendium = {
       type: "guideTable",
       name: list.name,
       ...(list.text ? { text: list.text } : {}),
+      ...(list.inline ? { inline: true } : {}),
       headers: list.headers.filter(used),
       content: content.map((row) => row.filter(used)),
     };

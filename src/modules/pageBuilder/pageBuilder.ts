@@ -155,7 +155,7 @@ export class SectionPage {
           info.type === "form"
             ? this.formCell(info)
             : info.type === "guideTable"
-              ? view.renderTable(info.headers, info.content, this.keywords)
+              ? this.tableBody(info)
               : view.parseText(
                   Compendium.getFullDescription(info),
                   this.keywords,
@@ -184,9 +184,33 @@ export class SectionPage {
     }, []);
 
     view.renderTopics(box, toc, topics);
+    let row: HTMLElement | null = null;
+    for (const info of list) {
+      const div = box.querySelector<HTMLElement>(`#${info.id}`);
+      if (!div) continue;
+      if (info.type !== "guideTable" || !info.inline) {
+        row = null;
+        continue;
+      }
+      if (row?.parentElement !== div.parentElement) {
+        row = document.createElement("div");
+        row.className = "side-row";
+        div.before(row);
+      }
+      row!.append(div);
+    }
     this.cfg.onRender?.(box, list);
   }
-
+  private tableBody(info: Extract<Info, { type: "guideTable" }>): Node {
+    const body = document.createDocumentFragment();
+    if (info.text) {
+      const p = document.createElement("div");
+      p.append(view.parseText(info.text, this.keywords));
+      body.append(p);
+    }
+    body.append(view.renderTable(info.headers, info.content, this.keywords));
+    return body;
+  }
   /** Campo do form; se estiver em grupo, vira uma célula com rótulo dentro da linha. */
   private formCell(info: Form & { row?: string }): Node {
     const field =

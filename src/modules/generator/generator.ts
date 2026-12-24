@@ -155,6 +155,271 @@ const isItemList = (l: List) => scopes[l.id]?.opts.type === "item";
 const qtyOf = (e: List["list"][number]) =>
   e.type === "reference" ? (e.quantity ?? 1) : 1;
 
+export type Roll = { die?: number; sides?: number; ref: Reference };
+
+/** Rola um dado com um lado por elemento da lista e retorna o resultado. */
+export const rollList = (list: List): Roll | undefined => {
+  const sides = list.list.length;
+  const die = Math.floor(Math.random() * sides) + 1;
+  const entry = list.list[die - 1];
+  return entry && { die, sides, ref: { id: entry.id, type: "reference" } };
+};
+
+/** Seleciona o elemento pela DIF do covil, sem rolagem. */
+const pickByDiff = (list: List, diff: number): Roll | undefined => {
+  const entry = list.list[Math.min(diff, list.list.length) - 1];
+  return entry && { ref: { id: entry.id, type: "reference" } };
+};
+
+/** Rola um d6 por vez, continuando no 6 até o limite de dados. */
+const rollQty = (maxDice: number): number[] => {
+  const dice: number[] = [];
+  do {
+    dice.push(Math.floor(Math.random() * 6) + 1);
+  } while (dice.at(-1) === 6 && dice.length < maxDice);
+  return dice;
+};
+
+export type Loot = {
+  rolls: Roll[];
+  qtyDice?: number[];
+  multi?: Loot[];
+  treasure?: { die: number; diff: number; value: number; coins: number };
+  none?: boolean; // nenhum item
+};
+
+/** Busca uma list pelo id; uma subSection vira list com seus itens e referências. */
+const findList = (id: string): List | undefined => {
+  const list = Compendium.lists().find((l) => l.id === id);
+  if (list) return list;
+
+  const sub = Compendium.allSections
+    .flatMap((s) => s.list)
+    .find(
+      (e): e is SubSection =>
+        !Array.isArray(e) && e.type === "subSection" && e.id === id,
+    );
+  if (!sub) return;
+
+  return {
+    id: sub.id,
+    type: "list",
+    name: sub.name,
+    headers: ["Nome"],
+    render: ["name"],
+    list: sub.list.flatMap((e) =>
+      e.type === "item" || e.type === "reference" ? [e] : [],
+    ),
+  };
+};
+
+const valueLimits = [10, 25, 75, 200, 500];
+
+/** Remove itens acima do limite da ordem; se nenhum couber, mantém os mais baratos. */
+const limitByValue = (entries: List["list"], order: number) => {
+  const max = valueLimits[Math.min(order, valueLimits.length - 1)]!;
+  const valueOf = (e: List["list"][number]) => {
+    const info = Compendium.resolve(e);
+    return info.type === "item" ? info.value : undefined;
+  };
+
+  // Entradas sem valor (ex.: sublistas) são mantidas
+  const allowed = entries.filter((e) => (valueOf(e) ?? 0) <= max);
+  if (allowed.length) return allowed;
+
+  const min = Math.min(...entries.map((e) => valueOf(e)!));
+  return entries.filter((e) => valueOf(e) === min);
+};
+
+/** Rola as listas em sequência até chegar em um item que não seja uma lista. */
+export const lootGen = (
+  wild: boolean,
+  level = 1,
+  diff = 1,
+  start = wild ? "naturalResources" : "LootTable",
+  blocked = start,
+  order = 0, // posição do achado no tesouro
+): Loot => {
+  const rolls: Roll[] = [];
+  let quantityType: string | undefined;
+  let list = findList(start);
+
+  const qtyDice = (type?: string) => {
+    const max = type === "d6 Explosivo" ? level : type === "d6" ? 1 : 0;
+    return max ? rollQty(max) : undefined;
+  };
+  let byDiff = false;
+  let byValue = false;
+  while (list) {
+    const entries = list.list.filter(
+      (e) => ((e.type === "option" && e.reference) || e.id) !== blocked,
+    );
+    const options = {
+      ...list,
+      list: byValue ? limitByValue(entries, order) : entries,
+    };
+    const roll: Roll | undefined = byDiff
+      ? pickByDiff(options, diff)
+      : rollList(options);
+    if (!roll) break;
+    rolls.push(roll);
+
+    const entry: List["list"][number] = entries.find(
+      (e) => e.id === roll.ref.id,
+    )!;
+    // Casos especiais
+    if (entry.id === "empty") return { rolls, none: true };
+    if (entry.id === "wildLoot")
+      return treasureGen(level, diff, blocked, rolls);
+    // Define como a próxima lista será percorrida
+    byDiff = "selectionType" in entry && entry.selectionType === "diff";
+    // Vale também para as sublistas seguintes
+    byValue ||= "selectionType" in entry && entry.selectionType === "value";
+    // Vale apenas o primeiro quantityType do caminho
+    if ("quantityType" in entry) quantityType ??= entry.quantityType;
+
+    const next =
+      entry.type === "option" && entry.reference ? entry.reference : entry.id;
+
+    // multiroll: o dado da entrada é o número de rolagens na próxima lista
+    if ("selectionType" in entry && entry.selectionType === "multiroll") {
+      const dice = qtyDice(entry.quantityType) ?? [1];
+      const times = dice.reduce((a, b) => a + b, 0);
+      const multi = Array.from({ length: times }, (_, i) =>
+        lootGen(wild, level, diff, next, blocked, i),
+      );
+      return { rolls, qtyDice: dice, multi };
+    }
+    list = findList(next);
+  }
+
+  const dice = qtyDice(quantityType);
+  return dice ? { rolls, qtyDice: dice } : { rolls };
+};
+
+/** Converte o resultado em linhas de texto, recuando as rolagens múltiplas. */
+const lootLines = ({ rolls, qtyDice, multi, treasure }: Loot): string[] => {
+  const lines = rolls.map((r) => {
+    const info = Compendium.resolve(r.ref);
+    const value = info.type === "item" ? ` (${info.value} DO)` : "";
+    const title = `${Compendium.getTitle(info).trim()}${value}`;
+    return r.die ? `🎲 d${r.sides}: ${r.die} → ${title}` : `DIF → ${title}`;
+  });
+
+  if (treasure)
+    lines.push(
+      `🎲 Valor: d6: ${treasure.die} × DIF ${treasure.diff} × 50 = ${treasure.value} DO`,
+    );
+  else if (qtyDice) {
+    const total = qtyDice.reduce((a, b) => a + b, 0);
+    lines.push(
+      `🎲 ${multi ? "Rolagens" : "Quantidade"}: ${qtyDice.join(" + ")} = ${total}`,
+    );
+  }
+
+  multi?.forEach((m, i) =>
+    lines.push("", `Achado ${i + 1}`, ...lootLines(m).map((l) => `    ${l}`)),
+  );
+  if (treasure?.coins) lines.push("", `Moedas: ${treasure.coins} DO`);
+  return lines;
+};
+
+export type LootItem = { id: string; name: string; value: number; qty: number };
+
+/** Reúne os itens finais do resultado, somando os repetidos. */
+export const lootItems = (
+  { rolls, qtyDice, multi, treasure, none }: Loot,
+  items = new Map<string, LootItem>(),
+): LootItem[] => {
+  const add = (id: string, name: string, value: number, qty: number) => {
+    const item = items.get(id) ?? { id, name, value, qty: 0 };
+    item.qty += qty;
+    items.set(id, item);
+  };
+  const ref = rolls.at(-1)?.ref;
+
+  if (multi) multi.forEach((m) => lootItems(m, items));
+  else if (ref && !none) {
+    const info = Compendium.resolve(ref);
+    add(
+      ref.id,
+      Compendium.getTitle(info),
+      info.type === "item" ? info.value : 0,
+      qtyDice?.reduce((a, b) => a + b, 0) ?? 1,
+    );
+  }
+  if (treasure?.coins) add("coins", "Moedas", 1, treasure.coins);
+  return [...items.values()];
+};
+
+/** Processo completo de Achados: valor, rolagens na tabela e moedas restantes. */
+const treasureGen = (
+  level: number,
+  diff: number,
+  blocked = "LootTable",
+  rolls: Roll[] = [],
+): Loot => {
+  const die = Math.floor(Math.random() * 6) + 1;
+  const value = die * diff * 50;
+  const multi = Array.from({ length: Math.floor(value / 100) }, (_, i) =>
+    lootGen(false, level, diff, "LootTable", blocked, i),
+  );
+  const spent = lootItems({ rolls: [], multi }).reduce(
+    (sum, i) => sum + i.value * i.qty,
+    0,
+  );
+  const coins = Math.max(0, value - spent);
+  return { rolls, multi, treasure: { die, diff, value, coins } };
+};
+
+/** Bloco de teste do processo padrão de tesouro. */
+const lootRoller = () => {
+  const wild = document.createElement("input");
+  wild.type = "checkbox";
+  const label = document.createElement("label");
+  label.append(wild, " Selvagem ");
+
+  const numberInput = (name: string) => {
+    const input = document.createElement("input");
+    input.type = "number";
+    input.min = input.value = "1";
+    input.setAttribute("aria-label", name);
+    return input;
+  };
+  const level = numberInput("Nível");
+  const diff = numberInput("DIF");
+
+  const result = document.createElement("p");
+  result.style.whiteSpace = "pre-wrap";
+  const summary = document.createElement("div");
+
+  const btn = iconBtn("Rerolar", "Rerolar", () => {
+    const lv = Math.max(1, Number(level.value) || 1);
+    const df = Math.max(1, Number(diff.value) || 1);
+    const loot = wild.checked ? lootGen(true, lv, df) : treasureGen(lv, df);
+    result.textContent = lootLines(loot).join("\n") || "Nenhum";
+
+    const items = lootItems(loot);
+    const total = items.reduce((sum, i) => sum + i.value * i.qty, 0);
+    summary.replaceChildren(
+      `Total: ${total} DO`,
+      ViewModule.renderTable(
+        ["Qtd.", "Item", "Valor"],
+        items.map((i) => [
+          i.id === "coins" ? "" : `${i.qty}x`,
+          `[[${i.id}:${i.name}]]`,
+          i.value ? `${i.value * i.qty} DO` : "—",
+        ]),
+        Compendium.keywords,
+      ),
+    );
+  });
+
+  const wrap = document.createElement("div");
+  wrap.append(label, "Nível ", level, " DIF ", diff, " ", btn, result, summary);
+  return wrap;
+};
+
 const listDefs: Record<string, ListOpts & { src: () => Source }> = {
   allEnemiesList: {
     id: "allEnemiesList",
@@ -438,6 +703,8 @@ export const GeneratorModule = new SectionPage({
       actions.append(save, btn);
       box.append(actions);
     }
+    if (GeneratorModule.selected.id === "lootGenerator")
+      box.append(lootRoller());
   },
 });
 

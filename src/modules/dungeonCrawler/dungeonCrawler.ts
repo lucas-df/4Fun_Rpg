@@ -2,7 +2,6 @@ import { SectionPage } from "../pageBuilder/pageBuilder.js";
 import { Compendium } from "../compendium/compendium.js";
 import { ViewModule } from "../view.js";
 import type { Dungeon, Info, Reference } from "../compendium/compendium.js";
-
 type Area = Dungeon["map"][number][number];
 
 const contentLabels: Record<Area["content"][number], string> = {

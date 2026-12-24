@@ -531,15 +531,10 @@
             ]
           },
           {
-            "id": "valuableGuide",
-            "type": "guideText",
-            "name": "Objetos de Valor",
-            "text": "Muitas vezes, os tesouros encontrados vem na forma de obras de arte, peças de decoração, joias, ou metais preciosos. Tem pouca utilidade para o povo comum, mas na mão do colecionador certo, pode valer uma fortuna. O seu valor varia com o material e geralmente é necessário um olho treinado para avaliar o verdadeiro valor.  \n\n            **Efeito:** 50% de chance de valor de venda dobrado ao negociar em cidades."
-          },
-          {
             "id": "treasureValuable",
             "type": "list",
             "name": "Objetos de Valor",
+            "text": "Muitas vezes, os tesouros encontrados vem na forma de obras de arte, peças de decoração, joias, ou metais preciosos. Tem pouca utilidade para o povo comum, mas na mão do colecionador certo, pode valer uma fortuna. O seu valor varia com o material e geralmente é necessário um olho treinado para avaliar o verdadeiro valor.  \n\n            **Efeito:** 50% de chance de valor de venda dobrado ao negociar em cidades.",
             "headers": ["Valor [DO]", "Material do objeto"],
             "render": ["value", "name"],
             "list": [

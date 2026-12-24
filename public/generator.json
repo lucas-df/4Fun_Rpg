@@ -103,7 +103,7 @@
         {
           "id": "genCiv",
           "type": "form",
-          "name": "Nível de Civilização",
+          "name": "Nível de Exploração",
           "input": "number"
         },
         {
@@ -147,5 +147,11 @@
         "source": "allItemsList"
       }
     ]
+  },
+  {
+    "id": "lootGenerator",
+    "type": "section",
+    "name": "Gerador de Tesouro",
+    "list": []
   }
 ]
