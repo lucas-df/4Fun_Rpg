@@ -4,7 +4,9 @@ const formSchema = z.object({
   id: z.string(),
   type: z.literal("form"),
   name: z.string(),
-  input: z.enum(["text", "number", "select", "multiselect", "enum"]).optional(),
+  input: z
+    .enum(["text", "number", "select", "multiselect", "enum", "clash"])
+    .optional(),
   choices: z.array(z.string()).optional(), // opções do input "enum"
   source: z.string().optional(), // chave de GeneratorLists
   min: z.number().optional(),
@@ -48,28 +50,8 @@ const tagLabels: Partial<Record<z.infer<typeof tagNameSchema>, string>> = {
 
 export type Form = Extract<Info, { type: "form" }>;
 
-// substitui skillOptionSchema
-const optionSchema = z.object({
-  id: z.string(),
-  type: z.literal("option"),
-  name: z.string(),
-  effects: z.array(z.string()),
-  reference: z.string().optional(),
-  quantity: z.number().optional(),
-  quantityType: z.string().optional(),
-  selectionType: z.string().optional(),
-});
-
 const skillSelectSchema = z.object({
-  type: z.enum([
-    "skill",
-    "item",
-    "enemy",
-    "option",
-    "guideText",
-    "parent",
-    "self",
-  ]), // o que pode ser escolhido
+  type: z.enum(["skill", "item", "enemy", "guideText", "parent", "self"]), // o que pode ser escolhido
   idFilter: z.union([z.string(), z.array(z.string())]).optional(),
   min: z.number().optional(),
   max: z.number().optional(), // section, subSection ou list
@@ -108,10 +90,15 @@ const guideSchema = z.object({
   id: z.string(),
   type: z.literal("guideText"),
   name: z.string(),
-  text: z.string(),
+  text: z.union([z.string(), z.array(z.string())]),
   icon: z.string().optional(),
   color: z.string().optional(),
   img: z.string().optional(),
+  tags: z.array(tagSchema).optional(),
+  reference: z.string().optional(),
+  quantity: z.number().optional(),
+  quantityType: z.string().optional(),
+  selectionType: z.string().optional(),
 });
 
 const guideTableSchema = z.object({
@@ -136,9 +123,10 @@ const referenceSchema = z.object({
   plus: z.array(z.string()).optional(), // ids dos plus adquirido
   level: z.number().optional(), // nível adquirido do arcano
   weight: z.number().optional(), // se estiver numa lista, indica o peso da rolagem
+  optionsTable: z.boolean().optional(),
 });
 
-const optionEntry = z.union([optionSchema, referenceSchema]);
+const optionEntry = z.union([guideSchema, referenceSchema]);
 
 type OptionEntry = z.infer<typeof optionEntry>;
 
@@ -159,6 +147,7 @@ const skillSchema = z.object({
   icon: z.string().optional(),
   color: z.string().optional(),
   options: optionsField,
+  optionsTable: z.boolean().optional(),
 });
 
 const itemSchema = z.object({
@@ -178,7 +167,7 @@ const enemySchema = z.object({
   id: z.string(),
   type: z.literal("enemy"),
   name: z.string(),
-  rank: z.enum(["trap", "lackey", "rival", "boss", "colossus"]),
+  rank: z.enum(["hazard", "lackey", "rival", "boss", "colossus"]),
   flavor: z.string(),
   attack: z.number(),
   defense: z.number(),
@@ -187,6 +176,16 @@ const enemySchema = z.object({
   skills: z.array(referenceSchema),
   options: optionsField,
 });
+
+const clashSchema = z.object({
+  id: z.string(),
+  type: z.literal("clash"),
+  name: z.string(),
+  enemies: z.array(referenceSchema),
+  diff: z.number(),
+});
+
+export type Clash = z.infer<typeof clashSchema>;
 
 const arcaneSchema = skillSchema.omit({ effects: true }).extend({
   type: z.literal("arcane"),
@@ -223,9 +222,9 @@ const infoSchema = z.discriminatedUnion("type", [
   itemSchema,
   guideTableSchema,
   formSchema,
-  optionSchema,
   arcaneSchema,
   functionSchema,
+  clashSchema,
 ]);
 
 const entrySchema = z.union([infoSchema, referenceSchema]);
@@ -325,19 +324,32 @@ const areaSchema = z.object({
   enemies: z.array(referenceSchema).optional(),
 });
 
+const encounterSchema = referenceSchema.extend({
+  extraFlavor: z.string().optional(),
+});
+
 const dungeonSchema = z.object({
   id: z.string(),
   type: z.literal("dungeon"),
   name: z.string(),
   flavor: z.string().optional(),
   diff: z.number(),
-  civ: z.number(),
-  effects: z.array(simpleSkillSchema),
+  exp: z.number(),
+  effects: z.array(referenceSchema),
   boss: z.array(referenceSchema),
-  enemyList: z.array(referenceSchema),
-  encounters: z.array(z.string()),
-  uniqueResource: itemSchema,
+  enemyList: z.array(clashSchema),
+  wildEnemyList: z.array(clashSchema),
+  encounters: z.object({
+    uniqueEncounter: encounterSchema.optional(),
+    creatureHazard: encounterSchema.optional(),
+    ambientHazard: encounterSchema.optional(),
+    blockedPassage: encounterSchema.optional(),
+    trap: encounterSchema.optional(),
+  }),
+  uniqueResource: referenceSchema,
   map: z.array(z.array(areaSchema)),
+  specialFlavors: z.record(z.string(), z.string()).optional(),
+  lurk: z.enum(["Agilidade", "Resistência", "Astúcia", "Espírito"]),
 });
 
 export type Dungeon = z.infer<typeof dungeonSchema>;
@@ -391,6 +403,7 @@ const characterSchema = z.object({
 export type Character = z.infer<typeof characterSchema>;
 
 const SAVED_KEY = "character.json";
+const DUNGEON_KEY = "dungeons.json";
 
 const bullets = (effects: string[]) =>
   effects.length ? "\u25AA " + effects.join("\n\n \u25AA ") : "";
@@ -403,7 +416,10 @@ const levelText = (levels: { name: string; effects: string[] }[]) =>
 const appliesTo = (applyTo: number | number[], i: number) =>
   [applyTo].flat().includes(i);
 
-const applyTags = (effects: string[], tags: z.infer<typeof tagSchema>[] = []) =>
+export const applyTags = (
+  effects: string[],
+  tags: z.infer<typeof tagSchema>[] = [],
+) =>
   effects.map((effect, i) => {
     const labels = tags.flatMap((t) => {
       if (
@@ -416,6 +432,9 @@ const applyTags = (effects: string[], tags: z.infer<typeof tagSchema>[] = []) =>
     });
     return labels.length ? `${labels.join(" ")} - ${effect}` : effect;
   });
+
+const textOf = (text: string | string[], tags?: z.infer<typeof tagSchema>[]) =>
+  Array.isArray(text) ? bullets(applyTags(text, tags)) : text;
 
 /** Converte tags com applyTo no sinalizador em texto. Outros valores passam sem alteração. */
 const toTagLabel = (v: unknown) => {
@@ -442,6 +461,8 @@ export const Compendium = {
   dungeonSrc: `${import.meta.env.BASE_URL}dungeonGuide.json`,
 
   dungeons: [] as Dungeon[],
+  defaultDungeons: [] as Dungeon[],
+  fileDungeons: [] as Dungeon[],
   dungeonsSrc: `${import.meta.env.BASE_URL}dungeons.json`,
   generatorSections: [] as Section[],
   generatorSrc: `${import.meta.env.BASE_URL}generator.json`,
@@ -518,6 +539,40 @@ export const Compendium = {
       )
       .flatMap((e) => (!Array.isArray(e) && e.type === "list" ? [e] : []));
   },
+  optionsTableOf(info: Info, parent?: Info) {
+    if (
+      info.type !== "skill" &&
+      info.type !== "species" &&
+      info.type !== "function"
+    )
+      return;
+    if (!info.optionsTable || info.selectionName) return;
+
+    const min = info.select?.min ?? 1;
+    const max = info.select?.max ?? 1;
+    const owner = info.select?.type === "parent" ? parent : info;
+
+    const content = this.choicesOf(owner).map((group) => [
+      group
+        .map((o) => {
+          const opt = this.resolve(o);
+          const qty =
+            o.type === "reference" && o.quantity ? ` x${o.quantity}` : "";
+          const text =
+            opt.type === "guideText" &&
+            Array.isArray(opt.text) &&
+            opt.text.length
+              ? `\n${textOf(opt.text, info.tags)}`
+              : "";
+          return `${this.getTitle(opt)}${qty}${text}`;
+        })
+        .join(" + "),
+    ]);
+    if (!content.length) return;
+
+    const range = min === max ? `${max}` : `${min} a ${max}`;
+    return { headers: [`Escolha ${range}:`], content };
+  },
   /** Gera keywords a partir de uma lista de itens. Ids repetidos sobrescrevem os anteriores. */
   register(infos: Info[]): void {
     for (const info of infos) {
@@ -552,6 +607,8 @@ export const Compendium = {
         ? this.applySelection(found, entry.selection, parent)
         : found;
 
+      if (entry.optionsTable !== undefined)
+        result = { ...result, optionsTable: entry.optionsTable };
       return entry.plus ? this.applyPlus(result, entry.plus) : result;
     }
     if (!found) {
@@ -575,7 +632,16 @@ export const Compendium = {
     this.arcaneSections = await this.load(this.arcaneSrc);
     this.shopSections = await this.load(this.shopSrc);
     this.enemySections = await this.load(this.enemySrc);
-    this.dungeonSections = await this.load(this.dungeonSrc);
+    const guide = await this.loadJson(
+      this.dungeonSrc,
+      z.union([sectionSchema, dungeonSchema]),
+    );
+    this.dungeonSections = guide.filter(
+      (e): e is Section => e.type === "section",
+    );
+    this.defaultDungeons = guide.filter(
+      (e): e is Dungeon => e.type === "dungeon",
+    );
     this.generatorSections = await this.load(this.generatorSrc);
     this.allSections = [
       ...this.guideSections,
@@ -597,7 +663,8 @@ export const Compendium = {
         icon: "",
       };
     }
-    this.dungeons = await this.loadJson(this.dungeonsSrc, dungeonSchema);
+    this.fileDungeons = await this.loadJson(this.dungeonsSrc, dungeonSchema);
+    this.dungeons = this.mergeDungeons();
     const defaults = await this.loadJson(this.charactersSrc, characterSchema);
     this.defaultCount = defaults.length;
     this.characters = [...defaults, ...this.loadSaved()];
@@ -630,6 +697,51 @@ export const Compendium = {
     ];
   },
 
+  loadSavedDungeons(): Dungeon[] {
+    try {
+      return z
+        .array(dungeonSchema)
+        .parse(JSON.parse(localStorage.getItem(DUNGEON_KEY) ?? "[]"));
+    } catch {
+      return [];
+    }
+  },
+
+  isDefaultDungeon(id: string) {
+    return this.defaultDungeons.some((d) => d.id === id);
+  },
+
+  /** Padrões, depois os do dungeons.json e os salvos (o salvo vence no mesmo id). */
+  mergeDungeons(): Dungeon[] {
+    const extras = new Map(
+      [...this.fileDungeons, ...this.loadSavedDungeons()].map((d) => [d.id, d]),
+    );
+    return structuredClone([
+      ...this.defaultDungeons,
+      ...[...extras.values()].filter((d) => !this.isDefaultDungeon(d.id)),
+    ]);
+  },
+
+  /** Um covil padrão é salvo como cópia; um salvo é atualizado. */
+  saveDungeon(d: Dungeon) {
+    const copy = this.isDefaultDungeon(d.id);
+    const entry = copy
+      ? { ...d, id: `${d.id}-${Date.now()}`, name: `${d.name} (salvo)` }
+      : d;
+    const saved = this.loadSavedDungeons();
+    const i = saved.findIndex((s) => s.id === entry.id);
+    if (i >= 0) saved[i] = entry;
+    else saved.push(entry);
+    localStorage.setItem(DUNGEON_KEY, JSON.stringify(saved));
+    if (copy) this.dungeons = this.mergeDungeons();
+  },
+
+  deleteDungeon(id: string) {
+    const others = this.loadSavedDungeons().filter((s) => s.id !== id);
+    localStorage.setItem(DUNGEON_KEY, JSON.stringify(others));
+    this.dungeons = this.mergeDungeons();
+  },
+
   getKeyword(info: Info): Keyword {
     return {
       text: [this.getTitle(info), this.getTooltipText(info)].join("\n\n"),
@@ -658,18 +770,17 @@ export const Compendium = {
         return [info.name ?? "", info.icon ?? ""].join(" ");
       case "guideTable":
       case "form":
+      case "clash":
         return info.name;
       case "enemy":
         return `${info.name} - DIF ${info.diff}`;
-      case "option":
-        return info.name ? info.name : "";
     }
   },
 
   getFullDescription(info: Info): string {
     switch (info.type) {
       case "guideText":
-        return info.text;
+        return textOf(info.text, info.tags);
       case "skill": {
         const desc = bullets(applyTags(info.effects, info.tags));
         return info.flavor ? `*${info.flavor}*\n\n${desc}` : desc;
@@ -698,52 +809,22 @@ export const Compendium = {
           const skill = this.resolve(ref, info);
           if (skill.type !== "skill") return;
           desc += `**${skill.skillName}:** ${applyTags(skill.effects, skill.tags).join("\n")} \n\n`;
-          // Sem selection, ilustra as opções do pai logo abaixo da habilidade
-          const t = skill.select?.type;
-          const select = skill.select;
-          if (
-            !ref.selection &&
-            select &&
-            (select.type === "parent" || select.type === "self")
-          ) {
-            const { min = 1, max = 1 } = select;
-            const range = min === max ? `${max}` : `${min} a ${max}`;
-            const choices = this.choicesOf(
-              select.type === "self" ? skill : info,
-            );
-            const names = choices.map((choice) =>
-              choice
-                .map((o) => {
-                  const opt = this.resolve(o);
-                  const qty =
-                    o.type === "reference" && o.quantity
-                      ? ` x${o.quantity}`
-                      : "";
-                  const effects =
-                    opt.type === "option" && opt.effects.length
-                      ? `: ${opt.effects.join(" ")}`
-                      : "";
-                  return `${this.getTitle(opt)}${qty}${effects}`;
-                })
-                .join(" + "),
-            );
-            if (names.length)
-              desc +=
-                `  *Escolha ${range}:*\n` +
-                names.map((n) => `  \u25AA ${n}`).join("\n") +
-                "\n\n";
-          }
         });
         return desc;
-      case "option":
-        return info.effects ? bullets(info.effects) : "";
+      case "clash":
+        return info.enemies
+          .map((e) => {
+            const enemy = this.resolve(e);
+            return `[[${e.id}:${enemy.type === "enemy" ? enemy.name : e.id}]]`;
+          })
+          .join("\n");
     }
   },
 
   getTooltipText(info: Info): string {
     switch (info.type) {
       case "guideText":
-        return info.text;
+        return textOf(info.text, info.tags);
       case "skill":
         return bullets(applyTags(info.effects, info.tags));
       case "arcane":
@@ -760,8 +841,13 @@ export const Compendium = {
         return "";
       case "enemy":
         return `${info.flavor ? "*" + info.flavor + "* \n\n" : ""}`;
-      case "option":
-        return info.effects ? bullets(info.effects) : "";
+      case "clash":
+        return info.enemies
+          .map((e) => {
+            const enemy = this.resolve(e);
+            return `[[${e.id}:${enemy.type === "enemy" ? enemy.name : e.id}]]`;
+          })
+          .join("\n");
     }
   },
 
@@ -776,7 +862,7 @@ export const Compendium = {
       case "item":
       case "guideTable":
       case "form":
-      case "option":
+      case "clash":
         return "";
 
       case "enemy":
@@ -793,8 +879,8 @@ export const Compendium = {
       case "species":
       case "enemy":
       case "form":
-      case "option":
       case "function":
+      case "clash":
         return "";
 
       case "item":
@@ -840,7 +926,7 @@ export const Compendium = {
         const value = (info as Record<string, unknown>)[key];
         if (key === "skillName" && info.type === "arcane")
           return this.getTitle(info);
-        if (key === "effects" && Array.isArray(value)) {
+        if ((key === "effects" || key === "text") && Array.isArray(value)) {
           const tags = (info as { tags?: z.infer<typeof tagSchema>[] }).tags;
           return bullets(applyTags(value as string[], tags));
         }
@@ -913,7 +999,9 @@ export const Compendium = {
 
     // Sem select.effects, uma option com effects próprios substitui os da habilidade
     const own = chosen.flatMap((c) =>
-      c.type === "option" ? ((c.effects as string[]) ?? []) : [],
+      c.type === "guideText" && Array.isArray(c.text)
+        ? (c.text as string[])
+        : [],
     );
 
     return {

@@ -101,7 +101,7 @@
           "input": "number"
         },
         {
-          "id": "genCiv",
+          "id": "genExp",
           "type": "form",
           "name": "Nível de Exploração",
           "input": "number"
@@ -111,12 +111,25 @@
           "type": "form",
           "name": "Andares",
           "input": "number"
+        },
+        {
+          "id": "genLurk",
+          "type": "form",
+          "name": "Atributo para Espreitar",
+          "input": "enum",
+          "choices": ["Agilidade", "Resistência", "Astúcia", "Espírito"]
         }
       ],
       [
-        { "id": "genEffect1", "type": "form", "name": "Efeito 1" },
-        { "id": "genEffect2", "type": "form", "name": "Efeito 2" },
-        { "id": "genEffect3", "type": "form", "name": "Efeito 3" }
+        {
+          "id": "genEffectList",
+          "type": "form",
+          "name": "Efeitos de Covil",
+          "input": "multiselect",
+          "source": "allEffectsList",
+          "min": 1,
+          "max": 3
+        }
       ],
       {
         "id": "genBoss",
@@ -125,26 +138,82 @@
         "input": "select",
         "source": "bossList"
       },
-      {
-        "id": "genEnemyList",
-        "type": "form",
-        "name": "Lista de Inimigos",
-        "input": "multiselect",
-        "source": "allEnemiesList"
-      },
       [
-        { "id": "genEncount1", "type": "form", "name": "Encontro 1" },
-        { "id": "genEncount2", "type": "form", "name": "Encontro 2" },
-        { "id": "genEncount3", "type": "form", "name": "Encontro 3" },
-        { "id": "genEncount4", "type": "form", "name": "Encontro 4" }
+        {
+          "id": "genClashList",
+          "type": "form",
+          "name": "Confrontos",
+          "input": "clash",
+          "source": "allEnemiesList"
+        },
+        {
+          "id": "genWildClashList",
+          "type": "form",
+          "name": "Confrontos Selvagens",
+          "input": "clash",
+          "source": "allEnemiesList"
+        }
       ],
-      { "id": "genSpecialEncount", "type": "form", "name": "Encontro Único" },
+      [
+        {
+          "id": "genSpecialEncount",
+          "type": "form",
+          "name": "Encontro Especial de Covil",
+          "input": "select",
+          "source": "uniqueHazardsList"
+        },
+        {
+          "id": "genSpecialEncountFlavor",
+          "type": "form",
+          "name": "Descrição extra"
+        }
+      ],
+      [
+        {
+          "id": "genEncount1",
+          "type": "form",
+          "name": "Encontro de Inimigo",
+          "input": "select",
+          "source": "enemyEncountersList"
+        },
+        { "id": "genEncount1Flavor", "type": "form", "name": "Descrição extra" }
+      ],
+      [
+        {
+          "id": "genEncount2",
+          "type": "form",
+          "name": "Perigo da Vegetação ou Terreno",
+          "input": "select",
+          "source": "terrainEncountersList"
+        },
+        { "id": "genEncount2Flavor", "type": "form", "name": "Descrição extra" }
+      ],
+      [
+        {
+          "id": "genEncount3",
+          "type": "form",
+          "name": "Obstáculo ou Passagem Impedida",
+          "input": "select",
+          "source": "obstacleEncountersList"
+        },
+        { "id": "genEncount3Flavor", "type": "form", "name": "Descrição extra" }
+      ],
+      [
+        {
+          "id": "genEncount4",
+          "type": "form",
+          "name": "Armadilha ou Emboscada",
+          "input": "select",
+          "source": "trapEncountersList"
+        },
+        { "id": "genEncount4Flavor", "type": "form", "name": "Descrição extra" }
+      ],
       {
         "id": "genSpecialResource",
         "type": "form",
         "name": "Recurso Único",
         "input": "select",
-        "source": "allItemsList"
+        "source": "uniqueResourcesList"
       }
     ]
   },

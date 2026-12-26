@@ -25,6 +25,58 @@ export const ICONS: Record<string, string> = {
   "⤢": svg("M9.5 2.5h4v4M13.5 2.5L9 7M6.5 13.5h-4v-4M2.5 13.5L7 9"),
 };
 
+/** Índices das áreas seguintes de cada área, ligadas por depth. */
+const childrenOf = (
+  level: { branch: number; depth: number; path: { ways: number } }[],
+): number[][] => {
+  const at = (branch: number, depth: number) =>
+    level.findIndex((a) => a.branch === branch && a.depth === depth);
+
+  // Continuação no mesmo branch
+  const children = level.map((a) => {
+    const next = at(a.branch, a.depth + 1);
+    return a.path.ways && next >= 0 ? [next] : [];
+  });
+
+  // Cada início de branch é ligado a uma bifurcação livre no depth anterior
+  level.forEach((a, i) => {
+    if (a.depth === 0 || at(a.branch, a.depth - 1) >= 0) return;
+    const fork = level.findIndex(
+      (b, j) => b.depth === a.depth - 1 && children[j]!.length < b.path.ways,
+    );
+    if (fork >= 0) children[fork]!.push(i);
+  });
+  return children;
+};
+
+const encounters = [
+  "uniqueEncounter",
+  "creatureHazard",
+  "ambientHazard",
+  "blockedPassage",
+  "trap",
+];
+
+/** Aplica ao botão do mapa as classes visuais da área. */
+export const markArea = (
+  btn: HTMLButtonElement,
+  area: {
+    wild: boolean;
+    exit: boolean;
+    content: string[];
+    path: { id: string };
+  },
+) => {
+  btn.classList.toggle("exit", area.exit);
+  btn.classList.toggle("wild", area.wild);
+  btn.classList.toggle("combat", area.content.includes("combat"));
+  btn.classList.toggle(
+    "encounter",
+    area.content.some((c) => encounters.includes(c)),
+  );
+  btn.classList.toggle("special", area.path.id === "special");
+};
+
 export const ViewModule = {
   currentPage: localStorage.getItem(PAGE_KEY) ?? "guide",
   sidebar: document.getElementById("sidebar") as HTMLElement,
@@ -97,6 +149,19 @@ export const ViewModule = {
     const response = await fetch(partialPath);
     if (!response.ok) throw new Error(`Falha ao carregar ${partialPath}`);
     target.innerHTML = await response.text();
+
+    const tabs = target.querySelector("#tabs");
+    if (tabs) {
+      const col = document.createElement("div");
+      col.className = "tabs-col";
+      const toggle = document.createElement("button");
+      toggle.type = "button";
+      toggle.className = "tab-btn tabs-toggle";
+      toggle.setAttribute("aria-label", "Mostrar ou ocultar seções");
+      toggle.addEventListener("click", () => col.classList.toggle("closed"));
+      tabs.replaceWith(col);
+      col.append(toggle, tabs);
+    }
 
     return target;
   },
@@ -186,6 +251,7 @@ export const ViewModule = {
       img?: { src: string; alt: string };
       subTitle?: string;
       subText?: Node;
+      mark?: string;
     }[],
   ) {
     box.scrollIntoView({ block: "start" });
@@ -207,6 +273,13 @@ export const ViewModule = {
           h3.className = "sub-title";
           h3.textContent = t.subTitle;
           group.appendChild(h3);
+
+          h3.id = `sub-${t.id}`;
+          const subLink = document.createElement("a");
+          subLink.href = `#${h3.id}`;
+          subLink.textContent = `- ${t.subTitle}`;
+          subLink.className = "toc-sub";
+          toc.appendChild(subLink);
 
           if (t.subText) {
             const p = document.createElement("p");
@@ -240,7 +313,7 @@ export const ViewModule = {
       if (t.title) {
         const link = document.createElement("a");
         link.href = `#${t.id}`;
-        link.textContent = t.title;
+        link.textContent = (t.mark ?? "") + t.title;
         toc.appendChild(link);
       }
     }
@@ -364,9 +437,16 @@ export const ViewModule = {
       depth: number;
       branch: number;
       exit: boolean;
-      path: { ways: number };
+      path: { id: string; ways: number };
+      wild: boolean;
+      content: string[];
     },
-  >(box: HTMLElement, map: T[][], onSelect: (area: T) => void) {
+  >(
+    box: HTMLElement,
+    map: T[][],
+    onSelect: (area: T) => void,
+    onRegenerate?: (floors: number[]) => T[][],
+  ) {
     box.replaceChildren();
     const wrap = document.createElement("div");
     wrap.id = "dungeon-map";
@@ -381,6 +461,25 @@ export const ViewModule = {
     viewport.append(canvas, nav);
     wrap.append(tabs, viewport);
     box.appendChild(wrap);
+
+    if (onRegenerate) {
+      const button = (text: string, floors: () => number[]) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "add-btn";
+        btn.textContent = text;
+        btn.addEventListener("click", () => {
+          const indexes = floors();
+          onRegenerate(indexes).forEach((floor, i) => {
+            map[indexes[i]!] = floor;
+          });
+          drawLevel(current);
+        });
+        wrap.insertBefore(btn, viewport);
+      };
+      button("Gerar Andar", () => [current]);
+      button("Gerar Covil", () => map.map((_, i) => i));
+    }
 
     let current = 0;
     const arrow = (id: string, label: string, text: string, delta: number) => {
@@ -417,7 +516,7 @@ export const ViewModule = {
       );
       const rowOf = (a: { depth: number }) => depths.indexOf(a.depth);
       const order = [...level].sort(
-        (a, b) => a.branch - b.branch || rowOf(a) - rowOf(b),
+        (a, b) => a.depth - b.depth || a.branch - b.branch,
       );
       const grid = document.createElement("div");
       grid.className = "map-areas";
@@ -441,7 +540,7 @@ export const ViewModule = {
         });
         grid.appendChild(btn);
         btns.push(btn);
-        btn.classList.toggle("exit", area.exit);
+        markArea(btn, area);
       });
 
       canvas.appendChild(grid);
@@ -466,20 +565,9 @@ export const ViewModule = {
           svg.appendChild(path);
         };
 
-        // Próxima área (abaixo) de um branch
-        const next = (from: number, branch: number) =>
-          level.findIndex(
-            (a) => a.branch === branch && rowOf(a) > rowOf(level[from]!),
-          );
-
-        level.forEach((area, r) => {
-          const same = next(r, area.branch);
-          if (same >= 0) link(btns[r]!, btns[same]!);
-          if (area.path.ways > 1) {
-            const fork = next(r, area.branch + 1);
-            if (fork >= 0) link(btns[r]!, btns[fork]!);
-          }
-        });
+        childrenOf(level).forEach((next, i) =>
+          next.forEach((j) => link(btns[i]!, btns[j]!)),
+        );
       });
     };
     drawLevel(0);

@@ -1,43 +1,105 @@
 [
   {
-    "id": "slimeDungeon",
+    "id": "slimeDungeon2",
     "type": "dungeon",
     "name": "Poço Gosmento",
     "diff": 1,
     "civ": 1,
     "effects": [
-      { "skillName": "Curto", "effects": ["O Covil tem um andar a menos."] }
+      {
+        "id": "short",
+        "type": "reference"
+      }
     ],
-    "boss": [{ "id": "bigSlime", "type": "reference" }],
-    "enemyList": [{ "id": "bigSlime", "type": "reference" }],
-    "encounters": [
-      "Encounter Example",
-      "Encounter Example",
-      "Encounter Example",
-      "Encounter Example",
-      "Encounter Example",
-      "Encounter Example"
+    "boss": [
+      {
+        "id": "bigSlime",
+        "type": "reference"
+      }
     ],
+    "enemyList": [
+      {
+        "id": "slimeDungeonClash",
+        "type": "clash",
+        "name": "Gosmas",
+        "enemies": [
+          {
+            "id": "smallSlime",
+            "type": "reference"
+          },
+          {
+            "id": "slime",
+            "type": "reference"
+          },
+          {
+            "id": "bigSlime",
+            "type": "reference"
+          }
+        ],
+        "diff": 1
+      }
+    ],
+    "wildEnemyList": [
+      {
+        "id": "slimeDungeonWildClash",
+        "type": "clash",
+        "name": "Gosmas Selvagens",
+        "enemies": [
+          {
+            "id": "smallSlime",
+            "type": "reference"
+          },
+          {
+            "id": "slime",
+            "type": "reference"
+          },
+          {
+            "id": "bigSlime",
+            "type": "reference"
+          }
+        ],
+        "diff": 1
+      }
+    ],
+    "encounters": {
+      "uniqueEncounter": { "id": "goblinInfestationArea", "type": "reference" },
+      "creatureHazard": { "id": "goblinGerm", "type": "reference" },
+      "ambientHazard": {
+        "id": "suffocatingMushroomColony",
+        "type": "reference",
+        "extraFlavor": "Os cogumelos crescem sobre poças de gosma."
+      },
+      "blockedPassage": { "id": "floodedArea", "type": "reference" },
+      "trap": { "id": "ambushArea", "type": "reference" }
+    },
     "uniqueResource": {
       "id": "slimeBall",
-      "type": "item",
-      "name": "Bolas de Slime",
-      "value": 10,
-      "flavor": "Eca...",
-      "effects": [
-        "[ [[consumableTag:Consumível]] ] - Joga na cara de alguem, sei lá. Eu que não quero tocar nisso aí."
-      ]
+      "type": "reference"
     },
     "map": [
       [
         {
-          "branch": 0,
-          "depth": 0,
           "id": 0,
           "type": "area",
+          "branch": 0,
+          "depth": 0,
           "path": {
-            "id": "smallWay",
-            "desc": "Área Normal (Pequena)",
+            "id": "twoway",
+            "desc": "Bifurcação",
+            "ways": 2
+          },
+          "wild": false,
+          "exit": false,
+          "content": ["trap"]
+        },
+        {
+          "id": 1,
+          "type": "area",
+          "branch": 0,
+          "depth": 1,
+          "path": {
+            "id": "bigWay",
+            "desc": "Área Normal (Grande)",
             "ways": 1
           },
           "wild": false,
@@ -45,24 +107,151 @@
           "content": ["none"]
         },
         {
-          "branch": 0,
-          "depth": 1,
-          "id": 1,
+          "id": 2,
           "type": "area",
+          "branch": 0,
+          "depth": 2,
           "path": {
             "id": "twoway",
             "desc": "Bifurcação",
             "ways": 2
           },
-          "wild": true,
+          "wild": false,
+          "exit": false,
+          "content": ["blockedPassage"]
+        },
+        {
+          "id": 3,
+          "type": "area",
+          "branch": 0,
+          "depth": 3,
+          "path": {
+            "id": "noway",
+            "desc": "Sem Saída",
+            "ways": 0
+          },
+          "wild": false,
           "exit": false,
           "content": ["none"]
         },
         {
-          "branch": 0,
-          "depth": 2,
-          "id": 2,
+          "id": 4,
           "type": "area",
+          "branch": 4,
+          "depth": 1,
+          "path": {
+            "id": "crossway",
+            "desc": "Encruzilhada",
+            "ways": 3
+          },
+          "wild": false,
+          "exit": false,
+          "content": ["none"]
+        },
+        {
+          "id": 5,
+          "type": "area",
+          "branch": 4,
+          "depth": 2,
+          "path": {
+            "id": "bigWay",
+            "desc": "Área Normal (Grande)",
+            "ways": 1
+          },
+          "wild": false,
+          "exit": false,
+          "content": ["uniqueEncounter"]
+        },
+        {
+          "id": 6,
+          "type": "area",
+          "branch": 4,
+          "depth": 3,
+          "path": {
+            "id": "bigWay",
+            "desc": "Área Normal (Grande)",
+            "ways": 1
+          },
+          "wild": false,
+          "exit": false,
+          "content": ["combat"],
+          "enemies": [
+            {
+              "id": "smallSlime",
+              "type": "reference",
+              "quantity": 8
+            },
+            {
+              "id": "bigSlime",
+              "type": "reference",
+              "quantity": 1
+            }
+          ],
+          "rewards": [
+            {
+              "id": "gold1",
+              "type": "reference",
+              "quantity": 1
+            },
+            {
+              "id": "valuable1",
+              "type": "reference",
+              "quantity": 1
+            },
+            {
+              "id": "coins",
+              "type": "reference",
+              "quantity": 298
+            }
+          ]
+        },
+        {
+          "id": 7,
+          "type": "area",
+          "branch": 4,
+          "depth": 4,
+          "path": {
+            "id": "exit",
+            "desc": "Saída",
+            "ways": 1
+          },
+          "wild": false,
+          "exit": true,
+          "content": ["ambientHazard"]
+        },
+        {
+          "id": 8,
+          "type": "area",
+          "branch": 2,
+          "depth": 3,
+          "path": {
+            "id": "noway",
+            "desc": "Sem Saída",
+            "ways": 0
+          },
+          "wild": false,
+          "exit": false,
+          "content": ["uniqueEncounter"]
+        },
+        {
+          "id": 9,
+          "type": "area",
+          "branch": 3,
+          "depth": 2,
+          "path": {
+            "id": "noway",
+            "desc": "Sem Saída",
+            "ways": 0
+          },
+          "wild": false,
+          "exit": false,
+          "content": ["blockedPassage"]
+        },
+        {
+          "id": 10,
+          "type": "area",
+          "branch": 1,
+          "depth": 2,
           "path": {
             "id": "noway",
             "desc": "Sem Saída",
@@ -72,25 +261,24 @@
           "exit": false,
           "content": ["combat"],
           "enemies": [
-            { "id": "slime", "type": "reference" },
-            { "id": "slime", "type": "reference" },
-            { "id": "slime", "type": "reference" }
+            {
+              "id": "bigSlime",
+              "type": "reference",
+              "quantity": 1
+            },
+            {
+              "id": "smallSlime",
+              "type": "reference",
+              "quantity": 6
+            }
           ],
-          "rewards": [{ "id": "gold2", "type": "reference" }]
-        },
-        {
-          "branch": 1,
-          "depth": 2,
-          "id": 2,
-          "type": "area",
-          "path": {
-            "id": "exit",
-            "desc": "Saída",
-            "ways": 1
-          },
-          "wild": false,
-          "exit": true,
-          "content": ["none"]
+          "rewards": [
+            {
+              "id": "coins",
+              "type": "reference",
+              "quantity": 100
+            }
+          ]
         }
       ],
       [

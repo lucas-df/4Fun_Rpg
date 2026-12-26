@@ -1,6 +1,11 @@
 import { SectionPage } from "../pageBuilder/pageBuilder.js";
 import { Compendium } from "../compendium/compendium.js";
-import type { Form, Skill, Reference } from "../compendium/compendium.js";
+import type {
+  Form,
+  Skill,
+  Reference,
+  Clash,
+} from "../compendium/compendium.js";
 import { ViewModule, ICONS } from "../view.js";
 
 import type {
@@ -252,7 +257,7 @@ export const lootGen = (
   let byValue = false;
   while (list) {
     const entries = list.list.filter(
-      (e) => ((e.type === "option" && e.reference) || e.id) !== blocked,
+      (e) => ((e.type === "guideText" && e.reference) || e.id) !== blocked,
     );
     const options = {
       ...list,
@@ -279,7 +284,9 @@ export const lootGen = (
     if ("quantityType" in entry) quantityType ??= entry.quantityType;
 
     const next =
-      entry.type === "option" && entry.reference ? entry.reference : entry.id;
+      entry.type === "guideText" && entry.reference
+        ? entry.reference
+        : entry.id;
 
     // multiroll: o dado da entrada é o número de rolagens na próxima lista
     if ("selectionType" in entry && entry.selectionType === "multiroll") {
@@ -372,6 +379,91 @@ const treasureGen = (
   return { rolls, multi, treasure: { die, diff, value, coins } };
 };
 
+/** Rola as recompensas e devolve o bloco com as rolagens e a tabela de itens. */
+export const rollRewards = (
+  wild: boolean,
+  level: number,
+  diff: number,
+  unique?: Reference,
+  content: string[] = ["combat"],
+  onItems?: (items: LootItem[]) => void,
+): Node => {
+  // Selvagem: recursos naturais. Explorada: achados apenas com combate.
+  const loots = wild
+    ? [lootGen(true, level, diff)]
+    : content.includes("combat")
+      ? [treasureGen(level, diff)]
+      : [];
+  // Tesouro Escondido: uma rolagem adicional de Achados
+  if (content.includes("hiddenTreasure")) loots.push(treasureGen(level, diff));
+
+  const bonus = wild && content.includes("extraResources") ? 3 : 1;
+  const merged = new Map<string, LootItem>();
+  const lines = loots.flatMap((loot) => {
+    // Achados (com `treasure`) não são recursos naturais
+    const mult = loot.treasure ? 1 : bonus;
+    for (const item of lootItems(loot)) {
+      const found = merged.get(item.id) ?? { ...item, qty: 0 };
+      found.qty += item.qty * mult;
+      merged.set(item.id, found);
+    }
+    return [
+      ...lootLines(loot),
+      ...(mult > 1 ? [`Recursos Naturais x${mult}`] : []),
+      "",
+    ];
+  });
+
+  // Suprimentos: d6 Rações e d6 Águas, em rolagens separadas
+  if (content.includes("foundFood")) {
+    for (const id of ["rations", "bottledWater"]) {
+      const info = Compendium.resolve({ id, type: "reference" });
+      if (info.type !== "item") continue;
+      const qty = Math.floor(Math.random() * 6) + 1;
+      const found = merged.get(id) ?? {
+        id,
+        name: info.name,
+        value: info.value,
+        qty: 0,
+      };
+      found.qty += qty;
+      merged.set(id, found);
+      lines.push(`🎲 ${info.name}: d6 = ${qty}`);
+    }
+  }
+
+  const items = [...merged.values()].map((i) => {
+    if (i.id !== "uniqueResource" || !unique) return i;
+    const info = Compendium.resolve(unique);
+    return info.type === "item"
+      ? { ...i, id: info.id, name: info.name, value: info.value }
+      : i;
+  });
+  onItems?.(items);
+  const total = items.reduce((sum, i) => sum + i.value * i.qty, 0);
+
+  const result = document.createElement("p");
+  result.className = "roll-log";
+  result.style.whiteSpace = "pre-wrap";
+  result.textContent = lines.join("\n").trim() || "Nenhum";
+
+  const wrap = document.createElement("div");
+  wrap.append(
+    result,
+    `Total: ${total} DO`,
+    ViewModule.renderTable(
+      ["Qtd.", "Item", "Valor"],
+      items.map((i) => [
+        i.id === "coins" ? "" : `${i.qty}x`,
+        `[[${i.id}:${i.name}]]`,
+        i.value ? `${i.value * i.qty} DO` : "—",
+      ]),
+      Compendium.keywords,
+    ),
+  );
+  return wrap;
+};
+
 /** Bloco de teste do processo padrão de tesouro. */
 const lootRoller = () => {
   const wild = document.createElement("input");
@@ -389,34 +481,16 @@ const lootRoller = () => {
   const level = numberInput("Nível");
   const diff = numberInput("DIF");
 
-  const result = document.createElement("p");
-  result.style.whiteSpace = "pre-wrap";
-  const summary = document.createElement("div");
+  const output = document.createElement("div");
 
   const btn = iconBtn("Rerolar", "Rerolar", () => {
     const lv = Math.max(1, Number(level.value) || 1);
     const df = Math.max(1, Number(diff.value) || 1);
-    const loot = wild.checked ? lootGen(true, lv, df) : treasureGen(lv, df);
-    result.textContent = lootLines(loot).join("\n") || "Nenhum";
-
-    const items = lootItems(loot);
-    const total = items.reduce((sum, i) => sum + i.value * i.qty, 0);
-    summary.replaceChildren(
-      `Total: ${total} DO`,
-      ViewModule.renderTable(
-        ["Qtd.", "Item", "Valor"],
-        items.map((i) => [
-          i.id === "coins" ? "" : `${i.qty}x`,
-          `[[${i.id}:${i.name}]]`,
-          i.value ? `${i.value * i.qty} DO` : "—",
-        ]),
-        Compendium.keywords,
-      ),
-    );
+    output.replaceChildren(rollRewards(wild.checked, lv, df));
   });
 
   const wrap = document.createElement("div");
-  wrap.append(label, "Nível ", level, " DIF ", diff, " ", btn, result, summary);
+  wrap.append(label, "Nível ", level, " DIF ", diff, " ", btn, output);
   return wrap;
 };
 
@@ -481,6 +555,69 @@ const listDefs: Record<string, ListOpts & { src: () => Source }> = {
     idFilter: "expansions",
     src: () => Compendium.skillSections,
   },
+  allEffectsList: {
+    id: "allEffectsList",
+    name: "Efeitos de Covil",
+    headers: ["Nome"],
+    render: ["skillName"],
+    type: "skill",
+    src: () =>
+      Compendium.dungeonSections.filter((s) => s.id === "dungeonEffects"),
+  },
+  enemyEncountersList: {
+    id: "enemyEncountersList",
+    name: "Encontro de Inimigo",
+    headers: ["Nome", "DIF"],
+    render: ["name", "diff"],
+    type: "enemy",
+    filter: { key: "rank", value: "hazard" },
+    src: () => Compendium.enemySections,
+  },
+  terrainEncountersList: {
+    id: "terrainEncountersList",
+    name: "Perigo da Vegetação ou Terreno",
+    headers: ["Nome", "DIF"],
+    render: ["name", "diff"],
+    type: "enemy",
+    idFilter: "terrainEncounters",
+    src: () => Compendium.dungeonSections,
+  },
+  obstacleEncountersList: {
+    id: "obstacleEncountersList",
+    name: "Obstáculo ou Passagem Impedida",
+    headers: ["Nome", "DIF"],
+    render: ["name", "diff"],
+    type: "enemy",
+    idFilter: "obstacleEncounters",
+    src: () => Compendium.dungeonSections,
+  },
+  trapEncountersList: {
+    id: "trapEncountersList",
+    name: "Armadilha ou Emboscada",
+    headers: ["Nome", "DIF"],
+    render: ["name", "diff"],
+    type: "enemy",
+    idFilter: "trapEncounters",
+    src: () => Compendium.dungeonSections,
+  },
+  uniqueHazardsList: {
+    id: "uniqueHazardsList",
+    name: "Encontro Especial de Covil",
+    headers: ["Nome", "DIF"],
+    render: ["name", "diff"],
+    type: "enemy",
+    idFilter: "uniqueHazards",
+    src: () => Compendium.dungeonSections,
+  },
+  uniqueResourcesList: {
+    id: "uniqueResourcesList",
+    name: "Recursos Únicos de Covil",
+    headers: ["Nome", "Valor"],
+    render: ["name", "value"],
+    type: "item",
+    idFilter: "uniqueResources",
+    src: () => Compendium.dungeonSections,
+  },
 };
 
 export const GeneratorLists: Record<string, List> = {};
@@ -522,8 +659,176 @@ const sourceList = (source = ""): List | undefined => {
   });
 };
 
+/** Confrontos escolhidos, por id do campo. */
+const clashes: Record<string, Clash[]> = {};
+
+const clashDiff = (draftId: string) => Number(values[`${draftId}-diff`]) || 1;
+
+const inRange = (e: List["list"][number], diff: number) => {
+  const info = Compendium.resolve(e);
+  return info.type === "enemy" && Math.abs(info.diff - diff) <= 1;
+};
+
+/** Painel lateral com as abas de montagem e de confrontos prontos. */
+const showClashPanel = (
+  f: Form,
+  source: List,
+  premade: Clash[],
+  refresh: () => void,
+  tab: "Inimigos" | "Prontos" = "Inimigos",
+) => {
+  const draftId = `${f.id}-draft`;
+
+  const fields = document.createElement("div");
+  fields.className = "form-row";
+
+  if (tab === "Inimigos") {
+    showMulti(source, { ...f, id: draftId }, refresh, (e) =>
+      inRange(e, clashDiff(draftId)),
+    );
+
+    const name = document.createElement("input");
+    name.id = `${draftId}-name`;
+    name.placeholder = "Nome do confronto";
+    name.value = values[draftId] ?? "";
+    name.addEventListener("input", () => (values[draftId] = name.value));
+
+    const diff = document.createElement("input");
+    diff.type = "number";
+    diff.min = "1";
+    diff.value = String(clashDiff(draftId));
+    diff.addEventListener("change", () => {
+      values[`${draftId}-diff`] = diff.value;
+      const draft = lists[draftId]!;
+      draft.list = draft.list.filter((e) => inRange(e, clashDiff(draftId)));
+      refresh();
+      showClashPanel(f, source, premade, refresh);
+    });
+
+    const label = document.createElement("label");
+    label.append("DIF do confronto", diff);
+    fields.append(name, label);
+  } else {
+    const select = document.createElement("select");
+    select.add(new Option("—", ""));
+    premade.forEach((c) => select.add(new Option(c.name, c.id)));
+
+    const preview = document.createElement("div");
+    select.addEventListener("change", () => {
+      preview.replaceChildren();
+      const clash = premade.find((c) => c.id === select.value);
+      if (!clash) return;
+
+      const table = listTable(
+        {
+          id: clash.id,
+          type: "list",
+          name: clash.name,
+          headers: ["Nome", "DIF"],
+          render: ["name", "diff"],
+          list: clash.enemies,
+        },
+        () => null,
+      );
+      const add = iconBtn("+", "Adicionar confronto", () => {
+        const chosen = (clashes[f.id] ??= []);
+        if (!chosen.some((c) => c.id === clash.id)) chosen.push(clash);
+        refresh();
+      });
+      preview.append(table, add);
+    });
+
+    const body = document.createElement("div");
+    body.append(select, preview);
+    openPanel(draftId, f.name, body);
+  }
+
+  const tabs = document.createElement("div");
+  tabs.className = "panel-tabs";
+  (["Inimigos", "Prontos"] as const).forEach((t) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = t === tab ? "tab-btn active" : "tab-btn";
+    btn.textContent = t;
+    btn.addEventListener("click", () =>
+      showClashPanel(f, source, premade, refresh, t),
+    );
+    tabs.append(btn);
+  });
+  document.querySelector("#toc .topic")?.prepend(tabs, fields);
+};
+
+const clashField = (f: Form): Node => {
+  const chosen = (clashes[f.id] ??= []);
+  const draftId = `${f.id}-draft`;
+  const source = GeneratorLists[f.source ?? ""]!;
+  const premade = Compendium.flatten(
+    Compendium.dungeonSections.flatMap((s) => s.list),
+  ).filter((i): i is Clash => i.type === "clash");
+
+  const wrap = document.createElement("div");
+  wrap.className = "multi-field";
+
+  const draw = () => {
+    const draft = (lists[draftId] ??= {
+      ...source,
+      id: draftId,
+      headers: ["Nome", "DIF"],
+      render: ["name", "diff"],
+      list: [],
+    });
+
+    const create = iconBtn("Criar", "Criar confronto", () => {
+      const enemies = draft.list.filter(
+        (e): e is Reference => e.type === "reference",
+      );
+      if (!enemies.length) return;
+      chosen.push({
+        id: `${f.id}-${Date.now()}`,
+        type: "clash",
+        name: values[draftId] || "Confronto",
+        enemies,
+        diff: clashDiff(draftId),
+      });
+      draft.list.length = 0;
+      delete values[draftId];
+      const input = document.getElementById(`${draftId}-name`);
+      if (input instanceof HTMLInputElement) input.value = "";
+      draw();
+    });
+
+    const rows = chosen.map((c, i) => {
+      const row = document.createElement("div");
+      row.append(
+        `${c.name} (DIF ${c.diff}): `,
+        ViewModule.parseText(
+          Compendium.getFullDescription(c).replace(/\n/g, ", "),
+          Compendium.keywords,
+        ),
+        iconBtn("✕", "Remover", () => {
+          chosen.splice(i, 1);
+          draw();
+        }),
+      );
+      return row;
+    });
+
+    wrap.replaceChildren(
+      iconBtn("⌕", "Escolher inimigos", () =>
+        showClashPanel(f, source, premade, draw),
+      ),
+      ...(draft.list.length ? [listTable(draft, () => null), create] : []),
+      ...rows,
+    );
+  };
+  draw();
+  return wrap;
+};
+
 /** Cria o campo (input ou select) e guarda o valor. Em select, o valor é o id. */
 const renderField = (f: Form): Node => {
+  if (f.input === "clash") return clashField(f);
+
   if (f.input === "enum") {
     const select = document.createElement("select");
     select.id = `field-${f.id}`;
@@ -719,7 +1024,12 @@ const showList = (list: List, select: HTMLSelectElement, field: string) =>
     ),
   );
 
-const showMulti = (source: List, f: Form, refresh: () => void) => {
+const showMulti = (
+  source: List,
+  f: Form,
+  refresh: () => void,
+  keep: (e: List["list"][number]) => boolean = () => true,
+) => {
   const chosen = (lists[f.id] ??= { ...source, id: f.id, list: [] });
   const add = (id: string) => {
     const found = chosen.list.find((e) => e.id === id);
@@ -729,7 +1039,8 @@ const showMulti = (source: List, f: Form, refresh: () => void) => {
     refresh();
   };
 
-  openFiltered(source, (visible) => {
+  openFiltered(source, (all_) => {
+    const visible = { ...all_, list: all_.list.filter(keep) };
     const body = document.createElement("div");
     const all = document.createElement("button");
     all.type = "button";

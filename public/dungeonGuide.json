@@ -19,8 +19,8 @@
           {
             "id": "dungeonExploration",
             "type": "guideText",
-            "name": "Nível de Civilização do Covil",
-            "text": "Um valor que varia de 1 a 5. Quanto menor, mais fácil encontrar recursos mágicos e criaturas selvagens. Quanto maior, mais fácil encontrar seres civilizados e recursos mundanos de outros exploradores."
+            "name": "Nível de Exploração do Covil",
+            "text": "Um valor que varia de 1 a 5. Quanto menor, mais fácil encontrar recursos mágicos e criaturas selvagens. Quanto maior, mais fácil encontrar seres civilizados e recursos mundanos de outros exploradores. \n\n Cada vez que um chefe de covil é derrotado, seu nível de exploração aumenta em 1."
           },
           {
             "id": "dungeonLevels",
@@ -43,8 +43,8 @@
           {
             "id": "dungeonLevels",
             "type": "guideText",
-            "name": "Encontros, Inimigos e Recurso único",
-            "text": "Cada Covil tem uma lista Encontros, com possíveis Desafios e obstáculos para os jogadores durante a exploração. \n\n Cada Covil tem uma Lista de Inimigos que podem ser encontradas pelos jogadores, que pode ser distinta para Áreas Selvagens e Exploradas. \n\n Além disso, cada Covil tem um recurso único que só pode ser encontrado nele."
+            "name": "Encontros, Confrontos e Recurso único",
+            "text": "Cada Covil tem uma lista Encontros, com possíveis Desafios e obstáculos para os jogadores durante a exploração. \n\n Cada Covil tem uma Lista de Confrontos que podem ser encontradas pelos jogadores, que pode ser distinta para Áreas Selvagens ou Exploradas. \n\n Além disso, cada Covil tem um recurso único que só pode ser encontrado nele."
           }
         ]
       },
@@ -69,47 +69,47 @@
             "list": [
               {
                 "id": "path1",
-                "type": "option",
+                "type": "guideText",
                 "name": "Sem Saída",
-                "effects": []
+                "text": []
               },
               {
                 "id": "path2",
-                "type": "option",
+                "type": "guideText",
                 "name": "Bifurcação (2 Caminhos)",
-                "effects": []
+                "text": []
               },
               {
                 "id": "path3",
-                "type": "option",
+                "type": "guideText",
                 "name": "Encruzilhada (3 Caminhos) ",
-                "effects": []
+                "text": []
               },
               {
                 "id": "path4",
-                "type": "option",
+                "type": "guideText",
                 "name": "Área Normal (Média)",
-                "effects": []
+                "text": []
               },
               {
                 "id": "path5",
-                "type": "option",
+                "type": "guideText",
                 "name": "Área Normal (Grande)",
-                "effects": []
+                "text": []
               },
               {
                 "id": "path6",
-                "type": "option",
+                "type": "guideText",
                 "name": "Área Especial",
-                "effects": []
+                "text": []
               }
             ]
           },
           {
             "id": "areaType",
             "type": "guideText",
-            "name": "Determinar Área Selvagem ou Civilizada",
-            "text": "Em cada área, role um d6 para determinar se é uma área selvagem ou Civilizada. Caso o resultado seja menor que o Nível de Exploração do Covil, será uma área Selvagem, caso contrário, será uma área Civilizada. Toda àrea Selvagem contem Recursos Naturais que podem ser encontrados pelo grupo ao Explorar. Áreas Civilizadas não tem Recursos Naturais, mas nelas é possível encontrar itens úteis."
+            "name": "Determinar Área Explorada ou Selvagem",
+            "text": "Em cada área, role um d6 para determinar se a área já foi explorada ou é selvagem. Caso o resultado seja menor que o Nível de Exploração do Covil, será uma área Selvagem, caso contrário, será uma área explorada. Toda àrea Selvagem contem Recursos Naturais que podem ser encontrados pelo grupo ao Explorar. Áreas explorada não tem Recursos Naturais, mas nelas é possível encontrar itens úteis."
           },
           {
             "id": "specialAreas",
@@ -129,7 +129,7 @@
                 "id": "secretPassage",
                 "type": "guideText",
                 "name": "Passagem Secreta",
-                "text": "A área se conecta a outra área aleatória."
+                "text": "O grupo leva metade do tempo para Explorar a próxima sala e pode Espreitar sem teste."
               },
               {
                 "id": "naturalShelter",
@@ -159,7 +159,7 @@
                 "id": "monsterHouse",
                 "type": "guideText",
                 "name": "MONSTER HOUSE",
-                "text": "Se houver um combate na área, multiplique o número de Inimigos por 3."
+                "text": "Se houver um combate na área, multiplique o número de rolagens de Inimigos por 3."
               }
             ]
           },
@@ -218,13 +218,13 @@
             "headers": ["Conteúdo", "Encontros"],
             "inline": true,
             "content": [
-              ["**Vazio**", "Especial do covil"],
-              ["**Vazio**", "Criatura Agressiva"],
+              ["**Vazio**", "Encontro Especial de Covil"],
+              ["**Vazio**", "Encontro de Inimigo"],
               ["**Encontro**", "Perigo da Vegetação ou Terreno"],
-              ["**Encontro**", "Passagem Impedida"],
+              ["**Encontro**", "Obstáculo ou Passagem Impedida"],
               ["**Inimigos**", "Armadilha ou Emboscada"],
               [
-                "**Inimigos (Emboscada)**",
+                "**Inimigos**",
                 "**Encontro + Inimigos**\n *Role Novamente \n para determinar o Encontro*"
               ]
             ]
@@ -505,22 +505,544 @@
               },
               {
                 "id": "wildLoot",
-                "type": "option",
+                "type": "guideText",
                 "reference": "LootTable",
                 "name": "Achados em Baú ou Cadáver",
-                "effects": ["Role normalmente na tabela de Achados"]
+                "text": ["Role normalmente na tabela de Achados"]
               },
               {
                 "id": "uniqueResource",
-                "type": "option",
+                "type": "guideText",
                 "name": "Recurso Único do Covil",
-                "effects": ["d6 Recursos Únicos do Covil"],
+                "text": ["d6 Recursos Únicos do Covil"],
                 "quantityType": "d6"
               }
             ]
           }
         ]
       }
+    ]
+  },
+  {
+    "id": "clashes",
+    "type": "section",
+    "name": "Confrontos",
+    "list": [
+      {
+        "id": "slimeClash",
+        "type": "clash",
+        "name": "Confronto contra Slimes",
+        "diff": 1,
+        "enemies": [
+          { "id": "smallSlime", "type": "reference" },
+          { "id": "slime", "type": "reference" },
+          { "id": "bigSlime", "type": "reference" }
+        ]
+      },
+      {
+        "id": "goblinClash",
+        "type": "clash",
+        "name": "Confronto contra Goblins",
+        "diff": 1,
+        "enemies": [
+          { "id": "goblin", "type": "reference" },
+          { "id": "incendiaryGoblin", "type": "reference" },
+          { "id": "venomousGoblin", "type": "reference" },
+          { "id": "deformedGoblin", "type": "reference" },
+          { "id": "camouflagedGoblin", "type": "reference" },
+          { "id": "stranglerGoblin", "type": "reference" },
+          { "id": "jumpingGoblin", "type": "reference" },
+          { "id": "explodingGoblin", "type": "reference" },
+          { "id": "germinatingGoblin", "type": "reference" }
+        ]
+      },
+      {
+        "id": "thugsClash",
+        "type": "clash",
+        "name": "Confronto contra Capangas",
+        "diff": 1,
+        "enemies": [
+          { "id": "scoundrel", "type": "reference" },
+          { "id": "brawler", "type": "reference" },
+          { "id": "bountyHunter", "type": "reference" },
+          { "id": "hiredKiller", "type": "reference" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dungeonEffects",
+    "type": "section",
+    "name": "Efeitos de Covil",
+    "list": [
+      {
+        "id": "labirynthic",
+        "type": "skill",
+        "skillName": "Labiríntico",
+        "effects": [
+          "Role um dado extra para determinar o número de salas por nível."
+        ]
+      },
+      {
+        "id": "infestation",
+        "type": "skill",
+        "skillName": "Infestação",
+        "effects": [
+          "Há um grande número de criaturas andando constantemente pelo Covil. As salas sempre têm chance de conter inimigos mesmo após combates e é impossível se esconder por meios comuns fora de Abrigos."
+        ]
+      },
+      {
+        "id": "perpetual",
+        "type": "skill",
+        "skillName": "Perpétuo",
+        "effects": [
+          "Os Inimigos do Covil revivem quando os jogadores saem do nível após 1d6 horas."
+        ]
+      },
+      {
+        "id": "civilized",
+        "type": "skill",
+        "skillName": "Civilizado",
+        "effects": [
+          "O Covil é bem iluminado e é fácil de navegar. A exploração do Covil é duas vezes mais rápida mas a DIF para Espreitar aumenta em 1."
+        ]
+      },
+      {
+        "id": "wildLand",
+        "type": "skill",
+        "skillName": "Terra Selvagem",
+        "effects": [
+          "O ambiente do Covil é extremamente inóspito e explorar cada sala leva o dobro do tempo."
+        ]
+      },
+      {
+        "id": "short",
+        "type": "skill",
+        "skillName": "Curto",
+        "effects": ["O Covil tem um nível a menos."]
+      },
+      {
+        "id": "long",
+        "type": "skill",
+        "skillName": "Longo",
+        "effects": ["O Covil tem um nível a mais."]
+      },
+      {
+        "id": "diarchy",
+        "type": "skill",
+        "skillName": "Diarquia",
+        "effects": ["Existem 2 Chefes do Covil."]
+      },
+      {
+        "id": "trinity",
+        "type": "skill",
+        "skillName": "Trindade",
+        "effects": ["Existem 3 Chefes do Covil."]
+      },
+      {
+        "id": "inhospitable",
+        "type": "skill",
+        "skillName": "Inóspito",
+        "effects": ["Não existe nenhuma fonte de comida ou água no covil."]
+      },
+      {
+        "id": "stalkerBoss",
+        "type": "skill",
+        "skillName": "Espreitador",
+        "effects": [
+          "O Chefe do Covil não está no último nível. Role DIF x 4d6. Os jogadores encontram o Chefe de Covil após esse número de salas."
+        ]
+      },
+      {
+        "id": "hauntedDreams",
+        "type": "skill",
+        "skillName": "Sonhos Assombrados",
+        "effects": [
+          "Criaturas que tentam dormir no Covil não conseguem descansar ao dormir."
+        ]
+      },
+      {
+        "id": "mob",
+        "type": "skill",
+        "skillName": "Corja",
+        "effects": [
+          "Não existe um único chefe de Covil. Em vez disso existem 1d6+DIF Criaturas Chefes adicionais no combate da sala final."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "areaEffects",
+    "type": "section",
+    "name": "Efeitos de Área",
+    "list": [
+      {
+        "id": "mushroomColony",
+        "type": "skill",
+        "skillName": "Colônia de Congumelos",
+        "effects": [
+          "Os sinais dos cogumelos podem ser avistados com um teste bem sucedido de Mente, permitindo passagem segura. Se perturbados, liberam Esporos na área."
+        ],
+        "select": {
+          "type": "self",
+          "effects": [
+            "Os sinais dos cogumelos podem ser avistados com um teste bem sucedido de Mente, permitindo passagem segura. Se perturbados, liberam uma nuvens de [[{id}:{name}]] na área."
+          ],
+          "name": "[[{id}:{name}]]"
+        },
+        "options": [{ "id": "suffocatingSpores", "type": "reference" }]
+      },
+      {
+        "id": "suffocatingSpores",
+        "type": "skill",
+        "skillName": "Esporos Sufocantes",
+        "effects": [
+          "Qualquer criatura que respirar na área afetada inala esporos que se expandem e atrapalham sua respiração, recebendo a condição [[exhausted:Exausto]] por d6 horas no final de seu turno. Os esporos se dissipam naturalmente após d6 horas. Passar por uma área com esses esporos requer um teste coletivo de Corpo para passar prendendo a respiração. Se o grupo falhar, todos caem [[unconscious:Inconscientes]] dentro da nuvem e morrerão se não forem resgatados."
+        ]
+      },
+      {
+        "id": "flooding",
+        "type": "skill",
+        "skillName": "Inundação",
+        "effects": [
+          "O grupo deve fazer um teste coletivo de Corpo, e se falhar, gasta o triplo do tempo para explorar a área. Qualquer jogador que falhar nesse teste fica com a condição [[exhausted:exausto]]."
+        ]
+      },
+      {
+        "id": "confusingPath",
+        "type": "skill",
+        "skillName": "Caminho Confuso",
+        "effects": [
+          "Um teste bem sucedido de Mente encontra rastros que indicam o caminho certo. Sem esse caminho, O grupo gasta o triplo do tempo para explorar a área."
+        ]
+      },
+      {
+        "id": "ambush",
+        "type": "skill",
+        "skillName": "Emboscada",
+        "effects": [
+          "Ao explorar essa área, cada jogador faz um teste de Mente. Cada jogador que falhar é emboscado e os inimigos na área têm um d6 somado a sua iniciativa."
+        ]
+      },
+      {
+        "id": "clash",
+        "type": "skill",
+        "skillName": "Confronto",
+        "effects": ["Há um confronto nessa área."],
+        "select": {
+          "type": "skill",
+          "effects": ["Há um confronto nessa área: \n [[{id}:{name}]]"],
+          "name": "[[{id}:{name}]]"
+        }
+      },
+      {
+        "id": "goblinInfestation",
+        "type": "skill",
+        "skillName": "Infestação Goblin",
+        "effects": [
+          "Criaturas que passam na área podem fazer um teste de Mente DIF 3 para ver sinais da infestação. Para se esgueirar sem perturbar os esporos, as criaturas devem fazer um teste coletivo de Corpo DIF 2. Falhar no teste ou perturbar os esporos de qualquer outra forma faz com que 1d6+6 [[goblinGerm:Germes Goblins]] germinem. Pelo menos metade deste resultado serão [[goblin:Goblins Comuns]]."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hazardEncounters",
+    "type": "section",
+    "name": "Perigos e Encontros",
+    "list": [
+      {
+        "id": "terrainEncounters",
+        "type": "subSection",
+        "name": "Perigo da Vegetação ou Terreno",
+        "list": [
+          {
+            "id": "suffocatingMushroomColony",
+            "type": "enemy",
+            "name": "Colônia de Congumelos Sufocantes",
+            "rank": "hazard",
+            "flavor": "Cogumelos perigosos encontrados em cavernas profundas. Se aproveitam do ambiente fechado para sufocar presas com seus esporos e se alimentar dos corpos.",
+            "attack": 0,
+            "defense": 0,
+            "diff": 1,
+            "strat": "Foca o alvo mais próximo.",
+            "skills": [
+              {
+                "id": "mushroomColony",
+                "type": "reference",
+                "selection": "suffocatingSpores"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "obstacleEncounters",
+        "type": "subSection",
+        "name": "Obstáculo ou Passagem Impedida",
+        "list": [
+          {
+            "id": "collapsedArea",
+            "type": "enemy",
+            "name": "Passagem Desabada",
+            "rank": "hazard",
+            "flavor": "Essa área está repleta de caminhos desabados e sem saída.",
+            "attack": 0,
+            "defense": 0,
+            "diff": 1,
+            "strat": "",
+            "skills": [
+              {
+                "id": "confusingPath",
+                "type": "reference"
+              }
+            ]
+          },
+          {
+            "id": "floodedArea",
+            "type": "enemy",
+            "name": "Terreno Inundado",
+            "rank": "hazard",
+            "flavor": "A área está parcialmente inundada, encontrar o caminho certo e atravessar será cansativo.",
+            "attack": 0,
+            "defense": 0,
+            "diff": 1,
+            "strat": "",
+            "skills": [
+              {
+                "id": "flooding",
+                "type": "reference"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "trapEncounters",
+        "type": "subSection",
+        "name": "Armadilha ou Emboscada",
+        "list": [
+          {
+            "id": "ambushArea",
+            "type": "enemy",
+            "name": "Emboscada de Inimigos",
+            "rank": "hazard",
+            "flavor": "Um grupo de inimigos está pronto para atacar os jogadores.",
+            "attack": 0,
+            "defense": 0,
+            "diff": 1,
+            "strat": "",
+            "skills": [
+              {
+                "id": "clash",
+                "type": "reference"
+              },
+              {
+                "id": "ambush",
+                "type": "reference"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "uniqueHazards",
+        "type": "subSection",
+        "name": "Especial de Covil",
+        "list": [
+          {
+            "id": "goblinInfestationArea",
+            "type": "enemy",
+            "name": "Infestação Goblin",
+            "rank": "hazard",
+            "flavor": "Incontáveis Germes de Goblin estão enterrados e ocultos nessa área, e muitos estão prontos para germinar.",
+            "attack": 0,
+            "defense": 0,
+            "diff": 2,
+            "strat": "",
+            "skills": [
+              {
+                "id": "goblinInfestation",
+                "type": "reference"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "uniqueResources",
+    "type": "section",
+    "name": "Recursos Únicos",
+    "list": [
+      {
+        "id": "moonSilver",
+        "type": "item",
+        "name": "Prata Lunar",
+        "flavor": "Minério de prata banhado pela luz da lua ao longo de séculos.",
+        "value": 10,
+        "effects": [
+          "Valor dobrado ao ser usado para fabricação de itens equipamentos. Armas e munições fabricados com esse material podem afetar alvos [[incorpóreal:Incorpóreos]]"
+        ]
+      },
+      {
+        "id": "slimeBall",
+        "type": "item",
+        "name": "Bolas de Slime",
+        "value": 10,
+        "flavor": "Eca...",
+        "effects": [
+          "[ [[consumableTag:Consumível]] ] - Joga na cara de alguem, sei lá. Eu que não quero tocar nisso aí."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "slimeDungeon",
+    "type": "dungeon",
+    "name": "Poço Gosmento",
+    "diff": 1,
+    "exp": 3,
+    "effects": [{ "id": "short", "type": "reference" }],
+    "boss": [{ "id": "bigSlime", "type": "reference" }],
+    "lurk": "Agilidade",
+    "enemyList": [
+      {
+        "id": "slimeDungeonClash",
+        "type": "clash",
+        "name": "Gosmas",
+        "diff": 1,
+        "enemies": [
+          { "id": "smallSlime", "type": "reference" },
+          { "id": "slime", "type": "reference" },
+          { "id": "bigSlime", "type": "reference" }
+        ]
+      }
+    ],
+    "wildEnemyList": [
+      {
+        "id": "slimeDungeonWildClash",
+        "type": "clash",
+        "name": "Gosmas Selvagens",
+        "diff": 1,
+        "enemies": [
+          { "id": "smallSlime", "type": "reference" },
+          { "id": "slime", "type": "reference" },
+          { "id": "bigSlime", "type": "reference" }
+        ]
+      }
+    ],
+    "encounters": {
+      "uniqueEncounter": { "id": "goblinInfestationArea", "type": "reference" },
+      "creatureHazard": { "id": "goblinGerm", "type": "reference" },
+      "ambientHazard": {
+        "id": "suffocatingMushroomColony",
+        "type": "reference",
+        "extraFlavor": "Os cogumelos crescem sobre poças de gosma."
+      },
+      "blockedPassage": { "id": "floodedArea", "type": "reference" },
+      "trap": { "id": "ambushArea", "type": "reference" }
+    },
+    "uniqueResource": { "id": "slimeBall", "type": "reference" },
+    "specialFlavors": {
+      "secretPath": "Uma fenda coberta de gosma leva adiante.",
+      "shelter": "Uma plataforma seca acima do nível da água."
+    },
+    "map": [
+      [
+        {
+          "branch": 0,
+          "depth": 0,
+          "id": 0,
+          "type": "area",
+          "path": {
+            "id": "smallWay",
+            "desc": "Área Normal (Pequena)",
+            "ways": 1
+          },
+          "wild": false,
+          "exit": false,
+          "content": ["none"]
+        },
+        {
+          "branch": 0,
+          "depth": 1,
+          "id": 1,
+          "type": "area",
+          "path": {
+            "id": "twoway",
+            "desc": "Bifurcação",
+            "ways": 2
+          },
+          "wild": true,
+          "exit": false,
+          "content": ["none"]
+        },
+        {
+          "branch": 0,
+          "depth": 2,
+          "id": 2,
+          "type": "area",
+          "path": {
+            "id": "noway",
+            "desc": "Sem Saída",
+            "ways": 0
+          },
+          "wild": false,
+          "exit": false,
+          "content": ["combat"],
+          "enemies": [
+            { "id": "slime", "type": "reference" },
+            { "id": "slime", "type": "reference" },
+            { "id": "slime", "type": "reference" }
+          ],
+          "rewards": [{ "id": "gold2", "type": "reference" }]
+        },
+        {
+          "branch": 1,
+          "depth": 2,
+          "id": 2,
+          "type": "area",
+          "path": {
+            "id": "exit",
+            "desc": "Saída",
+            "ways": 1
+          },
+          "wild": false,
+          "exit": true,
+          "content": ["none"]
+        }
+      ],
+      [
+        {
+          "branch": 0,
+          "depth": 0,
+          "id": 0,
+          "type": "area",
+          "path": {
+            "id": "smallWay",
+            "desc": "Área Normal (Pequena)",
+            "ways": 1
+          },
+          "wild": false,
+          "exit": false,
+          "content": ["none"]
+        },
+        {
+          "branch": 0,
+          "depth": 1,
+          "id": 1,
+          "type": "area",
+          "path": {
+            "id": "smallWay",
+            "desc": "Área Normal (Pequena)",
+            "ways": 1
+          },
+          "wild": false,
+          "exit": true,
+          "content": ["none"]
+        }
+      ]
     ]
   }
 ]

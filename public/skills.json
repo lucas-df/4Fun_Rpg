@@ -74,6 +74,52 @@
           "Um [[player:Jogador]] na [[front:Frente]] também pode tentar fugir rolando [[agility:Agilidade]] contra a maior [[diff:DIF]] dos [[enemy:Inimigos]] adjacentes a ele. Inimigos só conseguem fugir se todos os Jogadores falharem em um teste de Agilidade contra sua DIF para persegui-los."
         ],
         "tags": [{ "tag": "action", "applyTo": [0, 1] }]
+      },
+      {
+        "id": "magicAttack",
+        "type": "skill",
+        "skillName": "Ataque Mágico",
+        "flavor": "Uma [[action:Ação]] básica de combate especial, usada para conjurar efeitos de [[arcanes:Arcanos]].",
+        "color": "blue",
+        "icon": "⛤",
+        "effects": [
+          "O conjurador deve ter ambas as mãos livres ou estar empunhando um Catalisador Mágico e é necessário gastar um número de cargas de [[magicCrystal:Cristais Mágicos]] igual ao nível do [[arcane:Arcano]] usado.",
+          "Role [[wit:Astúcia]] e para cada [[hit:Acerto]] a magia conjurada pode afetar um Inimigo à sua escolha na área. Conjurar normalmente leva tempo, você gasta os recursos imediatamente mas só faz a rolagem e causa os efeitos da magia ao final da rodada atual. Usar sua [[reaction:Reação]] ou ser atingido interrompe a conjuração e os recursos gastos são perdidos. ",
+          "Você pode escolher conjurar a magia imediatamente na sua Ação: fazendo isso, cada [[criticalMiss:Erro Crítico]] na rolagem anula um [[hit:Acerto]] devido à natureza volátil da Magia."
+        ],
+        "tags": [{ "tag": "action", "applyTo": 1 }],
+        "plus": [
+          {
+            "id": "mystic",
+            "extraEffect": [
+              "Para cada [[criticalHit:Acerto Crítico]] obtido você multiplica o número total de [[hit:Acertos]] por 2. "
+            ]
+          },
+          {
+            "id": "crystalomania",
+            "extraEffect": [
+              "Quando você usa cargas de [[magicCrystal:Cristais Mágicos]], se nenhum resultado for um [[criticalMiss:Erro Crítico]], uma dessas cargas será preservada."
+            ]
+          },
+          {
+            "id": "pyromaniac",
+            "extraEffect": [
+              "Ao fazer um [[magicAttack:Ataque Mágico]] de [[pyromancy:Piromancia]], você pode usar um [[hit:Acerto]] adicional para deixar um alvo [[burning:Incendiado]]. Alvos com qualquer tipo de resistência mágica não são afetados."
+            ]
+          },
+          {
+            "id": "absoluteZero",
+            "extraEffect": [
+              "Ao fazer um [[magicAttack:Ataque Mágico]] de [[cryomancy:Criomancia]], você pode usar um [[hit:Acerto]] adicional para causar dano a um alvo ou deixá-lo [[paralyzed:Paralisado]]. Alvos com qualquer tipo de resistência mágica não são afetados."
+            ]
+          },
+          {
+            "id": "bury",
+            "extraEffect": [
+              "Ao fazer um [[magicAttack:Ataque Mágico]] de [[geomancy:Geomancia]], você pode usar um [[hit:Acerto]] adicional para causar dano a um alvo ou estender os efeitos sobre ele por uma rodada adicional."
+            ]
+          }
+        ]
       }
     ]
   },
@@ -143,10 +189,9 @@
         "skillName": "Combate Desarmado",
         "effects": [
           "Você pode causar dano em vez de [[stunned:Atordoado]] com [[unarmedAttack:Ataques Desarmados]].",
-          "Ao receber essa habilidade, escolha uma habilidade dentre as habilidades de armas de uma mão, exceto as que concedem [[reach:Alcance]].",
-          "Você pode usar a habilidade escolhida com seus ataques desarmados uma vez por Descanso."
+          "Ao receber essa habilidade, escolha uma habilidade dentre as habilidades de armas de uma mão que não tem efeito de [[reach:Alcance]]. Você pode usar a habilidade escolhida com seus ataques desarmados uma vez por Descanso."
         ],
-        "tags": [{ "tag": "rest", "applyTo": 2 }],
+        "tags": [{ "tag": "rest", "applyTo": 1 }],
         "plus": [
           {
             "id": "martialArt",
@@ -163,8 +208,7 @@
         "effects": [
           "*Requisito:* [[unarmedCombat:Combate Desarmado]]",
           "Você agora tem 3 usos por Descanso da habilidade de arma adquirida com [[unarmedCombat:Combate Desarmado]]",
-          "Ao receber essa habilidade, escolha uma habilidade dentre as habilidades de armas de duas mãos, exceto as que concedem Alcance⌾.",
-          "Você pode usar a habilidade escolhida com seus ataques desarmados uma vez por Descanso."
+          "Ao receber essa habilidade, escolha uma habilidade dentre as habilidades de armas de duas mãos que não tem efeito de [[reach:Alcance]]. Você pode usar a habilidade escolhida com seus ataques desarmados uma vez por Descanso."
         ],
         "tags": [
           { "tag": "plus", "applyTo": 1 },
@@ -234,6 +278,7 @@
         "type": "skill",
         "skillName": "Afinidade Arcana",
         "flavor": "",
+        "optionsTable": true,
         "effects": [
           "Esta Habilidade pode ser adquirida mais de uma vez, escolhendo um Arcano diferente. Ao obter esta Habilidade, escolha um Arcano. Você tem a opção de adquirir níveis desse Arcano em vez de habilidades.",
           "Sua afinidade tem um efeito permanente em seu corpo a depender do Arcano Escolhido.",
@@ -250,61 +295,57 @@
         "options": [
           {
             "id": "pyromancyAffinity",
-            "type": "option",
-            "effects": [
+            "type": "guideText",
+            "text": [
               "Você tem a opção de adquirir níveis de Piromancia em vez de habilidades.",
               "Seu corpo é sobrenaturalmente quente. Você ignora as condições: [[burning:Incendiado]] e [[frozen:Congelado]]. ",
               "Você pode conjurar rajadas de fogo ou eletricidade, fazendo um [[magicAttack:Ataque Mágico]] contra criaturas posicionadas numa mesma linha, causando dano mágico que não pode ser negado. Você não precisa ter as mãos livres, empunhar um [[catalyzer:Catalisador Mágico]], ou gastar cargas de [[magicCrystal: Cristais Mágicos]] para usar esse efeito."
             ],
-            "name": "Piromancia",
-            "reference": "pyromancy"
+            "name": "Piromancia"
           },
           {
             "id": "cryomancyAffinity",
-            "type": "option",
-            "effects": [
+            "type": "guideText",
+            "text": [
               "Você tem a opção de adquirir níveis de Criomancia em vez de habilidades.",
               "Seu corpo é sobrenaturalmente frio. Quando você conjura uma magia, você pode [[frozen:Congelar]] um inimigo [[close:Próximo]] por uma rodada.",
               "Você pode lançar uma torrente de estacas de gelo congelantes, fazendo um [[magicAttack:Ataque Mágico]] contra criaturas posicionadas no mesmo Campo, que ficam [[frozen:Congeladas]]. Ao fim do turno da criatura, ela perde essa condição. Você não precisa ter as mãos livres, empunhar um [[catalyzer:Catalisador Mágico]], ou gastar cargas de [[magicCrystal: Cristais Mágicos]] para usar esse efeito."
             ],
-            "name": "Criomancia",
-            "reference": "cryomancy"
+            "name": "Criomancia"
           },
           {
             "id": "geomancyAffinity",
-            "type": "option",
-            "effects": [
+            "type": "guideText",
+            "text": [
               "Você tem a opção de adquirir níveis de Geomancia em vez de habilidades.",
               "Seu corpo é sobrenaturalmente resistente. Enquanto estiver conjurando uma magia, suas rolagens de [[defend:Defesa]] têm [[acc:CA +1]].",
-              "Você pode erguer uma muralha de rocha sólida para isolar inimigos, fazendo um [[magicAttackAtaque Mágico]] contra inimigos numa linha à sua escolha. Os inimigos afetados ficam [[immobilized:Imobilizado]] e [[isolated:Isolados]] até o fim da próxima rodada enquanto a muralha estiver de pé. Não pode afetar criaturas que estão [[flying:Voando]]. Qualquer criatura pode tentar atacar e destruir a muralha. A muralha tem [[defense:Value:Valor de Defesa]] igual ao número de [[hits:Acertos]] do seu [[magicAttack:Ataque Mágico]]. Você pode desfazer sua muralha livremente a qualquer momento e só pode ter uma muralha ativa por vez. Alternativamente, você pode escolher erguer uma muralha para isolar aliados dispostos ou a si mesmo dessa mesma forma, até um número máximo de criaturas igual a sua [[wit:Astúcia]]. Você não precisa ter as mãos livres, empunhar um [[catalyzer:Catalisador Mágico]], ou gastar cargas de [[magicCrystal: Cristais Mágicos]] para usar esse efeito."
+              "Você pode erguer uma muralha de rocha sólida para isolar inimigos, fazendo um [[magicAttack:Ataque Mágico]] contra inimigos numa linha à sua escolha. Os inimigos afetados ficam [[immobilized:Imobilizado]] e [[isolated:Isolados]] até o fim da próxima rodada enquanto a muralha estiver de pé. Não pode afetar criaturas que estão [[flying:Voando]]. Qualquer criatura pode tentar atacar e destruir a muralha. A muralha tem [[defense:Value:Valor de Defesa]] igual ao número de [[hits:Acertos]] do seu [[magicAttack:Ataque Mágico]]. Você pode desfazer sua muralha livremente a qualquer momento e só pode ter uma muralha ativa por vez. Alternativamente, você pode escolher erguer uma muralha para isolar aliados dispostos ou a si mesmo dessa mesma forma, até um número máximo de criaturas igual a sua [[wit:Astúcia]]. Você não precisa ter as mãos livres, empunhar um [[catalyzer:Catalisador Mágico]], ou gastar cargas de [[magicCrystal:Cristais Mágicos]] para usar esse efeito."
             ],
-            "name": "Geomancia",
-            "reference": "geomancy"
+            "name": "Geomancia"
           },
           {
             "id": "necromancyAffinity",
-            "type": "option",
-            "effects": [
+            "type": "guideText",
+            "text": [
               "Você tem a opção de adquirir níveis de Necromancia em vez de habilidades.",
               "A constituição de seu corpo é sobrenatural e estranha. Você ignora as condições: [[bleeding:Sangrando]], [[poisoned:Envenenado]] e [[intoxicated:Intoxicado]].",
               "Você pode reerguer o cadáver de uma criatura próxima que não tinha a condição [[undead:Morto-vivo]] e tenha morrido neste combate. A criatura se torna uma imitação de vida: um Servo Morto-Vivo. Para isso, você deve rolar [[wit:Astúcia]] contra a DIF da criatura. Com sucesso, a criatura se torna um aliado com as mesmas habilidades que tinha em vida, mas não tem consciência, e recebe as condições [[undead:Morto-vivo]] e [[controlled:Controlado]] por você. Você só pode erguer e controlar uma criatura por vez e ela não poderá ser reerguida caso morra novamente. A magia se dissipa no fim do combate. Ao fim de um combate você pode usar um [[magicCristal:Cristal Mágico]] para fazer com que seu Servo Morto-Vivo se torne permanente, habitado por uma imitação semi-consciente de sua alma original. Você pode manter um número máximo de servos igual a sua [[wit:Astúcia]]."
             ],
-            "name": "Necromancia",
-            "reference": "necromancy"
+            "name": "Necromancia"
           },
           {
             "id": "photomancyAffinity",
-            "type": "option",
-            "effects": [
+            "type": "guideText",
+            "text": [
               "Você tem a opção de adquirir níveis de Fotomancia em vez de habilidades.",
               "Seus olhos têm um brilho sobrenatural. Você ignora a condição [[blind:Cego]] e pode enxergar mesmo na escuridão completa.",
               "Você pode conjurar um feixes de luz súbitos ou uma nuvem de escuridão que se espalha pelo campo de batalha. fazendo um [[magicAttack:Ataque Mágico]] contra inimigos à sua escolha. Inimigos afetados ficam [[ofuscated:Ofuscados]] até o fim do seu próximo turno. Você não precisa ter as mãos livres, empunhar um [[catalyzer:Catalisador Mágico]], ou gastar cargas de [[magicCrystal: Cristais Mágicos]] para usar esse efeito."
             ],
-            "name": "Fotomancia",
-            "reference": "photomancy"
+            "name": "Fotomancia"
           }
         ]
       },
+
       {
         "id": "sacredVow",
         "type": "skill",
@@ -316,7 +357,7 @@
           "Se você agir contra qualquer uma de suas Virtudes, hesitar em defender uma Virtude ou punir um herege de maneira injusta, você imediatamente perde esta habilidade e recebe a habilidade “Juramento Quebrado” em seu lugar. Você sempre é capaz de pressentir se uma ação irá quebrar seu Juramento."
         ],
         "select": {
-          "type": "option",
+          "type": "self",
           "idFilter": "virtues",
           "min": 1,
           "max": 3,
@@ -327,50 +368,43 @@
             "Se você agir contra qualquer uma de suas Virtudes, hesitar em defender uma Virtude ou punir um herege de maneira injusta, você imediatamente perde esta habilidade e recebe a habilidade “Juramento Quebrado” em seu lugar. Você sempre é capaz de pressentir se uma ação irá quebrar seu Juramento."
           ],
           "name": "{name}"
-        }
-      },
-      {
-        "id": "virtues",
-        "type": "list",
-        "name": "",
-        "headers": ["Virtude"],
-        "render": ["name"],
-        "list": [
+        },
+        "options": [
           {
             "id": "charity",
-            "type": "option",
-            "effects": [],
-            "name": "Caridade"
+            "type": "guideText",
+            "name": "Caridade",
+            "text": []
           },
           {
             "id": "honor",
-            "type": "option",
-            "effects": [],
-            "name": "Honra"
+            "type": "guideText",
+            "name": "Honra",
+            "text": []
           },
           {
             "id": "compassion",
-            "type": "option",
-            "effects": [],
-            "name": "Compaixão"
+            "type": "guideText",
+            "name": "Compaixão",
+            "text": []
           },
           {
             "id": "justice",
-            "type": "option",
-            "effects": [],
-            "name": "Justiça"
+            "type": "guideText",
+            "name": "Justiça",
+            "text": []
           },
           {
             "id": "honesty",
-            "type": "option",
-            "effects": [],
-            "name": "Honestidade"
+            "type": "guideText",
+            "name": "Honestidade",
+            "text": []
           },
           {
             "id": "courage",
-            "type": "option",
-            "effects": [],
-            "name": "Coragem"
+            "type": "guideText",
+            "name": "Coragem",
+            "text": []
           }
         ]
       },
@@ -384,38 +418,30 @@
         ],
         "tags": [{ "tag": "rest", "applyTo": 0 }],
         "select": {
-          "type": "option",
-          "idFilter": "spiritTypes",
+          "type": "self",
           "name": "{name}"
-        }
-      },
-      {
-        "id": "spiritTypes",
-        "type": "list",
-        "name": "",
-        "headers": ["Tipo de Espírito"],
-        "render": ["name", "effects"],
-        "list": [
+        },
+        "options": [
           {
             "id": "divineSpirit",
-            "type": "option",
-            "effects": [
+            "type": "guideText",
+            "text": [
               "Você escolhe duas das seguintes condições: [[blind:Cego]], [[burning:Incendiado]], [[frozen:Congelado]], [[poisoned:Envenenado]], [[intoxicated:Intoxicado]], [[frightened:Amedrontado]], [[captivated:Cativado]], [[pacified:Pacificado]]. Com a benção de um espírito divino, você pode ignorar os efeitos dessas duas condições. Sempre que fizer um descanso, você pode escolher outras Condições, substituindo o efeito anterior."
             ],
             "name": "Espírito Divino"
           },
           {
             "id": "naturalSpirit",
-            "type": "option",
-            "effects": [
+            "type": "guideText",
+            "text": [
               "Escolha um [[attribute:Atributo]] associado a um animal ou aspecto da natureza com o qual você tenha afinidade. Quando rolar este Atributo, você rola um [[extraDice:Dado Extra]]. Sempre que fizer um descanso, você pode escolher outro Atributo, substituindo o efeito anterior."
             ],
             "name": "Espírito Natural"
           },
           {
             "id": "ancestralSpirit",
-            "type": "option",
-            "effects": [
+            "type": "guideText",
+            "text": [
               "Escolha uma Habilidade Comum sem Requisitos com um efeito “[ [[restTag:1/Descanso]] ]”, dominada por um de seus ancestrais. Com a orientação dele, você pode usar esse efeito. Sempre que fizer um descanso, você pode escolher outra Habilidade, substituindo o efeito anterior."
             ],
             "name": "Espírito Ancestral"
@@ -433,38 +459,30 @@
         ],
         "tags": [{ "tag": "rest", "applyTo": 0 }],
         "select": {
-          "type": "option",
-          "idFilter": "avatarTypes",
+          "type": "self",
           "name": "{name}"
-        }
-      },
-      {
-        "id": "avatarTypes",
-        "type": "list",
-        "name": "",
-        "headers": ["Tipo de Espírito"],
-        "render": ["name", "effects"],
-        "list": [
+        },
+        "options": [
           {
             "id": "divineAvatar",
-            "type": "option",
-            "effects": [
+            "type": "guideText",
+            "text": [
               "Até o fim do combate, se você falhar em uma rolagem, você tem 50% de chance de obter seu número máximo de [[hit:Acertos]]."
             ],
             "name": "Avatar Divino"
           },
           {
             "id": "naturalAvatar",
-            "type": "option",
-            "effects": [
+            "type": "guideText",
+            "text": [
               "Até o fim do combate, você tem um ponto de [[extraLife:Vida Extra]] que regenera no início do seu turno e quando você usa o seu atributo escolhido, você rola um [[extraDice:Dado Extra]] para cada [[criticalHit:Acerto Crítico]]."
             ],
             "name": "Avatar Natural"
           },
           {
             "id": "ancestralAvatar",
-            "type": "option",
-            "effects": [
+            "type": "guideText",
+            "text": [
               "Escolha uma Habilidade Comum sem Requisitos com um efeito “(1/Descanso)”. Até o fim do combate, você recebe todos os efeitos dessa habilidade. Você pode escolher a mesma habilidade que escolheu com [[spiritChanneling:Canalização Espiritual]]."
             ],
             "name": "Avatar Ancestral"
@@ -482,22 +500,15 @@
           "Você escolhe uma das opções de habilidade de ajudante e tipo do ajudante entre as seguintes opções."
         ],
         "select": {
-          "type": "option",
+          "type": "self",
           "idFilter": ["helperSkills", "helperTypes"]
         },
-        "tags": [{ "tag": "action", "applyTo": 3 }]
-      },
-      {
-        "id": "helperSkills",
-        "type": "list",
-        "name": "",
-        "headers": ["Habilidade de Ajudante"],
-        "render": ["name", "effects"],
-        "list": [
+        "tags": [{ "tag": "action", "applyTo": 3 }],
+        "options": [
           {
             "id": "aggressive",
-            "type": "option",
-            "effects": [
+            "type": "guideText",
+            "text": [
               "Em combate, a criatura age na sua iniciativa e segue suas ordens. Ajudantes normalmente não podem usar equipamentos e seus [[attack:Ataques]] sem arma são considerados como [[unarmed:Desarmados]]",
               "Quando um ajudante participa na solução de um Desafio, outros jogadores recebem um [[extraDice:Dado Extra]] no teste.",
               "O ajudante possui os seguintes atributos: \n [[attackValue:Valor de Ataque]]: 2 \n [[defenseValue:Valor de Defesa]]: 1",
@@ -507,28 +518,19 @@
           },
           {
             "id": "defender",
-            "type": "option",
-            "effects": [
+            "type": "guideText",
+            "text": [
               "Em combate, a criatura age na sua iniciativa e segue suas ordens. Ajudantes normalmente não podem usar equipamentos e seus [[attack:Ataques]] sem arma são considerados como [[unarmed:Desarmados]]",
               "Quando um ajudante participa na solução de um Desafio, outros jogadores recebem um [[extraDice:Dado Extra]] no teste.",
               "O ajudante possui os seguintes atributos: \n [[attackValue:Valor de Ataque]]: 1 \n [[defenseValue:Valor de Defesa]]: 2",
               "O ajudante se [[move:Move]] para a posição de um aliado [[close:Próximo]] para defendê-lo. Enquanto estiverem na mesma posição, esse aliado recebe um número de [[extraDice:Dados Extras]] igual ao [[defenseValue:Valor de Defesa]] do ajudante em todos os seus testes de [[defend:Defesa]]."
             ],
             "name": "Defensor"
-          }
-        ]
-      },
-      {
-        "id": "helperTypes",
-        "type": "list",
-        "name": "",
-        "headers": ["Tipos de Ajudante"],
-        "render": ["name", "effects"],
-        "list": [
+          },
           {
             "id": "animalHelper",
-            "type": "option",
-            "effects": [
+            "type": "guideText",
+            "text": [
               "O ajudante segue as mesmas regras referentes a dano, morte e necessidades de um jogador, como comida e descanso. Porém, necessita apenas de metade da comida.",
               "O ajudante concede a você um [[extraDice:Dado Extra]] em qualquer teste para encontrar criaturas ou objetos escondidos."
             ],
@@ -536,24 +538,24 @@
           },
           {
             "id": "constructHelper",
-            "type": "option",
-            "effects": [
+            "type": "guideText",
+            "text": [
               "Se o ajudante for morto, pode ser restaurado consumindo 500 DO em materiais ou recursos mundanos para reparos."
             ],
             "name": "Construto"
           },
           {
             "id": "spiritHelper",
-            "type": "option",
-            "effects": [
+            "type": "guideText",
+            "text": [
               "Se o ajudante for morto, pode ser restaurado consumindo um valor total de 300 DO em itens mágicos como oferendas."
             ],
             "name": "Espírito"
           },
           {
             "id": "squireHelper",
-            "type": "option",
-            "effects": [
+            "type": "guideText",
+            "text": [
               "O ajudante segue as mesmas regras referentes a dano, morte e necessidades de um jogador, como comida e descanso.",
               "O ajudante pode usar itens e equipamentos como escudos, armas e suas habilidades."
             ],
@@ -561,8 +563,8 @@
           },
           {
             "id": "undeadHelper",
-            "type": "option",
-            "effects": [
+            "type": "guideText",
+            "text": [
               "Se o ajudante for morto, pode ser restaurado consumindo um [[magicCrystal:Cristal Mágico]] e o cadáver de uma criatura orgânica com atributos iguais ou maiores aos do ajudante. ",
               "O ajudante tem a condição [[undead:Morto-vivo]]."
             ],
@@ -570,8 +572,8 @@
           },
           {
             "id": "impHelper",
-            "type": "option",
-            "effects": [
+            "type": "guideText",
+            "text": [
               "Se o ajudante for morto, pode ser restaurado consumindo um [[magicCrystal:Cristal Mágico]] e sangue do jogador vinculado ao ajudante. O jogador afetado fica anêmico e tem a condição [[exhausted:Exausto]] até o próximo descanso."
             ],
             "name": "Diabrete"
@@ -634,18 +636,20 @@
         "type": "species",
         "name": "Bestial",
         "flavor": "Leais. Honrados. Tenazes.",
-        "text": "Seres com características de animais, com origens tão variadas quanto sua fisionomia. Apesar da aparência selvagem, sua cultura valoriza a honestidade, diplomacia e cooperação através de comércio. São frequentemente tratados como ingênuos por outras espécies por sua disposição a sempre cumprir com a palavra a todo custo, mas sua selvageria se mostra alguem tenta descumprir com um de seus acordos.",
+        "text": "Seres com características de animais, com origens tão variadas quanto sua fisionomia. Apesar da aparência selvagem, sua cultura valoriza a honestidade, diplomacia e cooperação através de comércio. São frequentemente tratados como ingênuos por outras espécies por sua disposição a sempre cumprir com a palavra a todo custo, mas sua selvageria se mostra quando alguem tenta descumprir com um de seus acordos.",
         "skillName": "Herança Bestial",
         "effects": [
-          "Ao receber essa Habilidade, você escolhe um [[attribute:Atributo]] relacionado aos seus traços animalescos. Em Desafios ou uma vez por rodada em combate, quando você usa o Atributo escolhido, você pode rolar um [[extraDice:Dado Extra]]."
+          "Ao receber essa Habilidade, você escolhe um [[attribute:Atributo]] relacionado aos seus traços animalescos. No início do seu turno, você recebe um [[extraDice:Dado Extra]] que pode ser usado em qualquer teste com o Atributo escolhido até o início de seu próximo turno.",
+          "Em Desafios onde você usa o Atributo escolhido, você pode rolar um [[extraDice:Dado Extra]]"
         ],
-        "tags": [{ "tag": "round", "applyTo": 0 }],
+        "tags": [{ "tag": "rest", "applyTo": 0 }],
         "select": {
           "type": "self",
           "effects": [
-            "Em Desafios ou uma vez por rodada em combate, quando você usa [[{id}:{title}]], você pode rolar um [[extraDice:Dado Extra]]."
+            "No início do seu turno, você recebe um [[extraDice:Dado Extra]] que pode ser usado em qualquer teste com [[extraDice:Dado Extra]] até o início de seu próximo turno.",
+            "Em Desafios onde você usa [[{id}:{name}]], você pode rolar um [[extraDice:Dado Extra]]"
           ],
-          "name": "[[{id}:{title}]]"
+          "name": "[[{id}:{name}]]"
         },
         "options": [
           { "id": "agility", "type": "reference" },
@@ -1142,7 +1146,7 @@
             "skillName": "Sepultar",
             "effects": [
               "*Requisito:* Arcano: [[geomancy:Geomancia]] Nível 1",
-              "Ao fazer um [[magicAttack:Ataque Mágico]] de [[geomancy:Geomancia]], você pode usar um [[hit:Acerto]] adicional para causar dano a um alvo e pode escolher deixá-lo [[suffocated:Sufocado]], estendendo os efeitos sobre ele por uma rodada adicional."
+              "Ao fazer um [[magicAttack:Ataque Mágico]] de [[geomancy:Geomancia]], você pode usar um [[hit:Acerto]] adicional para causar dano a um alvo e também pode escolher deixá-lo [[suffocated:Sufocado]] e [[sealed:Selado]]."
             ],
             "tags": [{ "tag": "plus", "applyTo": 1 }]
           },
@@ -1429,7 +1433,7 @@
             "skillName": "Rancor",
             "color": "darkgreen",
             "effects": [
-              "*Requisitos:* [[agility:Agilidade]] 2+ e Frenesi",
+              "*Requisitos:* [[agility:Agilidade]] 2+ e [[battleFrenzy:Frenesi de Batalha]]",
               "Quando você faz uma [[defend:Defesa]], para cada [[criticalHit:Acerto Crítico]] você recebe um [[extraDice:Dado Extra]] que pode ser usado na sua próxima rolagem de [[attack:Ataque]].",
               "Quando você faz um [[attack:Ataque]], caso o número de [[hit:Acertos]] supere a Defesa ⛨ do oponente, você pode usar o número de [[hit:Acertos]] restantes para outro [[attack:Ataque]] na mesma Ação."
             ]

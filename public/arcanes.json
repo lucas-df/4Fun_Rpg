@@ -15,51 +15,6 @@
         "type": "guideText",
         "name": "Como usar Arcanos?",
         "text": "Os efeitos normais dos Arcanos podem ser conjurados a qualquer momento fora de combates como parte da interpretação ou como meio para superação de Desafios. Efeitos que usam Ações ou Reações só podem ser usados em combate, geralmente afetando inimigos através de um [[magicAttack:Ataque Mágico]]."
-      },
-      {
-        "id": "magicAttack",
-        "type": "skill",
-        "skillName": "Ataque Mágico",
-        "color": "blue",
-        "icon": "⛤",
-        "effects": [
-          "O conjurador deve ter ambas as mãos livres ou estar empunhando um Catalisador Mágico e é necessário gastar um número de cargas de [[magicCrystal:Cristais Mágicos]] igual ao nível do [[arcane:Arcano]] usado.",
-          "Role [[wit:Astúcia]] e para cada [[hit:Acerto]] a magia conjurada pode afetar um Inimigo à sua escolha na área. Conjurar normalmente leva tempo, você gasta os recursos imediatamente mas só faz a rolagem e causa os efeitos da magia ao final da rodada atual. Usar sua [[reaction:Reação]] ou ser atingido interrompe a conjuração e os recursos gastos são perdidos. ",
-          "Você pode escolher conjurar a magia imediatamente na sua Ação: fazendo isso, cada [[criticalMiss:Erro Crítico]] na rolagem anula um [[hit:Acerto]] devido à natureza volátil da Magia."
-        ],
-        "tags": [{ "tag": "action", "applyTo": 1 }],
-        "plus": [
-          {
-            "id": "mystic",
-            "extraEffect": [
-              "Para cada [[criticalHit:Acerto Crítico]] obtido você multiplica o número total de [[hit:Acertos]] por 2. "
-            ]
-          },
-          {
-            "id": "crystalomania",
-            "extraEffect": [
-              "Quando você usa cargas de [[magicCrystal:Cristais Mágicos]], se nenhum resultado for um [[criticalMiss:Erro Crítico]], uma dessas cargas será preservada."
-            ]
-          },
-          {
-            "id": "pyromaniac",
-            "extraEffect": [
-              "Ao fazer um [[magicAttack:Ataque Mágico]] de [[pyromancy:Piromancia]], você pode usar um [[hit:Acerto]] adicional para deixar um alvo [[burning:Incendiado]]. Alvos com qualquer tipo de resistência mágica não são afetados."
-            ]
-          },
-          {
-            "id": "absoluteZero",
-            "extraEffect": [
-              "Ao fazer um [[magicAttack:Ataque Mágico]] de [[cryomancy:Criomancia]], você pode usar um [[hit:Acerto]] adicional para causar dano a um alvo ou deixá-lo [[paralyzed:Paralisado]]. Alvos com qualquer tipo de resistência mágica não são afetados."
-            ]
-          },
-          {
-            "id": "bury",
-            "extraEffect": [
-              "Ao fazer um [[magicAttack:Ataque Mágico]] de [[geomancy:Geomancia]], você pode usar um [[hit:Acerto]] adicional para causar dano a um alvo ou estender os efeitos sobre ele por uma rodada adicional."
-            ]
-          }
-        ]
       }
     ]
   },

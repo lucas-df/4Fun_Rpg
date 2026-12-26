@@ -190,7 +190,7 @@ main section {
 /* ========== 5. Guia: layout (abas + conteúdo) ========== */
 .content {
   display: grid;
-  grid-template-columns: 220px 1fr;
+  grid-template-columns: var(--tabs-w) 1fr;
   gap: 20px;
   align-items: start;
 }
@@ -415,6 +415,11 @@ main section {
 
 #toc a:hover {
   background: var(--surface-alt);
+  opacity: 1;
+}
+
+#toc a.toc-sub {
+  font-weight: 600;
   opacity: 1;
 }
 
@@ -698,17 +703,6 @@ main section {
   color: var(--primary);
   font-size: var(--fs-md);
   font-weight: 600;
-}
-
-.area-btn.exit {
-  border-color: var(--accent);
-  background: var(--primary-soft);
-}
-
-.area-btn.exit:hover {
-  border-color: var(--accent);
-  background: var(--primary-soft-hover);
-  color: var(--surface);
 }
 
 .area-btn:hover {
@@ -1181,6 +1175,20 @@ main section {
     var(--tip-clr, lightcoral)
   );
 }
+.enemy-card.hazard .enemy-header {
+  border-left-color: lightblue;
+  background: color-mix(
+    in srgb,
+    var(--primary-soft) 80%,
+    var(--tip-clr, lightblue)
+  );
+}
+
+.enemy-card.hazard .enemy-stats,
+.enemy-card.hazard .enemy-strategy {
+  display: none;
+}
+
 .enemy-rank {
   display: block;
   font-size: var(--fs-sm);
@@ -1273,11 +1281,149 @@ main section {
   flex: 1 1 280px;
   min-width: 0;
 }
+#genClashList .form-row {
+  gap: 48px;
+}
+
+#genClashList .form-row > label {
+  flex: 1 1 300px;
+  min-width: 0;
+  align-self: flex-start;
+}
+
+.panel-tabs {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 12px;
+}
+
+.panel-tabs .tab-btn {
+  width: auto;
+}
+
+.area-btn.wild {
+  color: #3fa34d;
+}
+.area-btn.combat {
+  border: 5px solid #b00020;
+}
+.area-btn.encounter {
+  border: 5px solid var(--accent);
+}
+.area-btn.combat.encounter {
+  box-shadow: 0 0 0 4px #b00020;
+}
+.area-btn.special {
+  border-radius: 10px;
+}
+
+.area-btn.exit {
+  outline: 3px solid blue;
+  outline-offset: 2px;
+}
+
+.dungeon-tables {
+  float: none;
+  width: 100%;
+  margin: 12px 0 0;
+}
+
+.log-switch {
+  position: fixed;
+  top: 8px;
+  right: 16px;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.log-switch input {
+  appearance: none;
+  width: 34px;
+  height: 18px;
+  margin: 0;
+  border-radius: 9px;
+  background: var(--inactive);
+  cursor: pointer;
+}
+
+.log-switch input::before {
+  content: "";
+  display: block;
+  width: 14px;
+  height: 14px;
+  margin: 2px;
+  border-radius: 50%;
+  background: var(--surface);
+  transition: transform 0.15s;
+}
+
+.log-switch input:checked {
+  background: var(--primary);
+}
+
+.log-switch input:checked::before {
+  transform: translateX(16px);
+}
+
+.hide-log .roll-log {
+  display: none;
+}
+
+.hide-log #toc:has(#floor-log) {
+  display: none !important;
+}
+
+.content {
+  --tabs-w: 220px;
+}
+.content:has(.tabs-col.closed) {
+  --tabs-w: 44px;
+}
+
+.tabs-col {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  position: sticky;
+  top: 20px;
+}
+
+.tabs-col #tabs {
+  position: static;
+  max-height: calc(100vh - 90px);
+}
+
+.tabs-col.closed #tabs {
+  display: none;
+}
+
+.tabs-toggle {
+  width: 200px;
+  height: 40px;
+  text-align: center;
+}
+
+.tabs-toggle::before {
+  content: "▲";
+}
+
+.tabs-col.closed .tabs-toggle {
+  width: 44px;
+  padding-inline: 0;
+}
+
+.tabs-col.closed .tabs-toggle::before {
+  content: "▼";
+}
 /* ========== 12. Responsivo e acessibilidade ========== */
 @media (min-width: 1300px) {
   .content {
     max-width: 1300px;
-    grid-template-columns: 220px 1fr 280px;
+    grid-template-columns: var(--tabs-w) 1fr 280px;
   }
   .side {
     grid-column: auto;
@@ -1298,7 +1444,7 @@ main section {
 @media (min-width: 1200px) {
   .sidebar.closed ~ main .content {
     max-width: 1400px;
-    grid-template-columns: 220px 1fr 280px;
+    grid-template-columns: var(--tabs-w) 1fr 280px;
   }
   .sidebar.closed ~ main #toc {
     display: flex;
@@ -1310,6 +1456,18 @@ main section {
 }
 
 @media (max-width: 800px) {
+  .tabs-col {
+    position: static;
+  }
+  .tabs-col #tabs {
+    max-height: none;
+  }
+  .tabs-toggle::before {
+    content: "▲";
+  }
+  .tabs-col.closed .tabs-toggle::before {
+    content: "▼";
+  }
   :root {
     --sidebar: 180px;
     --sidebar-closed: 0px;
@@ -1391,6 +1549,6 @@ main section {
   .content,
   .sidebar.closed ~ main .content {
     max-width: 1700px;
-    grid-template-columns: 220px 1fr 400px;
+    grid-template-columns: var(--tabs-w) 1fr 400px;
   }
 }

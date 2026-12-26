@@ -47,13 +47,13 @@
             "id": "dangers",
             "type": "guideText",
             "name": "Perigos",
-            "text": "Perigos são inimigos ou obstáculos com efeitos para atrapalhar o progresso dos jogadores, impôr desvantagens e até ferí-los diretamente. Perigos geralmente não são enfrentados em combate, muitas vezes são superados apenas através de um Desafio, mas podem oferecer um desafio em combate quando juntos de outros Inimigos. \n *ex: Um grupo de coiotes famintos, Um ninho de vespas, uma estátua encantada para cuspir fogo.*"
+            "text": "Perigos são obstáculos com efeitos para atrapalhar o progresso dos jogadores, impôr desvantagens e até ferí-los diretamente. Perigos geralmente não são enfrentados diretamente em combate, em vez disso fazem parte de um desafio ou adicionam efeitos a um combate com outros inimigos. \n *ex: Um grupo de coiotes famintos, Um ninho de vespas, uma estátua encantada para cuspir fogo.*"
           },
           {
             "id": "lackey",
             "type": "guideText",
             "name": "Lacaios",
-            "text": "É o tipo de inimigo mais comum. Geralmente são mais fracos e encontrados em maior número que os jogadores. Por padrão, são inimigos que possuem apenas uma habilidade. *ex: Goblins, Aprendiz de Feiticeiro, Kobolds, Eis que leto.*"
+            "text": "É o tipo de inimigo mais comum. Geralmente são mais fracos e encontrados em maior número que os jogadores. São inimigos que possuem apenas uma habilidade. *ex: Goblins, Aprendiz de Feiticeiro, Kobolds, Eis que leto.*"
           },
           {
             "id": "rival",
@@ -71,7 +71,7 @@
             "id": "colossus",
             "type": "guideText",
             "name": "Colosso",
-            "text": "Inimigos épicos, cuja influência se estende além dos covis que habitam. Colossos são inimigos únicos compostos por múltiplas partes com habilidades independentes. *ex: Uma Congregação de Bruxas, Dragões (Cabeça, Corpo, Asas e Cauda), Observadores (Corpo + vários Olhos Extras), Kaijus (Cabeça, Braços e Pernas).*"
+            "text": "Inimigos épicos, cuja influência se estende além dos covis que habitam. Colossos são inimigos únicos compostos por múltiplas partes com habilidades independentes. *ex: Uma Congregação de Bruxas, Dragões (Cabeça, Corpo, Asas e Cauda), Observadores (Corpo + vários Olhos Extras), Kaijus (Cabeça, Braços e Pernas), Lichs (Corpo e Filactéria).*"
           }
         ]
       },
@@ -79,7 +79,7 @@
         "id": "strat",
         "type": "subSection",
         "name": "Estratégia",
-        "text": "Uma frase curta que representa como o Inimigo age em combate: A estratégia definine que tipo de alvo ele \"Foca\" com ataques e habilidades, se ele \"Evita\" se posicionar proximo de algum alvo e se ele tenta \"Fugir\" do combate com alguma condição. O objetivo é guiar o Mestre ao controlar cada monstro, e não são regras que precisam ser seguidas à risca.",
+        "text": "Representa como o Inimigo age em combate: A estratégia definine que tipo de alvo ele \"Foca\" com ataques e habilidades, se ele \"Evita\" se posicionar proximo de algum alvo e se ele tenta \"Fugir\" do combate com alguma condição. O objetivo é guiar o Mestre ao controlar cada monstro, e não são regras que precisam ser seguidas à risca.",
         "list": [
           {
             "id": "targeting",
@@ -663,6 +663,14 @@
         ]
       },
       {
+        "id": "spawnGoblin",
+        "type": "skill",
+        "skillName": "Criar Goblin.",
+        "effects": [
+          "Se perturbado, germina em um [[goblins:Goblin]] no final da próxima rodada."
+        ]
+      },
+      {
         "id": "goblinSpores",
         "type": "skill",
         "skillName": "Goblin Spores.",
@@ -744,6 +752,14 @@
           "Um uivo longo, incitando a matilha a atacar. Até o fim do seu próximo turno, inimigos tem CA -1 nos testes contra essa criatura e Lobos aliados. \n Se houver menos de 4 Lobos no combate, role um d6. Um número de [[direWolf:Lobos Ferozes]] igual ao resultado se junta ao combate no início da próxima rodada."
         ],
         "tags": [{ "tag": "action", "applyTo": 0 }]
+      },
+      {
+        "id": "chasePrey",
+        "type": "skill",
+        "skillName": "Perseguir Presa.",
+        "effects": [
+          "Essas criaturas vão espreitar o grupo dos jogadores enquanto estiverem fora de um abrigo e, se não forem despistadas, atacarão assim que o grupo estiver vulnerável. Neste ataque, cada jogador deve rolar Corpo para afasta-los. Jogadores que falham sofrem um dos efeitos da Lista."
+        ]
       }
     ]
   },
@@ -818,220 +834,246 @@
     ]
   },
   {
-    "id": "goblins",
+    "id": "monsters",
     "type": "section",
-    "name": "Goblins",
+    "name": "Monstros",
     "list": [
       {
-        "id": "goblin",
-        "type": "enemy",
-        "name": "Goblin",
-        "rank": "lackey",
-        "flavor": "Armas vivas criadas pelo Coração das Trevas. São criaturas semi-humanóides que se adaptam a qualquer ambiente através de mutações constantes e se reproduzem como pragas.",
-        "attack": 1,
-        "defense": 1,
-        "diff": 1,
-        "strat": "Foca o alvo mais próximo.",
-        "skills": [
+        "id": "goblins",
+        "type": "subSection",
+        "name": "Goblins",
+        "text": "Armas vivas criadas pelo Coração das Trevas. São criaturas semi-humanóides que se adaptam a qualquer ambiente através de mutações constantes e se reproduzem como pragas.",
+        "list": [
           {
-            "id": "mutant",
-            "type": "reference"
+            "id": "goblinGerm",
+            "type": "enemy",
+            "name": "Germe Goblin",
+            "rank": "hazard",
+            "flavor": "Pequenos sacos bulbosos esverdeados enterrados no solo, capazes de crescer explosivamente em um goblin.",
+            "attack": 0,
+            "defense": 0,
+            "diff": 1,
+            "strat": "",
+            "skills": [
+              {
+                "id": "spawnGoblin",
+                "type": "reference"
+              }
+            ]
+          },
+          {
+            "id": "goblin",
+            "type": "enemy",
+            "name": "Goblin",
+            "rank": "lackey",
+            "flavor": "Um goblin sem características especiais.",
+            "attack": 1,
+            "defense": 1,
+            "diff": 1,
+            "strat": "Foca o alvo mais próximo.",
+            "skills": [
+              {
+                "id": "mutant",
+                "type": "reference"
+              }
+            ]
+          },
+          {
+            "id": "incendiaryGoblin",
+            "type": "enemy",
+            "name": "Goblin Incendiário",
+            "rank": "rival",
+            "flavor": "Goblins que evoluíram para expelir uma substância altamente inflamável e explosiva.",
+            "attack": 1,
+            "defense": 1,
+            "diff": 1,
+            "strat": "Foca o alvo mais próximo.",
+            "skills": [
+              {
+                "id": "mutant",
+                "type": "reference"
+              },
+              {
+                "id": "flameThrower",
+                "type": "reference"
+              }
+            ]
+          },
+          {
+            "id": "venomousGoblin",
+            "type": "enemy",
+            "name": "Goblin Peçonhento",
+            "rank": "rival",
+            "flavor": "Goblins que evoluíram para secretar um veneno potente de seu corpo.",
+            "attack": 1,
+            "defense": 1,
+            "diff": 1,
+            "strat": "Foca o alvo mais próximo.",
+            "skills": [
+              {
+                "id": "mutant",
+                "type": "reference"
+              },
+              {
+                "id": "venomous",
+                "type": "reference"
+              }
+            ]
+          },
+          {
+            "id": "deformedGoblin",
+            "type": "enemy",
+            "name": "Goblin Disforme",
+            "rank": "rival",
+            "flavor": "Goblins disformes com membros alongados e desproporcionais.",
+            "attack": 1,
+            "defense": 1,
+            "diff": 1,
+            "strat": "Foca o alvo mais próximo.",
+            "skills": [
+              {
+                "id": "mutant",
+                "type": "reference"
+              },
+              {
+                "id": "extendedReach",
+                "type": "reference"
+              }
+            ]
+          },
+          {
+            "id": "camouflagedGoblin",
+            "type": "enemy",
+            "name": "Goblin Camuflado",
+            "rank": "rival",
+            "flavor": "Goblins que desenvolveram uma aparência camuflada adaptada ao ambiente que habitam.",
+            "attack": 1,
+            "defense": 1,
+            "diff": 1,
+            "strat": "Foca o alvo mais próximo.",
+            "skills": [
+              {
+                "id": "mutant",
+                "type": "reference"
+              },
+              {
+                "id": "ambusher",
+                "type": "reference"
+              }
+            ]
+          },
+          {
+            "id": "stranglerGoblin",
+            "type": "enemy",
+            "name": "Goblin Estrangulador",
+            "rank": "rival",
+            "flavor": "Goblins que evoluíram com membros, línguas ou caudas longas, capazes de prender inimigos.",
+            "attack": 1,
+            "defense": 1,
+            "diff": 1,
+            "strat": "Foca o alvo mais próximo.",
+            "skills": [
+              {
+                "id": "mutant",
+                "type": "reference"
+              },
+              {
+                "id": "strangler",
+                "type": "reference"
+              }
+            ]
+          },
+          {
+            "id": "jumpingGoblin",
+            "type": "enemy",
+            "name": "Goblin Saltador",
+            "rank": "rival",
+            "flavor": "Goblins que evoluíram com asas disformes ou grandes pernas para saltar longas distâncias.",
+            "attack": 1,
+            "defense": 1,
+            "diff": 1,
+            "strat": "Foca o alvo mais próximo.",
+            "skills": [
+              {
+                "id": "mutant",
+                "type": "reference"
+              },
+              {
+                "id": "jumper",
+                "type": "reference"
+              }
+            ]
+          },
+          {
+            "id": "explodingGoblin",
+            "type": "enemy",
+            "name": "Goblin Explosivo",
+            "rank": "rival",
+            "flavor": "Goblin grotescos e inchados que produzem uma substância altamente explosiva.",
+            "attack": 1,
+            "defense": 1,
+            "diff": 1,
+            "strat": "Foca o alvo mais próximo.",
+            "skills": [
+              {
+                "id": "mutant",
+                "type": "reference"
+              },
+              {
+                "id": "selfDestruction",
+                "type": "reference"
+              }
+            ]
+          },
+          {
+            "id": "germinatingGoblin",
+            "type": "enemy",
+            "name": "Goblin Germinador",
+            "rank": "boss",
+            "flavor": "São os disseminadores da infestação. Se reproduz espalhando esporos que germinam rapidamente em novos goblins. Quando isolado, qualquer goblin pode evoluir para um Germinador, o que os torna praticamente impossíveis de exterminar.",
+            "attack": 1,
+            "defense": 1,
+            "diff": 1,
+            "strat": "Foca o alvo mais próximo.",
+            "skills": [
+              {
+                "id": "mutant",
+                "type": "reference"
+              },
+              {
+                "id": "regeneration",
+                "type": "reference"
+              },
+              {
+                "id": "goblinSpores",
+                "type": "reference"
+              }
+            ]
           }
         ]
       },
       {
-        "id": "incendiaryGoblin",
-        "type": "enemy",
-        "name": "Goblin Incendiário",
-        "rank": "rival",
-        "flavor": "Goblins que evoluíram para expelir uma substância altamente inflamável e explosiva.",
-        "attack": 1,
-        "defense": 1,
-        "diff": 1,
-        "strat": "Foca o alvo mais próximo.",
-        "skills": [
+        "id": "orcs",
+        "type": "subSection",
+        "name": "Orcs",
+        "text": "Criações imperfeitas do Coração das Trevas numa tentativa de reproduzir o poder e ferocidade dos Ogros. São criaturas interessadas apenas em violência e destruição, cuja fúria não pode ser contida.",
+        "list": [
           {
-            "id": "mutant",
-            "type": "reference"
-          },
-          {
-            "id": "flameThrower",
-            "type": "reference"
-          }
-        ]
-      },
-      {
-        "id": "venomousGoblin",
-        "type": "enemy",
-        "name": "Goblin Peçonhento",
-        "rank": "rival",
-        "flavor": "Goblins que evoluíram para secretar um veneno potente de seu corpo.",
-        "attack": 1,
-        "defense": 1,
-        "diff": 1,
-        "strat": "Foca o alvo mais próximo.",
-        "skills": [
-          {
-            "id": "mutant",
-            "type": "reference"
-          },
-          {
-            "id": "venomous",
-            "type": "reference"
-          }
-        ]
-      },
-      {
-        "id": "deformedGoblin",
-        "type": "enemy",
-        "name": "Goblin Disforme",
-        "rank": "rival",
-        "flavor": "Goblins disformes com membros alongados e desproporcionais.",
-        "attack": 1,
-        "defense": 1,
-        "diff": 1,
-        "strat": "Foca o alvo mais próximo.",
-        "skills": [
-          {
-            "id": "mutant",
-            "type": "reference"
-          },
-          {
-            "id": "extendedReach",
-            "type": "reference"
-          }
-        ]
-      },
-      {
-        "id": "camouflagedGoblin",
-        "type": "enemy",
-        "name": "Goblin Camuflado",
-        "rank": "rival",
-        "flavor": "Goblins que desenvolveram uma aparência camuflada adaptada ao ambiente que habitam.",
-        "attack": 1,
-        "defense": 1,
-        "diff": 1,
-        "strat": "Foca o alvo mais próximo.",
-        "skills": [
-          {
-            "id": "mutant",
-            "type": "reference"
-          },
-          {
-            "id": "ambusher",
-            "type": "reference"
-          }
-        ]
-      },
-      {
-        "id": "stranglerGoblin",
-        "type": "enemy",
-        "name": "Goblin Estrangulador",
-        "rank": "rival",
-        "flavor": "Goblins que evoluíram com membros, línguas ou caudas longas, capazes de prender inimigos.",
-        "attack": 1,
-        "defense": 1,
-        "diff": 1,
-        "strat": "Foca o alvo mais próximo.",
-        "skills": [
-          {
-            "id": "mutant",
-            "type": "reference"
-          },
-          {
-            "id": "strangler",
-            "type": "reference"
-          }
-        ]
-      },
-      {
-        "id": "jumpingGoblin",
-        "type": "enemy",
-        "name": "Goblin Saltador",
-        "rank": "rival",
-        "flavor": "Goblins que evoluíram com asas disformes ou grandes pernas para saltar longas distâncias.",
-        "attack": 1,
-        "defense": 1,
-        "diff": 1,
-        "strat": "Foca o alvo mais próximo.",
-        "skills": [
-          {
-            "id": "mutant",
-            "type": "reference"
-          },
-          {
-            "id": "jumper",
-            "type": "reference"
-          }
-        ]
-      },
-      {
-        "id": "explodingGoblin",
-        "type": "enemy",
-        "name": "Goblin Explosivo",
-        "rank": "rival",
-        "flavor": "Goblin grotescos e inchados que produzem uma substância altamente explosiva.",
-        "attack": 1,
-        "defense": 1,
-        "diff": 1,
-        "strat": "Foca o alvo mais próximo.",
-        "skills": [
-          {
-            "id": "mutant",
-            "type": "reference"
-          },
-          {
-            "id": "selfDestruction",
-            "type": "reference"
-          }
-        ]
-      },
-      {
-        "id": "sporingGoblin",
-        "type": "enemy",
-        "name": "Goblin Esporulador",
-        "rank": "boss",
-        "flavor": "São os disseminadores da infestação. Se reproduz espalhando esporos que germinam rapidamente em novos goblins. Quando isolado, qualquer goblin pode evoluir para um Esporulante, o que os torna praticamente impossíveis de exterminar.",
-        "attack": 1,
-        "defense": 1,
-        "diff": 1,
-        "strat": "Foca o alvo mais próximo.",
-        "skills": [
-          {
-            "id": "mutant",
-            "type": "reference"
-          },
-          {
-            "id": "regeneration",
-            "type": "reference"
-          },
-          {
-            "id": "goblinSpores",
-            "type": "reference"
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "id": "orcs",
-    "type": "section",
-    "name": "Orcs",
-    "list": [
-      {
-        "id": "orc",
-        "type": "enemy",
-        "name": "Orc",
-        "rank": "lackey",
-        "flavor": "Criações imperfeitas do Coração das Trevas numa tentativa de reproduzir o poder e ferocidade dos Ogros. São criaturas interessadas apenas em violência e destruição, cuja fúria não pode ser contida.",
-        "attack": 3,
-        "defense": 3,
-        "diff": 3,
-        "strat": "Foca o alvo mais próximo.",
-        "skills": [
-          {
-            "id": "fury",
-            "type": "reference"
+            "id": "orc",
+            "type": "enemy",
+            "name": "Orc",
+            "rank": "lackey",
+            "flavor": "",
+            "attack": 3,
+            "defense": 3,
+            "diff": 3,
+            "strat": "Foca o alvo mais próximo.",
+            "skills": [
+              {
+                "id": "fury",
+                "type": "reference"
+              }
+            ]
           }
         ]
       }
@@ -1139,6 +1181,12 @@
         ]
       }
     ]
+  },
+  {
+    "id": "mushrooms",
+    "type": "section",
+    "name": "Fungomelos",
+    "list": []
   },
   {
     "id": "undead",
@@ -1317,7 +1365,8 @@
         "skills": [
           {
             "id": "readyForTrouble",
-            "type": "reference"
+            "type": "reference",
+            "optionsTable": true
           }
         ],
         "options": [
@@ -1345,7 +1394,8 @@
         "skills": [
           {
             "id": "readyForTrouble",
-            "type": "reference"
+            "type": "reference",
+            "optionsTable": true
           },
           {
             "id": "sureStrike",
@@ -1377,7 +1427,8 @@
         "skills": [
           {
             "id": "readyForTrouble",
-            "type": "reference"
+            "type": "reference",
+            "optionsTable": true
           },
           {
             "id": "robust",
@@ -1404,7 +1455,8 @@
         "skills": [
           {
             "id": "readyForDoubleTrouble",
-            "type": "reference"
+            "type": "reference",
+            "optionsTable": true
           },
           {
             "id": "robust",
@@ -1473,7 +1525,8 @@
               },
               {
                 "id": "readyForTrouble",
-                "type": "reference"
+                "type": "reference",
+                "optionsTable": true
               }
             ],
             "options": [
@@ -1503,7 +1556,8 @@
               },
               {
                 "id": "readyForTrouble",
-                "type": "reference"
+                "type": "reference",
+                "optionsTable": true
               },
               {
                 "id": "authority",
@@ -1552,7 +1606,8 @@
             "skills": [
               {
                 "id": "readyForTrouble",
-                "type": "reference"
+                "type": "reference",
+                "optionsTable": true
               }
             ],
             "options": [
@@ -1580,7 +1635,8 @@
             "skills": [
               {
                 "id": "readyForTrouble",
-                "type": "reference"
+                "type": "reference",
+                "optionsTable": true
               },
               {
                 "id": "packTactics",
@@ -1648,7 +1704,8 @@
             "skills": [
               {
                 "id": "readyForTrouble",
-                "type": "reference"
+                "type": "reference",
+                "optionsTable": true
               },
               {
                 "id": "packTactics",
@@ -1699,7 +1756,8 @@
             "skills": [
               {
                 "id": "readyForTrouble",
-                "type": "reference"
+                "type": "reference",
+                "optionsTable": true
               },
               {
                 "id": "authority",
@@ -1751,6 +1809,35 @@
         "type": "subSection",
         "name": "Lobos",
         "list": [
+          {
+            "id": "wolfPack",
+            "type": "enemy",
+            "name": "Matilha de Lobos",
+            "rank": "hazard",
+            "flavor": "Uma matilha de lobos comuns. Provavelmente faminta.",
+            "attack": 0,
+            "defense": 0,
+            "diff": 1,
+            "strat": "",
+            "skills": [
+              {
+                "id": "chasePrey",
+                "type": "reference"
+              }
+            ],
+            "options": [
+              [
+                { "id": "shortSpear", "type": "reference" },
+                { "id": "shield", "type": "reference" },
+                { "id": "mediumArmor", "type": "reference" }
+              ],
+              [
+                { "id": "crossbow", "type": "reference" },
+                { "id": "boltPack", "type": "reference" },
+                { "id": "mediumArmor", "type": "reference" }
+              ]
+            ]
+          },
           {
             "id": "direWolf",
             "type": "enemy",

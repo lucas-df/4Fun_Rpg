@@ -47,4 +47,8 @@ async function start() {
   await Compendium.init();
   await loadPage(ViewModule.currentPage);
 }
+document.getElementById("log-toggle")?.addEventListener("change", (e) => {
+  const show = (e.target as HTMLInputElement).checked;
+  document.body.classList.toggle("hide-log", !show);
+});
 start();

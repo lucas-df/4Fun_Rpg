@@ -1,5 +1,5 @@
 import { ViewModule as view } from "../view.js";
-import { Compendium } from "../compendium/compendium.js";
+import { Compendium, applyTags } from "../compendium/compendium.js";
 import type {
   Info,
   List,
@@ -21,6 +21,69 @@ const defaultContent: Section = {
       text: "Texto genérico de exemplo para testar a exibição do conteúdo que falhou em carregar.",
     },
   ],
+};
+
+const enemyCard = (
+  div: HTMLElement,
+  info: Extract<Info, { type: "enemy" }>,
+) => {
+  const parse = (text: string) => view.parseText(text, Compendium.keywords);
+  const block = (text: string) => {
+    const el = document.createElement("div");
+    el.append(parse(text));
+    return el;
+  };
+
+  const stats = view.renderTable(
+    ["[[attackValue:Ataque]]", "[[defenseValue:Defesa]]"],
+    [[info.attack, info.defense].map(String)],
+    Compendium.keywords,
+  );
+  stats.classList.add("enemy-stats");
+
+  const enemySkills = info.skills
+    .map((r) => Compendium.resolve(r, info))
+    .flatMap((s) => (s.type === "skill" ? [s] : []));
+
+  const skills = view.renderTable(
+    ["Habilidade", "Efeito"],
+    enemySkills.map((s) => [
+      s.skillName ?? "",
+      applyTags(s.effects, s.tags).join("\n"),
+    ]),
+    Compendium.keywords,
+  );
+  skills.classList.add("enemy-skills");
+
+  skills.tBodies[0]?.querySelectorAll("tr").forEach((tr, i) => {
+    const t = Compendium.optionsTableOf(enemySkills[i]!, info);
+    if (!t) return;
+    const table = view.renderTable(t.headers, t.content, Compendium.keywords);
+    table.classList.add("enemy-options");
+    tr.cells[1]!.append(table);
+  });
+
+  const header = document.createElement("div");
+  header.className = "enemy-header";
+  const title = div.querySelector("h2")!;
+  const rank = document.createElement("small");
+  rank.className = "enemy-rank";
+  rank.textContent = {
+    hazard: "Perigo",
+    lackey: "Lacaio",
+    rival: "Rival",
+    boss: "Chefe",
+    colossus: "Colosso",
+  }[info.rank];
+
+  title.append(rank);
+  header.append(title, stats);
+
+  const strategy = block(`**Estratégia:** ${info.strat}`);
+  strategy.className = "enemy-strategy";
+
+  div.classList.add("enemy-card", info.rank);
+  div.replaceChildren(header, block(`*${info.flavor}*`), skills, strategy);
 };
 
 export interface PageConfig {
@@ -87,6 +150,16 @@ export class SectionPage {
     this.cfg.onInit?.();
   }
 
+  private topicBody(info: Info): Node {
+    const body = view.parseText(
+      Compendium.getFullDescription(info),
+      this.keywords,
+    );
+    const t = Compendium.optionsTableOf(info);
+    if (t) body.append(view.renderTable(t.headers, t.content, this.keywords));
+    return body;
+  }
+
   selectSection(index: number) {
     const tabs = document.getElementById("tabs");
     const box = document.getElementById("guide-box");
@@ -143,6 +216,7 @@ export class SectionPage {
       lastSub = info.subTitle;
       return {
         id: info.id,
+        ...(info.type === "guideTable" ? { mark: "[] " } : {}),
         title:
           info.type === "arcane"
             ? [info.skillName, info.icon ?? ""].join(" ")
@@ -156,10 +230,7 @@ export class SectionPage {
             ? this.formCell(info)
             : info.type === "guideTable"
               ? this.tableBody(info)
-              : view.parseText(
-                  Compendium.getFullDescription(info),
-                  this.keywords,
-                ),
+              : this.topicBody(info),
         ...((info.type === "guideText" || info.type === "function") && info.img
           ? {
               img: {
@@ -199,8 +270,13 @@ export class SectionPage {
       }
       row!.append(div);
     }
+    box.querySelectorAll<HTMLElement>(".topic").forEach((div, i) => {
+      const info = list[i];
+      if (info?.type === "enemy") enemyCard(div, info);
+    });
     this.cfg.onRender?.(box, list);
   }
+
   private tableBody(info: Extract<Info, { type: "guideTable" }>): Node {
     const body = document.createDocumentFragment();
     if (info.text) {
