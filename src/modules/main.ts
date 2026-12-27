@@ -12,6 +12,7 @@ import { ShopModule } from "./itemShop/itemShop.js";
 import { DungeonModule } from "./dungeonCrawler/dungeonCrawler.js";
 import { Compendium } from "./compendium/compendium.js";
 import { GeneratorModule } from "./generator/generator.js";
+import { CombatModule } from "./combat/combat.js";
 
 async function loadPage(page: string) {
   switch (page) {
@@ -38,6 +39,9 @@ async function loadPage(page: string) {
       break;
     case "characters":
       await CharacterModule.init();
+      break;
+    case "combat":
+      await CombatModule.init();
       break;
   }
 }

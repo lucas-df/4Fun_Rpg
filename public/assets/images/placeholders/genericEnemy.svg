@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Icon: game
+  Set: Ligature Symbols
+  Author: Kazuyuki Motoyama (https://github.com/kudakurage/LigatureSymbols)
+  License: Open Font License (https://scripts.sil.org/cms/scripts/page.php?site_id=nrsi&amp;id=OFL)
+  Source: https://iconify.design
+-->
+<svg xmlns="http://www.w3.org/2000/svg"
+     xmlns:xlink="http://www.w3.org/1999/xlink"
+     viewBox="0 0 717 669"
+     width="717"
+     height="669">
+  <title>Space Invader Alien</title>
+  <metadata>
+    <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+             xmlns:dc="http://purl.org/dc/elements/1.1/"
+             xmlns:cc="http://creativecommons.org/ns#">
+      <cc:Work rdf:about="">
+        <dc:title>Space Invader Alien</dc:title>
+        <dc:description>A pixelated alien character from the classic arcade game Space Invaders, commonly used to represent retro gaming or nostalgia.</dc:description>
+        <dc:creator>
+          <cc:Agent>
+            <dc:title>Kazuyuki Motoyama</dc:title>
+          </cc:Agent>
+        </dc:creator>
+        <dc:source>https://github.com/kudakurage/LigatureSymbols</dc:source>
+        <dc:rights>
+          <cc:Agent>
+            <dc:title>Kazuyuki Motoyama</dc:title>
+          </cc:Agent>
+        </dc:rights>
+        <cc:license rdf:resource="https://scripts.sil.org/cms/scripts/page.php?site_id=nrsi&amp;id=OFL"/>
+        <dc:format>image/svg+xml</dc:format>
+        <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+        <dc:subject>
+          <rdf:Bag>
+            <rdf:li>space-invader</rdf:li>
+            <rdf:li>alien</rdf:li>
+            <rdf:li>pixel-art</rdf:li>
+            <rdf:li>retro-game</rdf:li>
+            <rdf:li>arcade</rdf:li>
+            <rdf:li>video-game</rdf:li>
+            <rdf:li>character</rdf:li>
+            <rdf:li>sprite</rdf:li>
+            <rdf:li>8-bit</rdf:li>
+            <rdf:li>pixelated</rdf:li>
+            <rdf:li>gaming</rdf:li>
+            <rdf:li>nostalgia</rdf:li>
+            <rdf:li>classic-game</rdf:li>
+            <rdf:li>invader</rdf:li>
+            <rdf:li>extraterrestrial</rdf:li>
+          </rdf:Bag>
+        </dc:subject>
+      </cc:Work>
+      <cc:License rdf:about="https://scripts.sil.org/cms/scripts/page.php?site_id=nrsi&amp;id=OFL">
+        <dc:title>Open Font License (OFL-1.1)</dc:title>
+      </cc:License>
+    </rdf:RDF>
+  </metadata>
+  <path fill="currentColor" d="M143 96V24h72v72zm359-72h71v72h-71zm143 215V96h72v287h-72v71h-72v72h72v72h72v71H573v-71h-71v-72H215v72h-72v71H0v-71h72v-72h71v-72H72v-71H0V96h72v143h71v-71h72V96h72v72h143V96h72v72h71v71zm-358 72v-72h-72v72zm215 0v-72h-72v72z"/>
+</svg>

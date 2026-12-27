@@ -871,6 +871,7 @@
             "defense": 1,
             "diff": 1,
             "strat": "Foca o alvo mais próximo.",
+            "img": "placeholders/goblin.png",
             "skills": [
               {
                 "id": "mutant",

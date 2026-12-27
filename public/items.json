@@ -137,7 +137,7 @@
             "value": 25,
             "skillName": "Bloquear",
             "effects": [
-              "Enquanto empunhado em uma das mãos, você tem um [[extraDice:Dado Extra]] nas suas rolagens de [[defend:Defesa]]",
+              "Enquanto empunhado em uma das mãos, você pode fazer uma rolagem de [[defend:Defesa]] adicional por rodada sem gastar sua Reação.",
               "[ [[useTag:1 Uso]] ] - Quando você falha em uma [[defend:Defesa]], você pode refazer a rolagem e usar o novo resultado."
             ]
           },
@@ -149,7 +149,7 @@
             "skillName": "Cobertura",
             "effects": [
               "Requer [[martialTraining:Treinamento Marcial]]",
-              "Enquanto empunhado em uma das mãos, você tem um [[extraDice:Dado Extra]] nas suas rolagens de [[defend:Defesa]]",
+              "Enquanto empunhado em uma das mãos, você pode fazer uma rolagem de [[defend:Defesa]] adicional por rodada sem gastar sua Reação.",
               "[ [[useTag:1 Uso]] ] - Permite negar uma ocorrência de dano, mesmo que seja mágico."
             ]
           }
@@ -205,7 +205,7 @@
       {
         "id": "1hWeapons",
         "type": "subSection",
-        "name": "Armas de uma mão",
+        "name": "Armas de Uma Mão",
         "list": [
           {
             "id": "dagger",
@@ -322,7 +322,7 @@
       {
         "id": "2hWeapons",
         "type": "subSection",
-        "name": "Armas de duas mãos",
+        "name": "Armas de Duas Mãos",
         "list": [
           {
             "id": "staff",
@@ -445,7 +445,8 @@
         "tag": ["Recurso", "2M"],
         "flavor": "Um cajado, varinha, grimório ou outro objeto esotérico que concede ao usuário maior controle sobre a natureza caótica da magia. É frágil demais para ser usado como arma.",
         "effects": [
-          "[ [[resourceTag:Recurso]] ] - Cristais vinculados ao catalisador podem gerar uma carga de energia mágica adicional. Vincular um cristal ao catalisador requer uma Ação e destrói qualquer outro cristal anteriormente vinculado."
+          "Um cristal mágico podem ser vinculado a esse item. Ao vincular um novo cristal além desse número máximo, o mais antigo é destruído.",
+          "[ [[resourceTag:Recurso]] ] - Cristais vinculados podem gerar uma carga de energia mágica adicional."
         ]
       },
       {
@@ -536,7 +537,8 @@
         "tag": "Recurso",
         "flavor": "Um acessório com jóias encantadas que protege a mente de seu portador, bastante popular entre aventureiros solitários.",
         "effects": [
-          "Até dois [[magicCrystal:Cristais Mágicos]] podem ser vinculados ao Emblema. Quando o usuário receberia a condição [[unconscious:Inconsciente]], [[captivated:Cativado]], [[controlled:Controlado]] ou [[pacified:Pacificado]] devido a um efeito inimigo, o emblema consume a carga de um dos Cristais para substituir essa condição pela condição [[stunned:Atordoado]]."
+          "Até dois cristais mágicos podem ser vinculados a esse item. Ao vincular um novo cristal além desse número máximo, o mais antigo é destruído.",
+          "[ [[resourceTag:Recurso]] ] - Enquanto portar esse emblema, quando um efeito te impões a condição [[unconscious:Inconsciente]], [[captivated:Cativado]], [[controlled:Controlado]] ou [[pacified:Pacificado]], o emblema consume a carga de um dos Cristais vinculados para substituir essa condição pela condição [[stunned:Atordoado]]."
         ]
       },
       {
@@ -719,7 +721,7 @@
       {
         "id": "magic1hWeapons",
         "type": "subSection",
-        "name": "Armas Mágicas de uma mão",
+        "name": "Armas Mágicas de Uma Mão",
         "list": [
           {
             "id": "magicDagger",
@@ -828,7 +830,7 @@
       {
         "id": "magic2hWeapons",
         "type": "subSection",
-        "name": "Armas Mágicas de duas mãos",
+        "name": "Armas Mágicas de Duas Mãos",
         "list": [
           {
             "id": "magicStaff",
@@ -937,6 +939,38 @@
         ]
       },
       {
+        "id": "magicShields",
+        "type": "subSection",
+        "name": "Escudos Mágicos",
+        "list": [
+          {
+            "id": "defenderShield",
+            "type": "item",
+            "name": "Escudo Defensor",
+            "value": 250,
+            "skillName": "Bloquear",
+            "effects": [
+              "Enquanto empunhado em uma das mãos, você pode fazer uma rolagem de [[defend:Defesa]] adicional por rodada sem gastar sua Reação.",
+              "Você tem um [[extraDice:Dado Extra]] nas suas rolagens de [[defend:Defesa]]",
+              "[ [[useTag:1 Uso]] ] - Quando você falha em uma [[defend:Defesa]], você pode refazer a rolagem e usar o novo resultado."
+            ]
+          },
+          {
+            "id": "greatShield",
+            "type": "item",
+            "name": "Escudo Grande Defensor",
+            "value": 1000,
+            "skillName": "Cobertura",
+            "effects": [
+              "Requer [[martialTraining:Treinamento Marcial]]",
+              "Enquanto empunhado em uma das mãos, você pode fazer uma rolagem de [[defend:Defesa]] adicional por rodada sem gastar sua Reação.",
+              "Você tem um [[extraDice:Dado Extra]] nas suas rolagens de [[defend:Defesa]]",
+              "[ [[useTag:1 Uso]] ] - Permite negar uma ocorrência de dano, mesmo que seja mágico."
+            ]
+          }
+        ]
+      },
+      {
         "id": "magicArmors",
         "type": "subSection",
         "name": "Armaduras Mágicas",
@@ -978,7 +1012,7 @@
       {
         "id": "rareMagicSupplies",
         "type": "subSection",
-        "name": "Suprimentos Mágicos Raros",
+        "name": "Itens e Suprimentos Mágicos Raros",
         "list": [
           {
             "id": "supremeMagicCrystal",
@@ -998,8 +1032,22 @@
             "value": 1000,
             "flavor": "O catalizador de um Místico especializado em infiltração.",
             "effects": [
-              "[ [[resourceTag:Recurso]] ] - Cristais vinculados ao catalisador podem gerar uma carga de energia mágica adicional. Vincular um cristal ao catalisador requer uma Ação e destrói qualquer outro cristal anteriormente vinculado.",
+              "Um cristal mágico podem ser vinculado a esse item. Ao vincular um novo cristal além desse número máximo, o mais antigo é destruído.",
+              "[ [[resourceTag:Recurso]] ] - Cristais vinculados podem gerar uma carga de energia mágica adicional.",
               "[ [[resourceTag:Recurso]] ] - O usuário pode consumir uma carga de energia de um cristal vinculado para ocultar mágicamente sua presença e de seus aliados para Espreitar sem precisar de um teste."
+            ],
+            "tag": "magic"
+          },
+          {
+            "id": "ancientatalyzer",
+            "type": "item",
+            "name": "Catalizador Ancião",
+            "value": 1000,
+            "flavor": "Um catalizador com poder incomum.",
+            "effects": [
+              "Até dois cristais mágicos podem ser vinculados a esse item. Ao vincular um novo cristal além desse número máximo, o mais antigo é destruído.",
+              "[ [[resourceTag:Recurso]] ] - Cristais vinculados podem gerar uma carga de energia mágica adicional.",
+              "Enquanto empunhar esse item, você tem um [[extraDice:Dado Extra]] em todos os seus [[magicAttack:Ataques Mágicos]]."
             ],
             "tag": "magic"
           },

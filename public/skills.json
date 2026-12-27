@@ -607,7 +607,7 @@
         "text": "Seres misteriosos, nativos de outro mundo. Elfos vivem vidas muito longas em relação às outras espécies. Por isso, costumam viver em comunidades pequenas e reservadas, protegendo seus costumes e artes secretas de olhos alheios.",
         "skillName": "Maestria Élfica",
         "effects": [
-          "Antes de fazer uma rolagem, você pode escolher fazer isso com foco absoluto, adicionando +1 a cada resultado. Isso transforma qualquer [[criticalMiss:Erro Crítico]] em um erro comum e resultados 5 se tornam [[criticalHit:Acertos Críticos]]."
+          "Antes de fazer uma rolagem, você pode escolher fazer isso com foco absoluto, Com isso, efeitos de [[criticalMiss:Erros Críticos]] são ignorados e você considera qualquer resultado 5+ como um [[criticalHit:Acerto Crítico]]."
         ],
         "tags": [{ "tag": "rest", "applyTo": 0 }]
       },
@@ -699,7 +699,7 @@
         "skillName": "Eficiência Letal",
         "effects": [
           "Quando você faz um [[attack:Ataque]], você rola um [[extraDice:Dado Extra]] para cada [[criticalHit:Acerto Crítico]].",
-          "Quando o número de [[hit:Acertos]] do seu [[attack:Ataque]] supera a [[defend:Defesa]] do oponente, você pode usar o número excedente para em outro ataque sem rolagem, até um número máximo igual à sua [[agility:Agilidade]] por turno."
+          "Quando o número de [[hit:Acertos]] do seu [[attack:Ataque]] supera a [[defend:Defesa]] do oponente, você pode usar o número excedente para em outro ataque sem rolagem, até um número máximo de ataques por turno igual à sua [[agility:Agilidade]]."
         ],
         "tags": [{ "tag": "plus", "applyTo": 0 }]
       },
