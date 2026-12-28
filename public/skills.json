@@ -680,6 +680,15 @@
         "effects": [
           "Você possui um par adicional de braços capaz de empunhar equipamentos e armas. Porém, armaduras comuns são incompatíveis com sua anatomia e precisam ser adaptadas por um custo igual ao seu valor."
         ]
+      },
+      {
+        "id": "golem",
+        "type": "species",
+        "name": "Golem (WIP)",
+        "flavor": "...",
+        "text": "...",
+        "skillName": "Perpétuo",
+        "effects": ["Você não possui as mesmas necessidades que serer orgânico"]
       }
     ]
   },

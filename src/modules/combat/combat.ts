@@ -277,8 +277,7 @@ const renderGroup = (group: string, title: string) => {
   // Colunas fixas e visibility mantêm o espaço reservado
   const form = document.createElement("div");
   form.className = "form-row";
-  form.style.cssText =
-    "display:grid;grid-template-columns:1fr 1fr auto;align-items:end;margin-bottom:12px;visibility:hidden";
+  form.style.cssText = "gap:12px";
   const creatureField = field("Criatura", creature);
   containerField.style.minWidth = creatureField.style.minWidth = "0";
   container.style.width = creature.style.width = "100%";
@@ -792,7 +791,8 @@ const renderDiceRoller = (box: HTMLElement) => {
     }
 
     const detail = document.createElement("span");
-    detail.style.cssText = "display:flex;gap:32px;font-size:1.05rem";
+    detail.style.cssText =
+      "display:flex;flex-wrap:wrap;gap:4px 32px;font-size:1.05rem";
     detail.append(
       ...[`Críticos: ${crits ?? "–"}`, `Falhas críticas: ${fails ?? "–"}`].map(
         (text) =>
@@ -835,7 +835,18 @@ const renderDiceRoller = (box: HTMLElement) => {
 
   const area = document.createElement("div");
   area.className = "form-row";
-  area.style.cssText = "gap:8px;margin-top:12px";
+  area.style.cssText = "flex-direction:column;gap:8px;margin-top:12px";
+
+  // Espaço reservado mesmo com a linha vazia
+  const diceRow = () => {
+    const div = document.createElement("div");
+    div.style.cssText = "display:flex;flex-wrap:wrap;gap:8px;min-height:32px";
+    return div;
+  };
+  const normalRow = diceRow();
+  const extraRow = diceRow();
+  const explosionRow = diceRow();
+  area.append(normalRow, extraRow, explosionRow);
 
   const extraDice = numberInput(0);
   extraDice.min = "0";
@@ -907,7 +918,7 @@ const renderDiceRoller = (box: HTMLElement) => {
     let mult = 1;
 
     // Dados do + já na tela, aguardando a rolagem
-    const pending: { line: HTMLElement; die: HTMLElement }[] = [];
+    const pending: HTMLElement[] = []; // dados do + aguardando a rolagem
     let maxDone = false;
     let perfectDone = false;
 
@@ -916,17 +927,15 @@ const renderDiceRoller = (box: HTMLElement) => {
       while (i < rolls.length || pending.length) {
         let die = elements[i];
         if (i === rolls.length) {
-          die = pending.shift()!.die;
+          die = pending.shift()!;
           rolls.push(d6());
           lines.push(`➕ Extra: ${rolls[i]}`);
         }
         const value = rolls[i]!;
         if (i && animate.checked) await sleep(delay);
         if (!die) {
-          die = createDie(true); // explosão, antes dos dados pendentes
-          const next = pending[0]?.line ?? null;
-          area.insertBefore(newLine(), next);
-          area.insertBefore(die, next);
+          die = createDie(true); // explosão
+          explosionRow.append(die);
         }
         await showDie(
           die,
@@ -955,7 +964,7 @@ const renderDiceRoller = (box: HTMLElement) => {
 
       // Cada mensagem aparece só uma vez por rolagem
       const animated = animate.checked;
-      if (hits * mult >= count && !maxDone) {
+      if (hits * mult >= count + bonus && !maxDone) {
         maxDone = true;
         if (animated) await lastCrit;
         announce("Acertos Máximos!", "#3fa34d");
@@ -976,20 +985,14 @@ const renderDiceRoller = (box: HTMLElement) => {
     };
 
     addDie = () => {
-      const item = { line: newLine(), die: createDie(true) };
-      area.append(item.line, item.die);
-      pending.push(item);
+      const die = createDie(true);
+      extraRow.append(die);
+      pending.push(die);
       if (!btn.disabled) settle();
     };
 
     settle();
   });
-
-  const newLine = () => {
-    const lineBreak = document.createElement("span");
-    lineBreak.style.flexBasis = "100%";
-    return lineBreak;
-  };
 
   // Recria os dados normais e extras, e os devolve em ordem de rolagem
   const resetDice = () => {
@@ -997,7 +1000,9 @@ const renderDiceRoller = (box: HTMLElement) => {
     const bonus = Math.max(0, Math.floor(Number(extraDice.value)) || 0);
     const normal = Array.from({ length: count }, () => createDie(false));
     const extras = Array.from({ length: bonus }, () => createDie(true));
-    area.replaceChildren(...normal, ...(bonus ? [newLine(), ...extras] : []));
+    normalRow.replaceChildren(...normal);
+    extraRow.replaceChildren(...extras);
+    explosionRow.replaceChildren();
     return [...normal, ...extras];
   };
 
@@ -1071,8 +1076,6 @@ const renderDiceRoller = (box: HTMLElement) => {
     actions,
   );
 
-  form.insertBefore(result, actions);
-
   box.classList.add("side-panel");
   box.hidden = false;
   speed.style.marginBottom = "0";
@@ -1110,7 +1113,17 @@ const renderDiceRoller = (box: HTMLElement) => {
     slotLabel.hidden = soundLabel.hidden = speed.hidden = !animate.checked;
   });
 
-  box.replaceChildren(title, controls, form, area, banner, orderLog, diceLog);
+  box.style.minWidth = "0";
+  box.replaceChildren(
+    title,
+    controls,
+    form,
+    area,
+    result,
+    banner,
+    orderLog,
+    diceLog,
+  );
 };
 
 export const CombatModule: SectionPage = new SectionPage({

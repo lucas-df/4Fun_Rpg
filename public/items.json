@@ -203,6 +203,195 @@
     "name": "Armas",
     "list": [
       {
+        "id": "weaponSkills",
+        "type": "list",
+        "name": "Habilidades de Armas de Uma Mão",
+        "headers": ["Arma", "Nome da Habilidade", "Efeito"],
+        "render": ["", "skillName", "effects"],
+        "list": [
+          {
+            "id": "cutthroat",
+            "type": "skill",
+            "skillName": "Degolar",
+            "effects": [
+              "Ao Emboscar, você automaticamente acerta um [[attack:Ataque]] contra um alvo que não notou sua presença ou que ainda não agiu no combate."
+            ],
+            "tags": [{ "tag": "uses", "applyTo": 0 }]
+          },
+          {
+            "id": "parry",
+            "type": "skill",
+            "skillName": "Aparar",
+            "effects": [
+              "Após uma [[defend:Defesa]] bem sucedida, você pode desequilibrar o inimigo para um contra-ataque, deixando-o [[vulnerable:Vulnerável]]."
+            ],
+            "tags": [{ "tag": "uses", "applyTo": 0 }]
+          },
+          {
+            "id": "perforate",
+            "type": "skill",
+            "skillName": "Perfurar",
+            "effects": [
+              "Você pode atacar inimigos no ponto mais vulnerável, rolando um [[extraDice:Dado Extra]] para cada [[criticalHit:Acerto Crítico]]."
+            ],
+            "tags": [{ "tag": "uses", "applyTo": 0 }]
+          },
+          {
+            "id": "throw",
+            "type": "skill",
+            "skillName": "Arremessar",
+            "effects": [
+              "Você pode sacar esta arma fazendo um único [[attack:Ataque]] com [[reach:Alcance 2]] para arremessá-la. Acertando ou não, a arma só poderá ser recuperada ao final do combate."
+            ],
+            "tags": [{ "tag": "uses", "applyTo": 0 }]
+          },
+          {
+            "id": "brutalize",
+            "type": "skill",
+            "skillName": "Brutalizar",
+            "effects": [
+              "Você pode ignorar os modificadores de [[acc:CA]] do seu [[attack:Ataque]] ou da [[defend:Defesa]] do seu alvo."
+            ],
+            "tags": [{ "tag": "uses", "applyTo": 0 }]
+          },
+          {
+            "id": "mutilate",
+            "type": "skill",
+            "skillName": "Mutilar",
+            "effects": [
+              "Você pode arremessar essa arma e fazer um único [[attack:Ataque]] com [[reach:Alcance 2]]. Se acertar, você pode recuperar essa arma do cadáver do alvo se estiver [[close:Próximo]] e com uma mão livre sem precisar [[changeWeapon:Trocar de Arma]]. Caso erre, a arma só poderá ser recuperada ao final do combate"
+            ],
+            "tags": [{ "tag": "uses", "applyTo": 0 }]
+          },
+          {
+            "id": "hurl",
+            "type": "skill",
+            "skillName": "Lançar",
+            "effects": [
+              "Você pode arremessar essa arma e fazer um único [[attack:Ataque]] com [[reach:Alcance 3]]. Acertando ou não, a arma só poderá ser recuperada ao final do combate."
+            ],
+            "tags": [{ "tag": "uses", "applyTo": 0 }]
+          },
+          {
+            "id": "tear",
+            "type": "skill",
+            "skillName": "Rasgar",
+            "effects": [
+              "O alvo acertado por seu [[attack:Ataque]] recebe a condição [[bleeding:Sangrando]] até o fim da próxima rodada."
+            ],
+            "tags": [{ "tag": "uses", "applyTo": 0 }]
+          },
+          {
+            "id": "stun",
+            "type": "skill",
+            "skillName": "Atordoar",
+            "effects": [
+              "O alvo acertado por seu [[attack:Ataque]] recebe a condição [[stunned:Atordoado]]."
+            ],
+            "tags": [{ "tag": "uses", "applyTo": 0 }]
+          },
+          {
+            "id": "impact",
+            "type": "skill",
+            "skillName": "Impactar",
+            "effects": [
+              "Quando um inimigo tenta negar o dano do seu [[attack:Ataque]], você atinge com impacto suficiente para causar duas ocorrências de dano."
+            ],
+            "tags": [{ "tag": "uses", "applyTo": 0 }]
+          }
+        ]
+      },
+      {
+        "id": "weaponSkills",
+        "type": "list",
+        "name": "Habilidades de Armas de Uma Mão",
+        "headers": ["Arma", "Nome da Habilidade", "Efeito"],
+        "render": ["", "skillName", "effects"],
+        "list": [
+          {
+            "id": "vault",
+            "type": "skill",
+            "skillName": "Saltar",
+            "effects": [
+              "Após um [[attack:Ataque]], você pode se [[move:Mover]]."
+            ],
+            "tags": [{ "tag": "uses", "applyTo": 0 }]
+          },
+          {
+            "id": "slice",
+            "type": "skill",
+            "skillName": "Fatiar",
+            "effects": [
+              "Ao acertar um inimigo, você pode usar a mesma quantidade de [[hit:Acertos]] para [[attack:Atacar]] outro Inimigo na mesma linha."
+            ],
+            "tags": [{ "tag": "uses", "applyTo": 0 }]
+          },
+          {
+            "id": "retaliate",
+            "type": "skill",
+            "skillName": "Revidar",
+            "effects": [
+              "Após uma [[defend:Defesa]], você imediatamente pode fazer um [[attack:Ataque]]."
+            ],
+            "tags": [{ "tag": "uses", "applyTo": 0 }]
+          },
+          {
+            "id": "slash",
+            "type": "skill",
+            "skillName": "Retalhar",
+            "effects": [
+              "Enquanto estiver afiada, você rola um [[extraDice:Dado Extra]] para cada [[criticalHit:Acerto Crítico]] em seus [[attack:Ataques]]. Esta arma exótica exige técnica e precisão nos cortes: seus [[attack:Ataque]] tem [[acc:CA -1]] e o fio delicado desta arma é danificado se você errar."
+            ],
+            "tags": [{ "tag": "uses", "applyTo": 0 }]
+          },
+          {
+            "id": "push",
+            "type": "skill",
+            "skillName": "Empurrar",
+            "effects": [
+              "Alvos acertados por seu [[attack:Ataque]] são empurrados, sendo movidos para a linha de Fundo."
+            ],
+            "tags": [{ "tag": "uses", "applyTo": 0 }]
+          },
+          {
+            "id": "penetrate",
+            "type": "skill",
+            "skillName": "Penetrar",
+            "effects": [
+              "Quando inimigos negam o dano do seu [[attack:Ataque]], você pode ignorar esse efeito."
+            ],
+            "tags": [{ "tag": "uses", "applyTo": 0 }]
+          },
+          {
+            "id": "decimate",
+            "type": "skill",
+            "skillName": "Dizimar",
+            "effects": [
+              "Você pode atingir todos os inimigos em uma linha ao mesmo tempo. Você faz um único [[attack:Ataque]] contra o oponente com a maior [[defend:Defesa]] na linha. Se acertar, todos os outros inimigos na linha também são acertados pelo ataque."
+            ],
+            "tags": [{ "tag": "uses", "applyTo": 0 }]
+          },
+          {
+            "id": "volley",
+            "type": "skill",
+            "skillName": "Saraivada",
+            "effects": [
+              "Você pode fazer [[attack:Ataques]] com [[reach:Alcance 3]] enquanto tiver um pacote de [[arrowPack:Flechas]]. Você não pode alvejar inimigos [[close:Próximos]] a você. Flechas precisam ser certeiras para infligir golpes letais, por isso, seus ataques tem CA -1."
+            ],
+            "tags": [{ "tag": "resource", "applyTo": 0 }]
+          },
+          {
+            "id": "shoot",
+            "type": "skill",
+            "skillName": "Disparo",
+            "effects": [
+              "Você pode fazer [[attack:Ataques]] com [[reach:Alcance 3]] enquanto tiver um pacote de [[arrowPack:Flechas]]. Você não pode alvejar inimigos [[close:Próximos]] a você. Flechas precisam ser certeiras para infligir golpes letais, por isso, seus ataques tem CA -1."
+            ],
+            "tags": [{ "tag": "resource", "applyTo": 0 }]
+          }
+        ]
+      },
+      {
         "id": "1hWeapons",
         "type": "subSection",
         "name": "Armas de Uma Mão",
@@ -274,7 +463,7 @@
             "value": 25,
             "skillName": "Mutilar",
             "effects": [
-              "[ [[useTag:1 Uso]] ] - Você pode arremessar essa arma e fazer um único [[attack:Ataque]] com [[reach:Alcance 2]]. O alvo atingido fica [[wounded:Ferido]]. Acertando ou não, a arma só poderá ser recuperada ao final do combate."
+              "[ [[useTag:1 Uso]] ] - Você pode arremessar essa arma e fazer um único [[attack:Ataque]] com [[reach:Alcance 2]]. Se acertar, você pode recuperar essa arma do cadáver do alvo se tiver uma mão livre sem precisar [[changeWeapon:Trocar de Arma]]"
             ]
           },
           {
@@ -723,6 +912,15 @@
         "type": "subSection",
         "name": "Armas Mágicas de Uma Mão",
         "list": [
+          {
+            "id": "enchanted",
+            "type": "skill",
+            "value": 100,
+            "skillName": "Encantado",
+            "effects": [
+              "Ao ativar o efeito de uso deste item, tem 50% de chance do item não ser danificado, preservando o uso."
+            ]
+          },
           {
             "id": "magicDagger",
             "type": "item",
