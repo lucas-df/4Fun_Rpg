@@ -1419,6 +1419,21 @@ main section {
 .tabs-col.closed .tabs-toggle::before {
   content: "▼";
 }
+
+/* Habilidades e itens marcados como "Usado" */
+tr:has(.used-check:checked),
+tr:has(.used-check:checked) + .row-detail,
+.topic:has(> h2 .used-check:checked),
+.topic:has(> h2 .used-check:checked) th {
+  background: var(--surface-alt);
+  color: var(--inactive);
+}
+
+tr:has(.used-check:checked) .tooltip,
+tr:has(.used-check:checked) + .row-detail .tooltip,
+.topic:has(> h2 .used-check:checked) :is(h2, th, .tooltip) {
+  color: var(--inactive);
+}
 /* ========== 12. Responsivo e acessibilidade ========== */
 @media (min-width: 1300px) {
   .content {

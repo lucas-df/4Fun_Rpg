@@ -184,7 +184,7 @@
         "type": "guideText",
         "name": "Dado Extra",
         "icon": "🎲",
-        "text": "Um dado adicional rolado no teste, que pode contribuir com um [[hit:Acerto]] adicional. Você pode escolher rolar o dado extra depois de ver o resultado dos dados normais."
+        "text": "Um dado adicional rolado no teste, que pode contribuir com um [[hit:Acerto]] adicional. Você pode escolher rolar o dado extra depois de ver o resultado dos dados normais. Dados Extras só podem ser usados para outros efeitos antes de serem rolados."
       },
       {
         "id": "acc",

@@ -1195,7 +1195,10 @@ const openFiltered = (list: List, render: (visible: List) => Node) => {
 };
 
 /** Controle de seleção de uma habilidade escolhida: dropdown (escolha única) ou botão que abre as opções no painel (múltipla). */
-const selectionCell = (entry: Reference, refresh: () => void): Node | null => {
+export const selectionCell = (
+  entry: Reference,
+  refresh: () => void,
+): Node | null => {
   const info = Compendium.resolve({ id: entry.id, type: "reference" });
   if (
     info.type !== "skill" &&
@@ -1262,6 +1265,18 @@ const selectionCell = (entry: Reference, refresh: () => void): Node | null => {
   }
   return wrap;
 };
+
+/** Abre no painel a mesma lista de habilidades ou itens do criador. */
+export const showPicker = (
+  key: "allSkillsList" | "allItemsList",
+  onAdd: (id: string) => void,
+) => {
+  initGeneratorLists();
+  openFiltered(GeneratorLists[key]!, (visible) =>
+    listTable(visible, (id) => iconBtn("+", "Adicionar", () => onAdd(id))),
+  );
+};
+
 export const getChoices = (
   skill: Skill | Species | CombatFunction,
   parent?: Info,

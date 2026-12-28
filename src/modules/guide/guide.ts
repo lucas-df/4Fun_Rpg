@@ -26,10 +26,11 @@ export const EnemyModule = new SectionPage({
   partial: `${import.meta.env.BASE_URL}enemy.html`,
   getSections: () => Compendium.enemySections,
 });
+import { showPicker, selectionCell } from "../generator/generator.js";
 
 const ref = (r: Reference): Reference => ({ ...r, type: "reference" });
 
-const toSection = (c: Character): Section => {
+export const toSection = (c: Character): Section => {
   const fn = Compendium.resolve(ref(c.function));
   const fnTitle = fn.type === "function" ? fn.name : c.function.id;
 
@@ -92,6 +93,42 @@ const toSection = (c: Character): Section => {
   };
 };
 
+/** Botão em cada linha que mostra a descrição apenas daquela entrada. */
+const addRowExpand = (table: HTMLTableElement, entries: List["list"]) => {
+  table.querySelectorAll<HTMLTableRowElement>("tbody tr").forEach((tr, i) => {
+    let detail: HTMLTableRowElement | undefined;
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "add-btn";
+    btn.innerHTML = ICONS["⤢"]!;
+    btn.style.cssText =
+      "height:20px;min-width:20px;padding:0;margin-right:6px;vertical-align:middle";
+    btn.setAttribute("aria-label", "Expandir descrição");
+    btn.addEventListener("click", () => {
+      if (detail) {
+        detail.remove();
+        detail = undefined;
+        return;
+      }
+      const info = Compendium.resolve(entries[i]!);
+      detail = document.createElement("tr");
+      detail.className = "row-detail";
+      const cell = detail.insertCell();
+      cell.colSpan = tr.cells.length;
+      // Sobrepõe o alinhamento e o nowrap das tabelas do painel
+      cell.style.cssText = "text-align:left;white-space:pre-line;width:auto";
+      cell.append(
+        view.parseText(
+          Compendium.getFullDescription(info),
+          Compendium.keywords,
+        ),
+      );
+      tr.after(detail);
+    });
+    tr.cells[0]?.prepend(btn);
+  });
+};
+
 /** Janela colapsável com as habilidades básicas, no lugar do TOC. */
 const basicSkillsPanel = (toc: HTMLElement) => {
   const sec = Compendium.skillSections.find((s) => s.id === "basicSkills");
@@ -110,6 +147,8 @@ const basicSkillsPanel = (toc: HTMLElement) => {
 
   const t = Compendium.toGuideTable(list);
   const table = view.renderTable(t.headers, t.content, Compendium.keywords);
+
+  addRowExpand(table, list.list);
 
   const full = document.createElement("div");
   full.hidden = true;
@@ -148,8 +187,40 @@ const basicSkillsPanel = (toc: HTMLElement) => {
   toc.classList.add("side-panel");
   toc.replaceChildren(wrap);
 };
+
+const usedCheck = (storageKey: string) => {
+  const check = document.createElement("input");
+  check.type = "checkbox";
+  check.className = "used-check";
+  check.checked = localStorage.getItem(`used:${storageKey}`) === "1";
+  check.addEventListener("change", () => {
+    if (check.checked) localStorage.setItem(`used:${storageKey}`, "1");
+    else localStorage.removeItem(`used:${storageKey}`);
+  });
+  return check;
+};
+
+/** Coluna "Usado" à esquerda, salva por personagem e entrada. */
+const addUsed = (
+  table: HTMLTableElement,
+  key: string,
+  entries: List["list"],
+) => {
+  const th = document.createElement("th");
+  th.textContent = "Usado";
+  th.style.width = "1%";
+  table.tHead?.rows[0]?.prepend(th);
+
+  table.querySelectorAll<HTMLTableRowElement>("tbody tr").forEach((tr, i) => {
+    const check = usedCheck(`${key}:${entries[i]!.id}`);
+    const cell = tr.insertCell(0);
+    cell.style.textAlign = "center";
+    cell.append(check);
+  });
+};
+
 /** Adiciona às tabelas um botão que alterna para a descrição completa. */
-const addExpand = (box: HTMLElement, section: Section) => {
+export const addExpand = (box: HTMLElement, section: Section) => {
   const row = document.createElement("div");
   row.className = "table-row";
   for (const list of section.list) {
@@ -159,6 +230,12 @@ const addExpand = (box: HTMLElement, section: Section) => {
     const table = div?.querySelector("table");
     const h2 = div?.querySelector("h2");
     if (!div || !table || !h2) continue;
+
+    if (list.id !== "charSpecies" && list.id !== "charFunction")
+      addRowExpand(table, list.list);
+
+    if (list.id === "charSkills" || list.id === "charItems")
+      addUsed(table, `${section.id}:${list.id}`, list.list);
 
     const full = document.createElement("div");
     full.hidden = true;
@@ -190,10 +267,192 @@ const addExpand = (box: HTMLElement, section: Section) => {
 
     h2.classList.add("has-add");
     h2.append(btn);
+
+    if (list.id === "charSpecies" || list.id === "charFunction") {
+      const label = document.createElement("label");
+      label.style.cssText =
+        "display:flex;align-items:center;gap:4px;font-size:var(--fs-sm)";
+      // Mesma chave da tabela "Habilidades" do combate
+      label.append(
+        "Usado",
+        usedCheck(`${section.id}:charSkills:${list.list[0]!.id}`),
+      );
+      label.style.marginLeft = "auto"; // empurra checkbox e botão para a direita
+      btn.before(label);
+    }
+
     div.append(full);
     if (!row.isConnected) div.before(row);
     row.append(div);
   }
+};
+
+let editing = false;
+
+const textButton = (text: string, onClick: () => void) => {
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "add-btn";
+  btn.textContent = text;
+  btn.addEventListener("click", onClick);
+  return btn;
+};
+
+/** Vida ao lado do nome e condições logo abaixo. */
+export const addStatus = (
+  title: HTMLElement,
+  state: { life?: boolean | undefined; conditions?: string[] | undefined },
+  save: () => void,
+) => {
+  const wrap = document.createElement("div");
+  title.replaceWith(wrap);
+
+  const life = document.createElement("input");
+  life.type = "checkbox";
+  life.checked = state.life ?? true;
+  life.addEventListener("change", () => {
+    state.life = life.checked;
+    save();
+  });
+  const label = document.createElement("label");
+  label.style.cssText = "display:flex;align-items:center;gap:4px";
+  label.append(life, "Vida");
+
+  const header = document.createElement("div");
+  header.style.cssText = "display:flex;align-items:center;gap:16px";
+  header.append(title, label);
+
+  const line = document.createElement("div");
+  line.style.cssText = "display:flex;align-items:center;gap:8px;margin-top:4px";
+  const picker = document.createElement("div");
+  picker.hidden = true;
+
+  const drawIcons = () => {
+    const icons = (state.conditions ?? []).map((id) => {
+      const icon = view.parseText(`[[${id}:-]]`, Compendium.keywords)
+        .firstElementChild as HTMLElement;
+      icon.textContent = Compendium.keywords[id]?.icon ?? "";
+      return icon;
+    });
+    line.replaceChildren(...icons, edit);
+  };
+
+  const edit = textButton("✎", () => {
+    picker.hidden = !picker.hidden;
+    if (picker.hidden) return; // fechar sem confirmar descarta
+    const draft = new Set(state.conditions);
+    const conditions = Compendium.flatten(
+      Compendium.guideSections.find((s) => s.id === "conditions")?.list ?? [],
+    );
+    const table = view.renderTable(
+      ["", "Condição"],
+      conditions.map((c) => ["", Compendium.getTitle(c)]),
+    );
+    table.tBodies[0]?.querySelectorAll("tr").forEach((tr, i) => {
+      const id = conditions[i]!.id;
+      const btn = textButton("", () => {
+        if (!draft.delete(id)) draft.add(id);
+        btn.innerHTML = ICONS[draft.has(id) ? "✓" : "+"]!;
+      });
+      btn.innerHTML = ICONS[draft.has(id) ? "✓" : "+"]!;
+      tr.cells[0]!.append(btn);
+    });
+
+    const list = document.createElement("div");
+    list.style.cssText = "max-height:300px;overflow:auto;margin:8px 0";
+    list.append(table);
+    picker.replaceChildren(
+      list,
+      textButton("Confirmar", () => {
+        state.conditions = [...draft];
+        save();
+        picker.hidden = true;
+        drawIcons();
+      }),
+    );
+  });
+  edit.setAttribute("aria-label", "Editar condições");
+
+  drawIcons();
+  wrap.append(header, line, picker);
+};
+
+/** Salva e redesenha a ficha, mantendo o painel aberto e a rolagem. */
+const refreshCharacter = (c: Character) => {
+  Compendium.updateCharacter(c);
+  const toc = document.getElementById("toc")!;
+  const panel = [...toc.childNodes];
+  const y = window.scrollY;
+  CharacterModule.content[CharacterModule.index] = toSection(c);
+  CharacterModule.selectSection(CharacterModule.index);
+  toc.replaceChildren(...panel);
+  window.scrollTo({ top: y, behavior: "instant" });
+};
+
+const addEdit = (box: HTMLElement, c: Character) => {
+  const toggle = document.createElement("input");
+  toggle.type = "checkbox";
+  toggle.setAttribute("role", "switch");
+  toggle.checked = editing;
+  toggle.addEventListener("change", () => {
+    editing = toggle.checked;
+    CharacterModule.selectSection(CharacterModule.index);
+  });
+  const label = document.createElement("label");
+  label.className = "log-switch";
+  label.style.position = "static";
+  label.append(toggle, "Edit");
+  box.prepend(label);
+  if (!editing) return;
+
+  const remove = (listId: "charSkills" | "charItems", i: number) => {
+    const list = listId === "charSkills" ? c.skills : c.items;
+    const entry = list[i]!;
+    if ((entry.quantity ?? 1) > 1) entry.quantity!--;
+    else {
+      list.splice(i, 1);
+      localStorage.removeItem(
+        `used:character-${c.id}-info:${listId}:${entry.id}`,
+      );
+    }
+    refreshCharacter(c);
+  };
+
+  (["charSkills", "charItems"] as const).forEach((listId) => {
+    box
+      .querySelectorAll<HTMLTableRowElement>(`#${listId} tbody tr`)
+      .forEach((tr, i) => {
+        const cell = tr.insertCell();
+        if (listId === "charSkills") {
+          const choice = selectionCell(c.skills[i]!, () => refreshCharacter(c));
+          if (choice) cell.append(choice);
+        }
+        cell.append(textButton("✕", () => remove(listId, i)));
+      });
+    box
+      .querySelector(`#${listId} thead tr`)
+      ?.append(document.createElement("th"));
+  });
+
+  const addSkill = textButton("Adicionar Habilidade", () =>
+    showPicker("allSkillsList", (id) => {
+      if (c.skills.some((s) => s.id === id)) return;
+      c.skills.push({ id, type: "reference" });
+      refreshCharacter(c);
+    }),
+  );
+  const addItem = textButton("Adicionar Item", () =>
+    showPicker("allItemsList", (id) => {
+      const found = c.items.find((e) => e.id === id);
+      if (found) found.quantity = (found.quantity ?? 1) + 1;
+      else c.items.push({ id, type: "reference" });
+      refreshCharacter(c);
+    }),
+  );
+  const actions = document.createElement("div");
+  actions.className = "form-actions";
+  actions.append(addSkill, addItem);
+  box.append(actions);
 };
 
 export const CharacterModule: SectionPage = new SectionPage({
@@ -209,6 +468,12 @@ export const CharacterModule: SectionPage = new SectionPage({
     const c = Compendium.characters.find(
       (x) => `character-${x.id}-info` === CharacterModule.selected.id,
     );
+
+    const name = box.querySelector<HTMLElement>('.topic[id$="-info"] h2');
+    if (c && name) addStatus(name, c, () => Compendium.updateCharacter(c));
+
+    if (c) addEdit(box, c);
+
     if (!c || !Compendium.loadSaved().some((s) => s.id === c.id)) return;
 
     const del = document.createElement("button");

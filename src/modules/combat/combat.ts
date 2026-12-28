@@ -1,4 +1,6 @@
-import { SectionPage } from "../pageBuilder/pageBuilder.js";
+import { SectionPage, enemyCard } from "../pageBuilder/pageBuilder.js";
+import { toSection, addExpand, addStatus } from "../guide/guide.js";
+import type { List } from "../compendium/compendium.js";
 import { Compendium } from "../compendium/compendium.js";
 import type { Section } from "../compendium/compendium.js";
 import { ViewModule as view, ICONS } from "../view.js";
@@ -11,6 +13,8 @@ export type Combatant = {
   line: string; // "front" ou "back"
   order: number;
   tie?: number; // posição no desempate (0 age primeiro)
+  life?: boolean; // só para inimigos; players usam o personagem
+  conditions?: string[];
 };
 
 export const combatants: Combatant[] = [];
@@ -128,11 +132,14 @@ const rankValue = (c: Combatant) => {
   return e.type === "enemy" ? ranks.indexOf(e.rank) : 0;
 };
 
-// Maior ordem, inimigos antes de players, maior rank e desempate
+// Maior ordem, inimigos antes de players, maior rank, cópias em ordem decrescente e desempate
 const byTurn = (a: Combatant, b: Combatant) =>
   b.order - a.order ||
   Number(a.type === "player") - Number(b.type === "player") ||
   rankValue(b) - rankValue(a) ||
+  (a.type === "enemy"
+    ? a.sourceId.localeCompare(b.sourceId) || numberOf(b) - numberOf(a)
+    : 0) ||
   (a.tie ?? 0) - (b.tie ?? 0);
 
 const breakTies = (lines: string[]) => {
@@ -307,6 +314,325 @@ const renderGroup = (group: string, title: string) => {
   return panel;
 };
 
+const COMBAT_KEY = "combats";
+
+type Combat = {
+  section: Section;
+  members: Combatant[];
+  turn?: number;
+  round?: number;
+  sub?: number; // posição dentro do grupo atual
+};
+
+const loadCombats = (): Combat[] => {
+  try {
+    return JSON.parse(localStorage.getItem(COMBAT_KEY) ?? "[]");
+  } catch {
+    return [];
+  }
+};
+
+const combats = loadCombats();
+const saveCombats = () =>
+  localStorage.setItem(COMBAT_KEY, JSON.stringify(combats));
+
+// Continua a numeração dos combates salvos, evitando ids repetidos
+let combatCount = Math.max(
+  0,
+  ...combats.map((c) => Number(c.section.id.split("-")[1])),
+);
+
+const createCombat = async () => {
+  if (!combatants.length) return;
+  const n = ++combatCount;
+  combats.push({
+    section: {
+      id: `combat-${n}`,
+      type: "section",
+      name: `Combate ${n}`,
+      list: [],
+    },
+    members: combatants.map((c) => ({ ...c })), // cópia da montagem
+  });
+  saveCombats();
+  await CombatModule.init();
+  CombatModule.selectSection(combats.length); // índice 0 é a montagem
+};
+
+const imageOf = (c: Combatant) => {
+  if (c.type === "enemy") {
+    const e = Compendium.resolve({ id: c.sourceId, type: "reference" });
+    return (e.type === "enemy" && e.img) || "placeholders/genericEnemy.svg";
+  }
+  const player = Compendium.characters.find((p) => String(p.id) === c.sourceId);
+  if (!player) return;
+  const fn = Compendium.resolve(player.function);
+  return fn.type === "function" ? fn.img : undefined;
+};
+
+const baseName = (c: Combatant) => c.name.replace(/ \d+$/, "");
+const numberOf = (c: Combatant) => Number(c.name.match(/ (\d+)$/)?.[1] ?? 1);
+
+// Inimigos com cópias sempre mostram o número, inclusive o 1
+const label = (c: Combatant, members: Combatant[]) =>
+  c.type === "enemy" &&
+  members.filter((m) => m.sourceId === c.sourceId).length > 1
+    ? `${baseName(c)} ${numberOf(c)}`
+    : c.name;
+
+const creatureButton = (c: Combatant) => {
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "tab-btn";
+  btn.style.cssText =
+    "width:100%;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center";
+  const img = imageOf(c);
+  if (img) {
+    const el = document.createElement("img");
+    el.src = `${import.meta.env.BASE_URL}assets/images/${img}`;
+    el.alt = "";
+    el.style.cssText = "height:52px;max-width:100%;object-fit:contain";
+    if (c.group === "0") el.style.transform = "scaleX(-1)"; // campo esquerdo
+    btn.append(el);
+  }
+  btn.append(c.name);
+  btn.dataset.name = c.name;
+  return btn;
+};
+
+const showInfo = (card: HTMLElement, c: Combatant, name: string) => {
+  card.replaceChildren();
+  // Montado fora da página, para o renderTopics não rolar a tela
+  const content = document.createElement("div");
+
+  if (c.type === "enemy") {
+    const info = Compendium.resolve({ id: c.sourceId, type: "reference" });
+    if (info.type !== "enemy") return;
+    const div = document.createElement("div");
+    div.className = "topic";
+    const title = document.createElement("h2");
+    title.textContent = name;
+    div.append(title);
+    content.append(div);
+    enemyCard(div, info);
+    addStatus(div.querySelector("h2")!, c, saveCombats);
+  } else {
+    const player = Compendium.characters.find(
+      (p) => String(p.id) === c.sourceId,
+    );
+    if (!player) return;
+    const section = toSection(player);
+    const entries = section.list.flatMap((e) => (Array.isArray(e) ? [] : [e]));
+    const stats = entries.find((e) => e.type === "guideTable");
+    const lists = entries.filter((e): e is List => e.type === "list");
+    const byId = (id: string) => lists.find((l) => l.id === id)!;
+    const skills = byId("charSkills");
+
+    const basic: List = {
+      id: "combatBasic",
+      type: "list",
+      name: "Habilidades Básicas",
+      headers: ["Habilidade", "Tags"],
+      render: ["skillName", "tags"],
+      list: Compendium.flatten(
+        Compendium.skillSections.find((s) => s.id === "basicSkills")?.list ??
+          [],
+      ).map((i) => ({ id: i.id, type: "reference" as const })),
+    };
+    const tables: List[] = [
+      basic,
+      {
+        ...skills,
+        list: [
+          ...byId("charSpecies").list,
+          ...byId("charFunction").list,
+          ...skills.list,
+        ],
+      },
+      byId("charItems"),
+    ];
+
+    view.renderTopics(
+      content,
+      document.createElement("nav"),
+      [...(stats ? [stats] : []), ...tables].map((e) => {
+        const t = e.type === "list" ? Compendium.toGuideTable(e) : e;
+        return {
+          id: t.id,
+          title: t.name,
+          body: view.renderTable(t.headers, t.content, Compendium.keywords),
+        };
+      }),
+    );
+
+    const heading = content.querySelector<HTMLElement>(
+      '.topic[id$="-info"] h2',
+    );
+    if (heading)
+      addStatus(heading, player, () => Compendium.updateCharacter(player));
+
+    content
+      .querySelector<HTMLTableElement>(".topic table") // tabela de atributos
+      ?.querySelectorAll("td")
+      .forEach((td) => (td.style.textAlign = "center"));
+
+    addExpand(content, { ...section, list: tables });
+
+    // Itens ocupam a linha de baixo
+    const items = content.querySelector<HTMLElement>("#charItems");
+    if (items) {
+      items.style.flexBasis = "100%";
+      items.parentElement!.style.marginTop = "16px";
+    }
+  }
+  card.append(content);
+};
+
+const renderTurns = (combat: Combat, box: HTMLElement) => {
+  const bar = document.createElement("div");
+  bar.style.cssText =
+    "display:flex;align-items:flex-end;gap:12px;margin-bottom:12px";
+  const strip = document.createElement("div");
+  strip.style.cssText =
+    "display:flex;gap:8px;overflow:hidden;padding:20px 0 0 32px";
+
+  const card = document.createElement("div");
+  card.style.cssText =
+    "margin:12px 0;padding:0 12px;border:1px solid var(--border);border-radius:var(--radius)";
+
+  const draw = () => {
+    const turns = new Map<string, Combatant[]>();
+    [...combat.members].sort(byTurn).forEach((c) => {
+      const key = `${c.type}:${c.sourceId}:${c.order}`;
+      turns.set(key, [...(turns.get(key) ?? []), c]);
+    });
+
+    // Dentro do grupo, age primeiro o maior número
+    const list = [...turns.values()].map((g) =>
+      g.sort((a, b) => numberOf(b) - numberOf(a)),
+    );
+    const len = list.length;
+    const current = (combat.turn ?? 0) % len;
+    const sub = (combat.sub ?? 0) % list[current]!.length;
+    const active = list[current]![sub]!;
+    const round = combat.round ?? 1;
+    const first = (current - 1 + len) % len; // começa no turno anterior
+
+    const items = list.map((_, pos) => {
+      const i = (first + pos) % len;
+      const group = list[i]!;
+      const item = document.createElement("div");
+      item.style.cssText = "display:flex;align-items:stretch;gap:8px";
+
+      if (i === 0) {
+        const mark = document.createElement("span");
+        mark.style.cssText =
+          "position:relative;width:3px;background:var(--primary)";
+        const text = document.createElement("small");
+        text.textContent = `Rodada ${current <= 1 ? round : round + 1}`;
+        text.style.cssText =
+          "position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font-weight:600;white-space:nowrap";
+        mark.append(text);
+        item.append(mark);
+      }
+
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "tab-btn";
+      btn.style.cssText = "width:auto;white-space:nowrap";
+      if (i === current) btn.style.background = "lightgreen";
+      else if (pos === 0) {
+        btn.style.background = "var(--inactive)";
+        btn.style.color = "var(--inactive-text)";
+      }
+      btn.textContent =
+        i === current
+          ? label(active, combat.members)
+          : group.length > 1
+            ? `${baseName(group[0]!)} (${group.length})`
+            : label(group[0]!, combat.members);
+      item.append(btn);
+      return item;
+    });
+    strip.replaceChildren(...items);
+
+    // Destaca o card da criatura atual
+    box.querySelectorAll<HTMLElement>("[data-name]").forEach((el) => {
+      el.style.background = el.dataset.name === active.name ? "lightgreen" : "";
+    });
+    showInfo(card, active, label(active, combat.members));
+    return { current, len, sub, size: list[current]!.length };
+  };
+
+  const next = button("Próximo turno", () => {
+    const { current, len, sub, size } = draw();
+
+    // Ainda há criaturas no grupo: não desliza a linha
+    if (sub + 1 < size) {
+      combat.sub = sub + 1;
+      saveCombats();
+      draw();
+      return;
+    }
+
+    const shift = (strip.firstElementChild as HTMLElement).offsetWidth + 8;
+    combat.sub = 0;
+    combat.turn = (current + 1) % len;
+    if (!combat.turn) combat.round = (combat.round ?? 1) + 1;
+    saveCombats();
+    draw();
+    strip.animate(
+      [{ transform: `translateX(${shift}px)` }, { transform: "translateX(0)" }],
+      { duration: 300, easing: "ease-out" },
+    );
+  });
+
+  draw();
+  bar.append(strip, next);
+  return { bar, card };
+};
+
+const renderCombat = (box: HTMLElement, members: Combatant[]) => {
+  const row = document.createElement("div");
+  row.className = "side-row";
+
+  groups.forEach(([group, title]) => {
+    const panel = document.createElement("div");
+    panel.className = "topic";
+    const heading = document.createElement("h2");
+    heading.textContent = title;
+
+    const field = document.createElement("div");
+    field.style.cssText = "display:grid;grid-template-columns:1fr 1fr;gap:8px";
+
+    // Frentes voltadas para o centro
+    const columns = group === "0" ? ["back", "front"] : ["front", "back"];
+    columns.forEach((line) => {
+      const column = document.createElement("div");
+      column.style.cssText =
+        "display:flex;flex-direction:column;gap:8px;padding:8px;min-height:240px;background:var(--bg);border-radius:var(--radius)";
+      const lineTitle = document.createElement("strong");
+      lineTitle.textContent = line === "front" ? "Frente" : "Fundo";
+      column.append(
+        lineTitle,
+        ...members
+          .filter((c) => c.group === group && c.line === line)
+          .sort(byTurn)
+          .map((c) => {
+            const btn = creatureButton(c);
+            btn.lastChild!.textContent = label(c, members);
+            return btn;
+          }),
+      );
+      field.append(column);
+    });
+
+    panel.append(heading, field);
+    row.append(panel);
+  });
+  box.append(row);
+};
+
 const renderSetup = (box: HTMLElement) => {
   const row = document.createElement("div");
   row.className = "side-row";
@@ -320,7 +646,9 @@ const renderSetup = (box: HTMLElement) => {
     rollOrder();
     redraw();
   });
-  box.append(roll, row);
+  const create = button("Criar combate", createCombat);
+  create.style.marginLeft = "8px";
+  box.append(roll, create, row);
 };
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
@@ -377,21 +705,23 @@ const playCrit = () => {
 
 let critCount = 0; // críticos na rolagem atual
 
-const showDie = async (
-  area: HTMLElement,
-  value: number,
-  hit: boolean,
-  extra: boolean,
-  animate: boolean,
-  slot: boolean,
-  focus: boolean,
-) => {
+const createDie = (extra: boolean) => {
   const die = document.createElement("span");
   die.style.cssText =
     "display:grid;place-items:center;width:32px;height:32px;border:2px solid var(--border);border-radius:6px;font-weight:700;transition:transform .05s";
   if (extra) die.style.background = "var(--bg)"; // extras e explosões
-  area.append(die);
+  die.textContent = "?";
+  return die;
+};
 
+const showDie = async (
+  die: HTMLElement,
+  value: number,
+  hit: boolean,
+  animate: boolean,
+  slot: boolean,
+  focus: boolean,
+) => {
   if (animate && slot) await spinSlot(die, value);
   for (let i = 1; animate && !slot && i <= 6; i++) {
     die.textContent = String(d6());
@@ -423,30 +753,50 @@ const renderDiceRoller = (box: HTMLElement) => {
   ca.max = "3";
   dice.style.width = ca.style.width = "4rem";
 
-  const clampCa = () => {
-    const mod = Math.min(3, Math.max(-3, Math.trunc(Number(ca.value)) || 0));
-    ca.value = String(mod);
+  ca.type = "text";
+  ca.style.textAlign = "center";
+
+  // Limita a -3..+3, formata com sinal e destaca valores diferentes de 0
+  const clampCa = (value = Number(ca.value)) => {
+    const mod = Math.min(3, Math.max(-3, Math.trunc(value) || 0));
+    ca.value = mod > 0 ? `+${mod}` : String(mod);
+    ca.style.backgroundColor =
+      mod > 0 ? "lightgreen" : mod < 0 ? "lightcoral" : "";
+    ca.style.fontWeight = mod ? "700" : "";
     return mod;
   };
-  ca.addEventListener("change", clampCa);
+  ca.addEventListener("change", () => clampCa());
+
+  const caMinus = button("−", () => clampCa(Number(ca.value) - 1));
+  const caPlus = button("+", () => clampCa(Number(ca.value) + 1));
+  dice.style.height = ca.style.height = "24px";
+  caMinus.style.cssText = caPlus.style.cssText =
+    "height:24px;min-width:24px;padding:0";
+
+  const caField = document.createElement("div");
+  caField.style.cssText = "display:flex;align-items:flex-end;gap:4px";
+  caField.append(caMinus, field("CA", ca), caPlus);
 
   const explode = document.createElement("input");
   explode.type = "checkbox";
   const result = document.createElement("div");
   result.style.cssText = "margin:12px 0;text-align:left";
-  const showResult = ([hits, crits, fails]: number[] = []) => {
+
+  const showResult = ([hits, crits, fails]: number[] = [], mult = 1) => {
     const main = document.createElement("strong");
     main.style.cssText = "display:block;font-size:1.6rem;color:var(--primary)";
     main.textContent = `Acertos: ${hits ?? "–"}`;
+    if (mult > 1) {
+      main.textContent += ` x ${mult}`;
+      if (hits !== undefined) main.textContent += ` = ${hits * mult}`;
+    }
+
     const detail = document.createElement("span");
-    detail.style.fontSize = "1.05rem";
     detail.style.cssText = "display:flex;gap:32px;font-size:1.05rem";
     detail.append(
-      ...[
-        `Acertos Críticos: ${crits ?? "–"}`,
-        `Falhas críticas: ${fails ?? "–"}`,
-      ].map((text) =>
-        Object.assign(document.createElement("span"), { textContent: text }),
+      ...[`Críticos: ${crits ?? "–"}`, `Falhas críticas: ${fails ?? "–"}`].map(
+        (text) =>
+          Object.assign(document.createElement("span"), { textContent: text }),
       ),
     );
     result.replaceChildren(main, detail);
@@ -490,9 +840,13 @@ const renderDiceRoller = (box: HTMLElement) => {
   const extraDice = numberInput(0);
   extraDice.min = "0";
   extraDice.style.width = "4rem";
+  extraDice.style.height = "24px";
 
   const focus = document.createElement("input");
   focus.type = "checkbox";
+
+  const crit2x = document.createElement("input");
+  crit2x.type = "checkbox";
 
   const banner = document.createElement("div");
   const announce = (text: string, color: string) => {
@@ -502,82 +856,160 @@ const renderDiceRoller = (box: HTMLElement) => {
     banner.append(msg);
   };
 
-  const btn = button("Rolar", async () => {
+  // Definido enquanto há uma rolagem na tela
+  let addDie: (() => void) | undefined;
+
+  // Trava o que define a rolagem (o + continua liberado)
+  const lock = (locked: boolean) =>
+    [
+      btn,
+      dice,
+      extraDice,
+      ca,
+      caMinus,
+      caPlus,
+      explode,
+      focus,
+      reset,
+      crit2x,
+    ].forEach((el) => (el.disabled = locked));
+
+  const btn = button("Rolar", () => {
     const count = Math.min(5, Math.max(1, Math.floor(Number(dice.value)) || 1));
+    const bonus = Math.max(0, Math.floor(Number(extraDice.value)) || 0);
     const mod = clampCa();
     dice.value = String(count);
-
-    const bonus = Math.max(0, Math.floor(Number(extraDice.value)) || 0);
     extraDice.value = String(bonus);
-    const total = count + bonus;
-
-    const base = Array.from({ length: total }, d6);
-    const rolls = [...base];
-    const lines = [
-      `🎲 ${count}d6 (CA ${mod}): ${base.slice(0, count).join(", ")}`,
-    ];
-    if (bonus) lines.push(`➕ Extras: ${base.slice(count).join(", ")}`);
 
     const focused = focus.checked;
-    if (focused) lines.push("🎯 Foco");
+    const doubling = crit2x.checked;
+    const exploding = explode.checked;
+    const critMin = focused ? 5 : 6;
     // Críticos sempre acertam, exceto com CA -3
     const minHit = focused && mod > -3 ? Math.min(4 - mod, 5) : 4 - mod;
 
-    // O laço também percorre os dados adicionados, então um 6 extra explode
-    for (let i = 0; explode.checked && i < rolls.length; i++) {
-      if (rolls[i]! < (focused ? 5 : 6)) continue; // só críticos explodem
-      const extra = d6();
-      rolls.push(extra);
-      lines.push(`💥 Explosão: ${extra}`);
-    }
+    const rolls = Array.from({ length: count + bonus }, d6);
+    const lines = [
+      `🎲 ${count}d6 (CA ${mod}): ${rolls.slice(0, count).join(", ")}`,
+    ];
+    if (bonus) lines.push(`➕ Extras: ${rolls.slice(count).join(", ")}`);
+    if (focused) lines.push("🎯 Foco");
+    if (doubling) lines.push("✖️ Crit. 2x");
 
-    btn.disabled = true; // evita rolagens sobrepostas
-    area.replaceChildren();
+    const elements = resetDice();
     banner.replaceChildren();
     showResult();
     diceLog.textContent = "";
     critCount = 0; // cada rolagem começa no som 1
 
-    for (const [i, r] of rolls.entries()) {
-      if (i && animate.checked) await sleep(delay);
-      // Extras começam numa nova linha; cada explosão tem a própria linha
-      if ((bonus && i === count) || i === total) {
-        const lineBreak = document.createElement("span");
-        lineBreak.style.flexBasis = "100%";
-        area.append(lineBreak);
+    let i = 0; // próximo dado a mostrar
+
+    let mult = 1;
+
+    // Dados do + já na tela, aguardando a rolagem
+    const pending: { line: HTMLElement; die: HTMLElement }[] = [];
+    let maxDone = false;
+    let perfectDone = false;
+
+    const settle = async () => {
+      lock(true);
+      while (i < rolls.length || pending.length) {
+        let die = elements[i];
+        if (i === rolls.length) {
+          die = pending.shift()!.die;
+          rolls.push(d6());
+          lines.push(`➕ Extra: ${rolls[i]}`);
+        }
+        const value = rolls[i]!;
+        if (i && animate.checked) await sleep(delay);
+        if (!die) {
+          die = createDie(true); // explosão, antes dos dados pendentes
+          const next = pending[0]?.line ?? null;
+          area.insertBefore(newLine(), next);
+          area.insertBefore(die, next);
+        }
+        await showDie(
+          die,
+          value,
+          value >= minHit,
+          animate.checked,
+          slot.checked,
+          focused,
+        );
+        if (doubling && value >= critMin) {
+          mult *= 2;
+          showResult([], mult); // aparece junto do som do crítico
+        }
+        if (exploding && value >= critMin) {
+          rolls.push(d6());
+          lines.push(`💥 Explosão: ${rolls.at(-1)}`);
+        }
+        i++;
       }
-      await showDie(
-        area,
-        r,
-        r >= minHit,
-        i >= count,
-        animate.checked,
-        slot.checked,
-        focused,
-      );
-    }
 
-    // CA +3: todos acertam (1+). CA -3: nenhum acerta (7+)
-    const hits = rolls.filter((r) => r >= minHit).length;
-    const crits = rolls.filter((r) => r >= (focused ? 5 : 6)).length;
-    const fails = focused ? 0 : rolls.filter((r) => r === 1).length;
-    showResult([hits, crits, fails]);
-    diceLog.textContent = lines.join("\n");
+      const hits = rolls.filter((r) => r >= minHit).length;
+      const crits = rolls.filter((r) => r >= critMin).length;
+      const fails = focused ? 0 : rolls.filter((r) => r === 1).length;
+      showResult([hits, crits, fails], mult);
+      diceLog.textContent = lines.join("\n");
 
-    // Toca após o último som de crítico; como o resto, só com animação
-    if (hits >= count) {
+      // Cada mensagem aparece só uma vez por rolagem
       const animated = animate.checked;
-      if (animated) await lastCrit;
-      announce("Acertos Máximos!", "#3fa34d");
-      if (animated) await play(maxHitsSound);
-      if (crits >= 6) {
+      if (hits * mult >= count && !maxDone) {
+        maxDone = true;
+        if (animated) await lastCrit;
+        announce("Acertos Máximos!", "#3fa34d");
+        if (animated) await play(maxHitsSound);
+      }
+      if (maxDone && crits >= 6 && !perfectDone) {
+        perfectDone = true;
         if (animated) await sleep(300);
         announce("ROLAGEM PERFEITA!!!", "var(--accent)");
         if (animated) await play(perfectCritSound);
       }
-    }
-    btn.disabled = false;
+
+      if (pending.length) await settle();
+      else {
+        lock(false);
+        clampCa(0); // volta para 0 ao fim da rolagem
+      }
+    };
+
+    addDie = () => {
+      const item = { line: newLine(), die: createDie(true) };
+      area.append(item.line, item.die);
+      pending.push(item);
+      if (!btn.disabled) settle();
+    };
+
+    settle();
   });
+
+  const newLine = () => {
+    const lineBreak = document.createElement("span");
+    lineBreak.style.flexBasis = "100%";
+    return lineBreak;
+  };
+
+  // Recria os dados normais e extras, e os devolve em ordem de rolagem
+  const resetDice = () => {
+    const count = Math.min(5, Math.max(1, Math.floor(Number(dice.value)) || 1));
+    const bonus = Math.max(0, Math.floor(Number(extraDice.value)) || 0);
+    const normal = Array.from({ length: count }, () => createDie(false));
+    const extras = Array.from({ length: bonus }, () => createDie(true));
+    area.replaceChildren(...normal, ...(bonus ? [newLine(), ...extras] : []));
+    return [...normal, ...extras];
+  };
+
+  const preview = () => {
+    if (btn.disabled) return; // não interrompe uma rolagem
+    addDie = undefined;
+    resetDice();
+  };
+
+  dice.addEventListener("input", preview);
+  extraDice.addEventListener("input", preview);
+  preview();
 
   const row = (css: string, ...items: HTMLElement[]) => {
     const div = document.createElement("div");
@@ -593,19 +1025,53 @@ const renderDiceRoller = (box: HTMLElement) => {
   };
 
   btn.style.cssText = "width:100%;height:36px";
+
+  const plus = button(ICONS["+"]!, () => {
+    if (addDie) return addDie();
+    extraDice.value = String((Number(extraDice.value) || 0) + 1);
+    preview();
+  });
+  plus.style.cssText = "height:24px;min-width:24px;padding:0";
+  plus.setAttribute("aria-label", "Adicionar dado extra");
+
+  const extraField = document.createElement("div");
+  extraField.style.cssText = "display:flex;align-items:flex-end;gap:4px";
+  extraField.append(field("Extras", extraDice), plus);
+
+  const reset = button("Resetar", () => {
+    dice.value = "1";
+    extraDice.value = "0";
+    clampCa(0);
+    explode.checked = crit2x.checked = focus.checked = false;
+    banner.replaceChildren();
+    showResult();
+    preview();
+  });
+  reset.style.height = "36px";
+
+  const actions = document.createElement("div");
+  actions.style.cssText = "display:flex;gap:8px";
+  actions.append(btn, reset);
+  btn.style.cssText = "flex:1;width:auto;height:36px";
+
   const form = row(
     "flex-direction:column;gap:10px",
     row(
       "display:grid;grid-template-columns:repeat(3,auto);justify-content:start",
       field("Dados", dice),
-      field("Extras", extraDice),
-      field("CA", ca),
+      extraField,
+      caField,
     ),
-    row("", check("Explosivos", explode), check("Foco", focus)),
-    btn,
+    row(
+      "",
+      check("Crit. Explosivo", explode),
+      check("Crit. 2x", crit2x),
+      check("Foco", focus),
+    ),
+    actions,
   );
 
-  form.insertBefore(result, btn);
+  form.insertBefore(result, actions);
 
   box.classList.add("side-panel");
   box.hidden = false;
@@ -647,11 +1113,25 @@ const renderDiceRoller = (box: HTMLElement) => {
   box.replaceChildren(title, controls, form, area, banner, orderLog, diceLog);
 };
 
-export const CombatModule = new SectionPage({
+export const CombatModule: SectionPage = new SectionPage({
   partial: `${import.meta.env.BASE_URL}combat.html`,
-  getSections: () => [section],
+  getSections: () => [section, ...combats.map((c) => c.section)],
   onRender: (box) => {
-    renderSetup(box);
+    const combat = combats.find((c) => c.section === CombatModule.selected);
+    if (combat) {
+      renderCombat(box, combat.members);
+      const turns = renderTurns(combat, box);
+      box.prepend(turns.bar);
+      box.append(turns.card);
+      box.append(
+        button("Deletar combate", async () => {
+          combats.splice(combats.indexOf(combat), 1);
+          saveCombats();
+          await CombatModule.init();
+          CombatModule.selectSection(0); // volta para a montagem
+        }),
+      );
+    } else renderSetup(box);
     const toc = document.getElementById("toc");
     if (toc) renderDiceRoller(toc);
   },

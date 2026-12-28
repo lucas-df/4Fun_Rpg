@@ -23,7 +23,7 @@ const defaultContent: Section = {
   ],
 };
 
-const enemyCard = (
+export const enemyCard = (
   div: HTMLElement,
   info: Extract<Info, { type: "enemy" }>,
 ) => {

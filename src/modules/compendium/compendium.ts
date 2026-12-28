@@ -169,6 +169,7 @@ const enemySchema = z.object({
   name: z.string(),
   rank: z.enum(["hazard", "lackey", "rival", "boss", "colossus"]),
   flavor: z.string(),
+  img: z.string().optional(),
   attack: z.number(),
   defense: z.number(),
   diff: z.number(),
@@ -398,6 +399,7 @@ const characterSchema = z.object({
   skills: z.array(referenceSchema),
   items: z.array(referenceSchema),
   feats: z.array(z.string()).optional(),
+  conditions: z.array(z.string()).optional(),
 });
 
 export type Character = z.infer<typeof characterSchema>;
@@ -667,7 +669,13 @@ export const Compendium = {
     this.dungeons = this.mergeDungeons();
     const defaults = await this.loadJson(this.charactersSrc, characterSchema);
     this.defaultCount = defaults.length;
-    this.characters = [...defaults, ...this.loadSaved()];
+    this.characters = [
+      ...defaults.map((d): Character => {
+        const edit = localStorage.getItem(`edit:character-${d.id}`);
+        return edit ? JSON.parse(edit) : d;
+      }),
+      ...this.loadSaved(),
+    ];
   },
 
   /** Personagens salvos no navegador (chave character.json). */
@@ -689,12 +697,27 @@ export const Compendium = {
 
   /** Remove um personagem salvo (os padrão não são afetados). */
   deleteCharacter(id: number) {
+    // Limpa as marcações "Usado" do personagem
+    Object.keys(localStorage)
+      .filter((key) => key.startsWith(`used:character-${id}-`))
+      .forEach((key) => localStorage.removeItem(key));
+
     const saved = this.loadSaved().filter((c) => c.id !== id);
     localStorage.setItem(SAVED_KEY, JSON.stringify(saved));
     this.characters = [
       ...this.characters.slice(0, this.defaultCount),
       ...saved,
     ];
+  },
+
+  /** Salvos são atualizados na lista; padrões ganham uma cópia editada. */
+  updateCharacter(c: Character) {
+    const saved = this.loadSaved();
+    const i = saved.findIndex((s) => s.id === c.id);
+    if (i < 0)
+      return localStorage.setItem(`edit:character-${c.id}`, JSON.stringify(c));
+    saved[i] = c;
+    localStorage.setItem(SAVED_KEY, JSON.stringify(saved));
   },
 
   loadSavedDungeons(): Dungeon[] {
