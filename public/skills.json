@@ -1026,7 +1026,7 @@
             "type": "skill",
             "skillName": "Duro de Matar",
             "effects": [
-              "Quando você fica à [[nearDeath:Beira da Morte]], você permanece de pé, não fica [[unconscious:Inconsciente]], não pode [[action:Agir]] e pode apenas fazer [[defend:Defesas]] até receber dano. Se receber dano nesse estado você fica [[unconscious:Inconsciente]], mas pode permanecer de pé."
+              "Quando você fica à [[nearDeath:Beira da Morte]], você não fica [[unconscious:Inconsciente]], mas não pode [[action:Agir]] e pode apenas fazer reações de [[defend:Defesa]]. Se receber dano novamente nesse estado você fica [[unconscious:Inconsciente]] e não pode mais fazer reações, mas pode permanecer de pé."
             ]
           }
         ]

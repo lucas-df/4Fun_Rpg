@@ -81,7 +81,7 @@
             ]
           },
           {
-            "name": "Ar",
+            "name": "Tempestade",
             "effects": [
               "Você pode usar seu controle sobre a temperatura do ar para controlar a própria atmosfera. Você pode controlar a temperatura, pressão e umidade do ar para causar uma precipitação leve de chuva ou neve no ambiente até onde possa ver. Você também pode gerar ventos constantes, fortes o suficiente para empurrar criaturas e objetos significativamente mais leves que você.",
               "[ [[plusTag:+]] ] - Você agora domina o zero absoluto, sendo capaz de criar cristais de gelo do tamanho de seu corpo e congelar toda superfície líquida que possa ver, contanto que toque algum ponto dessa superfície.",
@@ -121,11 +121,11 @@
             ]
           },
           {
-            "name": "Espaço",
+            "name": "Barreira",
             "effects": [
               "[ [[plusTag:+]] ] -  Você pode manipular um volume ilimitado de qualquer material inorgânico não-mágico que possa ver, contanto que esteja em contato direto com algum ponto de sua superfície.",
               "[ [[plusTag:+]] ] - Você pode manipular livremente o estado desse material, tornando-o sólido, líquido ou gasoso.",
-              "[ [[actionTag:Ação]] ] - Em combate, você pode criar distorções no espaço para isolar inimigos em um bolsão dimensional, fazendo um [[magicAttack:Ataque Mágico]] contra criaturas no Campo à sua escolha. Os inimigos afetados ficam [[immobilized:Imobilizado]] e [[isolated:Isolados]] até o fim da próxima rodada. Fica a sua escolha se criaturas isoladas podem ser vistas e ouvidas. Você pode desfazer cada bolsão individual livremente a qualquer momento.",
+              "[ [[actionTag:Ação]] ] - Em combate, você pode criar distorções no espaço para aprisionar inimigos em um bolsão dimensional, fazendo um [[magicAttack:Ataque Mágico]] contra criaturas no Campo à sua escolha. Os inimigos afetados ficam [[immobilized:Imobilizado]] e [[isolated:Isolados]] até o fim da próxima rodada. Fica a sua escolha se criaturas isoladas podem ser vistas e ouvidas. Você pode desfazer cada bolsão individual livremente a qualquer momento.",
               "[ [[plusTag:+]] ] [ [[reactionTag:Reação]] ] - Você pode posicionar um único aliado disposto ou a si mesmo em um desses bolsões, isolando a criatura dessa mesma forma."
             ]
           }
