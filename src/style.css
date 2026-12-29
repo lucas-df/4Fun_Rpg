@@ -1560,7 +1560,7 @@ tr:has(.used-check:checked) + .row-detail .tooltip,
   }
 }
 
-@media (min-width: 1700px) {
+@media (min-width: 1300px) {
   .content,
   .sidebar.closed ~ main .content {
     max-width: 1700px;
