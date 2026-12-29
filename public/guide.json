@@ -411,7 +411,14 @@
         "type": "guideText",
         "name": "Esconder",
         "text": "Se não encontrarem abrigo seguro dentro do Covil, os Jogadores podem tentar se esconder em uma área para evitar Inimigos. Enquanto estiverem escondidos, o grupo pode tentar Descansar e passar o tempo que desejar no local. \n Para se esconder com sucesso, o grupo deve fazer um Teste Coletivo de Mente contra a DIF do Covil.\n Caso falhem, ainda podem tentar Descansar, mas há a chance do grupo ser encontrado por Inimigos. A cada hora que passa, tem 50% de chance de um grupo de Inimigos encontrar os Jogadores. \n Uma vez encontrados, o grupo não pode tentar se esconder no mesmo lugar novamente, mas ainda pode tentar Descansar novamente."
-      },
+      }
+    ]
+  },
+  {
+    "id": "exploration",
+    "type": "section",
+    "name": "Necessidades e Descanso",
+    "list": [
       {
         "id": "food",
         "type": "guideText",
@@ -428,7 +435,13 @@
         "id": "rest",
         "type": "guideText",
         "name": "Descansar",
-        "text": "Para Descansar, um Jogador deve consumir comida equivalente a uma ração e passar pelo menos uma hora em repouso ou fazendo atividades leves. \n Alternativamente, Jogadores podem Descansar dormindo por 8 horas. Jogadores devem Dormir assim pelo menos uma vez a cada 24 horas ou recebem a condição [[exhausted:Exausto]]."
+        "text": "Para Descansar, um Jogador deve consumir comida equivalente a uma ração e passar pelo menos uma hora em repouso ou fazendo atividades leves."
+      },
+      {
+        "id": "sleep",
+        "type": "guideText",
+        "name": "Dormir",
+        "text": "Alternativamente, Jogadores também podem Descansar dormindo por 8 horas. Jogadores devem Dormir assim pelo menos uma vez a cada 24 horas ou recebem a condição [[exhausted:Exausto]]."
       },
       {
         "id": "breathing",
@@ -1004,7 +1017,7 @@
         "name": "Sangrando",
         "icon": "🩸",
         "color": "red",
-        "text": "Você está perdendo muito sangue. Ao final de seu turno receberá dano, e este dano não pode ser negado. A condição é encerrada consumindo Suprimentos Médicos."
+        "text": "Você está perdendo muito sangue. Ao final de seu turno receberá dano, e este dano não pode ser negado."
       },
       {
         "id": "exhausted",
@@ -1012,7 +1025,7 @@
         "name": "Exausto",
         "icon": "💧",
         "color": "darkcyan",
-        "text": "Você faz todos os testes com [[acc:CA -1]] até fazer um [[rest:Descanso]]. Essa condição é cumulativa."
+        "text": "Você faz todos os testes com [[acc:CA -1]] até [[sleep:Dormir]]. Essa condição é cumulativa."
       },
       {
         "id": "burning",
@@ -1042,7 +1055,7 @@
         "name": "Envenenado",
         "icon": "☣",
         "color": "green",
-        "text": "Um veneno letal está te afetando. No início de cada um de seus turnos, você deve rolar [[spirit:Espírito]] contra a potência do veneno. Caso falhe, recebe dano. Essa condição é encerrada quando o jogador passa nesse teste, usando Suprimentos Médicos ou após um número de horas igual à potência do veneno."
+        "text": "Um veneno letal está te afetando. No início de cada um de seus turnos, você deve rolar [[spirit:Espírito]] contra a potência do veneno. Caso falhe, recebe dano. Essa condição é encerrada quando o alvo passa nesse teste ou após um número de horas igual à potência do veneno."
       },
       {
         "id": "intoxicated",
@@ -1050,7 +1063,7 @@
         "name": "Intoxicado",
         "icon": "☣",
         "color": "magenta",
-        "text": "Uma substância tóxica está afetando os seus sentidos. No início de cada um de seus turnos, você deve rolar [[spirit:Espírito]] contra a potência da toxina. Caso falhe, todos os seus testes tem [[acc:CA -1]]. Essa condição é encerrada quando o jogador passa nesse teste, usando Suprimentos Médicos ou após um número de horas igual à potência do veneno."
+        "text": "Uma substância tóxica está afetando os seus sentidos. No início de cada um de seus turnos, você deve rolar [[spirit:Espírito]] contra a potência da toxina. Caso falhe, todos os seus testes tem [[acc:CA -1]]. Essa condição é encerrada quando o alvo passa nesse teste ou após um número de horas igual à potência do veneno."
       },
       {
         "id": "wounded",
@@ -1065,7 +1078,7 @@
         "type": "guideText",
         "name": "Inconsciente",
         "icon": "zᶻ",
-        "text": "Você está desacordada, não fica ciente de outras criaturas e não pode usar [[action:Ações]] ou [[reaction:Reações]]."
+        "text": "Você está desacordado, não fica ciente de outras criaturas e não pode usar [[action:Ações]] ou [[reaction:Reações]]."
       },
       {
         "id": "nearDeath",
@@ -1079,14 +1092,14 @@
         "type": "guideText",
         "name": "Morto",
         "icon": "💀",
-        "text": "Seu corpo se tornou um cadáver e você está morto."
+        "text": "Você está morto."
       },
       {
         "id": "undead",
         "type": "guideText",
         "name": "Morto-vivo",
         "icon": "❤",
-        "text": "Você voltou à vida de forma incompleta e ignora qualquer efeito de recuperação de [[life:Vida]] e qualquer Habilidade que conceda [[extraLife:Vida Extra]]. Você ignora os efeitos das condições [[bleeding:Sangrando]], [[poisoned:Envenenado]] e [[intoxicated:Intoxicado]]. Ao morrer, você não deixa cadáver e se desfaz em pó."
+        "text": "Você voltou à vida de forma incompleta e ignora qualquer efeito de recuperação de [[life:Vida]] e qualquer Habilidade que conceda [[extraLife:Vida Extra]]. Você ignora os efeitos das condições [[bleeding:Sangrando]], [[poisoned:Envenenado]] e [[intoxicated:Intoxicado]]. Ao morrer, você se desfaz em pó."
       },
       {
         "id": "unarmed",
@@ -1114,7 +1127,7 @@
         "type": "guideText",
         "name": "Surpreso",
         "icon": "?!",
-        "text": "A criatura não tem [[reaction:Reações]]."
+        "text": "Você não tem [[reaction:Reações]]."
       },
       {
         "id": "ofuscated",
