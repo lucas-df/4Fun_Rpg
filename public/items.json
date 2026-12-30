@@ -168,7 +168,7 @@
             "value": 75,
             "skillName": "Proteção Leve",
             "effects": [
-              "[ [[useTag:1 Uso]] ] - Enquanto vestida, permite negar uma ocorrência de dano."
+              "[ [[useTag:1 Uso]] ] - Enquanto vestida, permite negar uma ocorrência de dano não-mágico."
             ]
           },
           {
@@ -179,7 +179,7 @@
             "skillName": "Proteção Média",
             "effects": [
               "Requer [[martialTraining:Treinamento Marcial]]",
-              "[ [[useTag:2 Usos]] ] - Permite negar uma ocorrência de dano."
+              "[ [[useTag:2 Usos]] ] - Permite negar uma ocorrência de dano não-mágico."
             ]
           },
           {
@@ -190,7 +190,7 @@
             "skillName": "Proteção Pesada",
             "effects": [
               "Requer [[martialTraining:Treinamento Marcial]]",
-              "[ [[useTag:3 Usos]] ] - Permite negar uma ocorrência de dano."
+              "[ [[useTag:3 Usos]] ] - Permite negar uma ocorrência de dano não-mágico."
             ]
           }
         ]
@@ -915,10 +915,17 @@
           {
             "id": "enchanted",
             "type": "skill",
-            "value": 100,
             "skillName": "Encantado",
             "effects": [
               "Ao ativar o efeito de uso deste item, tem 50% de chance do item não ser danificado, preservando o uso."
+            ]
+          },
+          {
+            "id": "magicProtection",
+            "type": "skill",
+            "skillName": "Proteção Mágica",
+            "effects": [
+              "Esse item também pode negar dano mágico. Quando esse item nega uma ocorrência de dano, ele nega também qualquer outro efeito imposto pela mesma fonte. "
             ]
           },
           {

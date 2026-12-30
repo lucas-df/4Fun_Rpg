@@ -1173,7 +1173,7 @@
         "name": "Habilidades de Místico",
         "list": [
           {
-            "id": "alchemy",
+            "id": "alchemist",
             "type": "skill",
             "skillName": "Alquimista",
             "effects": [
@@ -1186,7 +1186,7 @@
             "type": "skill",
             "skillName": "Troca Equivalente",
             "effects": [
-              "*Requisito:* [[alchemy:Transmutação Alquímica]]",
+              "*Requisito:* [[alchemist:Alquimista]]",
               "Você pode fabricar qualquer item mundano convertendo DO equivalente ao dobro de seu valor."
             ],
             "tags": [{ "tag": "fabricate", "applyTo": 1 }]
@@ -1208,19 +1208,20 @@
             "id": "warMage",
             "type": "skill",
             "skillName": "Mago de Guerra",
+            "flavor": "Você é capaz de encantar uma arma para que ataque com precisão letal.",
             "effects": [
-              "Você só precisa de uma mão livre para fazer [[magicAttack:Ataque Mágico]].",
-              "Você é capaz de encantar uma arma para que ataque com precisão letal. Fora do combate, você pode escolher encantar uma arma que possa empunhar. Apenas uma arma pode ser encantada por vez.",
-              "Você pode rolar [[wit:Astúcia]] para fazer [[attack:Ataques]] com a sua arma encantada."
+              "Você só precisa de uma mão livre para fazer [[magicAttack:Ataques Mágicos]].",
+              "Fora do combate, você pode conceder a habilidade [[enchanted:Encantado]] a uma arma que possa empunhar.",
+              "Você pode rolar [[wit:Astúcia]] para fazer [[attack:Ataques]] com armas com a habilidade [[enchanted:Encantado]]."
             ],
-            "tags": [{ "tag": "plus", "applyTo": 0 }],
+            "tags": [{ "tag": "plus", "applyTo": [0, 2] }],
             "plus": [
               {
                 "id": "enchantedArsenal",
                 "extraEffect": [
                   "Você pode encantar até três equipamentos por vez. Você também pode encantar armaduras e escudos, permitindo que neguem ocorrências de dano mágico.",
-                  "Equipamentos encantados têm um uso adicional de sua habilidade antes de serem danificadas. Armas encantadas arremessadas retornam imediatamente após um [[attack:Ataque]].",
-                  "Criaturas empunhando armas encantadas por você não podem ser [[unarmed:Desarmadas]] contra a sua vontade."
+                  "Armaduras e escudos encantados também recebem a habilidade [[magicProtection:Proteção Mágica]].",
+                  "Você e criaturas empunhando suas armas encantadas não podem ser [[unarmed:Desarmadas]] contra a sua vontade."
                 ]
               }
             ]
@@ -1230,11 +1231,12 @@
             "type": "skill",
             "skillName": "Arsenal Encantado",
             "effects": [
-              "Você pode encantar até três equipamentos por vez. Você também pode encantar armaduras e escudos, permitindo que neguem ocorrências de dano mágico.",
-              "Equipamentos encantados têm um uso adicional de sua habilidade antes de serem danificadas. Armas encantadas arremessadas retornam imediatamente após um [[attack:Ataque]].",
-              "Criaturas empunhando armas encantadas por você não podem ser [[unarmed:Desarmadas]] contra a sua vontade."
+              "*Requisito:* [[warMage:Mago de Guerra]]",
+              "Você pode encantar até três equipamentos por vez. Você também pode encantar armaduras e escudos.",
+              "Armaduras e escudos encantados também recebem a habilidade [[magicProtection:Proteção Mágica]].",
+              "Você e criaturas empunhando suas armas encantadas não podem ser [[unarmed:Desarmadas]] contra a sua vontade."
             ],
-            "tags": [{ "tag": "plus", "applyTo": [0, 1, 2] }]
+            "tags": [{ "tag": "plus", "applyTo": [0, 1] }]
           },
           {
             "id": "arcaneShield",
