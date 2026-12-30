@@ -1265,7 +1265,7 @@
             "skillName": "Zero Absoluto",
             "effects": [
               "*Requisito:* Arcano: [[cryomancy:Criomancia]] Nível 1",
-              "Ao fazer um [[magicAttack:Ataque Mágico]] de [[cryomancy:Criomancia]], você pode usar um [[hit:Acerto]] adicional para causar dano a um alvo e deixá-lo [[paralyzed:Paralisado]]. Alvos com qualquer tipo de resistência mágica não são afetados."
+              "Ao fazer um [[magicAttack:Ataque Mágico]] de [[cryomancy:Criomancia]], você pode usar um [[hit:Acerto]] adicional para causar dano a um alvo ou prolongar as condições impostas a ele por um turno adicional. Alvos com qualquer tipo de resistência mágica não são afetados."
             ],
             "tags": [{ "tag": "freeAction", "applyTo": 1 }]
           },

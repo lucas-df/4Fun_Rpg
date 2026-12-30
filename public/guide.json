@@ -1092,7 +1092,7 @@
         "id": "dead",
         "type": "guideText",
         "name": "Morto",
-        "icon": "💀",
+        "icon": "🪦",
         "text": "Você está morto."
       },
       {
@@ -1256,7 +1256,7 @@
         "id": "hungry",
         "type": "guideText",
         "name": "Faminto",
-        "icon": "🍽",
+        "icon": "🍖",
         "text": "Você não come a muito tempo. Uma vez por dia, Role [[resistance:Resistência]] contra o número de dias desde que você adquiriu essa condição. Caso falhe, todos os seus testes tem [[acc:CA -1]] até a próxima refeição."
       },
       {
