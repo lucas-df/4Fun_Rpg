@@ -19,7 +19,7 @@ const formRowSchema = z.array(formSchema);
 const tagNameSchema = z.enum([
   "action",
   "reaction",
-  "fabrication",
+  "fabricate",
   "plus",
   "rest",
   "round",
@@ -29,6 +29,14 @@ const tagNameSchema = z.enum([
   "magic",
   "select",
   "requirement",
+  "rollAgi",
+  "rollRes",
+  "rollWit",
+  "rollSpi",
+  "freeAction",
+  "explodeDie",
+  "2xCrit",
+  "extraDice",
 ]);
 
 const tagSchema = z.union([
@@ -43,7 +51,7 @@ const tagLabels: Partial<Record<z.infer<typeof tagNameSchema>, string>> = {
   action: "[ [[actionTag:Ação]] ]",
   reaction: "[ [[reactionTag:Reação]] ]",
   plus: "[ [[plusTag:+]] ]",
-  fabrication: "[ [[fabricationTag:Fabricação]] ]",
+  fabricate: "[ [[fabricateTag:Fabricar]] ]",
   rest: "[ [[restTag:1/Descanso]] ]",
   round: "[ [[roundTag:1/Rodada]] ]",
 };
@@ -68,6 +76,7 @@ const skillSelectSchema = z.object({
 const plusSchema = z.object({
   id: z.string(),
   extraEffect: z.array(z.string()),
+  extraTags: z.array(tagSchema).optional(),
 });
 
 export type Skill = Extract<Info, { type: "skill" }>;
@@ -699,7 +708,11 @@ export const Compendium = {
   deleteCharacter(id: number) {
     // Limpa as marcações "Usado" do personagem
     Object.keys(localStorage)
-      .filter((key) => key.startsWith(`used:character-${id}-`))
+      .filter((key) =>
+        ["used", "equipped"].some((f) =>
+          key.startsWith(`${f}:character-${id}-`),
+        ),
+      )
       .forEach((key) => localStorage.removeItem(key));
 
     const saved = this.loadSaved().filter((c) => c.id !== id);

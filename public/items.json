@@ -203,7 +203,7 @@
     "name": "Armas",
     "list": [
       {
-        "id": "weaponSkills",
+        "id": "1hWeaponSkills",
         "type": "list",
         "name": "Habilidades de Armas de Uma Mão",
         "headers": ["Arma", "Nome da Habilidade", "Efeito"],
@@ -302,7 +302,7 @@
         ]
       },
       {
-        "id": "weaponSkills",
+        "id": "2hWeaponSkills",
         "type": "list",
         "name": "Habilidades de Armas de Uma Mão",
         "headers": ["Arma", "Nome da Habilidade", "Efeito"],

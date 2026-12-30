@@ -492,7 +492,7 @@
             "id": "goldGuide",
             "type": "guideText",
             "name": "D'Ouro",
-            "text": "Um material fantástico produzido a partir do ouro comum e que pode ser transmutado em outros materiais. É a principal moeda de troca pela sua pureza e propriedades alquímicas sobrenaturais. \n\n            **Efeito:** Pode ser usado como recurso para Fabricação de itens."
+            "text": "Um material fantástico produzido a partir do ouro comum e que pode ser transmutado em outros materiais. É a principal moeda de troca pela sua pureza e propriedades alquímicas sobrenaturais. \n\n            **Efeito:** Pode ser usado como recurso para Fabricar itens."
           },
           {
             "id": "treasureGold",
@@ -507,7 +507,7 @@
                 "name": "Moeda D'Ouro",
                 "value": 1,
                 "flavor": "Um material fantástico produzido a partir do ouro comum e que pode ser transmutado em outros materiais. É a principal moeda de troca pela sua pureza e propriedades alquímicas.",
-                "effects": ["Pode ser usado como recurso para Fabricação"]
+                "effects": ["Pode ser usado como recurso para Fabricar itens"]
               },
               {
                 "id": "gold2",
@@ -515,7 +515,7 @@
                 "name": "Punhado de moedas",
                 "flavor": "Um material fantástico produzido a partir do ouro comum e que pode ser transmutado em outros materiais. É a principal moeda de troca pela sua pureza e propriedades alquímicas.",
                 "value": 10,
-                "effects": ["Pode ser usado como recurso para Fabricação"]
+                "effects": ["Pode ser usado como recurso para Fabricar itens"]
               },
               {
                 "id": "gold3",
@@ -523,7 +523,7 @@
                 "name": "Saco de moedas",
                 "flavor": "Um material fantástico produzido a partir do ouro comum e que pode ser transmutado em outros materiais. É a principal moeda de troca pela sua pureza e propriedades alquímicas.",
                 "value": 100,
-                "effects": ["Pode ser usado como recurso para Fabricação"]
+                "effects": ["Pode ser usado como recurso para Fabricar itens"]
               },
               {
                 "id": "gold4",
@@ -531,7 +531,7 @@
                 "name": "Baú de Moedas",
                 "flavor": "Um material fantástico produzido a partir do ouro comum e que pode ser transmutado em outros materiais. É a principal moeda de troca pela sua pureza e propriedades alquímicas.",
                 "value": 1000,
-                "effects": ["Pode ser usado como recurso para Fabricação"]
+                "effects": ["Pode ser usado como recurso para Fabricar itens"]
               },
               {
                 "id": "gold5",
@@ -539,7 +539,7 @@
                 "name": "Cofre com barras D'Ouro",
                 "flavor": "Um material fantástico produzido a partir do ouro comum e que pode ser transmutado em outros materiais. É a principal moeda de troca pela sua pureza e propriedades alquímicas.",
                 "value": 10000,
-                "effects": ["Pode ser usado como recurso para Fabricação"]
+                "effects": ["Pode ser usado como recurso para Fabricar itens"]
               }
             ]
           },
@@ -609,7 +609,7 @@
         "id": "resources",
         "type": "subSection",
         "name": "Recursos",
-        "text": "Recursos especiais são encontrados naturalmente em regiões mais isoladas e remotas, onde a presença de criaturas sobrenaturais e a influência de magia transmuta o próprio ambiente. Podem tem efeitos especiais, ser usados para Fabricação de itens ou vendidos à comerciantes. Alguns comerciantes pagam mais por certos tipos de recurso.",
+        "text": "Recursos especiais são encontrados naturalmente em regiões mais isoladas e remotas, onde a presença de criaturas sobrenaturais e a influência de magia transmuta o próprio ambiente. Podem tem efeitos especiais, ser usados para Fabricar itens ou vendidos à comerciantes. Alguns comerciantes pagam mais por certos tipos de recurso.",
         "list": [
           {
             "id": "medicinalGuide",
@@ -661,7 +661,7 @@
             "id": "mineralGuide",
             "type": "guideText",
             "name": "Minério Mítico",
-            "text": "**Efeito:** Valor dobrado ao ser usado para fabricação de equipamentos."
+            "text": "**Efeito:** Valor dobrado ao ser usado para Fabricar equipamentos."
           },
           {
             "id": "mineralResource",
@@ -677,7 +677,7 @@
 
                 "value": 1,
                 "effects": [
-                  "Valor dobrado ao ser usado para fabricação de equipamentos."
+                  "Valor dobrado ao ser usado para Fabricar equipamentos."
                 ]
               },
               {
@@ -686,7 +686,7 @@
                 "name": "Pedra-Trovão",
                 "value": 10,
                 "effects": [
-                  "Valor dobrado ao ser usado para fabricação de equipamentos."
+                  "Valor dobrado ao ser usado para Fabricar equipamentos."
                 ]
               },
               {
@@ -695,7 +695,7 @@
                 "name": "Aço Infernal",
                 "value": 100,
                 "effects": [
-                  "Valor dobrado ao ser usado para fabricação de equipamentos."
+                  "Valor dobrado ao ser usado para Fabricar equipamentos."
                 ]
               },
               {
@@ -704,7 +704,7 @@
                 "name": "Adamante",
                 "value": 1000,
                 "effects": [
-                  "Valor dobrado ao ser usado para fabricação de equipamentos."
+                  "Valor dobrado ao ser usado para Fabricar equipamentos."
                 ]
               },
               {
@@ -713,7 +713,7 @@
                 "name": "Mithril",
                 "value": 10000,
                 "effects": [
-                  "Valor dobrado ao ser usado para fabricação de equipamentos."
+                  "Valor dobrado ao ser usado para Fabricar equipamentos."
                 ]
               }
             ]
@@ -723,14 +723,14 @@
             "type": "skill",
             "skillName": "Material Mágico",
             "effects": [
-              "Valor dobrado ao ser usado para fabricação de itens mágicos."
+              "Valor dobrado ao ser usado para Fabricar itens mágicos."
             ]
           },
           {
             "id": "magicResource",
             "type": "list",
             "name": "Material Mágico",
-            "text": "**Efeito:** Valor dobrado ao ser usado para fabricação de itens mágicos.",
+            "text": "**Efeito:** Valor dobrado ao ser usado para Fabricar itens mágicos.",
             "headers": ["Valor [DO]", "Material"],
             "render": ["value", "name"],
             "list": [
@@ -740,7 +740,7 @@
                 "name": "Cristal de Carbúnculo",
                 "value": 1,
                 "effects": [
-                  "Valor dobrado ao ser usado para fabricação de itens mágicos."
+                  "Valor dobrado ao ser usado para Fabricar itens mágicos."
                 ]
               },
               {
@@ -749,7 +749,7 @@
                 "name": "Seda Umbral",
                 "value": 10,
                 "effects": [
-                  "Valor dobrado ao ser usado para fabricação de itens mágicos."
+                  "Valor dobrado ao ser usado para Fabricar itens mágicos."
                 ]
               },
               {
@@ -758,7 +758,7 @@
                 "name": "Tempestade Engarrafada",
                 "value": 100,
                 "effects": [
-                  "Valor dobrado ao ser usado para fabricação de itens mágicos."
+                  "Valor dobrado ao ser usado para Fabricar itens mágicos."
                 ]
               },
               {
@@ -767,7 +767,7 @@
                 "name": "Pó de Cristal Cósmico",
                 "value": 10000,
                 "effects": [
-                  "Valor dobrado ao ser usado para fabricação de itens mágicos."
+                  "Valor dobrado ao ser usado para Fabricar itens mágicos."
                 ]
               }
             ]
@@ -898,7 +898,7 @@
       {
         "id": "fabricateTag",
         "type": "guideText",
-        "name": "[Fabricação]",
+        "name": "[Fabricar]",
         "color": "navy",
         "text": "Permite fabricar itens específicos a partir de um custo em materiais."
       },
@@ -932,6 +932,7 @@
         "id": "restTag",
         "type": "guideText",
         "name": "[X/Descanso]",
+        "color": "darkred",
         "text": "Pode ser usada X vezes e seus usos são recuperados após um Descanso."
       },
       {

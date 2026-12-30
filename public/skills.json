@@ -14,12 +14,24 @@
         "effects": [
           "Você pode atacar uma criatura dentro do seu [[reach:Alcance]], e acerta se ela não puder se [[defend:Defender]]. Ao atacar um alvo que tenta se defender, você rola [[agility:Agilidade]] contra a [[defend:Defesa]]. Com sucesso, ele é atingido e recebe dano."
         ],
-        "tags": [{ "tag": "action", "applyTo": 0 }],
+        "tags": [
+          { "tag": "action", "applyTo": 0 },
+          { "tag": "rollAgi", "applyTo": 0 }
+        ],
         "plus": [
           {
             "id": "lethalEff",
             "extraEffect": [
-              "Você rola um [[extraDice:Dado Extra]] para cada [[criticalHit:Acerto Crítico]]."
+              "Você rola um [[extraDice:Dado Extra]] para cada [[criticalHit:Acerto Crítico]].",
+              "Quando o número de [[hit:Acertos]] do seu [[attack:Ataque]] supera a [[defend:Defesa]] do oponente, você pode usar o número excedente para em outro ataque sem rolagem, até um número máximo de ataques por turno igual à sua [[agility:Agilidade]]."
+            ],
+            "extraTags": [{ "tag": "explodeDie", "applyTo": 0 }]
+          },
+          {
+            "id": "bloodthirst",
+            "extraEffect": [
+              "Ao fazer um [[attack:Ataque]] contra qualquer inimigo que já foi atacado no combate, você tem [[acc:CA +1]] .",
+              "Para cada Erro em uma rolagem de [[attack:Ataque]], você ganha um [[extraDice:Dado Extra]] para o próximo [[attack:Ataque]], até um número máximo igual à sua [[agility:Agilidade]]."
             ]
           }
         ]
@@ -34,12 +46,22 @@
         "effects": [
           "Quando você é alvo de um [[attack:Ataque]], você pode tentar se defender. Você rola [[resistance:Resistência]] contra o [[attack:Ataque]]. Com sucesso, ele erra e não causa dano."
         ],
-        "tags": [{ "tag": "reaction", "applyTo": 0 }],
+        "tags": [
+          { "tag": "reaction", "applyTo": 0 },
+          { "tag": "rollRes", "applyTo": 0 }
+        ],
         "plus": [
           {
             "id": "bodyGuard",
             "extraEffect": [
               "Você rola um [[extraDice:Dado Extra]] para cada [[criticalHit:Acerto Crítico]]."
+            ],
+            "extraTags": [{ "tag": "explodeDie", "applyTo": 0 }]
+          },
+          {
+            "id": "dualWield",
+            "extraEffect": [
+              "Enquanto empunhar um par de armas, você pode fazer uma [[defend:Defesa]] adicional por rodada."
             ]
           }
         ]
@@ -73,7 +95,10 @@
           "Você pode fugir do combate se estiver no [[back:Fundo]].",
           "Um [[player:Jogador]] na [[front:Frente]] também pode tentar fugir rolando [[agility:Agilidade]] contra a maior [[diff:DIF]] dos [[enemy:Inimigos]] adjacentes a ele. Inimigos só conseguem fugir se todos os Jogadores falharem em um teste de Agilidade contra sua DIF para persegui-los."
         ],
-        "tags": [{ "tag": "action", "applyTo": [0, 1] }]
+        "tags": [
+          { "tag": "action", "applyTo": [0, 1] },
+          { "tag": "rollAgi", "applyTo": 1 }
+        ]
       },
       {
         "id": "magicAttack",
@@ -87,36 +112,22 @@
           "Role [[wit:Astúcia]] e para cada [[hit:Acerto]] a magia conjurada pode afetar um Inimigo à sua escolha na área. Conjurar normalmente leva tempo, você gasta os recursos imediatamente mas só faz a rolagem e causa os efeitos da magia ao final da rodada atual. Usar sua [[reaction:Reação]] ou ser atingido interrompe a conjuração e os recursos gastos são perdidos. ",
           "Você pode escolher conjurar a magia imediatamente na sua Ação: fazendo isso, cada [[criticalMiss:Erro Crítico]] na rolagem anula um [[hit:Acerto]] devido à natureza volátil da Magia."
         ],
-        "tags": [{ "tag": "action", "applyTo": 1 }],
+        "tags": [
+          { "tag": "action", "applyTo": 1 },
+          { "tag": "rollWit", "applyTo": 0 }
+        ],
         "plus": [
           {
             "id": "mystic",
             "extraEffect": [
               "Para cada [[criticalHit:Acerto Crítico]] obtido você multiplica o número total de [[hit:Acertos]] por 2. "
-            ]
+            ],
+            "extraTags": [{ "tag": "2xCrit", "applyTo": 0 }]
           },
           {
             "id": "crystalomania",
             "extraEffect": [
               "Quando você usa cargas de [[magicCrystal:Cristais Mágicos]], se nenhum resultado for um [[criticalMiss:Erro Crítico]], uma dessas cargas será preservada."
-            ]
-          },
-          {
-            "id": "pyromaniac",
-            "extraEffect": [
-              "Ao fazer um [[magicAttack:Ataque Mágico]] de [[pyromancy:Piromancia]], você pode usar um [[hit:Acerto]] adicional para deixar um alvo [[burning:Incendiado]]. Alvos com qualquer tipo de resistência mágica não são afetados."
-            ]
-          },
-          {
-            "id": "absoluteZero",
-            "extraEffect": [
-              "Ao fazer um [[magicAttack:Ataque Mágico]] de [[cryomancy:Criomancia]], você pode usar um [[hit:Acerto]] adicional para causar dano a um alvo ou deixá-lo [[paralyzed:Paralisado]]. Alvos com qualquer tipo de resistência mágica não são afetados."
-            ]
-          },
-          {
-            "id": "bury",
-            "extraEffect": [
-              "Ao fazer um [[magicAttack:Ataque Mágico]] de [[geomancy:Geomancia]], você pode usar um [[hit:Acerto]] adicional para causar dano a um alvo ou estender os efeitos sobre ele por uma rodada adicional."
             ]
           }
         ]
@@ -172,7 +183,10 @@
         "effects": [
           "Até o fim deste combate, você tem [[acc:CA +1]] nas rolagens de [[attack:Ataque]] e [[acc:CA -1]] nas rolagens de [[defend:Defesa]]."
         ],
-        "tags": [{ "tag": "rest", "applyTo": 0 }]
+        "tags": [
+          { "tag": "rest", "applyTo": 0 },
+          { "tag": "freeAction", "applyTo": 0 }
+        ]
       },
       {
         "id": "gambler",
@@ -181,7 +195,10 @@
         "effects": [
           "Antes de fazer uma rolagem, você pode escolher jogar uma moeda e escolher cara ou coroa em vez de rolar dados. Se acertar o resultado, você tem sucesso. "
         ],
-        "tags": [{ "tag": "rest", "applyTo": 0 }]
+        "tags": [
+          { "tag": "rest", "applyTo": 0 },
+          { "tag": "freeAction", "applyTo": 0 }
+        ]
       },
       {
         "id": "unarmedCombat",
@@ -189,9 +206,12 @@
         "skillName": "Combate Desarmado",
         "effects": [
           "Você pode causar dano em vez de [[stunned:Atordoado]] com [[unarmedAttack:Ataques Desarmados]].",
-          "Ao receber essa habilidade, escolha uma habilidade dentre as habilidades de armas de uma mão que não tem efeito de [[reach:Alcance]]. Você pode usar a habilidade escolhida com seus ataques desarmados uma vez por Descanso."
+          "Ao receber essa habilidade, escolha uma habilidade dentre as habilidades de armas de uma mão que não tem efeito de [[reach:Alcance]]. Você pode usar a habilidade escolhida com seus ataques desarmados"
         ],
-        "tags": [{ "tag": "rest", "applyTo": 1 }],
+        "tags": [
+          { "tag": "rest", "applyTo": 1 },
+          { "tag": "freeAction", "applyTo": 1 }
+        ],
         "plus": [
           {
             "id": "martialArt",
@@ -199,7 +219,16 @@
               "Você agora tem 3 usos por Descanso da habilidade de arma escolhida."
             ]
           }
-        ]
+        ],
+        "select": {
+          "type": "skill",
+          "effects": [
+            "Você pode causar dano em vez de [[stunned:Atordoado]] com [[unarmedAttack:Ataques Desarmados]].",
+            "Você pode usar a habilidade [[{id}:{skillName}]] com seus ataques desarmados."
+          ],
+          "name": "[[{id}:{skillName}]]",
+          "idFilter": "1hWeaponSkills"
+        }
       },
       {
         "id": "martialArt",
@@ -207,34 +236,45 @@
         "skillName": "Técnica Marcial",
         "effects": [
           "*Requisito:* [[unarmedCombat:Combate Desarmado]]",
-          "Você agora tem 3 usos por Descanso da habilidade de arma adquirida com [[unarmedCombat:Combate Desarmado]]",
+          "Ao ativar o efeito adquirido com [[unarmedCombat:Combate Desarmado]], você tem 50% de não gastar o uso.",
           "Ao receber essa habilidade, escolha uma habilidade dentre as habilidades de armas de duas mãos que não tem efeito de [[reach:Alcance]]. Você pode usar a habilidade escolhida com seus ataques desarmados uma vez por Descanso."
         ],
         "tags": [
           { "tag": "plus", "applyTo": 1 },
-          { "tag": "rest", "applyTo": 2 }
-        ]
+          { "tag": "rest", "applyTo": 2 },
+          { "tag": "freeAction", "applyTo": 2 }
+        ],
+        "select": {
+          "type": "skill",
+          "effects": [
+            "*Requisito:* [[unarmedCombat:Combate Desarmado]]",
+            "Ao ativar o efeito adquirido com [[unarmedCombat:Combate Desarmado]], você tem 50% de não gastar o uso.",
+            "Você pode usar a habilidade [[{id}:{skillName}]] com seus ataques desarmados."
+          ],
+          "name": "[[{id}:{skillName}]]",
+          "idFilter": "2hWeaponSkills"
+        }
       },
       {
         "id": "dungeonFood",
         "type": "skill",
-        "skillName": "Comida de Masmorra",
+        "skillName": "Comida de Masmorra [WIP]",
         "flavor": "Ao longo de suas viagens, você é capaz de preparar refeições nutritivas, seja com ingredientes que você encontra no caminho, ou das criaturas que abate.",
         "effects": [
           "Ao longo do dia, enquanto estiver em um covil, você é capaz de coletar materiais suficientes para preparar o equivalente a 4 Rações."
         ],
-        "tags": [{ "tag": "fabrication", "applyTo": 0 }]
+        "tags": [{ "tag": "fabricate", "applyTo": 0 }]
       },
       {
         "id": "repairMaster",
         "type": "skill",
         "skillName": "Mestre da Gambiarra",
         "effects": [
-          "Você pode fabricar qualquer kit de reparo convertendo o dobro do seu custo em Tesouro.",
+          "Você pode fabricar qualquer kit de reparo convertendo o dobro do seu valor em Tesouro.",
           "Você pode consertar um item durante um combate consumindo um kit de reparo adequado. Ao fim do combate, o item voltará a ficar danificado."
         ],
         "tags": [
-          { "tag": "fabrication", "applyTo": 0 },
+          { "tag": "fabricate", "applyTo": 0 },
           { "tag": "rest", "applyTo": 1 },
           { "tag": "action", "applyTo": 1 }
         ]
@@ -350,6 +390,7 @@
         "id": "sacredVow",
         "type": "skill",
         "skillName": "Juramento Sagrado [WIP]",
+        "optionsTable": true,
         "effects": [
           "Ao receber esta habilidade, você faz um juramento dentro de uma ordem ou seita, prometendo representar e defender ideais sagrados. Você deve escolher de 1 a 3 [[virtues:Virtudes]].",
           "Qualquer criatura que age ou representa aspectos opostos às Virtudes do seu Juramento é considerado um Herege e, caso não seja possível convencê-lo com palavras, você é compelido a defender suas Virtudes e puni-lo. Esta punição deve ser justa e proporcional às infrações do Herege.",
@@ -411,6 +452,7 @@
       {
         "id": "spiritChanneling",
         "type": "skill",
+        "optionsTable": true,
         "skillName": "Canalização Espiritual",
         "flavor": "Através de meditação profunda, você pode sintonizar-se com uma divindade, um aspecto natural ou um espírito ancestral, seja buscando orientação ou como uma representação de sua própria força interior.",
         "effects": [
@@ -451,13 +493,17 @@
       {
         "id": "spiritManifestation",
         "type": "skill",
+        "optionsTable": true,
         "skillName": "Manifestação Espiritual",
         "flavor": "Sua canalização se manifesta fisicamente: seja materializando uma entidade ou mudando a sua própria aparência e forma.",
         "effects": [
           "*Requisito:* [[spiritChanneling:Canalização Espiritual]]",
           "Você recebe um efeito pela duração do combate a depender do tipo de espírito da sua Canalização Espiritual."
         ],
-        "tags": [{ "tag": "rest", "applyTo": 0 }],
+        "tags": [
+          { "tag": "rest", "applyTo": 1 },
+          { "tag": "freeAction", "applyTo": 1 }
+        ],
         "select": {
           "type": "self",
           "name": "{name}"
@@ -467,6 +513,7 @@
             "id": "divineAvatar",
             "type": "guideText",
             "text": [
+              "*Requisito:* [[spiritChanneling:Canalização Espiritual]]",
               "Até o fim do combate, se você falhar em uma rolagem, você tem 50% de chance de obter seu número máximo de [[hit:Acertos]]."
             ],
             "name": "Avatar Divino"
@@ -475,6 +522,7 @@
             "id": "naturalAvatar",
             "type": "guideText",
             "text": [
+              "*Requisito:* [[spiritChanneling:Canalização Espiritual]]",
               "Até o fim do combate, você tem um ponto de [[extraLife:Vida Extra]] que regenera no início do seu turno e quando você usa o seu atributo escolhido, você rola um [[extraDice:Dado Extra]] para cada [[criticalHit:Acerto Crítico]]."
             ],
             "name": "Avatar Natural"
@@ -483,6 +531,7 @@
             "id": "ancestralAvatar",
             "type": "guideText",
             "text": [
+              "*Requisito:* [[spiritChanneling:Canalização Espiritual]]",
               "Escolha uma Habilidade Comum sem Requisitos com um efeito “(1/Descanso)”. Até o fim do combate, você recebe todos os efeitos dessa habilidade. Você pode escolher a mesma habilidade que escolheu com [[spiritChanneling:Canalização Espiritual]]."
             ],
             "name": "Avatar Ancestral"
@@ -492,10 +541,11 @@
       {
         "id": "helper",
         "type": "skill",
+        "optionsTable": true,
         "skillName": "Ajudante",
         "flavor": "Você tem uma criatura apta ao combate que luta ao seu lado, seja um animal adestrado, um espírito invocado ou até mesmo um leal escudeiro.",
         "effects": [
-          "Em combate, a criatura age na sua iniciativa e segue suas ordens. Ajudantes normalmente não podem usar equipamentos e seus [[attack:Ataques]] sem arma são considerados como [[unarmed:Desarmados]]",
+          "Em combate, a criatura age no seu turno e segue suas ordens. Ajudantes normalmente não podem usar equipamentos e seus [[attack:Ataques]] sem arma são considerados como [[unarmed:Desarmados]]",
           "Quando um ajudante participa na solução de um Desafio, outros jogadores recebem um [[extraDice:Dado Extra]] no teste.",
           "Você escolhe uma das opções de habilidade de ajudante e tipo do ajudante entre as seguintes opções."
         ],
@@ -597,7 +647,10 @@
         "effects": [
           "Quando você falha em uma rolagem, você pode escolher rolar novamente todos os dados que não obtiveram [[hit:Acertos]] e usar esse novo resultado."
         ],
-        "tags": [{ "tag": "rest", "applyTo": 0 }]
+        "tags": [
+          { "tag": "rest", "applyTo": 0 },
+          { "tag": "freeAction", "applyTo": 0 }
+        ]
       },
       {
         "id": "elf",
@@ -609,7 +662,10 @@
         "effects": [
           "Antes de fazer uma rolagem, você pode escolher fazer isso com foco absoluto, Com isso, efeitos de [[criticalMiss:Erros Críticos]] são ignorados e você considera qualquer resultado 5+ como um [[criticalHit:Acerto Crítico]]."
         ],
-        "tags": [{ "tag": "rest", "applyTo": 0 }]
+        "tags": [
+          { "tag": "rest", "applyTo": 0 },
+          { "tag": "freeAction", "applyTo": 0 }
+        ]
       },
       {
         "id": "smallfolk",
@@ -642,7 +698,6 @@
           "Ao receber essa Habilidade, você escolhe um [[attribute:Atributo]] relacionado aos seus traços animalescos. No início do seu turno, você recebe um [[extraDice:Dado Extra]] que pode ser usado em qualquer teste com o Atributo escolhido até o início de seu próximo turno.",
           "Em Desafios onde você usa o Atributo escolhido, você pode rolar um [[extraDice:Dado Extra]]"
         ],
-        "tags": [{ "tag": "rest", "applyTo": 0 }],
         "select": {
           "type": "self",
           "effects": [
@@ -668,7 +723,10 @@
         "effects": [
           "Imediatamente após receber dano e ficar à [[nearDeath:Beira da Morte]], você pode fazer um [[attack:Ataque]] contra o Inimigo que o atingiu. Se este ataque matar o Inimigo, você recupera sua [[life:Vida]]."
         ],
-        "tags": [{ "tag": "rest", "applyTo": 0 }]
+        "tags": [
+          { "tag": "rest", "applyTo": 0 },
+          { "tag": "freeAction", "applyTo": 0 }
+        ]
       },
       {
         "id": "subterranean",
@@ -678,12 +736,13 @@
         "text": "Uma raça insetóide que normalmente habita apenas o subterrâneo. Apesar do contato limitado com outras raças, alguns indivíduos decidem se aventurar, fascinados pelas estranhas luzes da superfície.",
         "skillName": "Hexapoda",
         "effects": [
-          "Você possui um par adicional de braços capaz de empunhar equipamentos e armas. Porém, armaduras comuns são incompatíveis com sua anatomia e precisam ser adaptadas por um custo igual ao seu valor."
+          "Você possui um par adicional de braços capaz de empunhar equipamentos e armas. Porém, armaduras comuns são incompatíveis com sua anatomia. Qualquer artesão apto pode adaptar uma armadura para você por um custo adicional igual ao seu valor normal."
         ]
       },
       {
         "id": "golem",
         "type": "species",
+        "optionsTable": true,
         "name": "Golem (WIP)",
         "flavor": "...",
         "text": "Uma criatura humanoide criada e animada através de magia, com aparência e origens diversas: desde grandes formas rudes de rocha, a colossos de madeira viva ou figuras metálicas imponentes. Alguns possuem corpos artificiais criados através de rituais mágicos, outros surgiram e se propagam naturalmente como consequência dos efeitos imprevisíveis da magia no ambiente. Muitos veem Golens apenas como ferramentas sem emoções, mas ao contrário de outros construtos, Golens possuem livre arbítrio. Muitos se sentem contentes em servir ao propósito pelo qual foram criados, outros dedicam sua vida à busca por um significado.",
@@ -694,7 +753,7 @@
           "Quando você recebe dano de um efeito não-mágico, você recebe a condição [[wounded:Ferido]] em vez de receber esse dano.",
           "Você não é afetado por Suprimentos médicos ou itens que precisam ser comidos, bebidos ou consumidos naturalmente pelo seu corpo, como [[lifePotion:Poções de Vida]].",
           "Ao receber essa Habilidade, você escolhe qual a natureza do seu corpo. Para fazer um [[rest:Descanso]], em vez de [[rations:Rações]] você precisa reparar seu corpo consumindo materiais adequados de acordo com a natureza de seu corpo.",
-          "Ao final de um combate, se estiver à [[nearDeath:Beira da Morte]] um aliado pode usar essa mesma quantidade de materiais para reparar seu corpo, restaurando sua [[life:Vida]].",
+          "Ao final de um combate, se estiver à [[nearDeath:Beira da Morte]] um aliado pode usar os mesmos materiais para reparar seu corpo, restaurando sua [[life:Vida]].",
           "Ao consumir um valor maior que 1000 DO de material adequado em um [[rest:Descanso]], você terá uma [[extraLife:Vida Extra]]. Caso esse valor seja maior que 10000 DO, você terá duas [[extraLife:Vidas Extras]]."
         ],
         "select": {
@@ -706,9 +765,29 @@
             "id": "magicNature",
             "type": "guideText",
             "text": [
-              "Até o fim do combate, se você falhar em uma rolagem, você tem 50% de chance de obter seu número máximo de [[hit:Acertos]]."
+              "Você ignora as necessidades de [[food:Comida]], [[drink:Hidratação]], [[sleep:Sono]], [[breathing:Respiração]] e não pode [[sleep:Dormir]].",
+              "Você ignora os efeitos das seguintes condições: [[exhausted:Exausto]], [[hungry:Faminto]], [[bleeding:Sangrando]], [[poisoned:Envenenado]], [[intoxicated:Intoxicado]],[[unconscious:Inconsciente]] e [[undead:Morto-vivo]]. Se estiver [[nearDeath:Beira da Morte]], você fica [[paralyzed:Paralisado]]",
+              "Quando você recebe dano de um efeito não-mágico, você recebe a condição [[wounded:Ferido]] em vez de receber esse dano.",
+              "Você não é afetado por Suprimentos médicos ou itens que precisam ser comidos, bebidos ou consumidos naturalmente pelo seu corpo, como [[lifePotion:Poções de Vida]].",
+              "Ao receber essa Habilidade, você escolhe qual a natureza do seu corpo. Para fazer um [[rest:Descanso]] você precisa reparar seu corpo consumindo [[magicCrystals:Cristais Mágicos]],[[sacredRelic:Relíquias Sagradas]] ou um valor de 50 DO ou mais em [[magicResources:Materiais Mágicos]].",
+              "Ao final de um combate, se estiver à [[nearDeath:Beira da Morte]] um aliado pode usar os mesmos materiais para reparar seu corpo, restaurando sua [[life:Vida]].",
+              "Ao consumir um valor maior que 1000 DO de [[magicResources:Materiais Mágicos]] em um [[rest:Descanso]], você terá uma [[extraLife:Vida Extra]]. Caso esse valor seja maior que 10000 DO, você terá duas [[extraLife:Vidas Extras]]."
             ],
-            "name": "Avatar Divino"
+            "name": "Natureza Mágica"
+          },
+          {
+            "id": "mechanicalNature",
+            "type": "guideText",
+            "text": [
+              "Você ignora as necessidades de [[food:Comida]], [[drink:Hidratação]], [[sleep:Sono]], [[breathing:Respiração]] e não pode [[sleep:Dormir]].",
+              "Você ignora os efeitos das seguintes condições: [[exhausted:Exausto]], [[hungry:Faminto]], [[bleeding:Sangrando]], [[poisoned:Envenenado]], [[intoxicated:Intoxicado]],[[unconscious:Inconsciente]] e [[undead:Morto-vivo]]. Se estiver [[nearDeath:Beira da Morte]], você fica [[paralyzed:Paralisado]]",
+              "Quando você recebe dano de um efeito não-mágico, você recebe a condição [[wounded:Ferido]] em vez de receber esse dano.",
+              "Você não é afetado por Suprimentos médicos ou itens que precisam ser comidos, bebidos ou consumidos naturalmente pelo seu corpo, como [[lifePotion:Poções de Vida]].",
+              "Ao receber essa Habilidade, você escolhe qual a natureza do seu corpo. Para fazer um [[rest:Descanso]] você precisa reparar seu corpo consumindo [[largeRepairKit:Kits de Reparo G]], [[goldGuide: 100 DO]], ou um valor de 100 DO ou mais em [[mineralResources:Minérios Míticos]].",
+              "Ao final de um combate, se estiver à [[nearDeath:Beira da Morte]] um aliado pode usar os mesmos materiais para reparar seu corpo, restaurando sua [[life:Vida]].",
+              "Ao consumir um valor maior que 1000 DO de [[mineralResources:Minérios Míticos]] em um [[rest:Descanso]], você terá uma [[extraLife:Vida Extra]]. Caso esse valor seja maior que 10000 DO, você terá duas [[extraLife:Vidas Extras]]."
+            ],
+            "name": "Natureza Mecânica"
           }
         ]
       }
@@ -732,7 +811,7 @@
           "Quando você faz um [[attack:Ataque]], você rola um [[extraDice:Dado Extra]] para cada [[criticalHit:Acerto Crítico]].",
           "Quando o número de [[hit:Acertos]] do seu [[attack:Ataque]] supera a [[defend:Defesa]] do oponente, você pode usar o número excedente para em outro ataque sem rolagem, até um número máximo de ataques por turno igual à sua [[agility:Agilidade]]."
         ],
-        "tags": [{ "tag": "plus", "applyTo": 0 }]
+        "tags": [{ "tag": "plus", "applyTo": [0, 1] }]
       },
       {
         "id": "strikerItems",
@@ -763,7 +842,10 @@
               "Enquanto empunhar um par de armas, você pode fazer uma [[defend:Defesa]] adicional por rodada.",
               "Quando você faz um [[attack:Ataque]] enquanto empunha uma arma em cada mão, você pode escolher causar duas ocorrências de dano."
             ],
-            "tags": [{ "tag": "rest", "applyTo": 1 }]
+            "tags": [
+              { "tag": "rest", "applyTo": 1 },
+              { "tag": "freeAction", "applyTo": 1 }
+            ]
           },
           {
             "id": "powerGrip",
@@ -771,7 +853,8 @@
             "skillName": "Empunhadura Poderosa",
             "effects": [
               "Quando você faz um [[attack:Ataque]] empunhando uma arma com as Duas Mãos você pode escolher rolar com [[acc:CA -1]]. Se acertar, o alvo fica Ferido e tem 50% de chance de ter ordem de ação movida para fim da rodada."
-            ]
+            ],
+            "tags": [{ "tag": "freeAction", "applyTo": 1 }]
           },
           {
             "id": "skulker",
@@ -798,7 +881,8 @@
             "skillName": "Passos Rápidos",
             "effects": [
               "Você pode se [[move:Mover]] para a linha de Frente como parte de um [[attack:Ataque]] e, caso acerte, pode se [[move:Mover]] para a linha de Fundo imediatamente depois."
-            ]
+            ],
+            "tags": [{ "tag": "freeAction", "applyTo": 0 }]
           },
           {
             "id": "combo",
@@ -822,8 +906,9 @@
             "type": "skill",
             "skillName": "Saque Rápido",
             "effects": [
-              "Imediatamente depois de usar um efeito da sua arma, você pode Trocar de Arma."
-            ]
+              "Você pode Trocar de Arma imediatamente depois de usar um efeito da sua arma."
+            ],
+            "tags": [{ "tag": "freeAction", "applyTo": 0 }]
           },
           {
             "id": "guardStance",
@@ -834,7 +919,10 @@
               "Enquanto estiver na Postura de Guarda, quando um inimigo no seu [[reach:Alcance]] faz um [[attack:Ataques]] contra você, você pode rolar [[agility:Agilidade]] para [[defend:Defender]] sem gastar a sua Reação. Caso tenha sucesso, você pode revidar imediatamente com um [[attack:Ataque]] contra esse inimigo.",
               "O número máximo de [[attack:Ataques]] de qualquer Postura por rodada é igual a sua [[agility:Agilidade]]. Ser atingido interrompe sua postura."
             ],
-            "tags": [{ "tag": "action", "applyTo": 0 }],
+            "tags": [
+              { "tag": "action", "applyTo": 0 },
+              { "tag": "freeAction", "applyTo": 1 }
+            ],
             "plus": [
               {
                 "id": "stanceChange",
@@ -853,7 +941,10 @@
               "Enquanto estiver na Postura de Investida, quando um inimigo  dentro do seu [[reach:Alcance]] se [[move:Move]] ou usa uma [[action:Ação]] com um de seus aliados [[close:Próximos]] como alvo, você pode fazer um [[attack:Ataque]] contra esse inimigo.",
               "O número máximo de [[attack:Ataques]] de qualquer Postura por rodada é igual a sua [[agility:Agilidade]]. Ser atingido interrompe sua postura."
             ],
-            "tags": [{ "tag": "action", "applyTo": 0 }],
+            "tags": [
+              { "tag": "action", "applyTo": 0 },
+              { "tag": "freeAction", "applyTo": 1 }
+            ],
             "plus": [
               {
                 "id": "stanceChange",
@@ -921,8 +1012,9 @@
             "type": "skill",
             "skillName": "Contra-ataque",
             "effects": [
-              "Quando você faz uma [[defend:Defesa]], você pode rolar um [[attack:Ataque]] contra o inimigo. Caso acerte, você o atinge primeiro."
+              "Quando você faz uma [[defend:Defesa]], você pode rolar um [[attack:Ataque]] contra o inimigo. Caso acerte, você o atinge primeiro. Seu número máximo de [[attack:Ataques]] por rodada com essa habilidade é igual à sua [[resistance:Resistência]]."
             ],
+            "tags": [{ "tag": "freeAction", "applyTo": 0 }],
             "plus": [
               {
                 "id": "superiorInstinct",
@@ -938,9 +1030,12 @@
             "skillName": "Instinto Superior",
             "effects": [
               "*Requisito:* [[counterattack:Contra-Ataque]]",
-              "Quando você faz seu ataque usando o efeito da habilidade Contra-ataque, adiciona o número de [[hit:Acertos]] do [[attack:Ataque]] do inimigo aos seus na rolagem."
+              "Quando você faz um ataque usando o efeito da habilidade Contra-ataque, adicione o número de [[hit:Acertos]] do [[attack:Ataque]] do inimigo na sua rolagem."
             ],
-            "tags": [{ "tag": "plus", "applyTo": 1 }]
+            "tags": [
+              { "tag": "plus", "applyTo": 1 },
+              { "tag": "freeAction", "applyTo": 1 }
+            ]
           },
           {
             "id": "taunt",
@@ -949,12 +1044,15 @@
             "effects": [
               "Você pode forçar criaturas [[close:Próximas]] a ter apenas você como alvo até o início de seu próximo turno. Você rola [[resistance:Resistência]] e para cada [[hit:Acerto]], um inimigo à sua escolha é afetado."
             ],
-            "tags": [{ "tag": "action", "applyTo": 0 }],
+            "tags": [
+              { "tag": "action", "applyTo": 0 },
+              { "tag": "rollRes", "applyTo": 1 }
+            ],
             "plus": [
               {
                 "id": "standProud",
                 "extraEffect": [
-                  "Se houver um número de inimigos adjacentes maior que seu atributo de [[resistance:Resistência]], você não tem limite de [[defend:Defesas]] por rodada."
+                  "Se houver um número de inimigos adjacentes maior que seu atributo de [[resistance:Resistência]], você não tem limite de [[defend:Defesas]] nessa rodada."
                 ]
               }
             ]
@@ -965,7 +1063,7 @@
             "skillName": "Contra a Maré",
             "effects": [
               "*Requisito:* [[taunt:“Eu serei seu oponente!”]]",
-              "Quando você usa a habilidade “Eu serei seu oponente!”, se houver um número de inimigos adjacentes maior que seu atributo de [[resistance:Resistência]], você não tem limite de [[defend:Defesas]] por rodada."
+              "Quando você usa a habilidade “Eu serei seu oponente!”, se houver um número de inimigos adjacentes maior que seu atributo de [[resistance:Resistência]], você não tem limite de [[defend:Defesas]] nessa rodada."
             ],
             "tags": [{ "tag": "plus", "applyTo": 1 }]
           },
@@ -1055,7 +1153,7 @@
         ],
         "tags": [
           { "tag": "plus", "applyTo": 2 },
-          { "tag": "fabrication", "applyTo": 3 }
+          { "tag": "fabricate", "applyTo": 3 }
         ]
       },
       {
@@ -1081,7 +1179,7 @@
             "effects": [
               "Você pode converter qualquer item mundano em DO equivalente à metade do seu valor."
             ],
-            "tags": [{ "tag": "fabrication", "applyTo": 0 }]
+            "tags": [{ "tag": "fabricate", "applyTo": 0 }]
           },
           {
             "id": "equivalentExchange",
@@ -1091,7 +1189,7 @@
               "*Requisito:* [[alchemy:Transmutação Alquímica]]",
               "Você pode fabricar qualquer item mundano convertendo DO equivalente ao dobro de seu valor."
             ],
-            "tags": [{ "tag": "fabrication", "applyTo": 1 }]
+            "tags": [{ "tag": "fabricate", "applyTo": 1 }]
           },
           {
             "id": "crystalomania",
@@ -1102,7 +1200,7 @@
               "Quando você usa cargas de [[magicCrystal:Cristais Mágicos]] em um [[magicAttack:Ataque Mágico]], se nenhum resultado for um [[criticalMiss:Erro Crítico]], uma dessas cargas será preservada."
             ],
             "tags": [
-              { "tag": "fabrication", "applyTo": 0 },
+              { "tag": "fabricate", "applyTo": 0 },
               { "tag": "plus", "applyTo": 1 }
             ]
           },
@@ -1159,7 +1257,7 @@
               "Ao fazer um [[magicAttack:Ataque Mágico]] de [[pyromancy:Piromancia]], você pode gastar um [[hit:Acerto]] adicional para deixar um alvo [[burning:Incendiado]]. Alvos com qualquer tipo de resistência mágica não são afetados.",
               "Quando uma criaturas são mortas pelo seu [[magicAttack:Ataque Mágico]] de [[pyromancy:Piromancia]], você pode gastar uma carga de [[magicCrystal:Cristal Mágico]] para fazer seus corpos explodirem, [[burning:Incendiando]] todos os alvos na mesma linha. Alvos com qualquer tipo de resistência mágica não são afetados."
             ],
-            "tags": [{ "tag": "plus", "applyTo": 1 }]
+            "tags": [{ "tag": "freeAction", "applyTo": 1 }]
           },
           {
             "id": "absoluteZero",
@@ -1169,7 +1267,7 @@
               "*Requisito:* Arcano: [[cryomancy:Criomancia]] Nível 1",
               "Ao fazer um [[magicAttack:Ataque Mágico]] de [[cryomancy:Criomancia]], você pode usar um [[hit:Acerto]] adicional para causar dano a um alvo e deixá-lo [[paralyzed:Paralisado]]. Alvos com qualquer tipo de resistência mágica não são afetados."
             ],
-            "tags": [{ "tag": "plus", "applyTo": 1 }]
+            "tags": [{ "tag": "freeAction", "applyTo": 1 }]
           },
           {
             "id": "bury",
@@ -1179,7 +1277,7 @@
               "*Requisito:* Arcano: [[geomancy:Geomancia]] Nível 1",
               "Ao fazer um [[magicAttack:Ataque Mágico]] de [[geomancy:Geomancia]], você pode usar um [[hit:Acerto]] adicional para causar dano a um alvo e também pode escolher deixá-lo [[suffocated:Sufocado]] e [[sealed:Selado]]."
             ],
-            "tags": [{ "tag": "plus", "applyTo": 1 }]
+            "tags": [{ "tag": "freeAction", "applyTo": 1 }]
           },
           {
             "id": "illusionist",
@@ -1238,7 +1336,10 @@
             "effects": [
               "Quando você faz uma [[defend:Defesa]], ou um teste para evitar uma condição, você pode usar a sua Inspiração Divina nesse teste sem precisar usar sua Reação."
             ],
-            "tags": [{ "tag": "rest", "applyTo": 0 }]
+            "tags": [
+              { "tag": "rest", "applyTo": 0 },
+              { "tag": "plus", "applyTo": 0 }
+            ]
           },
           {
             "id": "shieldedFaith",
@@ -1247,7 +1348,10 @@
             "effects": [
               "Quando você ou um aliado recebe dano, se você ou esse aliado possuir um [[extraDice:Dado Extra]] concedido por você, você pode gastá-lo para negar a ocorrência de dano."
             ],
-            "tags": [{ "tag": "rest", "applyTo": 0 }]
+            "tags": [
+              { "tag": "rest", "applyTo": 0 },
+              { "tag": "freeAction", "applyTo": 0 }
+            ]
           },
           {
             "id": "mantra",
@@ -1269,7 +1373,8 @@
             ],
             "tags": [
               { "tag": "rest", "applyTo": 0 },
-              { "tag": "action", "applyTo": 0 }
+              { "tag": "action", "applyTo": 0 },
+              { "tag": "rollSpi", "applyTo": 0 }
             ],
             "plus": [
               {
@@ -1298,18 +1403,19 @@
             "type": "skill",
             "skillName": "Ressuscitar",
             "effects": [
-              "Ao fim de um combate, você pode tentar restaurar a [[life:Vida]] de um único aliado que esteja à [[nearDeath:Beira da Morte]]. É um processo custoso e tanto você como o aliado ressuscitado recebem a condição [[exhausted:Exausto]].",
-              "Ressuscitar uma criatura pela primeira vez sempre tem sucesso, mas ela recebe um ponto de [[karma:Karma Acumulado]].",
+              "Ao fim de um combate, você pode tentar restaurar a [[life:Vida]] de um único aliado que esteja à [[nearDeath:Beira da Morte]]. É um processo custoso e tanto você como o aliado ressuscitado recebem a condição [[exhausted:Exausto]]. Ressuscitar uma criatura pela primeira vez sempre tem sucesso, mas ela recebe um ponto de [[karma:Karma Acumulado]].",
               "Para Ressuscitar uma criatura que tem [[karma:Karma Acumulado]], você deve rolar [[spirit:Espírito]] com DIF igual ao valor de Karma do aliado. Com sucesso, ele recupera sua [[life:Vida]] e recebe mais um ponto de Karma."
             ],
             "plus": [
               {
                 "id": "legendsNeverDie",
                 "extraEffect": [
-                  "Você pode [[ressuscitate:Ressuscitar]] um número máximo de aliados igual a seu [[spirit:Espírito]]."
+                  "Você pode [[ressuscitate:Ressuscitar]] um número máximo de aliados igual a seu [[spirit:Espírito]].",
+                  "Você pode Ressuscitar aliados que estejam à [[nearDeath:Beira da Morte]] durante o combate, consumindo uma [[sacredRelic:Relíquia Sagrada]] para cada aliado. "
                 ]
               }
-            ]
+            ],
+            "tags": [{ "tag": "rollSpi", "applyTo": 1 }]
           },
           {
             "id": "legendsNeverDie",
@@ -1332,7 +1438,8 @@
             "skillName": "Contrafeitiço",
             "effects": [
               "Você é capaz de pressentir quando algum efeito mágico é usado contra você e seus aliados e pode tentar protegê-los. Você pode rolar [[spirit:Espírito]] contra o [[attack:Ataque]] ou DIF do efeito, negando o efeito caso tenha sucesso no teste."
-            ]
+            ],
+            "tags": [{ "tag": "freeAction", "applyTo": 0 }]
           },
           {
             "id": "sacredBarrier",
@@ -1378,11 +1485,11 @@
             "type": "skill",
             "skillName": "Exorcista",
             "effects": [
-              "Você pode fabricar [[holyWater:Água Benta]] convertendo Tesouro equivalente ao seu custo.",
+              "Você pode fabricar [[holyWater:Água Benta]] convertendo Tesouro equivalente ao seu valor.",
               "Você pode despejar [[holyWater:Água Benta]] sobre aliados [[close:Próximos]] e rolar [[spirit:Espírito]]. Para cada [[hit:Acerto]] obtido, você pode encerrar uma Condição que os afeta."
             ],
             "tags": [
-              { "tag": "fabrication", "applyTo": 0 },
+              { "tag": "fabricate", "applyTo": 0 },
               { "tag": "resource", "applyTo": 1 },
               { "tag": "action", "applyTo": 1 }
             ]

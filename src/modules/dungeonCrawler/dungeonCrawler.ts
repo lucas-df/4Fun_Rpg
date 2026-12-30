@@ -624,11 +624,14 @@ const dungeonActions = (d: Dungeon) => {
     link.click();
     URL.revokeObjectURL(link.href);
   });
-  if (!isDefault)
+  if (!isDefault) {
     button("Deletar", () => {
+      if (!confirm(`Deletar o covil ${d.name}?`)) return;
       Compendium.deleteDungeon(d.id);
       DungeonModule.init();
     });
+    actions.lastElementChild?.classList.add("danger");
+  }
   return actions;
 };
 
@@ -664,7 +667,9 @@ export const DungeonModule = new SectionPage({
             return floors;
           },
         );
-        box.append(dungeonActions(d));
+        const actions = dungeonActions(d);
+        actions.style.cssText = "justify-content:flex-end;padding:8px";
+        box.prepend(actions);
       },
     })),
 });

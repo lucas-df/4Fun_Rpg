@@ -1,7 +1,13 @@
 import { SectionPage, enemyCard } from "../pageBuilder/pageBuilder.js";
-import { toSection, addExpand, addStatus } from "../guide/guide.js";
-import type { List } from "../compendium/compendium.js";
-import { Compendium } from "../compendium/compendium.js";
+import {
+  toSection,
+  addExpand,
+  addStatus,
+  basicEntries,
+  playerHeader,
+} from "../guide/guide.js";
+import type { Character, List, Reference } from "../compendium/compendium.js";
+import { Compendium, applyTags } from "../compendium/compendium.js";
 import type { Section } from "../compendium/compendium.js";
 import { ViewModule as view, ICONS } from "../view.js";
 
@@ -15,6 +21,7 @@ export type Combatant = {
   tie?: number; // posição no desempate (0 age primeiro)
   life?: boolean; // só para inimigos; players usam o personagem
   conditions?: string[];
+  reactionUsed?: boolean;
 };
 
 export const combatants: Combatant[] = [];
@@ -385,22 +392,293 @@ const creatureButton = (c: Combatant) => {
   btn.className = "tab-btn";
   btn.style.cssText =
     "width:100%;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center";
+  const top = document.createElement("div");
+  top.style.cssText = "display:flex;align-items:center;gap:10px";
   const img = imageOf(c);
+
+  // Com muitas condições, abre novas colunas para a esquerda
+  const conditions = document.createElement("span");
+  conditions.className = "conditions";
+  conditions.style.cssText =
+    "display:flex;flex-flow:column wrap-reverse;align-self:flex-start;gap:3px;min-width:10px;max-height:52px";
+  top.append(conditions);
+
   if (img) {
     const el = document.createElement("img");
     el.src = `${import.meta.env.BASE_URL}assets/images/${img}`;
     el.alt = "";
     el.style.cssText = "height:52px;max-width:100%;object-fit:contain";
     if (c.group === "0") el.style.transform = "scaleX(-1)"; // campo esquerdo
-    btn.append(el);
+    top.append(el);
   }
+  const marks = document.createElement("span");
+  marks.className = "marks";
+  marks.style.cssText = "display:flex;flex-direction:column;gap:3px";
+  marks.style.alignSelf = "flex-start"; // alinha com o topo da imagem
+  for (let i = 0; i < 3; i++) {
+    const mark = document.createElement("span");
+    mark.style.cssText =
+      "width:10px;height:10px;border:1px solid var(--inactive)";
+    marks.append(mark);
+  }
+  top.append(marks);
+  btn.append(top);
+
   btn.append(c.name);
   btn.dataset.name = c.name;
   return btn;
 };
 
-const showInfo = (card: HTMLElement, c: Combatant, name: string) => {
+type UseTag = "action" | "reaction";
+
+const hasTag = (entry: List["list"][number], tag: UseTag) => {
+  const info = Compendium.resolve(entry);
+  return (
+    "tags" in info &&
+    !!info.tags?.some((t) => (typeof t === "string" ? t : t.tag) === tag)
+  );
+};
+
+let showAll = false;
+
+const rollTags = {
+  rollAgi: "agility",
+  rollRes: "resistance",
+  rollWit: "wit",
+  rollSpi: "spirit",
+} as const;
+
+let rollDice = () => {}; // definida pelo renderDiceRoller
+
+/** Efeitos de Ação/Reação e "+"; sem nenhum, todos. */
+const shownEffects = (
+  info: ReturnType<typeof Compendium.resolve>,
+  tag: UseTag,
+) => {
+  if (!("effects" in info)) return [];
+  const tags = info.tags ?? [];
+  const all = applyTags(info.effects, tags).map((text, i) => ({ text, i }));
+  const relevant = all.filter(
+    ({ text, i }) =>
+      tags.some(
+        (t) =>
+          typeof t !== "string" &&
+          (t.tag === tag || t.tag === "plus") &&
+          [t.applyTo].flat().includes(i),
+      ) || new RegExp(`^\\[ \\[\\[(${tag}Tag|plusTag|\\w+:\\+)`).test(text),
+  );
+  return relevant.length ? relevant : all;
+};
+
+const summary = (info: ReturnType<typeof Compendium.resolve>, tag: UseTag) =>
+  "effects" in info
+    ? shownEffects(info, tag)
+        .map((e) => `▪ ${e.text}`)
+        .join("\n")
+    : Compendium.getFullDescription(info);
+
+/** Atributo da tag de rolagem aplicada a um dos efeitos mostrados. */
+const rollAttribute = (
+  info: ReturnType<typeof Compendium.resolve>,
+  tag: UseTag,
+) => {
+  if (!("tags" in info)) return;
+  const shown = shownEffects(info, tag).map((e) => e.i);
+  for (const t of info.tags ?? []) {
+    if (typeof t === "string" || !(t.tag in rollTags)) continue;
+    if ([t.applyTo].flat().some((i) => i !== undefined && shown.includes(i)))
+      return rollTags[t.tag as keyof typeof rollTags];
+  }
+  return;
+};
+
+const addUsable = (
+  content: HTMLElement,
+  key: string,
+  tables: List[],
+  tag: UseTag,
+  tableRow: HTMLElement | null, // parte escondida pelo "Mostrar tudo"
+  parent?: ReturnType<typeof Compendium.resolve>,
+  player?: Character,
+) => {
+  if (!tableRow) return;
+  const marked = (flag: string, list: List, id: string) =>
+    !!localStorage.getItem(`${flag}:${key}:${list.id}:${id}`);
+  const open = new Set<string>(); // botões expandidos
+
+  const chip = (list: List, entry: List["list"][number]) => {
+    const info = Compendium.resolve(entry, parent);
+    const id = `${list.id}:${entry.id}`;
+    const qty = "quantity" in entry ? (entry.quantity ?? 1) : 1;
+
+    const el = document.createElement("div");
+    el.className = "tab-btn";
+    el.style.cssText = "width:100%;background:var(--primary-soft)";
+
+    const head = document.createElement("button");
+    head.type = "button";
+    head.style.cssText =
+      "display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;padding:0;background:none;color:inherit;font-weight:600;text-align:left";
+    const color = Compendium.getColor(info);
+    if (color) head.style.color = color;
+    const arrow = document.createElement("span");
+    arrow.style.fontSize = "0.7rem";
+    head.append(
+      `${qty > 1 ? `${qty}x ` : ""}${Compendium.getTitle(info).trim()}`,
+      arrow,
+    );
+
+    const detail = document.createElement("div");
+    detail.style.cssText =
+      "margin-top:6px;font-weight:400;font-size:var(--fs-sm);white-space:pre-line";
+    detail.append(view.parseText(summary(info, tag), Compendium.keywords));
+    detail.hidden = !open.has(id);
+
+    const updateArrow = () => (arrow.textContent = detail.hidden ? "▼" : "▲");
+    updateArrow();
+
+    head.addEventListener("click", () => {
+      detail.hidden = !detail.hidden;
+      updateArrow();
+      if (detail.hidden) open.delete(id);
+      else open.add(id);
+    });
+    const top = document.createElement("div");
+    top.style.cssText = "display:flex;align-items:center;gap:6px";
+    head.style.flex = "1";
+
+    const attribute = rollAttribute(info, tag);
+    if (player && attribute) {
+      const roll = button("🎲", () => {
+        attributeBar
+          .querySelector<HTMLButtonElement>(`[data-key="${attribute}"]`)
+          ?.click(); // seleciona o atributo
+        rollDice();
+      });
+      roll.setAttribute("aria-label", "Rolar");
+      top.append(roll);
+    }
+    top.append(head);
+    el.append(top, detail);
+
+    if (marked("used", list, entry.id)) {
+      head.style.color = "inherit";
+      el.style.background = "var(--inactive)";
+      el.style.color = "var(--inactive-text)";
+      el.querySelectorAll<HTMLElement>(".tooltip").forEach(
+        (tip) => (tip.style.color = "inherit"),
+      );
+    }
+    return el;
+  };
+
+  const field = document.createElement("div");
+  field.style.cssText =
+    "display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;align-items:start;margin:12px 0";
+
+  const draw = () =>
+    field.replaceChildren(
+      ...tables.map((list) => {
+        const column = document.createElement("div");
+        column.style.cssText =
+          "display:flex;flex-direction:column;gap:8px;min-width:0";
+        const title = document.createElement("strong");
+        title.textContent = list.name;
+        const isItem = list.id === "charItems";
+        column.append(
+          title,
+          ...list.list
+            .filter(
+              (e) =>
+                hasTag(e, tag) || (isItem && marked("equipped", list, e.id)),
+            )
+            .map((e) => chip(list, e)),
+        );
+        return column;
+      }),
+    );
+
+  const toggle = button("", () => {
+    showAll = !showAll;
+    update();
+  });
+  const update = () => {
+    tableRow.hidden = !showAll;
+    toggle.textContent = showAll ? "Ocultar ▲" : "Mostrar tudo ▼";
+  };
+  toggle.style.margin = "16px 0 12px";
+
+  // Marcar "Usado" ou "Equipado" atualiza os botões
+  content.addEventListener("change", draw);
+  draw();
+  update();
+  tableRow.before(field, toggle);
+};
+
+const attributes = [
+  ["agility", "Agilidade"],
+  ["resistance", "Resistência"],
+  ["wit", "Astúcia"],
+  ["spirit", "Espírito"],
+] as const;
+
+const attributeBar = document.createElement("div");
+attributeBar.className = "panel-tabs";
+attributeBar.style.cssText = "flex-wrap:wrap;margin:0";
+let attributeKey = ""; // "idDoPlayer:atributo"
+// Definida pelo renderDiceRoller; devolve false durante uma rolagem
+let applyDice: (value: number) => boolean = () => false;
+
+// Só o botão ativo recebe a cor do atributo
+const paintAttributes = () =>
+  attributeBar.querySelectorAll("button").forEach((btn) => {
+    const active = btn.classList.contains("active");
+    btn.style.background = active ? (btn.dataset.color ?? "") : "";
+    btn.style.color = active ? "#fff" : "";
+  });
+
+const setAttributes = (player?: Character) => {
+  attributeBar.hidden = !player;
+  attributeBar.replaceChildren();
+  if (!player) return;
+
+  attributes.forEach(([key, text]) => {
+    const id = `${player.id}:${key}`;
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.dataset.key = key;
+    btn.className = id === attributeKey ? "tab-btn active" : "tab-btn";
+    btn.style.cssText = "width:auto;height:32px;padding:0 12px";
+    btn.dataset.color = Compendium.keywords[key]?.color ?? "";
+    btn.textContent = text;
+    btn.addEventListener("click", () => {
+      if (!applyDice(player[key])) return;
+      attributeKey = id;
+      view.activateBtn(attributeBar, btn);
+      paintAttributes();
+    });
+    attributeBar.append(btn);
+  });
+  paintAttributes();
+};
+
+const clearAttribute = () => {
+  attributeKey = "";
+  attributeBar
+    .querySelectorAll("button")
+    .forEach((b) => b.classList.remove("active"));
+  paintAttributes();
+};
+
+const showInfo = (
+  card: HTMLElement,
+  c: Combatant,
+  name: string,
+  tag: UseTag,
+) => {
   card.replaceChildren();
+  setAttributes(); // oculto para inimigos
+
   // Montado fora da página, para o renderTopics não rolar a tela
   const content = document.createElement("div");
 
@@ -414,12 +692,37 @@ const showInfo = (card: HTMLElement, c: Combatant, name: string) => {
     div.append(title);
     content.append(div);
     enemyCard(div, info);
-    addStatus(div.querySelector("h2")!, c, saveCombats);
+    const enemyTitle = div.querySelector("h2")!;
+    addStatus(enemyTitle, c, () => {
+      saveCombats();
+      card.dispatchEvent(new Event("change")); // atualiza os ícones
+    });
+    addReaction(enemyTitle.parentElement!, c);
+    const basic: List = {
+      id: "combatBasic",
+      type: "list",
+      name: "Habilidades Básicas",
+      headers: [],
+      render: [],
+      list: basicEntries(info),
+    };
+    addUsable(
+      content,
+      `enemy:${c.name}`,
+      [
+        basic,
+        { ...basic, id: "enemySkills", name: "Habilidades", list: info.skills },
+      ],
+      tag,
+      div.querySelector<HTMLElement>(".enemy-skills"),
+      info,
+    );
   } else {
     const player = Compendium.characters.find(
       (p) => String(p.id) === c.sourceId,
     );
     if (!player) return;
+    setAttributes(player);
     const section = toSection(player);
     const entries = section.list.flatMap((e) => (Array.isArray(e) ? [] : [e]));
     const stats = entries.find((e) => e.type === "guideTable");
@@ -433,10 +736,7 @@ const showInfo = (card: HTMLElement, c: Combatant, name: string) => {
       name: "Habilidades Básicas",
       headers: ["Habilidade", "Tags"],
       render: ["skillName", "tags"],
-      list: Compendium.flatten(
-        Compendium.skillSections.find((s) => s.id === "basicSkills")?.list ??
-          [],
-      ).map((i) => ({ id: i.id, type: "reference" as const })),
+      list: basicEntries(player),
     };
     const tables: List[] = [
       basic,
@@ -467,8 +767,13 @@ const showInfo = (card: HTMLElement, c: Combatant, name: string) => {
     const heading = content.querySelector<HTMLElement>(
       '.topic[id$="-info"] h2',
     );
-    if (heading)
-      addStatus(heading, player, () => Compendium.updateCharacter(player));
+    if (heading) {
+      addStatus(heading, player, () => {
+        Compendium.updateCharacter(player);
+        card.dispatchEvent(new Event("change"));
+      });
+      addReaction(heading.parentElement!, c);
+    }
 
     content
       .querySelector<HTMLTableElement>(".topic table") // tabela de atributos
@@ -476,6 +781,16 @@ const showInfo = (card: HTMLElement, c: Combatant, name: string) => {
       .forEach((td) => (td.style.textAlign = "center"));
 
     addExpand(content, { ...section, list: tables });
+
+    addUsable(
+      content,
+      section.id,
+      tables,
+      tag,
+      content.querySelector<HTMLElement>(".table-row"),
+      undefined,
+      player,
+    );
 
     // Itens ocupam a linha de baixo
     const items = content.querySelector<HTMLElement>("#charItems");
@@ -487,17 +802,102 @@ const showInfo = (card: HTMLElement, c: Combatant, name: string) => {
   card.append(content);
 };
 
+/** Há efeito "rest" ainda não marcado como Usado? */
+const hasRest = (c: Combatant) => {
+  const rest = (
+    ref: Reference,
+    parent?: ReturnType<typeof Compendium.resolve>,
+  ) => {
+    const info = Compendium.resolve({ ...ref, type: "reference" }, parent);
+    return (
+      "tags" in info &&
+      !!info.tags?.some((t) => (typeof t === "string" ? t : t.tag) === "rest")
+    );
+  };
+
+  if (c.type === "enemy") {
+    const e = Compendium.resolve({ id: c.sourceId, type: "reference" });
+    return e.type === "enemy" && e.skills.some((r) => rest(r, e));
+  }
+
+  const p = Compendium.characters.find((x) => String(x.id) === c.sourceId);
+  if (!p) return false;
+  const available = (list: string, refs: Reference[]) =>
+    refs.some(
+      (r) =>
+        rest(r) &&
+        !localStorage.getItem(`used:character-${p.id}-info:${list}:${r.id}`),
+    );
+  return (
+    available("charSkills", [p.species, p.function, ...p.skills]) ||
+    available("charItems", p.items)
+  );
+};
+
+const addReaction = (header: HTMLElement, c: Combatant) => {
+  const check = document.createElement("input");
+  check.type = "checkbox";
+  check.checked = !!c.reactionUsed;
+  check.addEventListener("change", () => {
+    c.reactionUsed = check.checked;
+    saveCombats();
+  });
+  const label = field("Reação", check);
+  label.style.cssText = "flex-direction:row;align-items:center;gap:4px";
+  header.append(label);
+};
+
+const GLOW = "0 0 8px 2px darkgreen";
+
 const renderTurns = (combat: Combat, box: HTMLElement) => {
   const bar = document.createElement("div");
   bar.style.cssText =
     "display:flex;align-items:flex-end;gap:12px;margin-bottom:12px";
   const strip = document.createElement("div");
   strip.style.cssText =
-    "display:flex;gap:8px;overflow:hidden;padding:20px 0 0 32px";
+    "display:flex;gap:8px;overflow:hidden;padding:20px 12px 12px 32px";
 
   const card = document.createElement("div");
   card.style.cssText =
     "margin:12px 0;padding:0 12px;border:1px solid var(--border);border-radius:var(--radius)";
+
+  let selected: string | undefined; // nome da criatura selecionada
+
+  let activeName = "";
+  const paintMarks = () =>
+    box.querySelectorAll<HTMLElement>("[data-name]").forEach((el) => {
+      const c = combat.members.find((m) => m.name === el.dataset.name);
+      const marks = el.querySelector(".marks")?.children;
+      if (!c || !marks) return;
+
+      const source =
+        c.type === "player"
+          ? Compendium.characters.find((p) => String(p.id) === c.sourceId)
+          : c;
+      el.querySelector(".conditions")?.replaceChildren(
+        ...(source?.conditions ?? []).map((id) => {
+          const keyword = Compendium.keywords[id];
+          const icon = document.createElement("span");
+          icon.style.cssText =
+            "width:10px;height:10px;font-size:10px;line-height:10px";
+          icon.style.color = keyword?.color ?? "";
+          icon.textContent = keyword?.icon ?? "";
+          icon.title = view.toPlain(keyword?.text ?? id);
+          return icon;
+        }),
+      );
+
+      const colors = [
+        hasRest(c) ? "darkred" : "",
+        c.reactionUsed ? "" : "darkorange",
+        c.name === activeName ? "darkcyan" : "",
+      ];
+      colors.forEach((color, i) => {
+        (marks[i] as HTMLElement).style.background = color;
+      });
+    });
+  // Atualiza ao marcar "Reação" ou "Usado"
+  card.addEventListener("change", paintMarks);
 
   const draw = () => {
     const turns = new Map<string, Combatant[]>();
@@ -539,11 +939,19 @@ const renderTurns = (combat: Combat, box: HTMLElement) => {
       btn.type = "button";
       btn.className = "tab-btn";
       btn.style.cssText = "width:auto;white-space:nowrap";
-      if (i === current) btn.style.background = "lightgreen";
+      if (i === current) {
+        btn.style.background = "lightgreen";
+        btn.style.boxShadow = GLOW;
+      } else if (group.some((m) => m.name === selected))
+        btn.style.background = "lightblue";
       else if (pos === 0) {
         btn.style.background = "var(--inactive)";
         btn.style.color = "var(--inactive-text)";
       }
+      btn.addEventListener("click", () => {
+        selected = i === current ? undefined : group[0]!.name;
+        draw();
+      });
       btn.textContent =
         i === current
           ? label(active, combat.members)
@@ -556,21 +964,48 @@ const renderTurns = (combat: Combat, box: HTMLElement) => {
     strip.replaceChildren(...items);
 
     // Destaca o card da criatura atual
+    const shown = combat.members.find((m) => m.name === selected) ?? active;
     box.querySelectorAll<HTMLElement>("[data-name]").forEach((el) => {
-      el.style.background = el.dataset.name === active.name ? "lightgreen" : "";
+      const name = el.dataset.name;
+      el.style.boxShadow = name === active.name ? GLOW : "";
+      el.style.background =
+        name === active.name
+          ? "lightgreen"
+          : name === shown.name
+            ? "lightblue"
+            : "";
+      el.onclick = () => {
+        selected = name;
+        draw();
+      };
     });
-    showInfo(card, active, label(active, combat.members));
-    return { current, len, sub, size: list[current]!.length };
+    showInfo(
+      card,
+      shown,
+      label(shown, combat.members),
+      shown.name === active.name ? "action" : "reaction",
+    );
+    activeName = active.name;
+    paintMarks();
+    return { current, len, sub, size: list[current]!.length, active };
+  };
+
+  // No início do turno a reação é recuperada
+  const startTurn = () => {
+    delete draw().active.reactionUsed;
+    saveCombats();
+    draw();
   };
 
   const next = button("Próximo turno", () => {
+    selected = undefined;
     const { current, len, sub, size } = draw();
 
     // Ainda há criaturas no grupo: não desliza a linha
     if (sub + 1 < size) {
       combat.sub = sub + 1;
       saveCombats();
-      draw();
+      startTurn();
       return;
     }
 
@@ -579,7 +1014,7 @@ const renderTurns = (combat: Combat, box: HTMLElement) => {
     combat.turn = (current + 1) % len;
     if (!combat.turn) combat.round = (combat.round ?? 1) + 1;
     saveCombats();
-    draw();
+    startTurn();
     strip.animate(
       [{ transform: `translateX(${shift}px)` }, { transform: "translateX(0)" }],
       { duration: 300, easing: "ease-out" },
@@ -587,6 +1022,7 @@ const renderTurns = (combat: Combat, box: HTMLElement) => {
   });
 
   draw();
+  next.style.marginBottom = "12px";
   bar.append(strip, next);
   return { bar, card };
 };
@@ -633,6 +1069,7 @@ const renderCombat = (box: HTMLElement, members: Combatant[]) => {
 };
 
 const renderSetup = (box: HTMLElement) => {
+  setAttributes(); // sem criatura selecionada na montagem
   const row = document.createElement("div");
   row.className = "side-row";
   row.append(...groups.map(([id, title]) => renderGroup(id, title)));
@@ -1114,6 +1551,19 @@ const renderDiceRoller = (box: HTMLElement) => {
   });
 
   box.style.minWidth = "0";
+
+  form.prepend(attributeBar);
+  applyDice = (value) => {
+    if (dice.disabled) return false;
+    dice.value = String(value);
+    preview();
+    return true;
+  };
+  rollDice = () => btn.click();
+  // Digitar outro valor ou resetar desmarca o atributo
+  dice.addEventListener("input", clearAttribute);
+  reset.addEventListener("click", clearAttribute);
+
   box.replaceChildren(
     title,
     controls,
@@ -1136,14 +1586,21 @@ export const CombatModule: SectionPage = new SectionPage({
       const turns = renderTurns(combat, box);
       box.prepend(turns.bar);
       box.append(turns.card);
-      box.append(
-        button("Deletar combate", async () => {
-          combats.splice(combats.indexOf(combat), 1);
-          saveCombats();
-          await CombatModule.init();
-          CombatModule.selectSection(0); // volta para a montagem
-        }),
-      );
+      const title = document.createElement("h2");
+      title.textContent = combat.section.name;
+      const header = document.createElement("div");
+      header.style.cssText =
+        "display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px";
+      const remove = button("Deletar combate", async () => {
+        if (!confirm(`Deletar ${combat.section.name}?`)) return;
+        combats.splice(combats.indexOf(combat), 1);
+        saveCombats();
+        await CombatModule.init();
+        CombatModule.selectSection(0); // volta para a montagem
+      });
+      remove.classList.add("danger");
+      header.append(title, remove);
+      box.prepend(header);
     } else renderSetup(box);
     const toc = document.getElementById("toc");
     if (toc) renderDiceRoller(toc);

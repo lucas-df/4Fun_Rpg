@@ -30,6 +30,22 @@ import { showPicker, selectionCell } from "../generator/generator.js";
 
 const ref = (r: Reference): Reference => ({ ...r, type: "reference" });
 
+/** Habilidades básicas do personagem; magicAttack exige um Arcano. */
+export const basicEntries = (c?: { skills: Reference[] }): Reference[] => {
+  const sec = Compendium.skillSections.find((s) => s.id === "basicSkills");
+  const entries: Reference[] = Compendium.flatten(sec?.list ?? [])
+    .filter((i) => i.id !== "magicAttack")
+    .map((i) => ({ id: i.id, type: "reference" }));
+
+  const hasArcane = c?.skills.some(
+    (s) => Compendium.resolve(ref(s)).type === "arcane",
+  );
+  const owned = c?.skills.some((s) => s.id === "magicAttack");
+  if (hasArcane && !owned)
+    entries.push({ id: "magicAttack", type: "reference" });
+  return entries;
+};
+
 export const toSection = (c: Character): Section => {
   const fn = Compendium.resolve(ref(c.function));
   const fnTitle = fn.type === "function" ? fn.name : c.function.id;
@@ -102,7 +118,7 @@ const addRowExpand = (table: HTMLTableElement, entries: List["list"]) => {
     btn.className = "add-btn";
     btn.innerHTML = ICONS["⤢"]!;
     btn.style.cssText =
-      "height:20px;min-width:20px;padding:0;margin-right:6px;vertical-align:middle";
+      "float:left;height:20px;min-width:20px;padding:0;margin-right:6px";
     btn.setAttribute("aria-label", "Expandir descrição");
     btn.addEventListener("click", () => {
       if (detail) {
@@ -130,7 +146,7 @@ const addRowExpand = (table: HTMLTableElement, entries: List["list"]) => {
 };
 
 /** Janela colapsável com as habilidades básicas, no lugar do TOC. */
-const basicSkillsPanel = (toc: HTMLElement) => {
+const basicSkillsPanel = (toc: HTMLElement, c?: Character) => {
   const sec = Compendium.skillSections.find((s) => s.id === "basicSkills");
   if (!sec) return;
   const list: List = {
@@ -139,10 +155,7 @@ const basicSkillsPanel = (toc: HTMLElement) => {
     name: "Habilidades Básicas",
     headers: ["Habilidade", "Tags"],
     render: ["skillName", "tags"],
-    list: Compendium.flatten(sec.list).map((i) => ({
-      id: i.id,
-      type: "reference" as const,
-    })),
+    list: basicEntries(c),
   };
 
   const t = Compendium.toGuideTable(list);
@@ -188,35 +201,40 @@ const basicSkillsPanel = (toc: HTMLElement) => {
   toc.replaceChildren(wrap);
 };
 
-const usedCheck = (storageKey: string) => {
+type Flag = "used" | "equipped";
+
+const usedCheck = (storageKey: string, flag: Flag = "used") => {
   const check = document.createElement("input");
   check.type = "checkbox";
-  check.className = "used-check";
-  check.checked = localStorage.getItem(`used:${storageKey}`) === "1";
+  check.className = `${flag}-check`;
+  const key = `${flag}:${storageKey}`;
+  check.checked = localStorage.getItem(key) === "1";
   check.addEventListener("change", () => {
-    if (check.checked) localStorage.setItem(`used:${storageKey}`, "1");
-    else localStorage.removeItem(`used:${storageKey}`);
+    if (check.checked) localStorage.setItem(key, "1");
+    else localStorage.removeItem(key);
   });
   return check;
 };
 
-/** Coluna "Usado" à esquerda, salva por personagem e entrada. */
+/** Coluna de marcação à esquerda, salva por personagem e entrada. */
 const addUsed = (
   table: HTMLTableElement,
   key: string,
   entries: List["list"],
+  flag: Flag = "used",
 ) => {
   const th = document.createElement("th");
-  th.textContent = "Usado";
+  th.textContent = flag === "used" ? "Usado" : "Equipado";
   th.style.width = "1%";
   table.tHead?.rows[0]?.prepend(th);
 
-  table.querySelectorAll<HTMLTableRowElement>("tbody tr").forEach((tr, i) => {
-    const check = usedCheck(`${key}:${entries[i]!.id}`);
-    const cell = tr.insertCell(0);
-    cell.style.textAlign = "center";
-    cell.append(check);
-  });
+  table.tBodies[0]
+    ?.querySelectorAll<HTMLTableRowElement>(":scope > tr")
+    .forEach((tr, i) => {
+      const cell = tr.insertCell(0);
+      cell.style.textAlign = "center";
+      cell.append(usedCheck(`${key}:${entries[i]!.id}`, flag));
+    });
 };
 
 /** Adiciona às tabelas um botão que alterna para a descrição completa. */
@@ -236,6 +254,9 @@ export const addExpand = (box: HTMLElement, section: Section) => {
 
     if (list.id === "charSkills" || list.id === "charItems")
       addUsed(table, `${section.id}:${list.id}`, list.list);
+
+    if (list.id === "charItems")
+      addUsed(table, `${section.id}:${list.id}`, list.list, "equipped");
 
     const full = document.createElement("div");
     full.hidden = true;
@@ -298,6 +319,20 @@ const textButton = (text: string, onClick: () => void) => {
   return btn;
 };
 
+/** Cabeçalho do player no mesmo formato do card de inimigo. */
+export const playerHeader = (title: HTMLElement, c: Character) => {
+  const fn = Compendium.resolve(ref(c.function));
+  const subtitle = document.createElement("small");
+  subtitle.className = "enemy-rank";
+  subtitle.textContent = fn.type === "function" ? fn.name : c.function.id;
+  title.textContent = c.name;
+  title.append(subtitle);
+
+  const topic = title.closest<HTMLElement>(".topic")!;
+  topic.classList.add("creature-header");
+  topic.style.setProperty("--card-clr", Compendium.getColor(fn));
+};
+
 /** Vida ao lado do nome e condições logo abaixo. */
 export const addStatus = (
   title: HTMLElement,
@@ -337,36 +372,79 @@ export const addStatus = (
     line.replaceChildren(...icons, edit);
   };
 
+  let side: HTMLElement | undefined; // nomes, no lugar dos atributos
+  const close = () => {
+    picker.hidden = true;
+    const table =
+      side?.parentElement?.querySelector<HTMLElement>(":scope > table");
+    if (table) table.hidden = false;
+    side?.remove();
+  };
+
   const edit = textButton("✎", () => {
-    picker.hidden = !picker.hidden;
-    if (picker.hidden) return; // fechar sem confirmar descarta
+    if (!picker.hidden) return close(); // fechar sem confirmar descarta
+    picker.hidden = false;
     const draft = new Set(state.conditions);
     const conditions = Compendium.flatten(
       Compendium.guideSections.find((s) => s.id === "conditions")?.list ?? [],
     );
-    const table = view.renderTable(
-      ["", "Condição"],
-      conditions.map((c) => ["", Compendium.getTitle(c)]),
-    );
-    table.tBodies[0]?.querySelectorAll("tr").forEach((tr, i) => {
-      const id = conditions[i]!.id;
-      const btn = textButton("", () => {
-        if (!draft.delete(id)) draft.add(id);
-        btn.innerHTML = ICONS[draft.has(id) ? "✓" : "+"]!;
+
+    const names = document.createElement("div");
+    names.style.cssText =
+      "flex:1 1 200px;display:flex;flex-wrap:wrap;gap:4px 16px;align-content:flex-start";
+    const showNames = () => {
+      const selected = conditions.filter((c) => draft.has(c.id));
+      names.replaceChildren(
+        ...selected.map((c) =>
+          view.parseText(
+            `[[${c.id}:${"name" in c ? c.name : c.id}]]`,
+            Compendium.keywords,
+          ),
+        ),
+      );
+      if (!selected.length) names.textContent = "Nenhuma condição";
+    };
+    showNames();
+
+    const header = wrap.parentElement;
+    const table = header?.querySelector<HTMLElement>(":scope > table");
+    if (table) table.hidden = true;
+    header?.append(names);
+    side = names;
+
+    const grid = document.createElement("div");
+    grid.style.cssText =
+      "display:flex;flex-wrap:wrap;gap:4px;margin:8px 0;max-width:420px";
+    conditions.forEach((c) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "tab-btn";
+      btn.style.cssText =
+        "width:36px;height:36px;margin:0;padding:0;text-align:center;font-size:1.1rem";
+      btn.textContent = Compendium.getIcon(c);
+      btn.style.color = Compendium.getColor(c);
+      btn.title = view.toPlain(Compendium.keywords[c.id]?.text ?? c.id);
+      btn.setAttribute("aria-label", Compendium.getTitle(c).trim());
+
+      const paint = () => {
+        btn.style.background = draft.has(c.id) ? "lightblue" : "";
+        btn.setAttribute("aria-pressed", String(draft.has(c.id)));
+      };
+      btn.addEventListener("click", () => {
+        if (!draft.delete(c.id)) draft.add(c.id);
+        paint();
+        showNames();
       });
-      btn.innerHTML = ICONS[draft.has(id) ? "✓" : "+"]!;
-      tr.cells[0]!.append(btn);
+      paint();
+      grid.append(btn);
     });
 
-    const list = document.createElement("div");
-    list.style.cssText = "max-height:300px;overflow:auto;margin:8px 0";
-    list.append(table);
     picker.replaceChildren(
-      list,
+      grid,
       textButton("Confirmar", () => {
         state.conditions = [...draft];
         save();
-        picker.hidden = true;
+        close();
         drawIcons();
       }),
     );
@@ -381,11 +459,12 @@ export const addStatus = (
 const refreshCharacter = (c: Character) => {
   Compendium.updateCharacter(c);
   const toc = document.getElementById("toc")!;
+  const picking = !!toc.querySelector('[id^="list-"]');
   const panel = [...toc.childNodes];
   const y = window.scrollY;
   CharacterModule.content[CharacterModule.index] = toSection(c);
   CharacterModule.selectSection(CharacterModule.index);
-  toc.replaceChildren(...panel);
+  if (picking) toc.replaceChildren(...panel);
   window.scrollTo({ top: y, behavior: "instant" });
 };
 
@@ -413,6 +492,10 @@ const addEdit = (box: HTMLElement, c: Character) => {
       list.splice(i, 1);
       localStorage.removeItem(
         `used:character-${c.id}-info:${listId}:${entry.id}`,
+      );
+
+      localStorage.removeItem(
+        `equipped:character-${c.id}-info:${listId}:${entry.id}`,
       );
     }
     refreshCharacter(c);
@@ -463,14 +546,18 @@ export const CharacterModule: SectionPage = new SectionPage({
     addExpand(box, CharacterModule.selected);
 
     const toc = document.getElementById("toc");
-    if (toc) basicSkillsPanel(toc);
 
     const c = Compendium.characters.find(
       (x) => `character-${x.id}-info` === CharacterModule.selected.id,
     );
 
+    if (toc) basicSkillsPanel(toc, c);
+
     const name = box.querySelector<HTMLElement>('.topic[id$="-info"] h2');
-    if (c && name) addStatus(name, c, () => Compendium.updateCharacter(c));
+    if (c && name) {
+      playerHeader(name, c);
+      addStatus(name, c, () => Compendium.updateCharacter(c));
+    }
 
     if (c) addEdit(box, c);
 
@@ -480,10 +567,18 @@ export const CharacterModule: SectionPage = new SectionPage({
     del.type = "button";
     del.className = "add-btn";
     del.textContent = "Apagar personagem";
+    del.hidden = !editing;
+    del.classList.add("danger");
     del.addEventListener("click", () => {
+      if (!confirm(`Apagar o personagem ${c.name}?`)) return;
       Compendium.deleteCharacter(c.id);
       CharacterModule.init();
     });
-    box.append(del);
+    // Cabeçalho: switch Edit à esquerda e apagar à direita
+    const header = document.createElement("div");
+    header.style.cssText =
+      "display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px";
+    header.append(box.firstElementChild!, del); // o primeiro é o switch Edit
+    box.prepend(header);
   },
 });

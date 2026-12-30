@@ -1434,6 +1434,49 @@ tr:has(.used-check:checked) + .row-detail .tooltip,
 .topic:has(> h2 .used-check:checked) :is(h2, th, .tooltip) {
   color: var(--inactive);
 }
+
+.add-btn.danger {
+  background: #b00020;
+  color: var(--surface);
+}
+
+.add-btn.danger:hover {
+  background: #8c0019;
+}
+
+/* ========== Card de criatura unificado ========== */
+#guide-box .topic.creature-header {
+  padding: 12px 16px;
+  border-bottom: none;
+  border-left: 4px solid var(--card-clr);
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--primary-soft) 80%, var(--card-clr));
+}
+
+#guide-box :is(.creature-header, .enemy-header) h2 {
+  margin: 0;
+  font-size: 1.6rem;
+  color: var(--primary);
+  text-transform: capitalize;
+}
+
+/* Tabela do inimigo no tamanho da tabela de atributos */
+#guide-box .enemy-card .enemy-stats {
+  flex: 0 1 420px;
+  line-height: 1.4;
+}
+
+#guide-box .enemy-card .enemy-stats :is(th, td) {
+  padding: 6px 10px;
+}
+
+#guide-box .enemy-card .enemy-stats th {
+  font-size: inherit;
+}
+
+#guide-box .enemy-card .enemy-stats td {
+  font-size: 1.5rem;
+}
 /* ========== 12. Responsivo e acessibilidade ========== */
 @media (min-width: 1300px) {
   .content {
